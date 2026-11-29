@@ -1268,6 +1268,11 @@ function filter_bar(bool $signedIn): void {
     <label><input type="radio" name="crime" value="" checked> All</label>
     <?php foreach ($crimes as $c => $n): ?><label><input type="radio" name="crime" value="<?= e($c) ?>"> <?= e(ucwords($c)) ?> <small><?= $n ?></small></label><?php endforeach; ?>
   </fieldset>
+  <?php $nt = count(array_filter(mysteries(), fn($m) => !empty($m['true_story']))); if ($nt): ?>
+  <fieldset><legend>Type</legend>
+    <label><input type="checkbox" name="true" value="1"> Based on a true story <small><?= $nt ?></small></label>
+  </fieldset>
+  <?php endif; ?>
   <div class="filter-row">
     <label class="sort">Sort by
       <select name="sort">

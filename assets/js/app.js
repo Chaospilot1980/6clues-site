@@ -100,15 +100,15 @@
   if (form && grids.length) {
     var sets = grids.map(function (g) { return { grid: g, order: Array.prototype.slice.call(g.children) }; });
     var params = new URLSearchParams(location.search);
-    ['level', 'crime', 'sort', 'q'].forEach(function (k) {
+    ['level', 'crime', 'sort', 'q', 'true'].forEach(function (k) {
       var v = params.get(k); if (!v) return;
       var el = form.querySelector('[name="' + k + '"][value="' + v + '"]') || form.elements[k];
-      if (el && el.type === 'radio') el.checked = true; else if (el && el.tagName) el.value = v;
+      if (el && (el.type === 'radio' || el.type === 'checkbox')) el.checked = true; else if (el && el.tagName) el.value = v;
     });
     var num = function (c, k) { return parseFloat(c.getAttribute('data-' + k)) || 0; };
     var timer;
     var apply = function (track) {
-      var f = new FormData(form), lvl = f.get('level') || '', crime = f.get('crime') || '', sort = f.get('sort') || '', q = (f.get('q') || '').toString().trim().toLowerCase();
+      var f = new FormData(form), lvl = f.get('level') || '', crime = f.get('crime') || '', sort = f.get('sort') || '', q = (f.get('q') || '').toString().trim().toLowerCase(), tru = f.get('true') || '';
       var cmp = {
         'new': function (a, b) { return (b.getAttribute('data-added') || '').localeCompare(a.getAttribute('data-added') || ''); },
         popular: function (a, b) { return num(b, 'players') - num(a, 'players'); },
@@ -121,7 +121,7 @@
         var list = s.order.slice(); if (cmp) list.sort(cmp);
         var n = 0;
         list.forEach(function (c) {
-          var ok = (!lvl || c.getAttribute('data-level') === lvl) && (!crime || c.getAttribute('data-crime') === crime) && (!q || c.textContent.toLowerCase().indexOf(q) >= 0);
+          var ok = (!lvl || c.getAttribute('data-level') === lvl) && (!crime || c.getAttribute('data-crime') === crime) && (!tru || c.getAttribute('data-true') === '1') && (!q || c.textContent.toLowerCase().indexOf(q) >= 0);
           c.hidden = !ok; if (ok) n++;
           s.grid.appendChild(c);
         });
@@ -130,7 +130,7 @@
       });
       var cnt = document.querySelector('[data-count]'); if (cnt) cnt.textContent = first;
       var em = document.querySelector('[data-empty]'); if (em) em.hidden = shown > 0;
-      var qs = new URLSearchParams(); if (lvl) qs.set('level', lvl); if (crime) qs.set('crime', crime); if (sort) qs.set('sort', sort); if (q) qs.set('q', q);
+      var qs = new URLSearchParams(); if (lvl) qs.set('level', lvl); if (crime) qs.set('crime', crime); if (sort) qs.set('sort', sort); if (q) qs.set('q', q); if (tru) qs.set('true', '1');
       try { history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '') + location.hash); } catch (e) {}
       if (track && window.gtag) gtag('event', 'filter_mysteries', { level: lvl || 'all', crime: crime || 'all', sort: sort || 'default', search: q ? 'yes' : 'no' });
     };
