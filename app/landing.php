@@ -242,8 +242,8 @@ function landings(): array {
             ],
         ],
         'true-crime-mystery-games' => [
-            'title' => 'True Crime Mystery Games – Solve Murder Mysteries Based on Real Cases',
-            'h1' => 'True crime mystery games – based on real cases',
+            'title' => 'True Crime Game – Free Murder Mystery Games Based on Real Cases',
+            'h1' => 'Free true crime games – murder mysteries based on real cases',
             'kicker' => 'Based on a true story · free',
             'description' => 'Free true crime mystery games based on real historical cases: solve the whodunit, then guess which real crime inspired it and see how the story was changed. Play online or print.',
             'lead' => 'Every case here is built on a real crime from history – a poisoning, a phone call to a chess club, a gold robbery on a moving train, the theft of the most famous painting in the world. Names, places and years are changed, but the tricks are real. Solve the mystery first, then answer the bonus question: which real case was it? Afterwards you see side by side how real life became the game, with sources to read more.',
