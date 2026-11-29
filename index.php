@@ -357,6 +357,48 @@ function play(string $slug): void {
     page_end();
 }
 
+/** "Based on a true story" bonus: guess the real case (1 of 6), then see how the mystery maps onto it, with sources. */
+function true_story_block(array $m): void {
+    if (empty($m['true_story'])) return;
+    $ts = $m['true_story']; $slug = $m['slug'];
+    $ord = array_keys($ts['options']); usort($ord, fn($a, $b) => crc32($slug . $a) <=> crc32($slug . $b));
+    ?>
+    <div class="solution true-story" id="true-story">
+      <h2>Bonus: based on a true story</h2>
+      <p><b><?= e($ts['question']) ?></b></p>
+      <div class="ts-options">
+      <?php foreach ($ord as $i): ?>
+        <button type="button" class="btn ts-opt" data-ok="<?= $i === (int)$ts['answer'] ? 1 : 0 ?>"><?= e($ts['options'][$i]) ?></button>
+      <?php endforeach; ?>
+      </div>
+      <div class="ts-reveal" hidden>
+        <p class="ts-verdict"></p>
+        <h3>The real case</h3><p><?= e($ts['text']) ?></p>
+        <?php if (!empty($ts['parallels'])): ?>
+        <h3>From real life to the mystery</h3>
+        <table class="ts-map"><thead><tr><th>In the mystery</th><th>In real life</th></tr></thead><tbody>
+        <?php foreach ($ts['parallels'] as [$ours, $real]): ?><tr><td><?= e($ours) ?></td><td><?= e($real) ?></td></tr><?php endforeach; ?>
+        </tbody></table>
+        <?php endif; ?>
+        <?php if (!empty($ts['changed'])): ?><p class="small muted"><?= e($ts['changed']) ?></p><?php endif; ?>
+        <?php if (!empty($ts['sources'])): ?>
+        <h3>Read more about the real case</h3><ul class="ts-src">
+        <?php foreach ($ts['sources'] as [$t, $u]): ?><li><a href="<?= e($u) ?>" target="_blank" rel="noopener nofollow"><?= e($t) ?></a></li><?php endforeach; ?>
+        </ul>
+        <?php endif; ?>
+      </div>
+    </div>
+    <script>
+    (function(){var box=document.getElementById('true-story');if(!box)return;var opts=box.querySelectorAll('.ts-opt');
+      opts.forEach(function(b){b.addEventListener('click',function(){if(box.dataset.done)return;box.dataset.done=1;var ok=b.dataset.ok==='1';
+        opts.forEach(function(x){x.disabled=true;if(x.dataset.ok==='1')x.classList.add('ts-right');});if(!ok)b.classList.add('ts-wrong');
+        box.querySelector('.ts-verdict').innerHTML=ok?'<b>Correct!</b> You know your true crime.':'<b>Not quite.</b> The real case is the one marked in green.';
+        box.querySelector('.ts-reveal').hidden=false;
+        if(window.gtag)gtag('event','true_story_answer',{correct:ok?1:0,mystery:<?= json_encode($slug) ?>});});});})();
+    </script>
+    <?php
+}
+
 function game_result(array $m, array $p): void {
     $u = current_user();
     $slug = $m['slug'];
@@ -376,6 +418,7 @@ function game_result(array $m, array $p): void {
         echo '<p class="verdict-big">Not quite, detective.</p>';
         echo '<p class="lead">' . e((string)$p['guess']) . ' is innocent. No points this time – but you can still find the real ' . e($m['who']) . '.</p>';
     }
+    if ((int)$p['correct']) true_story_block($m);
     if ($u && ($m['daily'] ?? '') === cph_date((string)$p['answered_at'])) {
         $s = streak((int)$u['id']);
         if ($s > 0) echo '<p class="streak">🔥 ' . $s . ' day' . ($s > 1 ? 's' : '') . ' in a row</p>';
@@ -688,26 +731,7 @@ function answer(string $slug): void {
       <h3>How the evidence gives it away</h3><ol><?php foreach ($s['proof'] as $x) echo "<li>$x</li>"; ?></ol>
       <h3>Why the others are innocent</h3><ul><?php foreach ($s['cleared'] as $x) echo "<li>$x</li>"; ?></ul>
     </div>
-    <?php if (!empty($m['true_story'])): $ts = $m['true_story']; ?>
-    <div class="solution true-story" id="true-story">
-      <h2>Based on a true story</h2>
-      <p><b><?= e($ts['question']) ?></b></p>
-      <div class="ts-options">
-      <?php $ord = array_keys($ts['options']); usort($ord, fn($a, $b) => crc32($slug . $a) <=> crc32($slug . $b)); foreach ($ord as $i): $o = $ts['options'][$i]; ?>
-        <button type="button" class="btn ts-opt" data-ok="<?= $i === (int)$ts['answer'] ? 1 : 0 ?>"><?= e($o) ?></button>
-      <?php endforeach; ?>
-      </div>
-      <div class="ts-reveal" hidden><p class="ts-verdict"></p><p><?= e($ts['text']) ?></p></div>
-    </div>
-    <script>
-    (function(){var box=document.getElementById('true-story');if(!box)return;var opts=box.querySelectorAll('.ts-opt');
-      opts.forEach(function(b){b.addEventListener('click',function(){if(box.dataset.done)return;box.dataset.done=1;var ok=b.dataset.ok==='1';
-        opts.forEach(function(x){x.disabled=true;if(x.dataset.ok==='1')x.classList.add('ts-right');});if(!ok)b.classList.add('ts-wrong');
-        box.querySelector('.ts-verdict').innerHTML=ok?'<b>Correct!</b> You know your true crime.':'<b>Not quite.</b> The real case was the one marked in green.';
-        box.querySelector('.ts-reveal').hidden=false;
-        if(window.gtag)gtag('event','true_story_answer',{correct:ok?1:0,mystery:<?= json_encode($slug) ?>});});});})();
-    </script>
-    <?php endif; ?>
+    <?php true_story_block($m); ?>
     <?php review_form($uid, $slug); ?>
     <?php next_cases($u, $slug); ?>
   <?php else: ?>

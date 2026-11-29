@@ -366,3 +366,7 @@ tr.me td{background:#FFF3C4}
 .ts-opt.ts-right{background:#2f6b3a;border-color:#2f6b3a;color:#fff}
 .ts-opt.ts-wrong{background:var(--red);border-color:var(--red);color:#fff}
 .ts-opt:disabled{cursor:default;opacity:1}
+.ts-map{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:15px}
+.ts-map th,.ts-map td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid #d8d0c2}
+.ts-map th{background:var(--ink);color:var(--paper,#F3EEE4);font-size:13px}
+.result-card .true-story{text-align:left;margin:18px 0}

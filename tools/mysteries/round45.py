@@ -97,6 +97,25 @@ wireless = {
            "Cora's friends went to Scotland Yard. After a visit from Inspector Walter Dew, Crippen fled – and remains were found under the cellar floor, with traces of hyoscine, a drug he had bought weeks before. "
            "Crippen and Le Neve, dressed as a boy, sailed for Canada on the SS Montrose, but Captain Henry Kendall recognised them and sent a wireless message – the first time wireless helped to catch a suspect. "
            "Crippen was hanged in November 1910; Le Neve was acquitted. The other five cases in the list are invented.",
+   "parallels": [
+     ["Lily Lark, music-hall singer", "Cora Crippen, music-hall singer known as Belle Elmore"],
+     ["Dr Arthur Pell, sells patent medicines", "Dr Hawley Harvey Crippen, homeopath and patent-medicine salesman"],
+     ["Edith Marsh, his secretary, wears Lily's star brooch", "Ethel Le Neve, his typist, wore Cora's jewellery – her friends recognised a diamond brooch"],
+     ["'She sailed for New York and died there'", "Crippen said Cora had gone to America and later died there"],
+     ["Marie Duval, Lily's friend, starts asking questions", "Cora's music-hall friends took their suspicions to Scotland Yard"],
+     ["Conrad Mills, a former lodger who was close to Lily", "Cora had had an affair with one of the couple's lodgers"],
+     ["Hyoscine bought on 19 January", "Crippen bought hyoscine on 19 January 1910"],
+     ["Remains under the cellar floor", "Remains found under the cellar floor at 39 Hilldrop Crescent, London"],
+     ["'Mr Robinson and son' holding hands aboard the SS Margarethe", "Crippen and Le Neve, disguised as father and son, aboard the SS Montrose"],
+     ["Captain Harlow's wireless message", "Captain Henry Kendall's wireless message – the first arrest helped by wireless"],
+   ],
+   "changed": "Changed for the game: names, the city (Northport) and the year (1911). The pawnbroker's ticket, the shipping-line letter, the boat train and the chemist's other customers are invented clues.",
+   "sources": [
+     ["Hawley Harvey Crippen – Wikipedia", "https://en.wikipedia.org/wiki/Hawley_Harvey_Crippen"],
+     ["Henry Kendall and the capture of Dr Crippen – Royal Museums Greenwich", "https://rmg.co.uk/stories/blog/library-archive/henry-kendalls-extra-masters-certificate-capture-dr-crippen"],
+     ["The Execution of Dr Crippen – History Today", "https://www.historytoday.com/archive/execution-dr-crippen"],
+     ["Secrets of the Dead: Hawley Crippen – PBS", "https://www.pbs.org/wnet/secrets/hawley-crippen/199/"],
+   ],
  },
 }
 
