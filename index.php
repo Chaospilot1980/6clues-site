@@ -145,6 +145,7 @@ function home(): void {
     <div class="grid"><?php foreach ($next as $m) echo mystery_card($m, $prog); ?></div>
   <?php endif; ?>
   <h2><?= $u ? 'More cases to crack' : 'All mysteries' ?> <span class="count" data-count><?= count($open) - count($nextSlugs) ?></span></h2>
+  <?php if (array_filter($all, fn($m) => !empty($m['true_story']))): ?><p class="ts-teaser"><span class="badge badge-true">New</span> <a href="/true-crime-mystery-games"><b>True crime games</b></a> – mysteries based on real historical cases. Solve the case, then guess which real crime inspired it.</p><?php endif; ?>
   <?php filter_bar((bool)$u); ?>
   <div class="grid" data-grid>
     <?php foreach ($open as $m) if (!in_array($m['slug'], $nextSlugs, true)) echo mystery_card($m, $prog); ?>
