@@ -688,6 +688,26 @@ function answer(string $slug): void {
       <h3>How the evidence gives it away</h3><ol><?php foreach ($s['proof'] as $x) echo "<li>$x</li>"; ?></ol>
       <h3>Why the others are innocent</h3><ul><?php foreach ($s['cleared'] as $x) echo "<li>$x</li>"; ?></ul>
     </div>
+    <?php if (!empty($m['true_story'])): $ts = $m['true_story']; ?>
+    <div class="solution true-story" id="true-story">
+      <h2>Based on a true story</h2>
+      <p><b><?= e($ts['question']) ?></b></p>
+      <div class="ts-options">
+      <?php $ord = array_keys($ts['options']); usort($ord, fn($a, $b) => crc32($slug . $a) <=> crc32($slug . $b)); foreach ($ord as $i): $o = $ts['options'][$i]; ?>
+        <button type="button" class="btn ts-opt" data-ok="<?= $i === (int)$ts['answer'] ? 1 : 0 ?>"><?= e($o) ?></button>
+      <?php endforeach; ?>
+      </div>
+      <div class="ts-reveal" hidden><p class="ts-verdict"></p><p><?= e($ts['text']) ?></p></div>
+    </div>
+    <script>
+    (function(){var box=document.getElementById('true-story');if(!box)return;var opts=box.querySelectorAll('.ts-opt');
+      opts.forEach(function(b){b.addEventListener('click',function(){if(box.dataset.done)return;box.dataset.done=1;var ok=b.dataset.ok==='1';
+        opts.forEach(function(x){x.disabled=true;if(x.dataset.ok==='1')x.classList.add('ts-right');});if(!ok)b.classList.add('ts-wrong');
+        box.querySelector('.ts-verdict').innerHTML=ok?'<b>Correct!</b> You know your true crime.':'<b>Not quite.</b> The real case was the one marked in green.';
+        box.querySelector('.ts-reveal').hidden=false;
+        if(window.gtag)gtag('event','true_story_answer',{correct:ok?1:0,mystery:<?= json_encode($slug) ?>});});});})();
+    </script>
+    <?php endif; ?>
     <?php review_form($uid, $slug); ?>
     <?php next_cases($u, $slug); ?>
   <?php else: ?>

@@ -195,6 +195,7 @@ def export(ms, target):
             "clues": [{"name": c["name"], "role": c["role"], "quote": c["quote"], "label": c["label"],
                        "evidence": c["evidence"], "poster": posters[i]} for i, c in enumerate(m["clues"])],
             "solution": m["solution"],
+            **({"true_story": m["true_story"]} if m.get("true_story") else {}),
         })
     js = json.dumps(out, ensure_ascii=False)
     assert "JSON_END" not in js

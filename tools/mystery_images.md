@@ -153,5 +153,30 @@ Setting: At St Hilda's Hospital, businessman Arthur Graves was recovering well f
 ### `death-on-the-night-ward/celia-graves.jpg`
 > Portrait of Celia Graves, Arthur's daughter, a character in the detective mystery “Death on the Night Ward”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
 
+## The Wireless Message (library – on the site now)
+
+Setting: Northport, July 1911.
+
+### `the-wireless-message/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The Wireless Message” (murder): Northport, July 1911. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-wireless-message/captain-james-harlow.jpg`
+> Portrait of Captain James Harlow, Master of the SS Margarethe, a character in the detective mystery “The Wireless Message”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-wireless-message/conrad-mills.jpg`
+> Portrait of Conrad Mills, Comic singer, a former lodger, a character in the detective mystery “The Wireless Message”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-wireless-message/dr-arthur-pell.jpg`
+> Portrait of Dr Arthur Pell, Lily's husband, sells patent medicines, a character in the detective mystery “The Wireless Message”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-wireless-message/edith-marsh.jpg`
+> Portrait of Edith Marsh, Arthur's secretary, a character in the detective mystery “The Wireless Message”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-wireless-message/marie-duval.jpg`
+> Portrait of Marie Duval, Singer, Lily's best friend, a character in the detective mystery “The Wireless Message”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-wireless-message/mr-lewis-hart.jpg`
+> Portrait of Mr Lewis Hart, Chemist, a character in the detective mystery “The Wireless Message”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
 ---
-Status: 1614 of 1651 images delivered (one cover and six portraits per case, plus evidence photos).
+Status: 1614 of 1658 images delivered (one cover and six portraits per case, plus evidence photos).
