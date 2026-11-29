@@ -178,5 +178,80 @@ Setting: Northport, July 1911.
 ### `the-wireless-message/mr-lewis-hart.jpg`
 > Portrait of Mr Lewis Hart, Chemist, a character in the detective mystery “The Wireless Message”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
 
+## The Telephone Alibi (library – on the site now)
+
+Setting: Kingsmere, January 1932.
+
+### `the-telephone-alibi/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The Telephone Alibi” (murder): Kingsmere, January 1932. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-telephone-alibi/lily-ward.jpg`
+> Portrait of Lily Ward, Victor's fiancée, a character in the detective mystery “The Telephone Alibi”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-telephone-alibi/miss-lillian-kerr.jpg`
+> Portrait of Miss Lillian Kerr, Telephone operator, a character in the detective mystery “The Telephone Alibi”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-telephone-alibi/mrs-florence-johns.jpg`
+> Portrait of Mrs Florence Johns, Next-door neighbour, a character in the detective mystery “The Telephone Alibi”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-telephone-alibi/samuel-bates.jpg`
+> Portrait of Samuel Bates, Captain of the chess club, a character in the detective mystery “The Telephone Alibi”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-telephone-alibi/victor-lane.jpg`
+> Portrait of Victor Lane, Former insurance agent, a character in the detective mystery “The Telephone Alibi”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-telephone-alibi/walter-hale.jpg`
+> Portrait of Walter Hale, Margaret's husband, insurance agent, a character in the detective mystery “The Telephone Alibi”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+## The Bullion Boat Train (library – on the site now)
+
+Setting: June 1858.
+
+### `the-bullion-boat-train/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The Bullion Boat Train” (theft): June 1858. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-bullion-boat-train/monsieur-henri-dubois.jpg`
+> Portrait of Monsieur Henri Dubois, Purser of the Ostend steamer, a character in the detective mystery “The Bullion Boat Train”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-bullion-boat-train/mr-charles-rees.jpg`
+> Portrait of Mr Charles Rees, Clerk, Ashby & Co. bullion merchants, a character in the detective mystery “The Bullion Boat Train”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-bullion-boat-train/mr-george-pike.jpg`
+> Portrait of Mr George Pike, Harbour master, Seahaven, a character in the detective mystery “The Bullion Boat Train”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-bullion-boat-train/mr-william-hester.jpg`
+> Portrait of Mr William Hester, Roster clerk, Kingsbridge office, a character in the detective mystery “The Bullion Boat Train”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-bullion-boat-train/sam-rudd.jpg`
+> Portrait of Sam Rudd, Porter, Kingsbridge, a character in the detective mystery “The Bullion Boat Train”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-bullion-boat-train/thomas-bell.jpg`
+> Portrait of Thomas Bell, Guard of the boat train, a character in the detective mystery “The Bullion Boat Train”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+## The Lady Who Left the Museum (library – on the site now)
+
+Setting: Valmont, August 1912.
+
+### `the-lady-who-left-the-museum/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The Lady Who Left the Museum” (theft): Valmont, August 1912. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-lady-who-left-the-museum/auguste-martin.jpg`
+> Portrait of Auguste Martin, Head guard, a character in the detective mystery “The Lady Who Left the Museum”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-lady-who-left-the-museum/claude-morel.jpg`
+> Portrait of Claude Morel, Museum photographer, a character in the detective mystery “The Lady Who Left the Museum”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-lady-who-left-the-museum/felix-ardent.jpg`
+> Portrait of Felix Ardent, Art dealer, a character in the detective mystery “The Lady Who Left the Museum”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-lady-who-left-the-museum/louis-berard.jpg`
+> Portrait of Louis Bérard, Painter who copies the masterpieces, a character in the detective mystery “The Lady Who Left the Museum”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-lady-who-left-the-museum/marco-venturi.jpg`
+> Portrait of Marco Venturi, Glazier, built the museum's glass cases, a character in the detective mystery “The Lady Who Left the Museum”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-lady-who-left-the-museum/paul-sorel.jpg`
+> Portrait of Paul Sorel, Museum plumber, a character in the detective mystery “The Lady Who Left the Museum”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
 ---
-Status: 1614 of 1658 images delivered (one cover and six portraits per case, plus evidence photos).
+Status: 1614 of 1679 images delivered (one cover and six portraits per case, plus evidence photos).
