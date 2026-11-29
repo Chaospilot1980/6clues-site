@@ -812,7 +812,7 @@ function admin(): void {
   <p><a class="btn" href="/admin/growth">Growth dashboard</a> <a class="btn" href="/admin/reviews">Reviews</a> <a class="btn" href="/admin/newsletter">Write newsletter</a> <a class="btn btn-ghost" href="/admin/subscribers.csv">Download subscribers (CSV)</a></p>
   <h2>Latest sign-ups</h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>Signed up (UTC)</th><th>Name</th><th>Email</th><th>Via</th><th>Newsletter</th><th>Came from</th><th>Last login</th></tr></thead>
+    <thead><tr><th>Signed up (UTC)</th><th>Name</th><th>Email</th><th>Login via</th><th>Newsletter</th><th>Came from</th><th>Last login</th></tr></thead>
     <tbody>
     <?php foreach ($recent as $r): ?>
       <tr><td><?= e(substr((string)$r['created_at'], 0, 16)) ?></td><td><?= e($r['name']) ?></td><td><?= e($r['email']) ?></td>
