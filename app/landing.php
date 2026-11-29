@@ -241,6 +241,23 @@ function landings(): array {
                 ['Are the escape rooms suitable for kids?', 'Level 1 rooms are made for families with children around 7 and up. Level 2 rooms suit teens and adults.'],
             ],
         ],
+        'true-crime-mystery-games' => [
+            'title' => 'True Crime Mystery Games – Solve Murder Mysteries Based on Real Cases',
+            'h1' => 'True crime mystery games – based on real cases',
+            'kicker' => 'Based on a true story · free',
+            'description' => 'Free true crime mystery games based on real historical cases: solve the whodunit, then guess which real crime inspired it and see how the story was changed. Play online or print.',
+            'lead' => 'Every case here is built on a real crime from history – a poisoning, a phone call to a chess club, a gold robbery on a moving train, the theft of the most famous painting in the world. Names, places and years are changed, but the tricks are real. Solve the mystery first, then answer the bonus question: which real case was it? Afterwards you see side by side how real life became the game, with sources to read more.',
+            'sections' => fn() => [
+                ['Mysteries based on a true story', 'Solve the case, then guess the real crime behind it. All cases are historic – at least 80 years old – and family-friendly, with no gore.', $mysGrid($mys(fn($m) => !empty($m['true_story'])))],
+                ['More classic whodunits', 'Fictional cases with the same kind of evidence – alibis, timetables and small lies. See all <a href="/mysteries">free murder mystery games</a> or the <a href="/murder-mystery-games-for-adults">hard cases for adults</a>.', $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] >= 2 && empty($m['true_story'])), 0, 8))],
+            ],
+            'faq' => [
+                ['Are these real murder cases?', 'They are inspired by real historical crimes – such as the Crippen case of 1910 and the Wallace case of 1931 – with new names, places and years. After solving each case you can see exactly what was real and what was changed.'],
+                ['Why only old cases?', 'We only use cases that are at least 80 years old, where everyone involved died long ago, and we leave out crimes against children and sexual violence. The fun is in the detective work, not in the crime.'],
+                ['Do I need to know the real case to solve it?', 'No. Each mystery is a complete puzzle on its own, and the real case is only revealed after you have solved it – as a bonus question with six options.'],
+                ['Is it free?', 'Yes – every true crime mystery on Six Clues is free to play online or print, with no download or sign-up needed to play.'],
+            ],
+        ],
         'murder-mystery-for-teens' => [
             'title' => 'Free Murder Mystery Games for Teens – Online & Printable Whodunits',
             'h1' => 'Murder mystery games for teens – free',

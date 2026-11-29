@@ -22,7 +22,7 @@ $routes = [
     '#^/daily$#'                              => 'daily_redirect',
     '#^/game-night$#'                         => 'gn_index',
     '#^/christmas-murder-mystery$#'           => 'christmas_page',
-    '#^/(free-escape-rooms-for-kids|classroom-escape-room|christmas-escape-room|murder-mystery-for-kids|whodunit-puzzles-for-adults|printable-murder-mystery-games|how-to-host-a-murder-mystery-party|black-friday-murder-mystery|detective-games-online|escape-room-at-home|new-years-eve-murder-mystery|christmas-murder-mystery-for-kids|murder-mystery-games-for-adults|murder-mystery-dinner-party|office-murder-mystery-party|murder-mystery-for-teens)$#' => 'landing_page',
+    '#^/(free-escape-rooms-for-kids|classroom-escape-room|christmas-escape-room|murder-mystery-for-kids|whodunit-puzzles-for-adults|printable-murder-mystery-games|how-to-host-a-murder-mystery-party|black-friday-murder-mystery|detective-games-online|escape-room-at-home|new-years-eve-murder-mystery|christmas-murder-mystery-for-kids|murder-mystery-games-for-adults|murder-mystery-dinner-party|office-murder-mystery-party|murder-mystery-for-teens|true-crime-mystery-games)$#' => 'landing_page',
     '#^/seasonal$#' => 'seasonal_page',
     '#^/escape$#'                             => 'escape_index',
     '#^/escape/([a-z0-9\-]+)$#'               => 'escape_landing',
@@ -199,8 +199,8 @@ function show(string $slug): void {
     $prog = $u ? user_progress((int)$u['id']) : [];
     $p = $prog[$slug] ?? null;
     page_start([
-        'title' => $m['title'] . ' – free murder mystery game (play online or print)',
-        'description' => $m['teaser'] . ' A free level ' . $m['level'] . ' ' . strtolower($m['crime']) . ' whodunit: play it online clue by clue or print the six clue posters for a mystery party.',
+        'title' => $m['title'] . (!empty($m['true_story']) ? ' – true crime mystery game based on a real case (free)' : ' – free murder mystery game (play online or print)'),
+        'description' => $m['teaser'] . ' A free level ' . $m['level'] . ' ' . strtolower($m['crime']) . ' whodunit' . (!empty($m['true_story']) ? ' inspired by a real historical crime – guess which one after you solve it' : ': play it online clue by clue or print the six clue posters for a mystery party') . '.',
         'path' => '/mysteries/' . $slug, 'og_type' => 'article',
         'og_image' => mystery_cover_url($slug) ? '/assets/img/m/' . $slug . '/cover.jpg' : null,
         'jsonld' => [
