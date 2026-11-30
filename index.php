@@ -1398,7 +1398,7 @@ function admin_growth(): void {
 <section class="wrap case">
   <nav class="crumbs"><a href="/admin">Admin</a> › Growth</nav>
   <h1>Growth dashboard</h1>
-  <p class="small muted">Last 7 days unless stated. Players include guests (one per browser).</p>
+  <p class="small muted">Last 7 days unless stated. Players = everyone who played a mystery, escape room or game night (guests counted once per browser). Days are UTC.</p>
   <div class="kpis">
     <?php $tile('Daily players', $g['players_today'], 'today · ' . $g['players_7'] . ' in 7 days'); ?>
     <?php $tile('Completion rate', $g['completion'] === null ? null : $g['completion'] . '%', $g['done'] . ' of ' . $g['started'] . ' started games', '70%'); ?>

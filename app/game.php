@@ -284,7 +284,9 @@ function growth_stats(): array {
     $pk = "COALESCE('u' || user_id, 'g' || guest_id)";
     $started = (int)$one('SELECT COUNT(*) FROM plays WHERE mode = \'screen\' AND started_at >= ?', [$d7]);
     $done = (int)$one('SELECT COUNT(*) FROM plays WHERE mode = \'screen\' AND started_at >= ? AND answered_at IS NOT NULL', [$d7]);
-    $players7 = (int)$one("SELECT COUNT(DISTINCT $pk) FROM plays WHERE started_at >= ?", [$d7]);
+    // Players across mysteries (incl. guests), escape rooms and game nights – escape rooms and game nights need an account.
+    $who = fn(string $from, string $to) => (int)$one("SELECT COUNT(DISTINCT k) FROM (SELECT $pk k FROM plays WHERE started_at BETWEEN ? AND ? UNION SELECT 'u' || user_id FROM escape_runs WHERE updated_at BETWEEN ? AND ? UNION SELECT 'u' || user_id FROM gn_sessions WHERE started_at BETWEEN ? AND ?) x", [$from, $to, $from, $to, $from, $to]);
+    $players7 = $who($d7, gmdate('Y-m-d H:i:s'));
     $chal = (int)$one('SELECT COUNT(*) FROM challenges WHERE created_at >= ?', [$d7]);
     $shared = (int)$one("SELECT COUNT(*) FROM events WHERE type = 'challenge_shared' AND created_at >= ?", [$d7]);
     $opens = (int)$one("SELECT COUNT(*) FROM events WHERE type = 'challenge_opened' AND created_at >= ?", [$d7]);
@@ -314,7 +316,7 @@ function growth_stats(): array {
         $from = gmdate('Y-m-d 00:00:00', time() - $i * 86400); $to = gmdate('Y-m-d 23:59:59', time() - $i * 86400);
         $days[] = [
             'day' => gmdate('D j M', time() - $i * 86400),
-            'players' => (int)$one("SELECT COUNT(DISTINCT $pk) FROM plays WHERE started_at BETWEEN ? AND ?", [$from, $to]),
+            'players' => $who($from, $to),
             'plays' => (int)$one('SELECT COUNT(*) FROM plays WHERE started_at BETWEEN ? AND ?', [$from, $to]),
             'done' => (int)$one('SELECT COUNT(*) FROM plays WHERE answered_at BETWEEN ? AND ?', [$from, $to]),
             'signups' => (int)$one('SELECT COUNT(*) FROM users WHERE created_at BETWEEN ? AND ?', [$from, $to]),
