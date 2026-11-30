@@ -144,6 +144,7 @@ PROCESS = [('01', 'Consultation', 'A site visit or a call with your plans. We te
            ('04', 'Aftercare', "As-built documentation handed over, remote support, and changes made as the house's life changes.")]
 
 HOME_FAQ = [
+  ('What is the difference between a KNX smart home and an app-based smart home?', 'App-based smart home products (smart bulbs, plugs and voice assistants) are easy to add but depend on Wi-Fi, cloud services and one brand. A KNX smart home is wired into the house itself: lighting, climate, blinds, security and pool run on one open standard that keeps working without internet and can be serviced by any certified KNX integrator. For villas in Marbella we usually combine both — KNX as the backbone, with app and voice control on top.'),
   ('What is KNX?', 'KNX is an open, worldwide standard for home and building control (ISO/IEC 14543), supported by around 500 manufacturers. Lighting, climate, shading, security and energy all communicate on the same bus, so you are never tied to one brand.'),
   ('Do you work outside Marbella?', 'Yes. We are based on Avenida Ricardo Soriano in Marbella and work along the Costa del Sol — from Sotogrande and Estepona through Benahavís, Nueva Andalucía and San Pedro to Fuengirola and Málaga.'),
   ('Can you help if my house already has a KNX system?', 'Yes. We audit and take over existing installations, recover or rebuild the ETS project and document the system — including installations where the original installer is no longer available.'),
@@ -341,7 +342,7 @@ home = f'''
 <section class="hero">
   <img src="/images/hero-villa.jpg" alt="Villa in Marbella at dusk with warm KNX-controlled lighting on the terrace and pool" width="1600" height="900" fetchpriority="high">
   <div class="wrap"><div class="in">
-    <p class="eyebrow">KNX home automation · Marbella · Costa del Sol</p>
+    <p class="eyebrow">KNX smart home &amp; home automation · Marbella · Costa del Sol</p>
     <h1>A house that understands<br><em>how you live in it.</em></h1>
     <p class="sub">We design, program and maintain KNX systems for private villas and developments in Marbella — light, climate, shade, security and energy, held together as one calm system.</p>
     <div class="btns"><a class="btn light" href="/contact/">Book a visit</a><a class="btn ghost-l" href="{WA}" rel="noopener">WhatsApp us</a></div>
