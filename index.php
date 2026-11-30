@@ -134,6 +134,7 @@ function home(): void {
 </section>
 
 <section id="mysteries" class="wrap">
+  <?php if (array_filter(mysteries(), fn($m) => !empty($m['true_story']))): ?><p class="ts-teaser"><span class="badge badge-true">New</span> <a href="/true-crime-mystery-games"><b>True crime games</b></a> – mysteries based on real historical cases, from Dr Crippen to the theft of the Mona Lisa. Solve the case, then guess the real crime.</p><?php endif; ?>
   <?php
     $done = array_values(array_filter(mysteries(), fn($m) => isset($prog[$m['slug']]['solved_at'])));
     $open = array_values(array_filter(mysteries(), fn($m) => !isset($prog[$m['slug']]['solved_at'])));
