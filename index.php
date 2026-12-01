@@ -477,8 +477,13 @@ function challenge_page(string $code): void {
     $name = challenger_name($c);
     $p = my_play($m['slug']);
     $score = $cp && $cp['answered_at'] ? ((int)$cp['correct'] ? 'cracked it with ' . (int)$cp['clues'] . ' of 6 clues' : 'couldn\'t crack it') : 'is on the case';
-    $_SESSION['ga_event'] = 'challenge_opened';
-    if (!$mine) log_event('challenge_opened', $c['code']);
+    // Count each real person once: link-preview bots (WhatsApp, Messenger, iMessage, Slack …) and reloads inflated 'opens'.
+    $bot = (bool)preg_match('/bot|crawl|spider|preview|facebookexternalhit|whatsapp|slack|telegram|discord|skype|linkedin|embedly|vkshare|pinterest|google-|headless/i', (string)($_SERVER['HTTP_USER_AGENT'] ?? ''));
+    if (!$mine && !$bot && empty($_SESSION['opened'][$c['code']])) {
+        $_SESSION['opened'][$c['code']] = 1;
+        $_SESSION['ga_event'] = 'challenge_opened';
+        log_event('challenge_opened', $c['code']);
+    }
     page_start(['title' => $name . ' challenges you: ' . $m['title'], 'path' => '/c/' . $c['code'], 'noindex' => true,
         'description' => $name . ' ' . $score . '. Six clues, one culprit – can you beat that? Free to play.']);
     ?>
@@ -491,9 +496,11 @@ function challenge_page(string $code): void {
   <?php else: ?>
     <div class="vs"><div><b><?= e($name) ?></b><span><?= $cp && $cp['answered_at'] ? clues_txt($cp) : '–' ?></span></div><div class="vs-mid">VS</div><div><b>You</b><span><?= $p && $p['answered_at'] ? ((int)$p['revealed'] ? clues_txt($p) : '🔒') : 'not played' ?></span></div></div>
     <p class="lead"><b><?= e($name) ?></b> <?= $score ?>. Can you do it with fewer clues?</p>
-    <p class="intro-text"><?= $m['intro'] ?></p>
     <p><a class="btn btn-big" href="/mysteries/<?= e($m['slug']) ?>/play?c=<?= e($c['code']) ?>"><?= $p ? 'Back to the case' : 'Accept the challenge' ?></a></p>
-    <p class="small muted">Free to play – no sign-up needed to start.</p>
+    <p class="small muted">Free · no sign-up · about <?= (int)$m['level'] === 1 ? 5 : ((int)$m['level'] === 2 ? 10 : 15) ?> minutes on your phone</p>
+    <?php if (mystery_cover_url($m['slug'])): ?><img class="ch-cover" src="/assets/img/m/<?= e($m['slug']) ?>/cover.jpg" alt="" width="800" height="600" loading="lazy"><?php endif; ?>
+    <p class="intro-text"><?= $m['intro'] ?></p>
+    <p><a class="btn" href="/mysteries/<?= e($m['slug']) ?>/play?c=<?= e($c['code']) ?>"><?= $p ? 'Back to the case' : 'Start the case' ?></a></p>
   <?php endif; ?>
   <?php
     $st = db()->prepare('SELECT * FROM plays WHERE challenge = ? AND answered_at IS NOT NULL AND revealed = 1 ORDER BY points DESC, ms ASC LIMIT 20');
