@@ -420,7 +420,6 @@ function game_result(array $m, array $p): void {
         echo '<p class="verdict-big">Not quite, detective.</p>';
         echo '<p class="lead">' . e((string)$p['guess']) . ' is innocent. No points this time – but you can still find the real ' . e($m['who']) . '.</p>';
     }
-    if ((int)$p['correct']) true_story_block($m);
     if ($u && ($m['daily'] ?? '') === cph_date((string)$p['answered_at'])) {
         $s = streak((int)$u['id']);
         if ($s > 0) echo '<p class="streak">🔥 ' . $s . ' day' . ($s > 1 ? 's' : '') . ' in a row</p>';
@@ -460,6 +459,7 @@ function game_result(array $m, array $p): void {
     </div>
     <p class="small muted copy-out" data-copied hidden>Link copied!</p>
   </div>
+  <?php if ((int)$p['correct']) true_story_block($m); ?>
   <p class="result-links">
     <?php if ($u): ?><a class="btn" href="/answer/<?= e($slug) ?>"><?= (int)$p['correct'] ? 'Read the full solution' : 'Keep investigating' ?></a>
     <?php else: ?><a class="btn" href="/login?next=/answer/<?= e($slug) ?>">Sign in to save your points</a><?php endif; ?>
