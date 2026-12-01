@@ -77,7 +77,7 @@ function share(k, v = 1) {
   sfObj()[k] = v; dirty = true;
   if (PAIR) fetch('/p/' + PAIR + '/sync', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ csrf: CSRF, key: k, val: v }) }).catch(() => {});
 }
-const api = { get S() { return S; }, get F() { return F; }, get SF() { return sfObj(); }, share, side: PAIR ? SIDE : null, solo: !PAIR, mate: MATE, has, give, take, note, say, go, label, door, exit, paper, modal, closeModal, numLock, wordLock, cycler, orderer, save: () => save(), win: () => { F.won = 1; if (G.sides) share('won', 1); save(); setTimeout(win, 700); } };
+const api = { get S() { return S; }, get photo() { return !!imgOk[S.room]; }, get F() { return F; }, get SF() { return sfObj(); }, share, side: PAIR ? SIDE : null, solo: !PAIR, mate: MATE, has, give, take, note, say, go, label, door, exit, paper, modal, closeModal, numLock, wordLock, cycler, orderer, save: () => save(), win: () => { F.won = 1; if (G.sides) share('won', 1); save(); setTimeout(win, 700); } };
 G = define(api);
 S = Object.assign(fresh(), window.ESCAPE_STATE || {});
 if (PAIR && G.sides && !G.sides[SIDE].includes(S.room)) S.room = startRoom();
