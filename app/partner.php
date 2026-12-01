@@ -28,6 +28,8 @@ function partner_migrate(PDO $pdo, string $id, string $engine): void {
         created_at DATETIME NOT NULL,
         PRIMARY KEY (inviter, invitee)
     )$engine");
+    try { $pdo->query('SELECT shared FROM pairs LIMIT 1'); }
+    catch (Throwable $e) { foreach (['shared', 'state_a', 'state_b'] as $c) $pdo->exec("ALTER TABLE pairs ADD COLUMN $c TEXT NULL"); }
 }
 
 /** Stable key for the current player: u<id> when signed in, g<guest id> otherwise. */

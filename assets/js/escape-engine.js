@@ -7,9 +7,13 @@
 window.EscapeEngine = function (define) {
 const root = document.getElementById('escape');
 const SLUG = root.dataset.slug, CSRF = root.dataset.csrf, NAME = root.dataset.name || 'Detective';
+/* Partner mode: two players, two devices, each in their own part of the room; shared flags are synced through the server. */
+const PAIR = root.dataset.pair || '', SIDE = root.dataset.side || '', MATE = root.dataset.mate || 'your partner';
+let SF = Object.assign({}, window.ESCAPE_SHARED || {});
 const LIMIT = 3600000, IMG = '/assets/img/escape/' + SLUG + '/';
 let G; // room definition
-const fresh = () => ({ v: 1, room: G.start, inv: [], flags: {}, notes: [], elapsed: 0, penalty: 0, hints: {}, hintCount: 0, started: false, over: false });
+const startRoom = () => (PAIR && G.starts && G.starts[SIDE]) || G.start;
+const fresh = () => ({ v: 1, room: startRoom(), inv: [], flags: {}, sf: {}, notes: [], elapsed: 0, penalty: 0, hints: {}, hintCount: 0, started: false, over: false });
 let S, F, sel = null, paused = false, dirty = false, last = performance.now(), finished = false;
 
 const $ = id => document.getElementById(id);
@@ -68,14 +72,20 @@ function orderer(title, text, items, check, fail = 'Wrong order – everything r
 }
 function go(r) { S.room = r; sel = null; render(); renderInv(); say(G.rooms[r].name + '.'); save(); }
 
-const api = { get S() { return S; }, get F() { return F; }, has, give, take, note, say, go, label, door, exit, paper, modal, closeModal, numLock, wordLock, cycler, orderer, save: () => save(), win: () => { F.won = 1; save(); setTimeout(win, 700); } };
+const sfObj = () => PAIR ? SF : (S.sf = S.sf || {});
+function share(k, v = 1) {
+  sfObj()[k] = v; dirty = true;
+  if (PAIR) fetch('/p/' + PAIR + '/sync', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ csrf: CSRF, key: k, val: v }) }).catch(() => {});
+}
+const api = { get S() { return S; }, get F() { return F; }, get SF() { return sfObj(); }, share, side: PAIR ? SIDE : null, solo: !PAIR, mate: MATE, has, give, take, note, say, go, label, door, exit, paper, modal, closeModal, numLock, wordLock, cycler, orderer, save: () => save(), win: () => { F.won = 1; if (G.sides) share('won', 1); save(); setTimeout(win, 700); } };
 G = define(api);
 S = Object.assign(fresh(), window.ESCAPE_STATE || {});
+if (PAIR && G.sides && !G.sides[SIDE].includes(S.room)) S.room = startRoom();
 F = S.flags;
 
 /* ---------------- shell ---------------- */
 root.innerHTML = `
-<header class="bar"><a class="logo" href="/escape/${SLUG}">Six Clues</a><span id="room"></span><span id="timer" class="timer">60:00</span>
+<header class="bar"><a class="logo" href="/escape/${SLUG}">Six Clues</a><span id="room"></span>${PAIR ? `<span class="mate" title="Talk to your partner – you each see a different part of the room">👥 ${MATE}</span>` : ''}<span id="timer" class="timer">60:00</span>
   <span class="btns"><button id="hint">💡 Hint</button><button id="nb">📓 Notebook</button><button id="pause" aria-label="Pause">⏸ Pause</button></span></header>
 <div class="stage-wrap"><svg id="stage" viewBox="0 0 1600 900" role="img" aria-label="Escape room scene"></svg></div>
 <footer class="dock"><p id="msg" role="status" aria-live="polite"></p><div id="inv" class="inv"></div></footer>
@@ -119,7 +129,7 @@ function renderInv() {
 }
 
 /* ---------------- hints ---------------- */
-const stage = () => G.stages.find(s => !s[1]());
+const stage = () => G.stages.find(s => !s[1]() && (!PAIR || !s[3] || s[3] === SIDE));
 $('hint').addEventListener('click', () => {
   if (!S.started || paused) return;
   const st = stage(); if (!st) return;
@@ -199,6 +209,14 @@ function intro() {
   c.hidden = false;
   c.querySelector('#go').addEventListener('click', () => { S.started = true; last = performance.now(); c.hidden = true; say(resume ? G.rooms[S.room].name + '.' : G.intro[3]); save(); });
 }
+if (PAIR) setInterval(() => {
+  fetch('/p/' + PAIR + '/sync', { cache: 'no-store' }).then(r => r.json()).then(j => {
+    if (!j || !j.shared) return;
+    const before = JSON.stringify(SF); SF = j.shared;
+    if (JSON.stringify(SF) !== before) { if ($('modal').hidden) render(); if (G.onShared) G.onShared(); }
+    if (SF.won && !finished) { F.won = 1; win(); }
+  }).catch(() => {});
+}, 2500);
 render(); renderInv(); tick(); intro();
 if (S.over) say('Time is up – you can still finish, but off the leaderboard.');
 window.__escape = { S: () => S, go, render };

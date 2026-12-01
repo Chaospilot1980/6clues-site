@@ -35,6 +35,9 @@ $routes = [
     '#^/mysteries/([a-z0-9\-]+)/partner$#'    => 'partner_start',
     '#^/p/([A-Za-z0-9]{6})$#'                 => 'partner_page',
     '#^/p/([A-Za-z0-9]{6})/state$#'           => 'partner_state',
+    '#^/p/([A-Za-z0-9]{6})/escape$#'          => 'partner_escape',
+    '#^/p/([A-Za-z0-9]{6})/sync$#'            => 'partner_sync',
+    '#^/escape/([a-z0-9\-]+)/partner$#'       => 'escape_partner_start',
     '#^/admin/network$#'                      => 'admin_network',
     '#^/rematch/([A-Za-z0-9]{6})$#'           => 'rematch',
     '#^/c/([A-Za-z0-9]{6})/name$#'            => 'challenge_name',
@@ -1877,7 +1880,11 @@ function escape_landing(string $slug): void {
     <p class="gn-tagline"><?= e($r['tagline']) ?></p>
     <ul class="gn-facts"><li>⭐ Level <?= (int)($r['level'] ?? 1) ?></li><li>⏱ <?= $r['minutes'] ?> minutes</li><li>👥 <?= e($r['players']) ?> players</li><li>🚪 <?= $r['rooms'] ?> rooms</li><li>🔒 <?= $r['puzzles'] ?> puzzles</li></ul>
     <p class="cta-row">
-      <?php if (!$u): ?><a class="btn btn-big" href="/login?next=/escape/<?= e($slug) ?>/play">Sign in to play – it's free</a>
+      <?php if (!empty($r['partner'])): ?>
+        <form method="post" action="/escape/<?= e($slug) ?>/partner" style="display:inline"><?= csrf_field() ?><button class="btn btn-big">👥 Play with a partner</button></form>
+        <a class="btn btn-ghost-l" href="<?= $u ? '/escape/' . e($slug) . '/play' : '/login?next=/escape/' . e($slug) . '/play' ?>">🕵️ Play solo</a>
+        <br><small class="esc-note">Two phones, two rooms: you each see only your side and have to talk. No sign-up needed to play with a partner.</small>
+      <?php elseif (!$u): ?><a class="btn btn-big" href="/login?next=/escape/<?= e($slug) ?>/play">Sign in to play – it's free</a>
       <?php else: ?><a class="btn btn-big" href="/escape/<?= e($slug) ?>/play"><?= $run && !$run['finished_at'] ? 'Continue your escape' : 'Start the escape' ?></a><?php endif; ?>
     </p>
   </div>
@@ -1948,11 +1955,11 @@ function escape_play(string $slug): void {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?= e($r['title']) ?> – Six Clues escape room</title><meta name="robots" content="noindex">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/escape.css?v=4">
+<link rel="stylesheet" href="/assets/css/escape.css?v=5">
 </head><body>
 <div id="escape" data-slug="<?= e($slug) ?>" data-csrf="<?= e(csrf_token()) ?>" data-name="<?= e(first_name((string)$u['name'])) ?>"></div>
 <script>window.ESCAPE_STATE = <?= json_encode($state, JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
-<script src="/assets/js/escape-engine.js?v=3"></script>
+<script src="/assets/js/escape-engine.js?v=4"></script>
 <script src="/assets/js/escape-<?= e($slug) ?>.js?v=14"></script>
 </body></html>
 <?php
@@ -2002,6 +2009,7 @@ function partner_state(string $code): void {
 
 function partner_page(string $code): void {
     $p = pair($code);
+    if ($p && $p['kind'] === 'escape') { partner_escape_lobby($p); return; }
     if (!$p || !($m = mystery($p['slug']))) { not_found(); return; }
     $side = pair_side($p);
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
@@ -2182,4 +2190,139 @@ function admin_network(): void {
 </section>
 <?php
     page_end();
+}
+
+// ---------- partner escape rooms ----------
+function escape_partner_start(string $slug): void {
+    $r = escape_room($slug);
+    if (!$r || empty($r['partner']) || ($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { not_found(); return; }
+    csrf_check();
+    $code = create_pair('escape', $slug);
+    log_event('partner_created', 'esc-' . $slug);
+    redirect('/p/' . $code);
+}
+
+function partner_escape_lobby(array $p): void {
+    $r = escape_room($p['slug']);
+    if (!$r) { not_found(); return; }
+    $side = pair_side($p);
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+        csrf_check();
+        $do = (string)($_POST['do'] ?? '');
+        if ($do === 'join' && !$side && !$p['mate']) {
+            $me = me_key(true);
+            db()->prepare('UPDATE pairs SET mate = ?, mate_name = ?, joined_at = ? WHERE code = ? AND mate IS NULL')->execute([$me, clean_alias((string)($_POST['alias'] ?? '')) ?: null, now(), $p['code']]);
+            record_invite($p['host'], $me, 'partner', 'esc-' . $p['slug']);
+            log_event('partner_joined', 'esc-' . $p['slug']);
+        } elseif ($do === 'name' && $side === 'A') {
+            db()->prepare('UPDATE pairs SET host_name = ? WHERE code = ?')->execute([clean_alias((string)($_POST['alias'] ?? '')) ?: null, $p['code']]);
+        }
+        redirect('/p/' . $p['code']);
+    }
+    if ($side && $p['mate']) redirect('/p/' . $p['code'] . '/escape');
+    $link = url('/p/' . $p['code']);
+    $host = key_name($p['host'], $p['host_name']);
+    $msg = 'Be my partner in the escape room “' . $r['title'] . '” 🔓 We each get one room and have to talk our way out.';
+    page_start(['title' => 'Partner escape: ' . $r['title'], 'path' => '/p/' . $p['code'], 'noindex' => true,
+        'description' => $host . ' wants you as partner in the escape room ' . $r['title'] . '. Two rooms, two phones – talk your way out together.', 'og_image' => escape_cover($p['slug'])]);
+    ?>
+<section class="wrap narrow case partner" data-pair="<?= e($p['code']) ?>" data-state="<?= (int)(bool)$p['mate'] ?>000">
+  <p class="kicker">Escape room for two</p>
+  <h1><?= e($r['title']) ?></h1>
+  <?php if (!$side && $p['mate']): ?>
+    <p class="lead">This room already has two players.</p><p><a class="btn" href="/escape/<?= e($p['slug']) ?>">Start your own</a></p>
+  <?php elseif (!$side): ?>
+    <p class="lead"><b><?= e($host) ?></b> wants you as their partner. You'll be locked in different rooms and see only your own side – talk on a call or across the table and get out together.</p>
+    <form method="post" class="partner-join"><?= csrf_field() ?><input type="hidden" name="do" value="join">
+      <label>Your name <small>(optional)</small> <input name="alias" maxlength="24" placeholder="e.g. Yaryna" autocomplete="nickname"></label>
+      <button class="btn btn-big">Join as partner</button></form>
+    <p class="small muted">Free · no sign-up · about 45 minutes · <?= e($r['teaser']) ?></p>
+  <?php else: ?>
+    <h2>Invite your partner</h2>
+    <p>Send this link. When they join, you're both taken into your own room.</p>
+    <div class="share-box" data-share data-url="<?= e($link) ?>" data-text="<?= e($msg) ?>" data-mystery="esc-<?= e($p['slug']) ?>">
+      <button class="btn btn-big" data-share-native>Send invite</button>
+      <div class="share-links">
+        <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-share-ch="whatsapp" href="https://wa.me/?text=<?= rawurlencode($msg . ' ' . $link) ?>">WhatsApp</a>
+        <a class="btn btn-ghost btn-small mobile-only" data-share-ch="messenger" href="fb-messenger://share/?link=<?= rawurlencode($link) ?>">Messenger</a>
+        <a class="btn btn-ghost btn-small mobile-only" data-share-ch="sms" href="sms:?&amp;body=<?= rawurlencode($msg . ' ' . $link) ?>">SMS</a>
+        <button class="btn btn-ghost btn-small" data-copy>Copy link</button>
+      </div>
+      <p class="small muted copy-out" data-copied hidden>Link copied!</p>
+      <p class="partner-link"><code><?= e($link) ?></code></p>
+    </div>
+    <?php if ($prev = array_filter(my_partners(), fn($x) => $x['k'])): ?><p class="small">Played with before: <?= e(implode(', ', array_map(fn($x) => key_name($x['k'], $x['n']), $prev))) ?></p><?php endif; ?>
+    <form method="post" class="alias-form"><?= csrf_field() ?><input type="hidden" name="do" value="name">
+      <label>Your name <small>(so your partner knows it's you)</small> <span><input name="alias" maxlength="24" value="<?= e((string)$p['host_name']) ?>" placeholder="e.g. Dennis"><button class="btn btn-small btn-ghost">Save</button></span></label></form>
+    <p class="partner-status" aria-live="polite">⏳ Waiting for your partner to join …</p>
+  <?php endif; ?>
+</section>
+<script>
+(function(){var s=document.querySelector('[data-pair]');if(!s)return;var code=s.getAttribute('data-pair');if(s.getAttribute('data-state')[0]==='1')return;
+  setInterval(function(){fetch('/p/'+code+'/state',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j.joined)location.reload();}).catch(function(){});},3000);})();
+</script>
+<?php
+    page_end();
+}
+
+function partner_sync(string $code): void {
+    $p = pair($code);
+    header('Content-Type: application/json'); header('Cache-Control: no-store');
+    if (!$p || !($side = pair_side($p))) { http_response_code(404); echo '{}'; return; }
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+        $in = json_decode((string)file_get_contents('php://input'), true) ?: [];
+        if (!hash_equals((string)($_SESSION['csrf'] ?? ''), (string)($in['csrf'] ?? ''))) { http_response_code(403); echo '{}'; return; }
+        $k = (string)($in['key'] ?? '');
+        if (preg_match('/^[a-zA-Z0-9_]{1,24}$/', $k)) {
+            $pdo = db();
+            $pdo->beginTransaction();
+            $st = $pdo->prepare('SELECT shared FROM pairs WHERE code = ?'); $st->execute([$p['code']]);
+            $sh = json_decode((string)$st->fetchColumn(), true) ?: [];
+            $v = $in['val'] ?? null;
+            if ($v === null) unset($sh[$k]); else $sh[$k] = $v;
+            $js = json_encode($sh);
+            if (strlen($js) < 4000) $pdo->prepare('UPDATE pairs SET shared = ? WHERE code = ?')->execute([$js, $p['code']]);
+            $pdo->commit();
+            if ($k === 'won' && !$p['done_at']) { $pdo->prepare('UPDATE pairs SET done_at = ?, correct = 1 WHERE code = ?')->execute([now(), $p['code']]); log_event('partner_done', 'esc-' . $p['slug']); }
+        }
+        $p = pair($p['code']);
+    }
+    echo json_encode(['shared' => (object)(json_decode((string)$p['shared'], true) ?: []), 'joined' => (bool)$p['mate']]);
+}
+
+function partner_escape(string $code): void {
+    $p = pair($code);
+    if (!$p || $p['kind'] !== 'escape' || !($r = escape_room($p['slug']))) { not_found(); return; }
+    $side = pair_side($p);
+    if (!$side || !$p['mate']) redirect('/p/' . $p['code']);
+    $col = $side === 'A' ? 'state_a' : 'state_b';
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+        header('Content-Type: application/json');
+        $in = json_decode((string)file_get_contents('php://input'), true) ?: [];
+        if (!hash_equals((string)($_SESSION['csrf'] ?? ''), (string)($in['csrf'] ?? ''))) { http_response_code(403); echo '{"ok":false}'; return; }
+        $do = (string)($in['do'] ?? '');
+        if ($do === 'restart') db()->prepare("UPDATE pairs SET $col = NULL WHERE code = ?")->execute([$p['code']]);
+        elseif ($do === 'save' || $do === 'finish') {
+            $state = json_encode($in['state'] ?? new stdClass());
+            if (strlen($state) < 60000) db()->prepare("UPDATE pairs SET $col = ? WHERE code = ?")->execute([$state, $p['code']]);
+        }
+        echo '{"ok":true}'; return;
+    }
+    $state = json_decode((string)$p[$col], true) ?: new stdClass();
+    $shared = json_decode((string)$p['shared'], true) ?: new stdClass();
+    $mate = $side === 'A' ? key_name($p['mate'], $p['mate_name']) : key_name($p['host'], $p['host_name']);
+    $me = $side === 'A' ? key_name($p['host'], $p['host_name']) : key_name($p['mate'], $p['mate_name']);
+    $v = (int)@filemtime(__DIR__ . '/assets/js/escape-' . $p['slug'] . '.js');
+    ?><!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title><?= e($r['title']) ?> – escape room for two – Six Clues</title><meta name="robots" content="noindex">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/escape.css?v=5">
+</head><body>
+<div id="escape" data-slug="<?= e($p['slug']) ?>" data-csrf="<?= e(csrf_token()) ?>" data-name="<?= e($me === 'A detective' ? 'Detective' : $me) ?>" data-pair="<?= e($p['code']) ?>" data-side="<?= $side ?>" data-mate="<?= e($mate === 'A detective' ? 'your partner' : $mate) ?>"></div>
+<script>window.ESCAPE_STATE = <?= json_encode($state, JSON_HEX_TAG | JSON_HEX_AMP) ?>; window.ESCAPE_SHARED = <?= json_encode($shared, JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
+<script src="/assets/js/escape-engine.js?v=4"></script>
+<script src="/assets/js/escape-<?= e($p['slug']) ?>.js?v=<?= $v ?>"></script>
+</body></html>
+<?php
 }
