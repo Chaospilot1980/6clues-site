@@ -868,7 +868,7 @@ function admin(): void {
     $by = []; foreach ($rows as $r) $by[$r['slug']] = $r;
     $att = []; foreach ($pdo->query('SELECT slug, COUNT(DISTINCT user_id) players FROM attempts GROUP BY slug')->fetchAll() as $r) $att[$r['slug']] = $r['players'];
     $src = $pdo->query("SELECT source, COUNT(*) n FROM users GROUP BY source ORDER BY n DESC")->fetchAll();
-    $recent = $pdo->query('SELECT name, email, source, newsletter, created_at, last_login_at, google_sub FROM users ORDER BY created_at DESC LIMIT 50')->fetchAll();
+    $recent = $pdo->query('SELECT id, name, email, source, newsletter, created_at, last_login_at, google_sub FROM users ORDER BY created_at DESC LIMIT 50')->fetchAll();
     page_start(['title' => 'Admin', 'noindex' => true, 'path' => '/admin']);
     ?>
 <section class="wrap case">
