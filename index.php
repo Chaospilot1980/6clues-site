@@ -452,7 +452,9 @@ function game_result(array $m, array $p): void {
     <button class="btn btn-big" data-share-native>Challenge a friend</button>
     <div class="share-links">
       <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-share-ch="whatsapp" href="https://wa.me/?text=<?= rawurlencode($text . ' ' . $link) ?>">WhatsApp</a>
-      <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-share-ch="facebook" href="https://www.facebook.com/sharer/sharer.php?u=<?= rawurlencode($link) ?>">Facebook</a>
+      <a class="btn btn-ghost btn-small mobile-only" data-share-ch="messenger" href="fb-messenger://share/?link=<?= rawurlencode($link) ?>">Messenger</a>
+      <a class="btn btn-ghost btn-small mobile-only" data-share-ch="sms" href="sms:?&amp;body=<?= rawurlencode($text . ' ' . $link) ?>">SMS</a>
+      <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-share-ch="facebook" href="https://www.facebook.com/sharer/sharer.php?u=<?= rawurlencode($link) ?>">Post on Facebook</a>
       <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-share-ch="email" href="mailto:?subject=<?= rawurlencode('Can you beat me?') ?>&amp;body=<?= rawurlencode($text . "\n\n" . $link) ?>">Email</a>
       <button class="btn btn-ghost btn-small" data-copy>Copy link</button>
     </div>
@@ -485,6 +487,7 @@ function challenge_page(string $code): void {
         log_event('challenge_opened', $c['code']);
     }
     page_start(['title' => $name . ' challenges you: ' . $m['title'], 'path' => '/c/' . $c['code'], 'noindex' => true,
+        'og_image' => mystery_cover_url($m['slug']) ? '/assets/img/m/' . $m['slug'] . '/cover.jpg' : null,
         'description' => $name . ' ' . $score . '. Six clues, one culprit – can you beat that? Free to play.']);
     ?>
 <section class="wrap narrow case challenge-page">

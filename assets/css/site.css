@@ -372,3 +372,4 @@ tr.me td{background:#FFF3C4}
 .result-card .true-story{text-align:left;margin:18px 0}
 .badge-true{background:#2f4b6b;color:#fff}
 .ch-cover{width:100%;height:auto;border-radius:8px;margin:14px 0 4px}
+@media (hover:hover) and (pointer:fine){.mobile-only{display:none}}
