@@ -875,7 +875,7 @@ function admin(): void {
     <div><b><?= $subs ?></b><span>newsletter subscribers</span></div>
     <div><b><?= (int)$week->fetchColumn() ?></b><span>new players last 7 days</span></div>
   </div>
-  <p><a class="btn" href="/admin/growth">Growth dashboard</a> <a class="btn" href="/admin/reviews">Reviews</a> <a class="btn" href="/admin/newsletter">Write newsletter</a> <a class="btn btn-ghost" href="/admin/subscribers.csv">Download subscribers (CSV)</a></p>
+  <p><a class="btn" href="/admin/growth">Growth dashboard</a> <a class="btn" href="/admin/network">Network</a> <a class="btn" href="/admin/reviews">Reviews</a> <a class="btn" href="/admin/newsletter">Write newsletter</a> <a class="btn btn-ghost" href="/admin/subscribers.csv">Download subscribers (CSV)</a></p>
   <h2>Latest sign-ups</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Signed up (UTC)</th><th>Name</th><th>Email</th><th>Login via</th><th>Newsletter</th><th>Came from</th><th>Last login</th></tr></thead>
