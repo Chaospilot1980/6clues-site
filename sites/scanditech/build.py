@@ -410,7 +410,7 @@ services = f'''
 <section class="phead"><div class="wrap">
   <p class="eyebrow">Services</p>
   <h1>KNX home automation services — one system for the whole house.</h1>
-  <p class="lead">We work as the automation partner on new villas and renovations in Marbella and along the Costa del Sol, and as an independent consultant for architects, developers and other installers who need a second set of eyes on a KNX specification. Working in <a href="/areas/benahavis/" style="color:var(--brass-d)">Benahavís</a> , <a href="/areas/estepona/" style="color:var(--brass-d)">Estepona</a> or <a href="/areas/sotogrande/" style="color:var(--brass-d)">Sotogrande</a>? See our area pages.</p>
+  <p class="lead">We work as the automation partner on new villas and renovations in Marbella and along the Costa del Sol, and as an independent consultant for architects, developers and other installers who need a second set of eyes on a KNX specification. Working in <a href="/areas/nueva-andalucia/" style="color:var(--brass-d)">Nueva Andalucía</a>, <a href="/areas/benahavis/" style="color:var(--brass-d)">Benahavís</a> , <a href="/areas/estepona/" style="color:var(--brass-d)">Estepona</a> or <a href="/areas/sotogrande/" style="color:var(--brass-d)">Sotogrande</a>? See our area pages.</p>
 </div></section>
 <section><div class="wrap" style="padding-bottom:40px">{svc_list}</div></section>
 <section class="sec sand" id="technologies"><div class="wrap">
@@ -502,7 +502,7 @@ about = f'''
   <div><h2 class="h2 s" style="font-size:34px;margin-bottom:32px">Company details</h2>
   <dl class="rows">{''.join(f'<div><dt>{k}</dt><dd>{e(v)}</dd></div>' for k, v in COMPANY)}</dl></div>
   <div><h2 class="h2 s" style="font-size:34px;margin-bottom:32px">Where we work</h2>
-  <p class="body">Our office is in central Marbella. We work on villas and developments along the Costa del Sol — Marbella, Nueva Andalucía, the Golden Mile, <a href="/areas/benahavis/" style="color:var(--brass-d)">Benahavís</a>, La Zagaleta, <a href="/areas/estepona/" style="color:var(--brass-d)">Estepona</a>, San Pedro de Alcántara, <a href="/areas/sotogrande/" style="color:var(--brass-d)">Sotogrande</a>, Mijas, Fuengirola and Málaga.</p>
+  <p class="body">Our office is in central Marbella. We work on villas and developments along the Costa del Sol — Marbella, <a href="/areas/nueva-andalucia/" style="color:var(--brass-d)">Nueva Andalucía, the Golden Mile</a>, <a href="/areas/benahavis/" style="color:var(--brass-d)">Benahavís</a>, La Zagaleta, <a href="/areas/estepona/" style="color:var(--brass-d)">Estepona</a>, San Pedro de Alcántara, <a href="/areas/sotogrande/" style="color:var(--brass-d)">Sotogrande</a>, Mijas, Fuengirola and Málaga.</p>
   <p class="body" style="margin-top:18px">Many of our clients are from Scandinavia and Northern Europe and spend part of the year elsewhere. We speak English, Swedish and Danish with owners, and Spanish on site.</p>
   <div class="btns"><a class="btn dark" href="/contact/">Get in touch</a></div></div>
 </div></section>
@@ -615,7 +615,7 @@ es_svc = f"""
 <section class="phead"><div class="wrap">
   <p class="eyebrow">Servicios</p>
   <h1>Servicios de domótica KNX: un solo sistema para toda la casa.</h1>
-  <p class="lead">Somos el integrador KNX en obra nueva y reformas en Marbella y la Costa del Sol, y consultores independientes para arquitectos, promotores e instaladores que necesitan revisar un proyecto KNX. Trabajamos en toda la costa, también en <a href="/es/zonas/benahavis/" style="color:var(--brass-d)">Benahavís</a>, <a href="/es/zonas/estepona/" style="color:var(--brass-d)">Estepona</a> y <a href="/es/zonas/sotogrande/" style="color:var(--brass-d)">Sotogrande</a>.</p>
+  <p class="lead">Somos el integrador KNX en obra nueva y reformas en Marbella y la Costa del Sol, y consultores independientes para arquitectos, promotores e instaladores que necesitan revisar un proyecto KNX. Trabajamos en toda la costa, también en <a href="/es/zonas/nueva-andalucia/" style="color:var(--brass-d)">Nueva Andalucía</a>, <a href="/es/zonas/benahavis/" style="color:var(--brass-d)">Benahavís</a>, <a href="/es/zonas/estepona/" style="color:var(--brass-d)">Estepona</a> y <a href="/es/zonas/sotogrande/" style="color:var(--brass-d)">Sotogrande</a>.</p>
 </div></section>
 <section><div class="wrap" style="padding-bottom:40px">{es_list}</div></section>
 <section class="sec"><div class="wrap"><div class="cta"><div><h2>Consultoría y auditoría de instalaciones</h2>
@@ -787,6 +787,35 @@ AREAS = [
             ('¿Pueden ocuparse de una casa que solo usamos parte del año?', 'Sí. Configuramos supervisión remota y alarmas (con su permiso) y podemos hacer visitas de mantenimiento y revisiones de temporada.'),
             ('¿Pueden hacerse cargo de un sistema KNX de otro instalador?', 'Sí. Auditamos la instalación, recuperamos o reconstruimos el proyecto ETS y lo documentamos todo antes de hacer cambios.'),
             ('¿Todo es confidencial?', 'Siempre. Nunca publicamos nombres de clientes, direcciones ni fotos de su casa, y firmamos un acuerdo de confidencialidad si lo desea.')])),
+ dict(slug='nueva-andalucia', name='Nueva Andalucía',
+  en=dict(title='Home Automation in Nueva Andalucía & the Golden Mile – KNX | Scanditech',
+          desc='KNX home automation in Nueva Andalucía, the Golf Valley, La Quinta, Las Brisas and the Golden Mile: lighting, climate, shading, security and remote access for villas and apartments, 10 minutes from our Marbella office.',
+          h1='Home automation in Nueva Andalucía and the Golden Mile.',
+          lead='Nueva Andalucía and the Golden Mile are where many villas are being rebuilt from the inside: 1980s and 1990s houses turned into modern homes, often with glass façades, open plans and a pool facing the Golf Valley or the sea. That is the moment to put in a KNX system that is planned properly – or to take over one that nobody has documented.',
+          blocks=[('Renovations done right', 'Most projects here are full renovations of existing villas. We plan the KNX cabling with your architect and electrician before the walls close, so lighting, climate and shading work as one system instead of five apps.'),
+                  ('Glass, sun and shading', 'Large south-facing windows on the Golf Valley and the Golden Mile mean heat in summer. Automated blinds and awnings follow the sun and the weather station, and the climate control knows when they are down.'),
+                  ('Villas and apartments', 'From a family villa in Las Brisas or La Quinta to a frontline apartment on the Golden Mile: the same KNX standard, sized to the home, with keypads that guests understand.'),
+                  ('Takeovers and audits', 'Bought a renovated villa with a system that half works? We audit, recover or rebuild the ETS project, document it and fix what is broken before adding anything new.')],
+          also='Nearby we also work in central Marbella, San Pedro de Alcántara, Benahavís, Estepona and Sotogrande.',
+          cta='Book a visit in Nueva Andalucía', faq=[
+            ('Which parts of Nueva Andalucía and the Golden Mile do you cover?', 'All of them: the Golf Valley (Las Brisas, Los Naranjos, Aloha), La Quinta, Puerto Banús, Sierra Blanca, Nagüeles, Cascada de Camoján and the beachside along the Golden Mile.'),
+            ('How quickly can you get there?', 'Our office is on Avenida Ricardo Soriano in central Marbella, about 10 minutes from Nueva Andalucía and the Golden Mile, so site visits and service calls are quick.'),
+            ('Can KNX be added during a renovation?', 'Yes, and a renovation is the best moment. KNX needs a green bus cable to each device; we specify the cabling for your electrician and then programme and commission the system ourselves.'),
+            ('Is everything kept confidential?', 'Always. We never publish client names, addresses or photos of your home, and we sign an NDA before the first visit on request.')]),
+  es=dict(title='Domótica en Nueva Andalucía y la Milla de Oro – KNX | Scanditech',
+          desc='Domótica KNX en Nueva Andalucía, el Valle del Golf, La Quinta, Las Brisas y la Milla de Oro: iluminación, clima, persianas, seguridad y acceso remoto para villas y apartamentos, a 10 minutos de nuestra oficina en Marbella.',
+          h1='Domótica en Nueva Andalucía y la Milla de Oro.',
+          lead='En Nueva Andalucía y la Milla de Oro muchas villas se están reformando por dentro: casas de los años 80 y 90 convertidas en viviendas modernas, a menudo con fachadas de cristal, espacios abiertos y piscina orientada al Valle del Golf o al mar. Es el momento de instalar un sistema KNX bien planificado, o de hacerse cargo de uno que nadie ha documentado.',
+          blocks=[('Reformas bien hechas', 'La mayoría de proyectos aquí son reformas integrales de villas existentes. Planificamos el cableado KNX con su arquitecto y electricista antes de cerrar paredes, para que iluminación, clima y persianas funcionen como un solo sistema y no como cinco apps.'),
+                  ('Cristal, sol y persianas', 'Los grandes ventanales orientados al sur en el Valle del Golf y la Milla de Oro significan calor en verano. Persianas y toldos automatizados siguen al sol y a la estación meteorológica, y el clima sabe cuándo están bajados.'),
+                  ('Villas y apartamentos', 'Desde una villa familiar en Las Brisas o La Quinta hasta un apartamento en primera línea de la Milla de Oro: el mismo estándar KNX, dimensionado a la vivienda, con pulsadores que los invitados entienden.'),
+                  ('Traspasos y auditorías', '¿Ha comprado una villa reformada con un sistema que funciona a medias? Auditamos, recuperamos o reconstruimos el proyecto ETS, lo documentamos y arreglamos lo que falla antes de añadir nada nuevo.')],
+          also='Cerca también trabajamos en el centro de Marbella, San Pedro de Alcántara, Benahavís, Estepona y Sotogrande.',
+          cta='Solicitar visita en Nueva Andalucía', faq=[
+            ('¿Qué zonas de Nueva Andalucía y la Milla de Oro cubren?', 'Todas: el Valle del Golf (Las Brisas, Los Naranjos, Aloha), La Quinta, Puerto Banús, Sierra Blanca, Nagüeles, Cascada de Camoján y la zona de playa de la Milla de Oro.'),
+            ('¿Cuánto tardan en llegar?', 'Nuestra oficina está en la Avenida Ricardo Soriano, en el centro de Marbella, a unos 10 minutos de Nueva Andalucía y la Milla de Oro, así que las visitas y el servicio técnico son rápidos.'),
+            ('¿Se puede instalar KNX durante una reforma?', 'Sí, y una reforma es el mejor momento. KNX necesita un cable de bus verde hasta cada dispositivo; definimos el cableado para su electricista y luego programamos y ponemos en marcha el sistema nosotros.'),
+            ('¿Todo es confidencial?', 'Siempre. Nunca publicamos nombres de clientes, direcciones ni fotos de su casa, y firmamos un acuerdo de confidencialidad antes de la primera visita si lo desea.')])),
 ]
 for A in AREAS:
     for lang in ('en', 'es'):

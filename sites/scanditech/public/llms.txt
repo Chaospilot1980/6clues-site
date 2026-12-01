@@ -19,5 +19,6 @@ Marbella, Nueva Andalucía, the Golden Mile, Benahavís (La Zagaleta, El Madroñ
 - [Benahavís (EN)](https://scanditech.es/areas/benahavis/) · [Benahavís (ES)](https://scanditech.es/es/zonas/benahavis/)
 - [Estepona (EN)](https://scanditech.es/areas/estepona/) · [Estepona (ES)](https://scanditech.es/es/zonas/estepona/)
 - [Sotogrande (EN)](https://scanditech.es/areas/sotogrande/) · [Sotogrande (ES)](https://scanditech.es/es/zonas/sotogrande/)
+- [Nueva Andalucía (EN)](https://scanditech.es/areas/nueva-andalucia/) · [Nueva Andalucía (ES)](https://scanditech.es/es/zonas/nueva-andalucia/)
 - [About](https://scanditech.es/about/)
 - [Contact](https://scanditech.es/contact/): WhatsApp +45 20 90 30 50, phone +34 608 266 620, dnh@scanditech.es
