@@ -881,12 +881,12 @@ function admin(): void {
   <p><a class="btn" href="/admin/growth">Growth dashboard</a> <a class="btn" href="/admin/network">Network</a> <a class="btn" href="/admin/reviews">Reviews</a> <a class="btn" href="/admin/newsletter">Write newsletter</a> <a class="btn btn-ghost" href="/admin/subscribers.csv">Download subscribers (CSV)</a></p>
   <h2>Latest sign-ups</h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>Signed up (UTC)</th><th>Name</th><th>Email</th><th>Login via</th><th>Newsletter</th><th>Came from</th><th>Last login</th></tr></thead>
+    <thead><tr><th>Signed up (UTC)</th><th>Name</th><th>Email</th><th>Login via</th><th>Newsletter</th><th>Came from</th><th>Played</th><th>Last login</th></tr></thead>
     <tbody>
     <?php foreach ($recent as $r): ?>
       <tr><td><?= e(substr((string)$r['created_at'], 0, 16)) ?></td><td><?= e($r['name']) ?></td><td><?= e($r['email']) ?></td>
       <td><?= str_starts_with((string)$r['google_sub'], 'email:') ? 'Email link' : 'Google' ?></td>
-      <td><?= (int)$r['newsletter'] ? 'Yes' : '–' ?></td><td><?= e($r['source'] ?: 'direct / search') ?></td><td><?= e(substr((string)$r['last_login_at'], 0, 16)) ?></td></tr>
+      <td><?= (int)$r['newsletter'] ? 'Yes' : '–' ?></td><td><?= e($r['source'] ?: 'direct / search') ?></td><td><?= e(signup_activity((int)$r['id'])) ?></td><td><?= e(substr((string)$r['last_login_at'], 0, 16)) ?></td></tr>
     <?php endforeach; ?>
     </tbody></table></div>
   <h2>Mysteries</h2>
@@ -2325,4 +2325,14 @@ function partner_escape(string $code): void {
 <script src="/assets/js/escape-<?= e($p['slug']) ?>.js?v=<?= $v ?>"></script>
 </body></html>
 <?php
+}
+
+/** What a signed-up player has actually played (admin sign-up table). */
+function signup_activity(int $uid): string {
+    $one = function (string $sql) use ($uid) { try { $st = db()->prepare($sql); $st->execute([$uid]); return (int)$st->fetchColumn(); } catch (Throwable $e) { return 0; } };
+    $out = [];
+    if ($n = $one('SELECT COUNT(*) FROM plays WHERE user_id = ?')) $out[] = $n . ' mystery';
+    if ($n = $one('SELECT COUNT(*) FROM escape_runs WHERE user_id = ?')) $out[] = $n . ' escape';
+    if ($n = $one('SELECT COUNT(*) FROM gn_sessions WHERE user_id = ?')) $out[] = $n . ' game night';
+    return $out ? implode(', ', $out) : 'nothing yet';
 }
