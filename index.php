@@ -1411,7 +1411,7 @@ function admin_growth(): void {
     <?php $tile('Daily players', $g['players_today'], 'today · ' . $g['players_7'] . ' in 7 days'); ?>
     <?php $tile('Completion rate', $g['completion'] === null ? null : $g['completion'] . '%', $g['done'] . ' of ' . $g['started'] . ' started games', '70%'); ?>
     <?php $tile('D7 retention', $g['d7'] === null ? null : $g['d7'] . '%', 'back after 7 days · cohort ' . $g['cohort'], '20%'); ?>
-    <?php $tile('Challenge rate', $g['challenge_rate'] === null ? null : $g['challenge_rate'] . '%', $g['challenges'] . ' challenge links · ' . $g['shared'] . ' shares', '15%'); ?>
+    <?php $tile('Challenge rate', $g['challenge_rate'] === null ? null : $g['challenge_rate'] . '%', $g['shared'] . ' shares of ' . $g['challenges'] . ' links shown (a link is made automatically on every result screen)', '15%'); ?>
     <?php $tile('Invite conversion', $g['invite_conv'] === null ? null : $g['invite_conv'] . '%', $g['via'] . ' games from ' . $g['opens'] . ' link visits', '50%'); ?>
     <?php $tile('Viral coefficient', $g['viral'], $g['new_viral'] . ' of ' . $g['new'] . ' new players came via a friend'); ?>
     <?php $tile('Sign-ups', $g['signups_7'], 'new accounts in 7 days'); ?>

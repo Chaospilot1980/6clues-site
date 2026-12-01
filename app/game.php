@@ -328,7 +328,7 @@ function growth_stats(): array {
         'players_7' => $players7,
         'completion' => $pct($done, $started), 'started' => $started, 'done' => $done,
         'd7' => $pct($returned, $cohort), 'cohort' => $cohort,
-        'challenge_rate' => $pct($chal, $done), 'challenges' => $chal, 'shared' => $shared,
+        'challenge_rate' => $pct($shared, $done), 'challenges' => $chal, 'shared' => $shared,
         'invite_conv' => $pct($viaChal, $opens), 'opens' => $opens, 'via' => $viaChal,
         'viral' => $players7 ? round($newViral / $players7, 2) : null, 'new' => $newTotal, 'new_viral' => $newViral,
         'signups_7' => (int)$one('SELECT COUNT(*) FROM users WHERE created_at >= ?', [$d7]),
