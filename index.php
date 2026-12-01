@@ -1947,6 +1947,7 @@ function escape_play(string $slug): void {
         echo json_encode(['ok' => true]);
         return;
     }
+    if (!escape_run($uid, $slug) && empty($_SESSION['esc_open'][$slug])) { $_SESSION['esc_open'][$slug] = 1; log_event('escape_opened', $slug); }
     $run = escape_run($uid, $slug);
     $state = $run ? (json_decode($run['state'], true) ?: new stdClass()) : new stdClass();
     if ($run && $run['finished_at']) $state = new stdClass();   // finished: a new run starts fresh
