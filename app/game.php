@@ -97,6 +97,10 @@ function start_play(string $slug, ?string $challenge): array {
     $g = $u ? null : guest_id(true);
     db()->prepare('INSERT INTO plays (slug, user_id, guest_id, mode, clues, started_at, challenge) VALUES (?,?,?,?,?,?,?)')
         ->execute([$slug, $u['id'] ?? null, $g, 'screen', 1, now(), $challenge]);
+    if ($challenge && function_exists('record_invite') && ($c = challenge($challenge))) {
+        $from = $c['user_id'] ? 'u' . $c['user_id'] : ($c['guest_id'] ? 'g' . $c['guest_id'] : null);
+        if ($from && ($me = me_key())) record_invite($from, $me, 'challenge', $slug);
+    }
     return my_play($slug);
 }
 function reveal_clue(array $p): void {
@@ -152,6 +156,7 @@ function merge_guest_plays(int $uid): void {
         }
     }
     $pdo->prepare('UPDATE challenges SET user_id = ? WHERE guest_id = ? AND user_id IS NULL')->execute([$uid, $g]);
+    if (function_exists('partner_claim_guest')) partner_claim_guest('g' . $g, 'u' . $uid);
 }
 
 // ---------- results ----------

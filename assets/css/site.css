@@ -373,3 +373,11 @@ tr.me td{background:#FFF3C4}
 .badge-true{background:#2f4b6b;color:#fff}
 .ch-cover{width:100%;height:auto;border-radius:8px;margin:14px 0 4px}
 @media (hover:hover) and (pointer:fine){.mobile-only{display:none}}
+.mode-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.mode-pick .mode{border:1px solid #d8d0c2;border-radius:10px;padding:14px 16px;background:#fffdf8}
+.mode-pick .mode h3{margin:0 0 4px}.mode-pick .mode p{margin:0 0 12px}
+.partner-status{background:#f3eee4;border-radius:8px;padding:10px 14px;font-weight:600}
+.partner-link code{word-break:break-all;font-size:14px}
+.partner-join label{display:block;margin:10px 0}
+.net-tree,.net-tree ul{list-style:none;padding-left:18px;border-left:1px dashed #c9bfae}
+.net-tree li{margin:4px 0}

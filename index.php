@@ -4,6 +4,7 @@ require __DIR__ . '/app/bootstrap.php';
 require __DIR__ . '/app/game.php';
 require __DIR__ . '/app/gamenight.php';
 require __DIR__ . '/app/escape.php';
+require __DIR__ . '/app/partner.php';
 require __DIR__ . '/app/landing.php';
 require __DIR__ . '/app/views/layout.php';
 
@@ -31,6 +32,10 @@ $routes = [
     '#^/game-night/([a-z0-9\-]+)/print$#'     => 'gn_print',
     '#^/game-night/([a-z0-9\-]+)/play$#'      => 'gn_play',
     '#^/c/([A-Za-z0-9]{6})$#'                 => 'challenge_page',
+    '#^/mysteries/([a-z0-9\-]+)/partner$#'    => 'partner_start',
+    '#^/p/([A-Za-z0-9]{6})$#'                 => 'partner_page',
+    '#^/p/([A-Za-z0-9]{6})/state$#'           => 'partner_state',
+    '#^/admin/network$#'                      => 'admin_network',
     '#^/rematch/([A-Za-z0-9]{6})$#'           => 'rematch',
     '#^/c/([A-Za-z0-9]{6})/name$#'            => 'challenge_name',
     '#^/mysteries/([a-z0-9\-]+)/print$#'      => 'print_page',
@@ -305,7 +310,12 @@ function play(string $slug): void {
         <li>Accuse someone whenever you're sure. <b>The fewer clues you use, the more points you score:</b> 100 for 1 clue, then 85, 70, 55, 40 and 25 for all six.</li>
         <li>Only your first accusation counts. A wrong one scores 0.</li>
       </ul>
-      <form method="post"><?= csrf_field() ?><input type="hidden" name="do" value="start"><button class="btn btn-big">Start investigating</button></form>
+      <div class="mode-pick">
+        <div class="mode"><h3>🕵️ Solo</h3><p>All six clues are yours. Fewer clues, more points.</p>
+          <form method="post"><?= csrf_field() ?><input type="hidden" name="do" value="start"><button class="btn btn-big">Play solo</button></form></div>
+        <div class="mode"><h3>👥 With a partner</h3><p>Two phones, half the evidence each. Talk it through and crack it together.</p>
+          <form method="post" action="/mysteries/<?= e($slug) ?>/partner"><?= csrf_field() ?><button class="btn btn-big btn-ghost">Invite a partner</button></form></div>
+      </div>
       <p class="small muted">Free – no sign-up needed to play. Prefer paper? <a href="/mysteries/<?= e($slug) ?>/print">Print the six posters</a>.</p>
     </div>
   <?php else: ?>
@@ -1966,6 +1976,209 @@ function library(): void {
   <?php filter_bar((bool)$u); ?>
   <div class="grid" data-grid><?php foreach ($all as $m) echo mystery_card($m, $prog); ?></div>
   <p class="empty" data-empty hidden>No cases match – try another search or filter.</p>
+</section>
+<?php
+    page_end();
+}
+
+// ---------- partner mode (two players, two devices, half the evidence each) ----------
+function partner_start(string $slug): void {
+    $m = need_mystery($slug);
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { redirect('/mysteries/' . $slug . '/play'); }
+    csrf_check();
+    $code = create_pair('mystery', $m['slug']);
+    $_SESSION['ga_event'] = 'partner_created';
+    log_event('partner_created', $m['slug']);
+    redirect('/p/' . $code);
+}
+
+function partner_state(string $code): void {
+    $p = pair($code);
+    header('Content-Type: application/json');
+    header('Cache-Control: no-store');
+    if (!$p) { echo '{}'; return; }
+    echo json_encode(['joined' => (bool)$p['mate'], 'a' => (bool)$p['host_guess'], 'b' => (bool)$p['mate_guess'], 'done' => (bool)$p['done_at']]);
+}
+
+function partner_page(string $code): void {
+    $p = pair($code);
+    if (!$p || !($m = mystery($p['slug']))) { not_found(); return; }
+    $side = pair_side($p);
+    $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    if ($method === 'POST') {
+        csrf_check();
+        $do = (string)($_POST['do'] ?? '');
+        if ($do === 'join' && !$side && !$p['mate']) {
+            $me = me_key(true);
+            $name = clean_alias((string)($_POST['alias'] ?? '')) ?: null;
+            db()->prepare('UPDATE pairs SET mate = ?, mate_name = ?, joined_at = ? WHERE code = ? AND mate IS NULL')->execute([$me, $name, now(), $p['code']]);
+            record_invite($p['host'], $me, 'partner', $p['slug']);
+            $_SESSION['ga_event'] = 'partner_joined';
+            log_event('partner_joined', $p['slug']);
+        } elseif ($do === 'name' && $side === 'A') {
+            $name = clean_alias((string)($_POST['alias'] ?? '')) ?: null;
+            db()->prepare('UPDATE pairs SET host_name = ? WHERE code = ?')->execute([$name, $p['code']]);
+        } elseif ($do === 'accuse' && $side && !$p['done_at']) {
+            $guess = (string)($_POST['guess'] ?? '');
+            if (in_array($guess, array_column($m['suspects'], 'name'), true)) {
+                $col = $side === 'A' ? 'host_guess' : 'mate_guess';
+                db()->prepare("UPDATE pairs SET $col = ? WHERE code = ? AND $col IS NULL")->execute([$guess, $p['code']]);
+                $p = pair($p['code']);
+                if ($p['host_guess'] && $p['mate_guess']) {
+                    $ok = $p['host_guess'] === $m['solution']['killer'] && $p['mate_guess'] === $m['solution']['killer'];
+                    db()->prepare('UPDATE pairs SET done_at = ?, correct = ? WHERE code = ? AND done_at IS NULL')->execute([now(), $ok ? 1 : 0, $p['code']]);
+                    log_event('partner_done', $p['slug']);
+                }
+            }
+        }
+        redirect('/p/' . $p['code']);
+    }
+    $p = pair($p['code']);
+    $side = pair_side($p);
+    $link = url('/p/' . $p['code']);
+    $hostName = key_name($p['host'], $p['host_name']);
+    $mateName = $p['mate'] ? key_name($p['mate'], $p['mate_name']) : null;
+    page_start(['title' => 'Partner case: ' . $m['title'], 'path' => '/p/' . $p['code'], 'noindex' => true,
+        'description' => $hostName . ' wants you as detective partner on ' . $m['title'] . '. You each see half the evidence – talk it through and crack it together.',
+        'og_image' => mystery_cover_url($m['slug']) ? '/assets/img/m/' . $m['slug'] . '/cover.jpg' : null]);
+    $mine = $side ? pair_clues($side) : [];
+    $answer = url('/answer/' . $m['slug'] . '?src=partner');
+    ?>
+<section class="wrap case play partner" data-pair="<?= e($p['code']) ?>" data-state="<?= (int)(bool)$p['mate'] ?><?= (int)(bool)$p['host_guess'] ?><?= (int)(bool)$p['mate_guess'] ?><?= (int)(bool)$p['done_at'] ?>">
+  <p class="kicker">Partner case · two players, two phones</p>
+  <h1><?= e($m['title']) ?></h1>
+  <p class="small"><?= badge_row($m) ?></p>
+
+  <?php if (!$side && $p['mate']): ?>
+    <p class="lead">This partner case already has two detectives.</p>
+    <p><a class="btn" href="/mysteries/<?= e($m['slug']) ?>/play">Play it yourself</a></p>
+
+  <?php elseif (!$side): ?>
+    <p class="lead"><b><?= e($hostName) ?></b> wants you as their detective partner. You each get <b>half of the evidence</b> on your own phone – talk it through on a call or across the table and agree on the culprit.</p>
+    <form method="post" class="partner-join"><?= csrf_field() ?><input type="hidden" name="do" value="join">
+      <label>Your detective name <small>(optional)</small> <input name="alias" maxlength="24" placeholder="e.g. Yaryna" autocomplete="nickname"></label>
+      <button class="btn btn-big">Join as partner</button></form>
+    <p class="small muted">Free · no sign-up · about 15 minutes</p>
+    <?php if (mystery_cover_url($m['slug'])): ?><img class="ch-cover" src="/assets/img/m/<?= e($m['slug']) ?>/cover.jpg" alt="" width="800" height="600" loading="lazy"><?php endif; ?>
+    <p class="intro-text"><?= $m['intro'] ?></p>
+
+  <?php elseif ($side === 'A' && !$p['mate']): ?>
+    <div class="partner-wait">
+      <h2>Invite your partner</h2>
+      <p>Send this link to the person you want to solve it with. As soon as they join, you both get your half of the evidence.</p>
+      <div class="share-box" data-share data-url="<?= e($link) ?>" data-text="<?= e('Be my detective partner on ' . $m['title'] . ' 🕵️ You get half the clues, I get the other half.') ?>" data-mystery="<?= e($m['slug']) ?>">
+        <button class="btn btn-big" data-share-native>Send invite</button>
+        <div class="share-links">
+          <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-share-ch="whatsapp" href="https://wa.me/?text=<?= rawurlencode('Be my detective partner on ' . $m['title'] . ' 🕵️ ' . $link) ?>">WhatsApp</a>
+          <a class="btn btn-ghost btn-small mobile-only" data-share-ch="messenger" href="fb-messenger://share/?link=<?= rawurlencode($link) ?>">Messenger</a>
+          <a class="btn btn-ghost btn-small mobile-only" data-share-ch="sms" href="sms:?&amp;body=<?= rawurlencode('Be my detective partner on ' . $m['title'] . ' 🕵️ ' . $link) ?>">SMS</a>
+          <button class="btn btn-ghost btn-small" data-copy>Copy link</button>
+        </div>
+        <p class="small muted copy-out" data-copied hidden>Link copied!</p>
+        <p class="partner-link"><code><?= e($link) ?></code></p>
+      </div>
+      <?php if ($prev = array_filter(my_partners(), fn($r) => $r['k'])): ?>
+        <p class="small">Played with before: <?= e(implode(', ', array_map(fn($r) => key_name($r['k'], $r['n']), $prev))) ?> – send them the link.</p>
+      <?php endif; ?>
+      <form method="post" class="alias-form"><?= csrf_field() ?><input type="hidden" name="do" value="name">
+        <label>Your detective name <small>(so your partner knows it's you)</small>
+        <span><input name="alias" maxlength="24" value="<?= e((string)$p['host_name']) ?>" placeholder="e.g. Dennis" autocomplete="nickname"><button class="btn btn-small btn-ghost">Save</button></span></label></form>
+      <p class="partner-status" aria-live="polite">⏳ Waiting for your partner to join …</p>
+    </div>
+
+  <?php else: ?>
+    <?php if ($p['done_at']): $ok = (int)$p['correct'] === 1; ?>
+      <div class="result-card">
+        <h2><?= $ok ? '🏆 Case cracked – together!' : 'Not this time' ?></h2>
+        <p class="lead"><?= e($hostName) ?> accused <b><?= e((string)$p['host_guess']) ?></b>, <?= e((string)$mateName) ?> accused <b><?= e((string)$p['mate_guess']) ?></b>.
+          <?= $ok ? 'You both named the right ' . e($m['who']) . '.' : 'The ' . e($m['who']) . ' was <b>' . e($m['solution']['killer']) . '</b>.' ?></p>
+        <p class="result-links"><a class="btn" href="/answer/<?= e($m['slug']) ?>?src=partner">Read the full solution</a>
+        <form method="post" action="/mysteries/<?= e(partner_next_slug($m['slug'])) ?>/partner" style="display:inline"><?= csrf_field() ?><button class="btn btn-ghost">Play another case together</button></form></p>
+        <?php if ($ok) true_story_block($m); ?>
+      </div>
+    <?php else: ?>
+      <p class="lead">Partner: <b><?= e($side === 'A' ? (string)$mateName : $hostName) ?></b>. You see clues <?= implode(', ', array_map(fn($i) => $i + 1, $mine)) ?> – your partner sees the others. Tell each other what your clues say.</p>
+      <details class="intro-card" open><summary><b>The case</b></summary><p><?= $m['intro'] ?></p></details>
+    <?php endif; ?>
+    <div id="board" class="clue-tabs" role="tablist" aria-label="Your clues">
+      <?php foreach (($p['done_at'] ? range(0, 5) : $mine) as $j => $i): $cl = $m['clues'][$i]; ?>
+        <button role="tab" class="clue-tab" data-clue="<?= $i ?>" aria-selected="false"><b><?= $i + 1 ?></b><span><?= e($cl['name']) ?></span></button>
+      <?php endforeach; ?>
+    </div>
+    <?php $vis = $p['done_at'] ? range(0, 5) : $mine; ?>
+    <div class="board" data-start="<?= $vis[0] ?>">
+      <?php foreach ($vis as $i): ?>
+        <div class="poster-fit" data-poster="<?= $i ?>" <?= $i !== $vis[0] ? 'hidden' : '' ?>><div class="poster-inner"><?= poster_html($m['clues'][$i]['poster'], $answer) ?></div></div>
+      <?php endforeach; ?>
+    </div>
+    <details class="clue-texts">
+      <summary>Hard to read? Show this clue as text</summary>
+      <?php foreach ($vis as $i): $cl = $m['clues'][$i]; ?>
+        <article class="clue" data-text="<?= $i ?>" <?= $i !== $vis[0] ? 'hidden' : '' ?>><header><span class="clue-no">Clue <?= $i + 1 ?> of 6</span><h2><?= e($cl['name']) ?> <small><?= e($cl['role']) ?></small></h2></header>
+        <blockquote>”<?= e($cl['quote']) ?>”</blockquote><p class="ev-label">Evidence #<?= $i + 1 ?> · <?= e($cl['label']) ?></p><div class="evidence"><?= photo_html($cl['evidence']) ?></div></article>
+      <?php endforeach; ?>
+    </details>
+    <?php if (!$p['done_at']): $myGuess = $side === 'A' ? $p['host_guess'] : $p['mate_guess']; ?>
+      <?php if ($myGuess): ?>
+        <p class="partner-status" aria-live="polite">You accused <b><?= e((string)$myGuess) ?></b>. ⏳ Waiting for your partner's accusation …</p>
+      <?php else: ?>
+        <form id="accuse" method="post" class="answer-form accuse-box"><?= csrf_field() ?><input type="hidden" name="do" value="accuse">
+          <fieldset><legend>Who is the <?= e($m['who']) ?>? <small>Agree with your partner first – you only win if you both name the right person.</small></legend>
+            <div class="suspect-pick">
+            <?php foreach ($m['suspects'] as $s): ?>
+              <label><input type="radio" name="guess" value="<?= e($s['name']) ?>" required> <b><?= e($s['name']) ?></b> <span><?= e($s['role']) ?></span></label>
+            <?php endforeach; ?>
+            </div></fieldset>
+          <button class="btn btn-big">Lock in my accusation</button>
+          <p class="small muted"><?= ($side === 'A' ? $p['mate_guess'] : $p['host_guess']) ? 'Your partner has already locked in.' : 'Your partner hasn\'t locked in yet.' ?></p>
+        </form>
+      <?php endif; ?>
+    <?php endif; ?>
+  <?php endif; ?>
+</section>
+<script>
+(function(){var s=document.querySelector('[data-pair]');if(!s)return;var code=s.getAttribute('data-pair'),st=s.getAttribute('data-state');
+  if(st.slice(3)==='1')return;
+  setInterval(function(){fetch('/p/'+code+'/state',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    var now=(j.joined?1:0)+''+(j.a?1:0)+(j.b?1:0)+(j.done?1:0); if(now!==st && !document.querySelector('form#accuse input:checked')) location.reload();}).catch(function(){});},4000);})();
+</script>
+<?php
+    page_end();
+}
+
+/** A sensible next case for a pair: an unplayed level-1/2 case. */
+function partner_next_slug(string $after): string {
+    $pool = array_values(array_filter(mysteries(), fn($x) => $x['slug'] !== $after && (int)$x['level'] <= 2));
+    return $pool ? $pool[random_int(0, count($pool) - 1)]['slug'] : $after;
+}
+
+function admin_network(): void {
+    if (!is_admin()) { not_found(); return; }
+    [$roots, $kids] = invite_tree();
+    $pairs = (int)db()->query('SELECT COUNT(*) FROM pairs')->fetchColumn();
+    $joined = (int)db()->query('SELECT COUNT(*) FROM pairs WHERE mate IS NOT NULL')->fetchColumn();
+    $solved = (int)db()->query('SELECT COUNT(*) FROM pairs WHERE correct = 1')->fetchColumn();
+    page_start(['title' => 'Network', 'path' => '/admin/network', 'noindex' => true]);
+    $label = fn(string $k) => $k[0] === 'u' ? player_name((int)substr($k, 1)) : 'Guest ' . substr($k, 1, 5);
+    $draw = function (string $k, int $depth, array $seen) use (&$draw, $kids, $label): void {
+        if ($depth > 12 || isset($seen[$k])) return;
+        $seen[$k] = true;
+        echo '<li><b>' . e($label($k)) . '</b>';
+        if (!empty($kids[$k])) {
+            echo ' <small class="muted">brought ' . count($kids[$k]) . '</small><ul>';
+            foreach ($kids[$k] as $r) { echo '<li class="via-' . e($r['via']) . '"><small class="muted">' . e($r['via']) . ' · ' . e(substr($r['created_at'], 0, 10)) . '</small><ul>'; $draw($r['invitee'], $depth + 1, $seen); echo '</ul></li>'; }
+            echo '</ul>';
+        }
+        echo '</li>';
+    };
+    ?>
+<section class="wrap">
+  <h1>Network – who brought whom</h1>
+  <p>Partner cases: <?= $pairs ?> created · <?= $joined ?> joined · <?= $solved ?> cracked together. Links come from partner invites and challenge links (first inviter counts).</p>
+  <?php if (!$roots): ?><p class="muted">No invites yet.</p><?php else: ?>
+  <ul class="net-tree"><?php foreach ($roots as $r) $draw($r, 0, []); ?></ul>
+  <?php endif; ?>
+  <p><a href="/admin/growth">← Growth dashboard</a></p>
 </section>
 <?php
     page_end();
