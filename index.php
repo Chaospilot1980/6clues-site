@@ -845,11 +845,12 @@ function welcome_page(): void {
     ?>
 <section class="wrap narrow case" style="text-align:center">
   <h1>Welcome, <?= e(explode(' ', trim($u['name'] ?: 'detective'))[0]) ?>!</h1>
-  <p class="lead">Want the next case delivered to your inbox? We send one free new mystery about once a month – nothing else.</p>
+  <?php $goPlay = (bool)preg_match('#^/(mysteries|escape|game-night|p)/#', $next); ?>
+  <p class="lead">Your account is ready<?= $goPlay ? ' – your case is one click away' : '' ?>. One quick question first: want the next new mystery by email? About once a month, nothing else.</p>
   <form method="post" action="/welcome" style="display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:28px">
     <?= csrf_field() ?><input type="hidden" name="next" value="<?= e($next) ?>">
-    <button class="btn" name="choice" value="yes" style="min-width:280px">Yes, send me new mysteries</button>
-    <button class="btn btn-ghost" name="choice" value="no" style="min-width:280px">No thanks</button>
+    <button class="btn" name="choice" value="yes" style="min-width:280px">Yes please<?= $goPlay ? ' – start playing' : '' ?></button>
+    <button class="btn btn-ghost" name="choice" value="no" style="min-width:280px">No thanks<?= $goPlay ? ' – start playing' : '' ?></button>
   </form>
   <p class="small muted" style="margin-top:18px">One-click unsubscribe in every email. See our <a href="/privacy">privacy policy</a>.</p>
 </section>
