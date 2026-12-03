@@ -293,7 +293,7 @@ function growth_stats(): array {
     $who = fn(string $from, string $to) => (int)$one("SELECT COUNT(DISTINCT k) FROM (SELECT $pk k FROM plays WHERE started_at BETWEEN ? AND ? UNION SELECT 'u' || user_id FROM escape_runs WHERE updated_at BETWEEN ? AND ? UNION SELECT 'u' || user_id FROM gn_sessions WHERE started_at BETWEEN ? AND ?) x", [$from, $to, $from, $to, $from, $to]);
     $players7 = $who($d7, gmdate('Y-m-d H:i:s'));
     $chal = (int)$one('SELECT COUNT(*) FROM challenges WHERE created_at >= ?', [$d7]);
-    $shared = (int)$one("SELECT COUNT(*) FROM events WHERE type = 'challenge_shared' AND created_at >= ?", [$d7]);
+    $shared = (int)$one("SELECT COUNT(*) FROM events WHERE type = 'challenge_shared' AND (ref IS NULL OR ref NOT LIKE 'esc-%') AND created_at >= ?", [$d7]);
     $opens = (int)$one("SELECT COUNT(*) FROM events WHERE type = 'challenge_opened' AND created_at >= ?", [$d7]);
     $viaChal = (int)$one('SELECT COUNT(*) FROM plays WHERE challenge IS NOT NULL AND started_at >= ?', [$d7]);
     // New players whose very first play came from a challenge link
@@ -337,6 +337,9 @@ function growth_stats(): array {
         'invite_conv' => $pct($viaChal, $opens), 'opens' => $opens, 'via' => $viaChal,
         'viral' => $players7 ? round($newViral / $players7, 2) : null, 'new' => $newTotal, 'new_viral' => $newViral,
         'signups_7' => (int)$one('SELECT COUNT(*) FROM users WHERE created_at >= ?', [$d7]),
+        'esc_shared' => (int)$one("SELECT COUNT(*) FROM events WHERE type = 'challenge_shared' AND ref LIKE 'esc-%' AND created_at >= ?", [$d7]),
+        'esc_opens' => (int)$one("SELECT COUNT(*) FROM events WHERE type = 'escape_share_opened' AND created_at >= ?", [$d7]),
+        'esc_via' => (int)$one("SELECT COUNT(*) FROM events WHERE type = 'escape_run_via_share' AND created_at >= ?", [$d7]),
         'gate_locks' => (int)$one('SELECT COUNT(*) FROM plays WHERE revealed = 0 AND answered_at IS NOT NULL AND user_id IS NULL'),
         'days' => $days,
     ];

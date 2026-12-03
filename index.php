@@ -1431,6 +1431,7 @@ function admin_growth(): void {
     <?php $tile('Challenge rate', $g['challenge_rate'] === null ? null : $g['challenge_rate'] . '%', $g['shared'] . ' shares of ' . $g['challenges'] . ' links shown (a link is made automatically on every result screen)', '15%'); ?>
     <?php $tile('Invite conversion', $g['invite_conv'] === null ? null : $g['invite_conv'] . '%', $g['via'] . ' games from ' . $g['opens'] . ' link visits', '50%'); ?>
     <?php $tile('Viral coefficient', $g['viral'], $g['new_viral'] . ' of ' . $g['new'] . ' new players came via a friend'); ?>
+    <?php $tile('Escape-room sharing', $g['esc_shared'], 'results shared · ' . $g['esc_opens'] . ' friends opened the link · ' . $g['esc_via'] . ' of them started the room'); ?>
     <?php $tile('Sign-ups', $g['signups_7'], 'new accounts in 7 days'); ?>
     <?php $tile('Locked answers', $g['gate_locks'], 'guests stopped at the sign-in wall (all time)'); ?>
   </div>
@@ -1868,6 +1869,11 @@ function escape_landing(string $slug): void {
     if (!$r) { not_found(); return; }
     $u = current_user();
     $run = $u ? escape_run((int)$u['id'], $slug) : null;
+    // Friends arriving from a shared escape-room result (bots and reloads not counted).
+    if (($_GET['src'] ?? '') === 'share' && empty($_SESSION['esc_share'][$slug]) && !preg_match('/bot|crawl|spider|preview|facebookexternalhit|whatsapp|slack|telegram|discord|skype|linkedin|embedly|vkshare|pinterest|google-|headless/i', (string)($_SERVER['HTTP_USER_AGENT'] ?? ''))) {
+        $_SESSION['esc_share'][$slug] = 1;
+        log_event('escape_share_opened', $slug);
+    }
     $board = escape_board($slug);
     page_start(['title' => $r['title'] . ' – free online escape room (level ' . (int)($r['level'] ?? 1) . ')', 'path' => '/escape/' . $slug, 'description' => $r['teaser'] . ' A free ' . $r['minutes'] . '-minute online escape room for ' . $r['players'] . ' players – play in your browser.',
         'og_image' => is_file(__DIR__ . '/assets/img/escape/' . $slug . '/og.jpg') ? '/assets/img/escape/' . $slug . '/og.jpg' : escape_cover($slug),
@@ -1933,6 +1939,7 @@ function escape_play(string $slug): void {
         if (!$run && in_array($do, ['save', 'restart', 'finish'], true)) {
             $pdo->prepare('INSERT INTO escape_runs (user_id, slug, state, started_at, updated_at) VALUES (?,?,?,?,?)')->execute([$uid, $slug, '{}', now(), now()]);
             $run = escape_run($uid, $slug);
+            if (!empty($_SESSION['esc_share'][$slug]) && $_SESSION['esc_share'][$slug] === 1) { $_SESSION['esc_share'][$slug] = 2; log_event('escape_run_via_share', $slug); }
         }
         $state = json_encode($in['state'] ?? new stdClass());
         if (strlen($state) > 60000) { http_response_code(413); echo '{"ok":false}'; return; }
@@ -1957,11 +1964,11 @@ function escape_play(string $slug): void {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?= e($r['title']) ?> – Six Clues escape room</title><meta name="robots" content="noindex">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/escape.css?v=5">
+<link rel="stylesheet" href="/assets/css/escape.css?v=6">
 </head><body>
 <div id="escape" data-slug="<?= e($slug) ?>" data-csrf="<?= e(csrf_token()) ?>" data-name="<?= e(first_name((string)$u['name'])) ?>"></div>
 <script>window.ESCAPE_STATE = <?= json_encode($state, JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
-<script src="/assets/js/escape-engine.js?v=5"></script>
+<script src="/assets/js/escape-engine.js?v=6"></script>
 <script src="/assets/js/escape-<?= e($slug) ?>.js?v=14"></script>
 </body></html>
 <?php
@@ -2319,11 +2326,11 @@ function partner_escape(string $code): void {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?= e($r['title']) ?> – escape room for two – Six Clues</title><meta name="robots" content="noindex">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/escape.css?v=5">
+<link rel="stylesheet" href="/assets/css/escape.css?v=6">
 </head><body>
 <div id="escape" data-slug="<?= e($p['slug']) ?>" data-csrf="<?= e(csrf_token()) ?>" data-name="<?= e($me === 'A detective' ? 'Detective' : $me) ?>" data-pair="<?= e($p['code']) ?>" data-side="<?= $side ?>" data-mate="<?= e($mate === 'A detective' ? 'your partner' : $mate) ?>"></div>
 <script>window.ESCAPE_STATE = <?= json_encode($state, JSON_HEX_TAG | JSON_HEX_AMP) ?>; window.ESCAPE_SHARED = <?= json_encode($shared, JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
-<script src="/assets/js/escape-engine.js?v=5"></script>
+<script src="/assets/js/escape-engine.js?v=6"></script>
 <script src="/assets/js/escape-<?= e($p['slug']) ?>.js?v=<?= $v ?>"></script>
 </body></html>
 <?php

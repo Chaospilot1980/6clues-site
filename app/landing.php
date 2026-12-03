@@ -44,7 +44,7 @@ function landings(): array {
             'h1' => 'Free online escape rooms for kids',
             'kicker' => 'Family escape games · free',
             'description' => 'Free online escape rooms for kids and families: friendly point-and-click puzzles with pirates, dinosaurs, space stations and Santa’s workshop. Nothing to download.',
-            'lead' => 'Gentle escape games for children from about 7, and for families playing together around one screen. No scary stuff – just pirates, dinosaurs, robots, reindeer and a lot of clever locks. Every room has hints, so nobody gets stuck for long.',
+            'lead' => 'Gentle escape games for children from about 7, and for families playing together around one screen. No scary stuff – just pirates, dinosaurs, robots, reindeer and a lot of clever locks. Every room has hints, so nobody gets stuck for long. New: <a href="/escape/the-two-cabins">The Two Cabins</a> is played on two phones – one child in each cabin, and they only get out by talking to each other.',
             'sections' => fn() => [
                 ['Escape rooms for kids', 'Level 1 rooms – short, friendly and full of hints.', $escGrid($esc(fn($r) => (int)($r['level'] ?? 1) === 1))],
                 ['Ready for more?', 'Older kids can try the level 1 detective cases: six clues, one culprit.', $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] === 1), 0, 6))],
@@ -92,7 +92,7 @@ function landings(): array {
             'h1' => 'Free Christmas escape rooms',
             'kicker' => 'Holiday escape games · free',
             'description' => 'Play free Christmas escape rooms online: Santa’s locked workshop, a gingerbread house, a Christmas market heist and more. For kids, families and adults – no download.',
-            'lead' => 'Festive escape games for the whole family: a locked toy workshop at the North Pole, a snowy village that needs its Christmas lights, and a country house on Christmas Eve where the diamond star has been stolen from the tree.',
+            'lead' => 'Festive escape games for the whole family: a locked toy workshop at the North Pole, a snowy village that needs its Christmas lights, and a country house on Christmas Eve where the diamond star has been stolen from the tree. Two players on two phones? Try <a href="/escape/the-two-cabins">The Two Cabins</a> – one in each cabin, escape together.',
             'sections' => fn() => [
                 ['Christmas escape rooms', 'From family-friendly to tricky.', $escGrid($esc(fn($r, $s) => $isXmas($r['title'] . ' ' . $r['teaser'] . ' ' . $s)))],
                 ['Christmas murder mysteries', 'Printable festive whodunits – see all on our <a href="/christmas-murder-mystery">Christmas murder mystery</a> page.', $mysGrid(array_slice($mys(fn($m) => $isXmas($m['title'] . ' ' . $m['teaser'])), 0, 9))],
@@ -228,7 +228,7 @@ function landings(): array {
             'h1' => 'Escape room at home – free',
             'kicker' => 'Play at home · free',
             'description' => 'Do an escape room at home for free: 35 online escape rooms to play in your browser on a TV or laptop, plus printable mystery case files for the kitchen table. Hints included.',
-            'lead' => 'No booking, no travel, no cost. Put an online escape room on the TV, gather the family on the sofa and solve it together – or print a cold case file and spread the evidence across the kitchen table. Every game has built-in hints, so nobody gets stuck for long.',
+            'lead' => 'No booking, no travel, no cost. Put an online escape room on the TV, gather the family on the sofa and solve it together – or print a cold case file and spread the evidence across the kitchen table. Every game has built-in hints, so nobody gets stuck for long. For two people in different rooms (or different cities), play <a href="/escape/the-two-cabins">The Two Cabins</a> – one of you in each cabin.',
             'sections' => fn() => [
                 ['Escape rooms for the whole family', 'Easy rooms – great for kids and first-timers.', $escGrid($esc(fn($r, $s) => (int)$r['level'] === 1))],
                 ['Harder escape rooms for teens and adults', 'More rooms, trickier locks.', $escGrid($esc(fn($r, $s) => (int)$r['level'] >= 2))],

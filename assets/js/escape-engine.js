@@ -190,12 +190,21 @@ function win() {
   const c = $('cover');
   c.innerHTML = `<div class="pausebox win"><p class="kicker">${G.win[0]}</p><h2>You escaped, ${NAME}!</h2><p>${G.win[1]}</p>
     <p class="big">${S.over ? 'Overtime' : fmt(t) + ' used'}</p><p>${S.hintCount ? S.hintCount + ' hint' + (S.hintCount > 1 ? 's' : '') + ' (time added)' : 'No hints – impressive.'}</p>
-    <p><button class="btn btn-big" id="shareEsc">Challenge a friend</button> <a class="btn btn-ghost" href="/escape/${SLUG}">See the leaderboard</a></p><p class="small"><a href="/escape">More escape rooms</a> · <a href="/">Back to Six Clues</a></p></div>`;
+    <p><button class="btn btn-big" id="shareEsc">Challenge a friend</button> <a class="btn btn-ghost" href="/escape/${SLUG}">See the leaderboard</a></p>
+    <p class="esc-share small" id="escCh"></p>
+    ${PAIR ? `<p class="small">Good team! <a href="/escape">Pick your next room</a> – or crack a mystery together with half the clues each.</p>` : (SLUG !== 'the-two-cabins' ? `<div class="partner-nudge"><b>👥 Next: play with a friend.</b> In <a href="/escape/the-two-cabins">The Two Cabins</a> you are locked in one cabin and your friend in another – you only get out by talking to each other. Free, on two phones.</div>` : '')}
+    <p class="small"><a href="/escape">More escape rooms</a> · <a href="/">Back to Six Clues</a></p></div>`;
   c.hidden = false;
   const url = location.origin + '/escape/' + SLUG + '?src=share', title = document.title.split(' – ')[0];
-  const text = `I escaped “${title}” in ${S.over ? 'overtime' : fmt(t)} with ${S.hintCount} hint${S.hintCount === 1 ? '' : 's'} 🔓 Can you beat me?`;
+  const text = `I escaped “${title}” in ${S.over ? 'overtime' : fmt(t)}${S.hintCount ? ' with ' + S.hintCount + ' hint' + (S.hintCount === 1 ? '' : 's') : ' – no hints'} 🔓 Bet you can't beat my time. It's free, takes ${Math.max(10, Math.round(t / 60000 / 5) * 5)} minutes:`;
+  const beacon = ch => { try { const f = new FormData(); f.append('t', 'challenge_shared'); f.append('r', 'esc-' + SLUG); if (ch) f.append('c', ch); navigator.sendBeacon('/event', f); } catch (e) {} };
+  const mob = matchMedia('(pointer:coarse)').matches, enc = encodeURIComponent, full = text + ' ' + url;
+  const chans = [['WhatsApp', 'https://wa.me/?text=' + enc(full), 1], ['Messenger', 'fb-messenger://share/?link=' + enc(url), mob], ['SMS', 'sms:?&body=' + enc(full), mob], ['Email', 'mailto:?subject=' + enc('Can you escape faster than me?') + '&body=' + enc(text + '\n\n' + url), 1]];
+  $('escCh').innerHTML = chans.filter(x => x[2]).map(x => `<a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-ch="${x[0].toLowerCase()}" href="${x[1]}">${x[0]}</a>`).join(' ') + ' <button class="btn btn-ghost btn-small" id="escCopy">Copy link</button>';
+  $('escCh').querySelectorAll('a').forEach(a => a.addEventListener('click', () => beacon(a.dataset.ch)));
+  $('escCopy').addEventListener('click', () => { beacon('copy'); if (navigator.clipboard) navigator.clipboard.writeText(full).then(() => { $('escCopy').textContent = 'Copied!'; }); });
   $('shareEsc').addEventListener('click', () => {
-    try { const f = new FormData(); f.append('t', 'challenge_shared'); f.append('r', 'esc-' + SLUG); navigator.sendBeacon('/event', f); } catch (e) {}
+    beacon('native');
     if (navigator.share) navigator.share({ title: 'Six Clues escape room', text, url }).catch(() => {});
     else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(() => { $('shareEsc').textContent = 'Copied – paste it to a friend!'; });
     else prompt('Copy this:', text + ' ' + url);
