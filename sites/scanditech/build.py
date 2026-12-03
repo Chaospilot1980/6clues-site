@@ -178,7 +178,7 @@ ORG = {
   "telephone": "+34608266620", "email": MAIL, "vatID": "ESB44771731", "priceRange": "€€€",
   "address": {"@type": "PostalAddress", "streetAddress": "Av. Ricardo Soriano 72, Edificio Golden, B, 1", "addressLocality": "Marbella", "addressRegion": "Málaga", "postalCode": "29601", "addressCountry": "ES"},
   "geo": {"@type": "GeoCoordinates", "latitude": 36.5098, "longitude": -4.8909},
-  "areaServed": [{"@type": "City", "name": n} for n in ["Marbella", "Estepona", "Benahavís", "San Pedro de Alcántara", "Sotogrande", "Fuengirola", "Málaga"]],
+  "areaServed": [{"@type": "City", "name": n} for n in ["Marbella", "Nueva Andalucía", "Estepona", "Benahavís", "San Pedro de Alcántara", "Sotogrande", "Fuengirola", "Málaga"]],
   "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00"}],
   "knowsLanguage": ["en", "sv", "da", "es"],
   "knowsAbout": ["KNX", "ETS", "Home automation", "Smart home", "Lighting control", "DALI", "HVAC control", "Motorised shading", "Home Assistant", "Energy monitoring"],
@@ -346,7 +346,7 @@ home = f'''
   <div class="wrap"><div class="in">
     <p class="eyebrow">KNX smart home &amp; home automation · Marbella · Costa del Sol</p>
     <h1>A house that understands<br><em>how you live in it.</em></h1>
-    <p class="sub">We design, program and maintain KNX systems for private villas and developments in Marbella — light, climate, shade, security and energy, held together as one calm system.</p>
+    <p class="sub">Scanditech is a KNX home automation installer and integrator in Marbella (Av. Ricardo Soriano 72). We design, program and maintain smart home systems for villas and developments in Marbella, Nueva Andalucía, Benahavís, Estepona and Sotogrande — light, climate, shade, security and energy, held together as one calm system.</p>
     <div class="btns"><a class="btn light" href="/contact/">Book a visit</a><a class="btn ghost-l" href="{WA}" rel="noopener">WhatsApp us</a></div>
     <div class="trust"><span>Open KNX standard</span><span>Fully documented</span><span>Discreet by default</span></div>
   </div></div>
@@ -566,7 +566,7 @@ es_home = f"""
   <div class="wrap"><div class="in">
     <p class="eyebrow">Domótica KNX · Marbella · Costa del Sol</p>
     <h1>Domótica KNX para villas<br><em>en Marbella.</em></h1>
-    <p class="sub">Integrador KNX en Marbella. Diseñamos, programamos y mantenemos instalaciones domóticas para villas y promociones: iluminación, climatización, persianas, seguridad y energía en un solo sistema.</p>
+    <p class="sub">Scanditech es instalador e integrador de domótica KNX en Marbella (Av. Ricardo Soriano 72). Diseñamos, programamos y mantenemos instalaciones domóticas para villas y promociones en Marbella, Nueva Andalucía, Benahavís, Estepona y Sotogrande: iluminación, climatización, persianas, seguridad y energía en un solo sistema.</p>
     <div class="btns"><a class="btn light" href="/es/contacto/">Solicitar visita</a><a class="btn ghost-l" href="{WA}" rel="noopener">WhatsApp</a></div>
     <div class="trust"><span>Estándar KNX abierto</span><span>Totalmente documentado</span><span>Discreción por defecto</span></div>
   </div></div>
