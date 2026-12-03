@@ -277,11 +277,11 @@ function landings(): array {
             ],
         ],
         'office-murder-mystery-party' => [
-            'title' => 'Free Office Murder Mystery Party Games – Team Building Whodunits',
-            'h1' => 'Office murder mystery party – free',
+            'title' => 'Free Office Murder Mystery Game – Party & Team Building Whodunits',
+            'h1' => 'Office murder mystery game & party – free',
             'kicker' => 'Office party · team building',
-            'description' => 'Free murder mystery games for the office Christmas party or team building: printable case files, team-vs-team whodunits and online escape rooms. 4–40 colleagues, no kit to buy.',
-            'lead' => 'Split the office into teams, hand each team the same case file and see who names the culprit first. No costumes, no actors, no budget – just evidence, alibis and a lot of arguing over the coffee machine.',
+            'description' => 'Free office murder mystery game for the Christmas party or team building: The Secret Santa (a case set at an office party), printable case files and team-vs-team whodunits. 4–40 colleagues, no kit to buy.',
+            'lead' => 'Split the office into teams, hand each team the same case file and see who names the culprit first. No costumes, no actors, no budget – just evidence, alibis and a lot of arguing over the coffee machine. New for December: <a href="/game-night/the-secret-santa">The Secret Santa</a>, a whodunit set at an office Christmas party.',
             'sections' => fn() => [
                 ['Printable case files for the office party', 'Each file has sealed envelopes to open round by round, so it works during a Christmas lunch or an after-work event. Tips in <a href="/how-to-host-a-murder-mystery-party">how to host a murder mystery party</a>.', $gnGrid(fn($c) => true)],
                 ['Team-vs-team whodunits (20–30 minutes)', 'Short cases for teams of 3–6. Everyone opens the same clues; the team that needs the fewest clues to name the culprit wins. Harder ones in <a href="/murder-mystery-games-for-adults">murder mystery games for adults</a>.', $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] >= 2), 0, 12))],
@@ -291,6 +291,7 @@ function landings(): array {
                 ['How many people can play?', 'Anything from 4 to 40 or more – just add teams. Every team plays the same case at the same time.'],
                 ['Is it free for companies?', 'Yes. Every case on Six Clues is free to print and play, including at work.'],
                 ['Is it suitable for colleagues?', 'Yes – the cases are family-friendly with no gore, so they work for mixed teams and office Christmas parties.'],
+                ['Is there a murder mystery game set in an office?', 'Yes. <a href="/game-night/the-secret-santa">The Secret Santa</a> takes place at an office Christmas party: the finance director opens his Secret Santa gift, drinks a toast and collapses (he recovers). Who swapped the name tag? Free, for 2–6 players, about 90–120 minutes.'],
             ],
         ],
         'murder-mystery-dinner-party' => [
