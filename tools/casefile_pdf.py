@@ -113,6 +113,16 @@ if x:
     P(f'''<div class="contract"><div class="ch"><b>HALE &amp; WREN</b><span class="mono">{E(c2["no"])}</span></div><h2 class="c">{E(c2["title"])}</h2><p>This agreement is made on {E(c2["date"])} between:</p>{''.join(f"<p class='party'>{E(p)}</p>" for p in c2["parties"])}{''.join(f"<p><b>{E(h)}</b><br>{E(t)}</p>" for h, t in c2["clauses"])}<div class="sigs">{''.join(f"<div><span class='wsig'>{E(n)}</span><br><small>{E(n)}</small></div>" for n in c2["sign"])}</div></div>''', 'p-contract')
     t = x['tabloid']
     P(f'''<div class="web"><p class="mono tiny">https://{E(t["site"])}/mayfair-secrets/auction-heir-gambling</p><div class="tabh">{E(t["site"]).upper()} <span>{E(t["section"])}</span></div><p class="small">{E(t["date"])}</p><h2 class="tabt">{E(t["headline"])}</h2>{''.join(f"<p>{E(b)}</p>" for b in t["body"])}<p class="tiny mono">Printed 13/03/2026 01:52 · page 1 of 1</p></div>''', 'p-web')
+def scrib(name, alt=False):
+    r = random.Random(sum(map(ord, name)) + (7 if alt else 0)); w = name.split(',')[0]
+    txt = (name.split(',')[1].strip()[0] + '. ' + w) if alt and ',' in name else w
+    fl = f'M{r.randint(5,20)},{r.randint(26,32)} q{r.randint(30,60)},{r.randint(-14,6)} {r.randint(90,150)},{r.randint(-4,8)}'
+    fam = '"Permanent Marker"' if alt else 'Caveat'
+    return f'<svg viewBox="0 0 170 38" class="gsig"><text x="{r.randint(4,24)}" y="26" font-family={fam!s} font-size="{24 if not alt else 17}" font-weight="700" fill="#16306b" transform="rotate({r.randint(-5,3)} 60 20)">{E(txt)}</text><path d="{fl}" fill="none" stroke="#16306b" stroke-width="1.4"/></svg>'
+gl = D.get('extra_a', {}).get('guestlist')
+if gl:
+    rows = ''.join(f'<tr><td>{E(r[0])}</td><td>{E(r[1])}</td><td>{E(r[2])}</td><td>{E(r[3])}</td><td>{scrib(r[1], r[4] == "sig2") if r[4] else ""}</td></tr>' for r in gl['rows'])
+    P(f'''<div class="guest"><p class="gv">{E(gl["venue"])}</p><p class="gt">GUEST LIST</p><p class="c"><b>{E(gl["event"])}</b> · {E(gl["date"])} · Host: {E(gl["host"])}</p><table class="gtab"><tr>{''.join(f"<th>{E(c)}</th>" for c in gl["cols"])}</tr>{rows}</table><p class="hand" style="font-size:16pt">{E(gl["foot"])}</p></div>''', 'p-guest')
 code = D['access_code']; q = qr_data(room)
 P(f'''<h2>Access card</h2><p>Cut out and keep. You need it for the evidence drive.</p>
 <div class="acard"><div><p class="ah">6CLUES · EVIDENCE DRIVE</p><p class="mono small red">CONFIDENTIAL · INVESTIGATION FILE</p><p class="mono small">CASE</p><p class="ab">{E(D["title"]).upper()} · {E(D["case_no"])}</p><p class="mono small">VICTIM</p><p class="ab">{E(D["victim"]["name"]).upper()}</p><p class="mono small">ACCESS CODE</p><p class="acode">{E(code)}</p></div><div><img src="{q}"><p class="mono tiny">{E(room.replace("https://", ""))}</p></div></div>''', 'p-card')
@@ -129,8 +139,14 @@ P(f'<h2>Bar receipt</h2><p class="small">Till receipt, bar of Hale &amp; Wren, s
 
 # ---- ENVELOPE C
 P('<div class="envtitle"><p class="mono red">ENVELOPE</p><h1>C</h1><p>Open ONLY when the evidence drive tells you to.</p></div>', 'p-env')
-for s in D['envelope_c'].values(): wreport(names.get(s['who'], s['who']), s['time'], s['text'], img(f'people-{s["who"]}.jpg') if s['who'] in names else '', 't-pink', 'INTERVIEW TRANSCRIPT', 'DCI Ruth Ashby')
+for s in [v for k, v in D['envelope_c'].items() if k != 'invoice']: wreport(names.get(s['who'], s['who']), s['time'], s['text'], img(f'people-{s["who"]}.jpg') if s['who'] in names else '', 't-pink', 'INTERVIEW TRANSCRIPT', 'DCI Ruth Ashby')
 
+iv = D['envelope_c'].get('invoice')
+if iv:
+    lines = ''.join(f'<tr><td>{E(a)}</td><td class="r">{E(b)}</td><td class="r">{E(c)}</td><td class="r">{E(d)}</td></tr>' for a, b, c, d in iv['lines'])
+    P(f'''<div class="inv"><div class="ivh"><div><b class="ivf">{E(iv["from"])}</b><br><span class="small">{E(iv["addr"])}</span></div><div class="ivt">{E(iv["title"])}</div></div>
+<p class="small">{E(iv["no"])} · {E(iv["date"])}<br>To: {E(iv["to"])}</p><table class="ivtab"><tr><th>Description</th><th>Qty</th><th>Price DKK</th><th>Amount DKK</th></tr>{lines}</table>
+<p class="r">Subtotal {E(iv["subtotal"])}<br>{E(iv["vat"])}<br><b class="ivtot">TOTAL {E(iv["total"])}</b></p><p class="small">{E(iv["pay"])}</p><p class="hand" style="font-size:18pt">{E(iv["note"])}</p><p class="small r">Page 1 of 2</p></div><p class="small c" style="margin-top:8mm">{E(iv["found"])}</p>''', 'p-inv')
 # ---- envelope labels
 lab = lambda k, t: f'<div class="label"><p class="mono red">{E(D["case_no"])} · {E(D["title"]).upper()}</p><p class="big">ENVELOPE {k}</p><p>{t}</p>{stamp("SEALED")}</div>'
 P('<h2>Envelope labels</h2><p class="small">Cut out and stick on three envelopes.</p>' + lab('A', 'Open first') + lab('B', 'Do NOT open until the evidence drive tells you to') + lab('C', 'Do NOT open until the evidence drive tells you to'))
@@ -174,6 +190,11 @@ h1,h2{{font-family:"Special Elite",monospace;font-weight:400}}h2{{font-size:20pt
 .p-clip{{background:#e9e4d6}}.clip{{background:#f3efe2;padding:7mm;border:1px solid #bbb;transform:rotate(-1deg);margin-top:8mm;box-shadow:2px 3px 8px rgba(0,0,0,.2)}}.np{{font:700 30pt Georgia,serif;text-align:center;letter-spacing:.06em;margin:0;border-bottom:3px double #222}}.npd{{text-align:center}}.nph{{font:700 22pt Georgia,serif;margin:3mm 0}}.nps{{font-style:italic}}.npc{{columns:2;column-gap:7mm;text-align:justify}}.c{{text-align:center}}
 .contract{{font-family:Georgia,serif;font-size:10.5pt}}.ch{{display:flex;justify-content:space-between;border-bottom:2px solid #222;padding-bottom:2mm}}.party{{margin-left:8mm}}.sigs{{display:flex;justify-content:space-around;margin-top:10mm;text-align:center}}
 .web{{font-family:Inter,sans-serif}}.tabh{{background:#d6006e;color:#fff;font:700 16pt Inter,sans-serif;padding:3mm 4mm;margin:2mm 0}}.tabh span{{font-size:10pt;float:right;margin-top:1.5mm}}.tabt{{font:700 24pt Inter,sans-serif}}
+@font-face{{font-family:"Permanent Marker";src:url({FONT}/permanent-marker-latin-400-normal.woff2)}}
+.guest{{font-family:Georgia,serif}}.gv{{font:700 26pt Georgia,serif;letter-spacing:.35em;text-align:center;margin:0}}.gt{{font:12pt Inter,sans-serif;letter-spacing:.6em;text-align:center;margin:1mm 0}}
+.gtab{{width:100%;border-collapse:collapse;font-size:10pt}}.gtab th{{background:#e8e3d8;font:9pt Inter,sans-serif;letter-spacing:.15em;padding:1.5mm}}.gtab td{{border-bottom:1px solid #aaa;border-right:1px solid #ddd;padding:0 2mm;height:8.3mm}}.gsig{{height:8mm;width:42mm;display:block}}
+.inv{{font-family:Inter,sans-serif;font-size:10.5pt}}.ivh{{display:flex;justify-content:space-between;border-bottom:3px solid #333;padding-bottom:3mm;margin-bottom:4mm}}.ivf{{font-size:14pt}}.ivt{{font:700 30pt Inter,sans-serif;letter-spacing:.12em}}
+.ivtab{{width:100%;border-collapse:collapse;margin:4mm 0}}.ivtab th{{background:#222;color:#fff;padding:2mm;font-size:9pt;text-align:left}}.ivtab td{{border:1px solid #999;padding:2mm}}.r{{text-align:right}}.ivtot{{font-size:15pt;border-top:2px solid #222}}
 .label{{border:2px dashed #555;padding:6mm;margin:5mm 0;position:relative;height:70mm;background:#efe3c8}}.label .big{{font:44pt "Special Elite",monospace;margin:2mm 0}}.label .stamp{{top:16mm;right:10mm;font-size:22pt}}'''
 doc = f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(pages)}</body></html>'
 out_html = ROOT / f'tools/casefiles_{slug}.html'

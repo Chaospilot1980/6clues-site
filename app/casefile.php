@@ -98,6 +98,7 @@ function cf_payload(array $d, array $state): array {
         $items['newspaper'] = ['type' => 'newspaper', 'env' => 'A', 'title' => $x['newspaper']['paper'] . ' – ' . $x['newspaper']['date']] + $x['newspaper'];
         $items['contract'] = ['type' => 'contract', 'env' => 'A'] + $x['contract'];
         $items['tabloid'] = ['type' => 'tabloid', 'env' => 'A', 'title' => $x['tabloid']['site'] . ' – printout'] + $x['tabloid'];
+        if (!empty($x['guestlist'])) $items['guestlist'] = ['type' => 'guestlist', 'env' => 'A', 'title' => 'Gala guest list – signed'] + $x['guestlist'];
     }
     if (in_array('security', $un, true)) {
         $b = $d['envelope_b'];
@@ -107,7 +108,7 @@ function cf_payload(array $d, array $state): array {
         $items['receipt'] = ['type' => 'receipt', 'env' => 'B'] + $b['receipt'];
     }
     if (in_array('phone', $un, true)) {
-        foreach ($d['envelope_c'] as $st) $items[$st['id']] = ['type' => 'statement', 'env' => 'C', 'title' => 'Interview – ' . ($names[$st['who']] ?? $st['who']), 'who' => $names[$st['who']] ?? $st['who'], 'time' => $st['time'], 'text' => $st['text']];
+        foreach ($d['envelope_c'] as $k => $st) if ($k === 'invoice') $items['invoice'] = ['type' => 'invoice', 'env' => 'C', 'title' => 'Invoice – Atelier Brandt (found in briefcase)'] + $st; else $items[$st['id']] = ['type' => 'statement', 'env' => 'C', 'title' => 'Interview – ' . ($names[$st['who']] ?? $st['who']), 'who' => $names[$st['who']] ?? $st['who'], 'time' => $st['time'], 'text' => $st['text']];
     }
     $folders = [];
     foreach ($d['drive']['folders'] as $f) {
@@ -165,7 +166,7 @@ function cf_landing(string $slug): void {
     if (!cf_visible_case($slug) || !($d = cf_data($slug))) { not_found(); return; }
     $u = current_user();
     page_start(['title' => $d['title'] . ' – Case File ' . $d['case_no'] . ' (hard detective game)', 'path' => '/case-files/' . $slug, 'description' => $d['teaser'], 'og_image' => $d['img'] . 'cover.jpg', 'noindex' => !empty(CASEFILES[$slug]['draft'])]);
-    echo '<link rel="stylesheet" href="/assets/css/casefile.css?v=1">';
+    echo '<link rel="stylesheet" href="/assets/css/casefile.css?v=2">';
     echo '<section class="wrap cf-land"><div class="cf-hero"><img src="' . e($d['img']) . 'cover.jpg" alt="" onerror="this.remove()"><div>';
     echo '<p class="eyebrow">Case File · ' . e($d['case_no']) . '</p><h1>' . e($d['title']) . '</h1><p class="lead">' . e($d['teaser']) . '</p>';
     echo '<p class="cf-facts"><span>🔥 ' . e($d['level']) . '</span><span>👥 ' . e($d['players']) . ' players</span><span>⏱ ' . e($d['hours']) . ' hours</span><span>🖨 Print + online</span></p>';
@@ -195,7 +196,7 @@ function cf_room(string $slug): void {
     }
     $team = cf_team_of($uid, $slug);
     page_start(['title' => $d['title'] . ' – investigation room', 'path' => '/case-files/' . $slug . '/room', 'noindex' => true]);
-    echo '<link rel="stylesheet" href="/assets/css/casefile.css?v=1">';
+    echo '<link rel="stylesheet" href="/assets/css/casefile.css?v=2">';
     if (!$team) {
         echo '<section class="wrap narrow cf-gate"><p class="eyebrow">Case File · ' . e($d['case_no']) . '</p><h1>Evidence drive – access</h1><p>Enter the access code printed on the access card in envelope A.</p>';
         if ($err) echo '<p class="cf-err">' . e($err) . '</p>';
@@ -205,7 +206,7 @@ function cf_room(string $slug): void {
     }
     $state = cf_state($team);
     $boot = ['slug' => $slug, 'title' => $d['title'], 'caseNo' => $d['case_no'], 'team' => $team, 'teamNames' => cf_team_names($team), 'csrf' => csrf_token(), 'data' => cf_payload($d, $state)];
-    echo '<div id="cf-app" class="cf-app"></div><script>window.CF=' . json_encode($boot, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . ';</script><script src="/assets/js/casefile.js?v=1"></script>';
+    echo '<div id="cf-app" class="cf-app"></div><script>window.CF=' . json_encode($boot, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . ';</script><script src="/assets/js/casefile.js?v=2"></script>';
     page_end();
 }
 

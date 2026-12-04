@@ -479,6 +479,58 @@
    "who": "Tom Bryce, cloakroom attendant",
    "time": "06:00",
    "text": "Ticket 31 – the tall Danish man with glasses. At about five past eleven he came with his ticket and pointed straight at the navy coat on 32. Hooks 31 and 32 are next to each other and I had six people waiting, so I gave it to him. He came back about twenty minutes later, very apologetic: wrong coat. I wrote it down because it's the second time this month that's happened with those two hooks. He was a bit out of breath."
+  },
+  "invoice": {
+   "title": "INVOICE",
+   "from": "Atelier Brandt · Konservering & Restaurering",
+   "addr": "Wildersgade 41, 1408 København K · CVR 3471 2290",
+   "to": "Henrik Lund, Strandgade 30, 1401 København K",
+   "no": "Faktura 2025-117",
+   "date": "18 November 2025",
+   "found": "Found folded in the lining of Henrik Lund's briefcase (search, 13 March 04:30). Page 1 of 2 – page 2 not found.",
+   "lines": [
+    [
+     "Canvas, linen, 64 × 55 cm, pre-aged (c. 1890 weave)",
+     "1",
+     "8,500.00",
+     "8,500.00"
+    ],
+    [
+     "Antique stretcher, sourced, re-wedged",
+     "1",
+     "4,200.00",
+     "4,200.00"
+    ],
+    [
+     "Ground preparation – lead/titanium white",
+     "1",
+     "6,800.00",
+     "6,800.00"
+    ],
+    [
+     "Craquelure & ageing treatment, varnish toning",
+     "1",
+     "22,000.00",
+     "22,000.00"
+    ],
+    [
+     "Frame, gilt, period style, distressed",
+     "1",
+     "16,500.00",
+     "16,500.00"
+    ],
+    [
+     "Studio days – 'interior, after V.H.'",
+     "14",
+     "3,000.00",
+     "42,000.00"
+    ]
+   ],
+   "subtotal": "118,000.00",
+   "vat": "25 % moms: 29,500.00",
+   "total": "DKK 147,500.00",
+   "pay": "Payment in cash or to account: K. Brandt (private) · reg. 9570 · 1140 772 391",
+   "note": "Strictly confidential – as agreed."
   }
  },
  "drive": {
@@ -1012,6 +1064,14 @@
    {
     "id": "e14",
     "text": "CAM-03: the person at the vault door holds the card in the LEFT hand"
+   },
+   {
+    "id": "e15",
+    "text": "Atelier Brandt invoice: a 'pre-aged' canvas, titanium white ground and 14 studio days 'after V.H.'"
+   },
+   {
+    "id": "e16",
+    "text": "Guest list: the second guest at Henrik Lund's table 4 never arrived"
    }
   ],
   "pick": 4,
@@ -1025,7 +1085,8 @@
    "one_of": [
     [
      "e4",
-     "e5"
+     "e5",
+     "e16"
     ]
    ],
    "valid": [
@@ -1037,7 +1098,9 @@
     "e6",
     "e12",
     "e13",
-    "e14"
+    "e14",
+    "e15",
+    "e16"
    ]
   }
  },
@@ -1083,6 +1146,7 @@
   "Lund's alibi photo was posted at 23:24 but taken at 22:58:31 – before he left the bar. His bar tab shows nothing ordered between 22:57 and 23:27. At 23:24 he returned the coat to the cloakroom, apologising for the 'mix-up'.",
   "And in his second interview he named the weapon – a bronze horse – which no witness had seen.",
   "Red herrings: Clara's fingerprints come from carrying the statuette at 18:02. Marcus's card was denied at 23:19 – he was outside a locked door while his father lay dead. Sofia was in Gallery 1 in 14 guest photos. Daniel was on the roof.",
+  "Extra details for the sharp-eyed: the guest list shows that Lund's table-4 companion, Pieter de Vries, never arrived – nobody sat with Lund to confirm his 'alibi'. Marcus signed the list twice (20:30 and 21:40) because he left to smoke after the argument with his father – a red herring. And the Atelier Brandt invoice is a forger's bill: a pre-aged canvas, a titanium-white ground and fourteen studio days 'after V.H.'. Its lines add up to DKK 100,000, but the subtotal says 118,000 – the missing 18,000 is on page 2, which Lund never kept.",
   "Lot 47 was withdrawn from the sale at 08:30."
  ],
  "extra_a": {
@@ -1152,6 +1216,190 @@
     "'Victor bailed him out twice. Third time, he told him to sell his watch,' says one. The younger Hale left the family firm in January after what insiders call 'a shouting match in the vault'.",
     "Marcus did not respond to our messages. His father told us: 'My son is an adult. Next question.'"
    ]
+  },
+  "guestlist": {
+   "venue": "HALE & WREN",
+   "event": "Nordic Masters – Preview Gala",
+   "date": "Thursday 12 March 2026",
+   "host": "Clara Wren",
+   "cols": [
+    "No.",
+    "Name",
+    "Table",
+    "Arrived",
+    "Signature"
+   ],
+   "rows": [
+    [
+     "1",
+     "Achterberg, Sanne",
+     "2",
+     "19:31",
+     "sig"
+    ],
+    [
+     "2",
+     "Bellamy, Hugo",
+     "1",
+     "19:33",
+     "sig"
+    ],
+    [
+     "3",
+     "Castellane, Inès",
+     "3",
+     "19:34",
+     "sig"
+    ],
+    [
+     "4",
+     "Dahl, Kristoffer",
+     "6",
+     "19:36",
+     "sig"
+    ],
+    [
+     "5",
+     "Eriksen, Mette",
+     "6",
+     "19:36",
+     "sig"
+    ],
+    [
+     "6",
+     "Fairbairn, Lady J.",
+     "1",
+     "19:38",
+     "sig"
+    ],
+    [
+     "7",
+     "Grieve, Emily",
+     "5",
+     "19:40",
+     "sig"
+    ],
+    [
+     "8",
+     "Lund, Henrik",
+     "4",
+     "19:41",
+     "sig"
+    ],
+    [
+     "9",
+     "de Vries, Pieter",
+     "4",
+     "",
+     ""
+    ],
+    [
+     "10",
+     "Halvorsen, Tor",
+     "7",
+     "19:47",
+     "sig"
+    ],
+    [
+     "11",
+     "Ibsen-Kaur, Nina",
+     "2",
+     "19:49",
+     "sig"
+    ],
+    [
+     "12",
+     "Jacquet, Laurent",
+     "3",
+     "19:52",
+     "sig"
+    ],
+    [
+     "13",
+     "Kowalczyk, Anna",
+     "8",
+     "19:55",
+     "sig"
+    ],
+    [
+     "14",
+     "Lindqvist, Elsa",
+     "7",
+     "20:02",
+     "sig"
+    ],
+    [
+     "15",
+     "Moreau, Philippe",
+     "5",
+     "20:05",
+     "sig"
+    ],
+    [
+     "16",
+     "Nakamura, Ken",
+     "8",
+     "20:11",
+     "sig"
+    ],
+    [
+     "17",
+     "Okonjo, Ade",
+     "9",
+     "20:18",
+     "sig"
+    ],
+    [
+     "18",
+     "Hale, Marcus",
+     "–",
+     "20:30",
+     "sig"
+    ],
+    [
+     "19",
+     "Pemberton, Rose",
+     "9",
+     "20:34",
+     "sig"
+    ],
+    [
+     "20",
+     "Quist, Johan",
+     "10",
+     "20:40",
+     "sig"
+    ],
+    [
+     "21",
+     "Rasmussen, Ida",
+     "10",
+     "20:41",
+     "sig"
+    ],
+    [
+     "22",
+     "Hale, M.",
+     "–",
+     "21:40",
+     "sig2"
+    ],
+    [
+     "23",
+     "Sørensen, Bo",
+     "11",
+     "21:02",
+     "sig"
+    ],
+    [
+     "24",
+     "Thorne, Caspar",
+     "11",
+     "21:30",
+     "sig"
+    ]
+   ],
+   "foot": "Table 4: reserved for the consignor of Lot 47 and guest. – C.W."
   }
  }
 }
