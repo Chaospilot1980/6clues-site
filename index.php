@@ -7,6 +7,7 @@ require __DIR__ . '/app/escape.php';
 require __DIR__ . '/app/partner.php';
 require __DIR__ . '/app/landing.php';
 require __DIR__ . '/app/casefile.php';
+require __DIR__ . '/app/classroom.php';
 require __DIR__ . '/app/views/layout.php';
 
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
@@ -32,6 +33,14 @@ $routes = [
     '#^/game-night/([a-z0-9\-]+)$#'           => 'gn_landing',
     '#^/game-night/([a-z0-9\-]+)/print$#'     => 'gn_print',
     '#^/game-night/([a-z0-9\-]+)/play$#'      => 'gn_play',
+    '#^/classroom$#'                          => 'classroom_home',
+    '#^/class$#'                              => 'class_enter',
+    '#^/class/([A-Za-z0-9]{6})$#'             => 'class_pupil',
+    '#^/class/([A-Za-z0-9]{6})/teacher$#'     => 'class_teacher',
+    '#^/class/([A-Za-z0-9]{6})/live$#'        => 'class_live',
+    '#^/class/([A-Za-z0-9]{6})/certificates$#' => 'class_certificates',
+    '#^/class/([A-Za-z0-9]{6})/cards$#'       => 'class_cards',
+    '#^/class/([A-Za-z0-9]{6})/lesson$#'      => 'class_lesson',
     '#^/c/([A-Za-z0-9]{6})$#'                 => 'challenge_page',
     '#^/mysteries/([a-z0-9\-]+)/partner$#'    => 'partner_start',
     '#^/p/([A-Za-z0-9]{6})$#'                 => 'partner_page',
@@ -1064,7 +1073,7 @@ function faq_block(array $qa, string $heading = 'Questions & answers'): string {
 function sitemap(): void {
     header('Content-Type: application/xml; charset=utf-8');
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-    $urls = ['/', '/mysteries', '/game-night', '/escape', '/seasonal', '/christmas-murder-mystery', '/rankings', '/privacy'];
+    $urls = ['/', '/mysteries', '/game-night', '/escape', '/seasonal', '/christmas-murder-mystery', '/rankings', '/privacy', '/classroom'];
     foreach (array_keys(landings()) as $l) $urls[] = '/' . $l;
     foreach (gn_slugs() as $g) $urls[] = '/game-night/' . $g;
     foreach (ESCAPE_ROOMS as $s => $r) if (empty($r['draft'])) $urls[] = '/escape/' . $s;
@@ -1078,6 +1087,7 @@ function llms_txt(): void {
     $n = count(mysteries()); $x = count(escape_rooms());
     $o = "# Six Clues (6clues.com)\n\n> Free online detective mysteries and murder mystery games. {$n} whodunit cases to solve online or print as PDF, a new daily mystery, {$x} free online escape rooms in the browser, and printable murder mystery party / game-night kits. Free, no download, no app; family-friendly (no gore). For kids, families, classrooms, teens and adults.\n\n";
     $o .= "## Key pages\n- [All mysteries](" . url('/mysteries') . "): free whodunit cases, levels 1–3, play online or print\n- [Daily mystery](" . url('/') . "): a new detective case every day\n- [Free online escape rooms](" . url('/escape') . "): point-and-click escape games in the browser, hints included\n- [Game nights](" . url('/game-night') . "): printable murder mystery party kits with sealed envelopes\n";
+    $o .= "- [Six Clues Classroom](" . url('/classroom') . "): free whole-class detective game for teachers – pupils join with a code (no email), solve on their own device and justify their answer with evidence; live leaderboard, printable certificates and lesson sheets\n";
     foreach (landings() as $slug => $l) $o .= "- [" . $l['h1'] . "](" . url('/' . $slug) . "): " . $l['description'] . "\n";
     $o .= "\n## How a case works\nEach mystery has six numbered clues (evidence posters). Players open as few clues as possible, then name the culprit; the score is higher the fewer clues used. Every case is logically fair with exactly one culprit.\n\n## Contact\nhello@6clues.com\n";
     echo $o;
@@ -1085,7 +1095,7 @@ function llms_txt(): void {
 
 function robots(): void {
     header('Content-Type: text/plain; charset=utf-8');
-    echo "User-agent: *\nDisallow: /answer/\nDisallow: /me\nDisallow: /admin\nDisallow: /login\nDisallow: /auth/\nDisallow: /*/print$\n\nSitemap: " . url('/sitemap.xml') . "\n";
+    echo "User-agent: *\nDisallow: /answer/\nDisallow: /me\nDisallow: /admin\nDisallow: /login\nDisallow: /auth/\nDisallow: /class/\nDisallow: /*/print$\n\nSitemap: " . url('/sitemap.xml') . "\n";
 }
 
 function default_newsletter(): array {

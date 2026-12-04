@@ -107,6 +107,7 @@ function migrate(PDO $pdo): void {
     gn_migrate($pdo, $id, $engine);
     escape_migrate($pdo, $id, $engine);
     if (function_exists('partner_migrate')) partner_migrate($pdo, $id, $engine);
+    if (function_exists('classroom_migrate')) classroom_migrate($pdo, $id, $engine);
     $pdo->exec("CREATE TABLE IF NOT EXISTS remember_tokens (id $id, user_id INT NOT NULL, selector VARCHAR(24) NOT NULL UNIQUE, token_hash CHAR(64) NOT NULL, expires_at DATETIME NOT NULL)$engine");
     $pdo->exec("CREATE TABLE IF NOT EXISTS leaderboard (
         user_id INT NOT NULL PRIMARY KEY,

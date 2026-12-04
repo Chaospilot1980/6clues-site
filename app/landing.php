@@ -62,6 +62,7 @@ function landings(): array {
             'description' => 'Free digital escape rooms and printable detective mysteries for the classroom. Logic, reading and teamwork – play on the board or print the clues. No sign-up for mysteries.',
             'lead' => 'Looking for a free escape room or detective activity for your class? Put a room on the interactive whiteboard and let the class vote on every move, or print a mystery case and let teams work through the six clues. Great for the last lesson before a holiday, reading practice and logical reasoning.',
             'sections' => fn() => [
+                ['New: the whole class solves a mystery', 'Create a class in one minute. Pupils join with a code (no email), solve a case on their own device and must prove their answer with evidence. You get a live leaderboard, a winner and printable certificates.', '<p><a class="btn btn-big" href="/classroom">Start a class game – free</a></p>'],
                 ['Escape rooms for the whiteboard', 'Short level 1 rooms – about 30–45 minutes as a class.', $escGrid($esc(fn($r) => (int)($r['level'] ?? 1) === 1))],
                 ['Printable detective cases', 'Each case is one page per clue: print a set per team. Level 1 is ideal for ages 9–12.', $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] === 1), 0, 9))],
             ],
