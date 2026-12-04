@@ -6,6 +6,7 @@ require __DIR__ . '/app/gamenight.php';
 require __DIR__ . '/app/escape.php';
 require __DIR__ . '/app/partner.php';
 require __DIR__ . '/app/landing.php';
+require __DIR__ . '/app/casefile.php';
 require __DIR__ . '/app/views/layout.php';
 
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
@@ -39,6 +40,12 @@ $routes = [
     '#^/p/([A-Za-z0-9]{6})/sync$#'            => 'partner_sync',
     '#^/escape/([a-z0-9\-]+)/partner$#'       => 'escape_partner_start',
     '#^/admin/network$#'                      => 'admin_network',
+    '#^/case-files$#'                         => 'cf_index',
+    '#^/case-files/([a-z0-9\-]+)$#'           => 'cf_landing',
+    '#^/case-files/([a-z0-9\-]+)/room$#'      => 'cf_room',
+    '#^/case-files/([a-z0-9\-]+)/api$#'       => 'cf_api',
+    '#^/case-files/([a-z0-9\-]+)/dossier$#'   => 'cf_dossier',
+    '#^/case-files/([a-z0-9\-]+)/join/([A-Za-z0-9]{8})$#' => 'cf_join',
     '#^/rematch/([A-Za-z0-9]{6})$#'           => 'rematch',
     '#^/c/([A-Za-z0-9]{6})/name$#'            => 'challenge_name',
     '#^/mysteries/([a-z0-9\-]+)/print$#'      => 'print_page',

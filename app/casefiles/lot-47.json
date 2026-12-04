@@ -1,0 +1,1088 @@
+{
+ "slug": "lot-47",
+ "case_no": "MCU-26-0147",
+ "title": "Lot 47",
+ "tagline": "A gala night. A locked vault. A masterpiece that may not be what it seems.",
+ "teaser": "London, Thursday 12 March 2026. During the preview gala for the Nordic Masters sale, auctioneer Victor Hale is found dead in the locked basement vault of Hale & Wren. The vault door was opened with a security card. Five people had a reason. One of them has a perfect alibi – a little too perfect.",
+ "level": "Hard",
+ "players": "1–6",
+ "hours": "3–4",
+ "access_code": "L47-HALE-0312",
+ "img": "/assets/img/casefiles/lot-47/",
+ "briefing": {
+  "from": "DCI Ruth Ashby, Major Crimes Unit",
+  "to": "Consulting investigator",
+  "date": "Friday 13 March 2026, 02:10",
+  "body": [
+   "Thank you for taking this on at such short notice.",
+   "Shortly before 23:40 last night Victor Hale (61), owner of the auction house Hale & Wren, was found dead in the secure basement viewing room – the vault, room B-04 – during the preview gala for today's Nordic Masters sale. He died from a blow to the head. The pathologist puts the time of death between 23:00 and 23:30.",
+   "The vault can only be opened with a security card. The door logs every card. That should make this easy. It doesn't.",
+   "Everything we have is in this file: the suspects, the first statements, the cloakroom log and the floor plan. The digital evidence – camera footage, the security system and the victim's phone – is on the evidence drive. Your access card is in this envelope.",
+   "I need three things from you: who did it, how they got into the vault, and the evidence that proves it. Do not open envelopes B and C until the drive tells you to.",
+   "The sale opens at 11:00. Lot 47 is the star of it. I would like to know whether we let it go under the hammer."
+  ]
+ },
+ "victim": {
+  "id": "victor-hale",
+  "name": "Victor Hale",
+  "age": 61,
+  "dob": "4 July 1964",
+  "occupation": "Owner and chief auctioneer, Hale & Wren",
+  "height": "1.84 m",
+  "hands": "Right-handed",
+  "card": "HALE-V · card 0101 · all doors",
+  "notes": [
+   "Founded Hale & Wren in 1998 with Clara Wren; owns 60 % of the company.",
+   "Widowed. One son, Marcus.",
+   "Personally secured Lot 47 for the sale from a private Danish collection.",
+   "Known for closing deals in private – usually in the vault."
+  ]
+ },
+ "suspects": [
+  {
+   "id": "henrik-lund",
+   "name": "Henrik Lund",
+   "age": 57,
+   "dob": "22 January 1969",
+   "occupation": "Private art collector, Copenhagen – consignor of Lot 47",
+   "height": "1.91 m",
+   "weight": "82 kg",
+   "eyes": "Blue",
+   "hair": "Fair grey, receding",
+   "hands": "Left-handed",
+   "features": [
+    "Rimless glasses",
+    "Gold signet ring, right hand",
+    "Camel cashmere overcoat"
+   ],
+   "card": "Guest – no security card",
+   "public": [
+    "Third-generation collector from an old Copenhagen family of merchants.",
+    "Says Lot 47 hung for a century in his grandfather's flat in Strandgade.",
+    "Expected to receive about £2.6 million if Lot 47 sells at estimate.",
+    "Charming, precise, generous with champagne."
+   ],
+   "private": [
+    "Sold most of the family collection over the last ten years; rumoured to be short of money.",
+    "Two earlier paintings he sold through other houses were later 'downgraded' to 'circle of'.",
+    "Becomes very quiet when he is angry.",
+    "Checks his phone constantly – and posts everything."
+   ],
+   "relation": "Business partner of the evening. Victor personally negotiated the consignment of Lot 47."
+  },
+  {
+   "id": "clara-wren",
+   "name": "Clara Wren",
+   "age": 48,
+   "dob": "9 September 1977",
+   "occupation": "Co-owner and managing director, Hale & Wren",
+   "height": "1.68 m",
+   "weight": "58 kg",
+   "eyes": "Grey-green",
+   "hair": "Dark, sharp bob",
+   "hands": "Right-handed",
+   "features": [
+    "Pearl earrings",
+    "Emerald evening dress on the night"
+   ],
+   "card": "WREN-C · card 0207 · all doors",
+   "public": [
+    "Runs the day-to-day business; the face of the house to clients.",
+    "Hosted the gala and was due to give the welcome speech at 23:45.",
+    "Found the body at 23:38."
+   ],
+   "private": [
+    "Owns 40 % of the company and has tried for a year to buy Victor out.",
+    "Victor blocked her offer twice; she threatened to take it to the board.",
+    "Carried the bronze horse statuette from the saleroom to the vault during setup.",
+    "Cool under pressure – some say cold."
+   ],
+   "relation": "Business partner of 28 years. The relationship had become openly hostile."
+  },
+  {
+   "id": "daniel-okafor",
+   "name": "Daniel Okafor",
+   "age": 35,
+   "dob": "17 May 1990",
+   "occupation": "Head of security, Hale & Wren",
+   "height": "1.86 m",
+   "weight": "88 kg",
+   "eyes": "Dark brown",
+   "hair": "Black, close-cropped; neat beard",
+   "hands": "Right-handed",
+   "features": [
+    "Earpiece on duty",
+    "Navy merino wool overcoat"
+   ],
+   "card": "OKAFOR-D · card 0412 · all doors",
+   "public": [
+    "Former Royal Military Police; joined the house three years ago.",
+    "Responsible for cameras, door system and the vault on sale nights.",
+    "Well liked by staff; strict about rules."
+   ],
+   "private": [
+    "Was reprimanded by Victor in January for 'losing' a set of keys for a week.",
+    "Has a habit of leaving his security card on its lanyard in his coat pocket at events, 'because it ruins the line of the suit'.",
+    "Reported a fault in the camera recorder ten days before the gala."
+   ],
+   "relation": "Employee. Victor called him 'the best hire I ever made' – and also 'careless'."
+  },
+  {
+   "id": "marcus-hale",
+   "name": "Marcus Hale",
+   "age": 33,
+   "dob": "30 November 1992",
+   "occupation": "Unemployed; formerly junior specialist at Hale & Wren",
+   "height": "1.80 m",
+   "weight": "76 kg",
+   "eyes": "Hazel",
+   "hair": "Brown, tousled",
+   "hands": "Left-handed",
+   "features": [
+    "Loosened bow tie",
+    "Restless, bites his nails"
+   ],
+   "card": "HALE-M · card 0118 · public floors only (no vault access since January)",
+   "public": [
+    "Victor's only son.",
+    "Left the company in January after 'a disagreement'.",
+    "Came to the gala uninvited but was let in by his father."
+   ],
+   "private": [
+    "Owes about £180,000 in online gambling debts.",
+    "Victor paid his debts twice and announced he would not do it again.",
+    "Inherits his father's 60 % of the company.",
+    "Was seen arguing with his father at the bar at about 22:00."
+   ],
+   "relation": "Son. A difficult, loving and very expensive relationship."
+  },
+  {
+   "id": "sofia-marchetti",
+   "name": "Sofia Marchetti",
+   "age": 29,
+   "dob": "3 April 1997",
+   "occupation": "Junior specialist, 19th & 20th century paintings",
+   "height": "1.63 m",
+   "weight": "54 kg",
+   "eyes": "Brown",
+   "hair": "Dark, curly, pinned up",
+   "hands": "Right-handed",
+   "features": [
+    "White cotton art-handling gloves",
+    "Always carries a notebook"
+   ],
+   "card": "MARCHETTI-S · card 0331 · vault and stores",
+   "public": [
+    "Catalogued the Nordic Masters sale, including Lot 47.",
+    "Presented Lot 12 to guests in Gallery 1 from 23:00.",
+    "Went down to the vault at 20:30 to fetch the condition report for Lot 12.",
+    "Arrived in the vault right after Clara and called 999 at 23:41."
+   ],
+   "private": [
+    "Sent a paint sample from Lot 47 to an independent lab last week – without telling anyone but Victor.",
+    "Received the results on the night of the gala.",
+    "Afraid of losing her job if the sale collapses."
+   ],
+   "relation": "Employee. Victor trusted her eye – and asked her to keep quiet."
+  }
+ ],
+ "statements_first": [
+  {
+   "id": "st-henrik-1",
+   "who": "henrik-lund",
+   "time": "00:20",
+   "text": "I was at the bar from about twenty to eleven until we heard the scream. Ask the bartender – he never let my glass run dry. I even posted a photo at 23:24, look. I never went downstairs. I don't have a card for the vault, and why would I? Victor and I had settled everything. Lot 47 has a perfect provenance; it hung in my grandfather's flat in Strandgade for a hundred years."
+  },
+  {
+   "id": "st-clara-1",
+   "who": "clara-wren",
+   "time": "00:35",
+   "text": "I was in the saleroom with clients all evening. At about 23:35 I went down to fetch Victor for the speech – he likes to make an entrance. The vault door opened with my card and he was on the floor by the easel. I didn't touch anything. Yes, we disagreed about the company. That is business. It is not a reason to kill a man."
+  },
+  {
+   "id": "st-daniel-1",
+   "who": "daniel-okafor",
+   "time": "00:50",
+   "text": "I did my vault round at ten past seven, then hung my coat in the cloakroom at eight. From just before eleven I was on the roof terrace – neighbours complained about smokers – and after that in the lobby with taxis. It's all on the radio log. I was not in the basement after seven. If my card says otherwise, then somebody else used my card."
+  },
+  {
+   "id": "st-marcus-1",
+   "who": "marcus-hale",
+   "time": "01:05",
+   "text": "Yes, we argued. He was cutting me off. I went down later to talk to him properly, without an audience, but my card doesn't open that door any more. I pulled at it like an idiot and left. I called him a few minutes later – he didn't pick up. I didn't know he was already… I didn't know."
+  },
+  {
+   "id": "st-sofia-1",
+   "who": "sofia-marchetti",
+   "time": "01:15",
+   "text": "From eleven I was in Gallery 1 showing Lot 12 to a group of clients – there must be twenty photos of me. When the alarm went for the vault door I ran down after Clara. He was on the floor. I called 999. I had sent Mr Hale some lab results about Lot 47 that evening. I can't say more about that without speaking to the company first."
+  }
+ ],
+ "memo": {
+  "title": "Security memo 2026/03",
+  "from": "D. Okafor, Head of Security",
+  "date": "1 March 2026",
+  "body": [
+   "New password rules for the security system (cameras, door logs, radio archive) apply from today.",
+   "The admin password on a preview night is the vault's room code, without the dash, followed by the lot number of the most valuable lot in the sale being previewed.",
+   "Never write the password down. Never share it by email.",
+   "Reminder: security cards must be worn at all times on duty. Do NOT leave cards in coats or bags."
+  ]
+ },
+ "catalogue": {
+  "sale": "Nordic Masters · Evening Sale · Friday 13 March 2026, 11:00",
+  "lots": [
+   {
+    "no": 12,
+    "artist": "Peder Severin Krøyer (1851–1909)",
+    "title": "Fishermen at dusk, Skagen",
+    "estimate": "£350,000 – 500,000"
+   },
+   {
+    "no": 31,
+    "artist": "Anna Ancher (1859–1935)",
+    "title": "The blue room",
+    "estimate": "£400,000 – 600,000"
+   },
+   {
+    "no": 47,
+    "artist": "Vilhelm Hammershøi (1864–1916)",
+    "title": "Interior, Strandgade 30, with a woman by a white door",
+    "estimate": "£2,800,000 – 3,500,000",
+    "highlight": true,
+    "text": "Oil on canvas, 64 × 55 cm. Provenance: the artist's family; Lund family, Copenhagen, by descent; private collection, Denmark. A rediscovered masterpiece of silence and light, unseen in public for a century."
+   },
+   {
+    "no": 52,
+    "artist": "Laurits Andersen Ring (1854–1933)",
+    "title": "Spring, the road to the village",
+    "estimate": "£180,000 – 250,000"
+   }
+  ]
+ },
+ "cloakroom": {
+  "title": "Cloakroom – Thursday 12/3 – Tom B.",
+  "rows": [
+   [
+    "14",
+    "14",
+    "black wool coat, umbrella",
+    "19:22",
+    "23:58",
+    ""
+   ],
+   [
+    "19",
+    "19",
+    "grey trench",
+    "19:30",
+    "22:41",
+    ""
+   ],
+   [
+    "23",
+    "23",
+    "fur (faux?) stole + bag",
+    "19:35",
+    "",
+    ""
+   ],
+   [
+    "27",
+    "27",
+    "brown leather jacket",
+    "19:38",
+    "",
+    "M. Hale? no ticket at first"
+   ],
+   [
+    "31",
+    "31",
+    "camel cashmere coat, grey scarf",
+    "19:41",
+    "23:24",
+    "see note *"
+   ],
+   [
+    "32",
+    "32",
+    "navy wool overcoat – STAFF (Daniel) lanyard in pocket",
+    "20:02",
+    "23:44",
+    "see note *"
+   ],
+   [
+    "35",
+    "35",
+    "black cape",
+    "19:48",
+    "",
+    ""
+   ],
+   [
+    "38",
+    "38",
+    "beige mac",
+    "19:52",
+    "23:02",
+    ""
+   ],
+   [
+    "40",
+    "40",
+    "navy blazer + shopping bag",
+    "20:05",
+    "23:15",
+    ""
+   ],
+   [
+    "44",
+    "44",
+    "black puffer",
+    "20:31",
+    "",
+    ""
+   ],
+   [
+    "47",
+    "47",
+    "green loden coat",
+    "20:40",
+    "23:50",
+    ""
+   ],
+   [
+    "52",
+    "52",
+    "camel coat (short)",
+    "21:02",
+    "",
+    ""
+   ],
+   [
+    "58",
+    "58",
+    "black wool coat, red lining",
+    "21:30",
+    "23:47",
+    ""
+   ]
+  ],
+  "notes": [
+   "* 23:05 – T31 – rush, 6 in queue – guest pointed at navy one on hook 32, 'that's mine'. Gave it. ??",
+   "* 23:24 – same guest back with navy coat: 'wrong coat, so sorry, mine is the camel one.' Hung navy back on 32. Gave camel (31). Kept T31.",
+   "23:44 – Daniel collected 32 (police).",
+   "Radiator by hooks 30–40 not working again!!"
+  ]
+ },
+ "floorplan": {
+  "ground": [
+   "Main entrance & lobby",
+   "Cloakroom desk (hooks 1–60)",
+   "Saleroom",
+   "Bar (tables 1–12)",
+   "Staff door S-01 → basement stairs"
+  ],
+  "first": [
+   "Gallery 1 (Lot 12)",
+   "Gallery 2",
+   "Offices",
+   "Stairs to roof terrace"
+  ],
+  "basement": [
+   "Corridor B (camera CAM-03, wall clock)",
+   "B-01–B-03 stores",
+   "B-04 Vault (card reader, logs every card; exit button logs as EXIT)"
+  ],
+  "cameras": [
+   "CAM-01 lobby & cloakroom",
+   "CAM-02 saleroom",
+   "CAM-03 basement corridor",
+   "All cameras record to the same recorder (NVR) in the control room."
+  ]
+ },
+ "envelope_b": {
+  "forensics": {
+   "title": "Forensic summary – preliminary",
+   "by": "Dr N. Pryce, Forensic Medical Examiner",
+   "lines": [
+    "Deceased: Victor HALE, 61. Single blow to the left side of the head. Death within minutes.",
+    "Estimated time of death: 23:00 – 23:30.",
+    "Weapon: bronze horse statuette (h. 31 cm, 4.2 kg), found UNDER the overturned leather chair. Not visible from the doorway.",
+    "Fingerprints on statuette: Clara WREN – right thumb and index, on the horse's body (grip consistent with carrying). Base wiped clean.",
+    "Fibres on the statuette base and on the deceased's right cuff: dark blue merino wool.",
+    "The deceased's own security card (HALE-V) in his breast pocket. His phone under the easel – locked with a passcode.",
+    "Blow delivered from the deceased's left side, slightly from behind."
+   ]
+  },
+  "notebook": {
+   "title": "Victor Hale – notebook, last page (found in jacket)",
+   "lines": [
+    "Phone – the year the master died. (Lot 47's master!) Same as always.",
+    "S.M. pigment report → talk to H.L. BEFORE the sale. Not on the phone.",
+    "Clara buy-out: NO. Not this year.",
+    "Marcus – NO MORE MONEY. Mean it this time.",
+    "D.O. – recorder clock?? vendor 16/3",
+    "Speech 23:45 – thank Sofia, thank Henrik(?)"
+   ]
+  },
+  "bartender": {
+   "id": "st-bartender",
+   "who": "Jonah Price, bartender",
+   "time": "01:40",
+   "text": "Mr Lund? Danish gentleman, glasses? He was at the bar pretty much the whole night, table four. Around quarter past eleven he was there, I think – it was very busy then, I couldn't swear to the minute. He tipped well. He took a photo of the champagne tower, I remember that, before it got busy."
+  },
+  "receipt": {
+   "title": "BAR – TABLE 4 – Lund",
+   "opened": "22:40",
+   "items": [
+    [
+     "22:41",
+     "2 × Champagne, Brut",
+     "£36.00"
+    ],
+    [
+     "22:57",
+     "1 × Champagne, Brut",
+     "£18.00"
+    ],
+    [
+     "23:27",
+     "1 × Champagne, Brut",
+     "£18.00"
+    ],
+    [
+     "23:33",
+     "1 × Mineral water",
+     "£4.00"
+    ]
+   ],
+   "closed": "23:52",
+   "total": "£76.00"
+  }
+ },
+ "envelope_c": {
+  "henrik_2": {
+   "id": "st-henrik-2",
+   "who": "henrik-lund",
+   "time": "05:10",
+   "text": "Detective: Do you know how Mr Hale died?\nLund: Clara said he'd fallen. Terrible. Hitting your head on a bronze horse at a party – what a stupid way to go for a man like Victor.\nDetective: Who told you about the horse?\nLund: Everyone was talking about it. I don't remember who.\n[Note DCI Ashby: the weapon has NOT been disclosed to any witness. It lay under the chair and was not visible from the door. Clara Wren and Sofia Marchetti both say they did not see it.]"
+  },
+  "daniel_2": {
+   "id": "st-daniel-2",
+   "who": "daniel-okafor",
+   "time": "05:30",
+   "text": "Detective: Where was your card between 20:00 and 23:44?\nOkafor: In my coat, on the lanyard, on hook 32. I know. It's against my own memo. Everybody at the staff briefing heard me joke about it – the Danish gentleman was there too, Victor introduced him to the team at 21:30. When I collected my coat at 23:44 the card was where I left it. The coat was cold, though, like it had been outside."
+  },
+  "tom_2": {
+   "id": "st-tom",
+   "who": "Tom Bryce, cloakroom attendant",
+   "time": "06:00",
+   "text": "Ticket 31 – the tall Danish man with glasses. At about five past eleven he came with his ticket and pointed straight at the navy coat on 32. Hooks 31 and 32 are next to each other and I had six people waiting, so I gave it to him. He came back about twenty minutes later, very apologetic: wrong coat. I wrote it down because it's the second time this month that's happened with those two hooks. He was a bit out of breath."
+  }
+ },
+ "drive": {
+  "folders": [
+   {
+    "id": "scene",
+    "title": "Crime scene",
+    "items": [
+     "scene-vault",
+     "gala-setup",
+     "lot-47"
+    ]
+   },
+   {
+    "id": "cctv",
+    "title": "Cameras (NVR export)",
+    "items": [
+     "cam01-cloak",
+     "cam03-door",
+     "cam03-leave",
+     "cam03-young",
+     "cam03-clip"
+    ]
+   },
+   {
+    "id": "open",
+    "title": "Open sources",
+    "items": [
+     "henrik-post",
+     "guest-post-sofia"
+    ]
+   },
+   {
+    "id": "security",
+    "title": "Security system",
+    "lock": "security",
+    "items": [
+     "keycard-log",
+     "radio-log",
+     "it-ticket"
+    ]
+   },
+   {
+    "id": "phone",
+    "title": "Victor's phone",
+    "lock": "phone",
+    "items": [
+     "sms-henrik",
+     "sms-marcus",
+     "email-sofia",
+     "email-clara",
+     "call-log",
+     "calendar"
+    ]
+   }
+  ]
+ },
+ "items": {
+  "scene-vault": {
+   "type": "photo",
+   "title": "Vault B-04 – scene photo 1",
+   "img": "scene-vault.jpg",
+   "caption": "Taken 00:12 by the scene examiner, after the overturned chair was lifted. The easel is empty: Lot 47 was on display upstairs in the saleroom all evening."
+  },
+  "gala-setup": {
+   "type": "photo",
+   "title": "Gala setup – staff photo 18:02",
+   "img": "gala-setup.jpg",
+   "caption": "From the events team's phone, 18:02. Clara Wren carries the bronze horse from the saleroom down to the vault (keycard log: WREN-C 18:04)."
+  },
+  "lot-47": {
+   "type": "photo",
+   "title": "Lot 47 – catalogue photograph",
+   "img": "lot-47.jpg",
+   "caption": "Vilhelm Hammershøi (1864–1916), Interior, Strandgade 30. Estimate £2.8–3.5 m."
+  },
+  "cam01-cloak": {
+   "type": "cctv",
+   "title": "CAM-01 · lobby/cloakroom",
+   "img": "cctv-lobby-cloakroom.jpg",
+   "stamp": "2026-03-12 23:17:30",
+   "cam": "CAM-01"
+  },
+  "cam03-door": {
+   "type": "cctv",
+   "title": "CAM-03 · basement corridor",
+   "img": "cctv-corridor-door.jpg",
+   "stamp": "2026-03-12 23:22:11",
+   "cam": "CAM-03",
+   "clock": "23:10"
+  },
+  "cam03-leave": {
+   "type": "cctv",
+   "title": "CAM-03 · basement corridor",
+   "img": "cctv-corridor-leave.jpg",
+   "stamp": "2026-03-12 23:28:50",
+   "cam": "CAM-03",
+   "clock": "23:16"
+  },
+  "cam03-young": {
+   "type": "cctv",
+   "title": "CAM-03 · basement corridor",
+   "img": "cctv-corridor-young.jpg",
+   "stamp": "2026-03-12 23:31:28",
+   "cam": "CAM-03",
+   "clock": "23:19"
+  },
+  "cam03-clip": {
+   "type": "video",
+   "title": "CAM-03 · clip 23:21:58 – 23:22:28",
+   "video": "cam03-clip.mp4",
+   "poster": "cctv-corridor-door.jpg"
+  },
+  "henrik-post": {
+   "type": "post",
+   "title": "@hlund_collects – post",
+   "img": "bar-champagne.jpg",
+   "account": "hlund_collects",
+   "posted": "12 March 2026 · 23:24",
+   "caption": "Last glass before the big day. Tomorrow Lot 47 finally goes home to London's light 🥂 #NordicMasters",
+   "likes": 214,
+   "exif": {
+    "File": "IMG_8203.HEIC",
+    "Camera": "iPhone 15 Pro · back camera 6.86 mm f/1.78",
+    "DateTimeOriginal": "2026:03:12 22:58:31",
+    "OffsetTime": "+00:00",
+    "GPS": "51.5094 N, 0.1424 W",
+    "Uploaded": "2026:03:12 23:24:07"
+   }
+  },
+  "guest-post-sofia": {
+   "type": "post",
+   "title": "@emily.collects – post",
+   "img": null,
+   "account": "emily.collects",
+   "posted": "12 March 2026 · 23:12",
+   "caption": "Getting the full story of the Krøyer from the wonderful Sofia at @haleandwren – Gallery 1 is the place to be tonight ✨",
+   "likes": 38,
+   "note": "Photo shows Sofia Marchetti presenting Lot 12. 14 other guest photos from Gallery 1 between 23:01 and 23:33 show her there."
+  },
+  "keycard-log": {
+   "type": "table",
+   "title": "Door system – B-04 Vault – 12/03/2026",
+   "note": "Door controller time synchronised with internet time server (NTP) – OK.",
+   "cols": [
+    "Time",
+    "Door",
+    "Card",
+    "Holder",
+    "Result"
+   ],
+   "rows": [
+    [
+     "18:04:11",
+     "B-04",
+     "0207",
+     "WREN-C",
+     "GRANTED"
+    ],
+    [
+     "18:06:40",
+     "B-04",
+     "–",
+     "–",
+     "EXIT"
+    ],
+    [
+     "19:12:40",
+     "B-04",
+     "0412",
+     "OKAFOR-D",
+     "GRANTED"
+    ],
+    [
+     "19:14:05",
+     "B-04",
+     "–",
+     "–",
+     "EXIT"
+    ],
+    [
+     "20:30:19",
+     "B-04",
+     "0331",
+     "MARCHETTI-S",
+     "GRANTED"
+    ],
+    [
+     "20:41:52",
+     "B-04",
+     "–",
+     "–",
+     "EXIT"
+    ],
+    [
+     "22:55:03",
+     "B-04",
+     "0101",
+     "HALE-V",
+     "GRANTED"
+    ],
+    [
+     "23:09:47",
+     "B-04",
+     "0412",
+     "OKAFOR-D",
+     "GRANTED"
+    ],
+    [
+     "23:16:20",
+     "B-04",
+     "–",
+     "–",
+     "EXIT"
+    ],
+    [
+     "23:19:02",
+     "B-04",
+     "0118",
+     "HALE-M",
+     "DENIED – no access level"
+    ],
+    [
+     "23:38:10",
+     "B-04",
+     "0207",
+     "WREN-C",
+     "GRANTED"
+    ],
+    [
+     "23:39:30",
+     "B-04",
+     "–",
+     "–",
+     "ALARM – door held open"
+    ]
+   ]
+  },
+  "radio-log": {
+   "type": "table",
+   "title": "Security radio – channel 1 – control room log",
+   "note": "Typed live by control-room operator P. Shah. Control-room PC time (NTP) – OK.",
+   "cols": [
+    "Time",
+    "From",
+    "Message"
+   ],
+   "rows": [
+    [
+     "22:58",
+     "OKAFOR",
+     "Going up to roof terrace – smoking complaint from neighbours."
+    ],
+    [
+     "23:04",
+     "OKAFOR",
+     "On roof. Approx. 12 guests. Asking them to finish and move inside."
+    ],
+    [
+     "23:11",
+     "CONTROL",
+     "Lobby asking for you re taxis."
+    ],
+    [
+     "23:11",
+     "OKAFOR",
+     "Two minutes. Still on roof, last few guests."
+    ],
+    [
+     "23:17",
+     "OKAFOR",
+     "Roof clear, door locked. Coming down to lobby."
+    ],
+    [
+     "23:21",
+     "OKAFOR",
+     "In lobby. Sorting taxis."
+    ],
+    [
+     "23:40",
+     "CONTROL",
+     "Alarm B-04 – door held open."
+    ],
+    [
+     "23:41",
+     "OKAFOR",
+     "On my way to basement."
+    ]
+   ]
+  },
+  "it-ticket": {
+   "type": "ticket",
+   "title": "IT ticket #4471 – Camera recorder (NVR) time drift",
+   "lines": [
+    [
+     "03/03 09:14",
+     "D. Okafor",
+     "After firmware update 2.8.1 the camera recorder no longer syncs with the time server. Recorder clock running ahead – currently +9 min 10 s vs. door system."
+    ],
+    [
+     "06/03 16:40",
+     "IT (K. Bose)",
+     "Confirmed. Recorder gains approx. 20–25 s per day. Manual correction blocked until vendor visit."
+    ],
+    [
+     "10/03 08:55",
+     "D. Okafor",
+     "Now +11 min 40 s. All CAM-01/02/03 footage timestamps affected. Door logs and radio log NOT affected."
+    ],
+    [
+     "10/03 09:02",
+     "IT (K. Bose)",
+     "Vendor visit booked Mon 16/03. Until then: subtract the offset when comparing footage with door logs."
+    ]
+   ]
+  },
+  "sms-henrik": {
+   "type": "chat",
+   "title": "Messages – Henrik Lund",
+   "msgs": [
+    [
+     "22:12",
+     "Victor",
+     "Sofia's lab results are in. Titanium white in the ground layer. We both know what that means. The vault, 23:10. Come alone."
+    ],
+    [
+     "22:14",
+     "Henrik",
+     "You are making a terrible mistake, Victor. I will be there."
+    ]
+   ]
+  },
+  "sms-marcus": {
+   "type": "chat",
+   "title": "Messages – Marcus",
+   "msgs": [
+    [
+     "22:05",
+     "Marcus",
+     "If you cut me off tonight you will regret it."
+    ],
+    [
+     "22:06",
+     "Victor",
+     "Goodnight, Marcus."
+    ],
+    [
+     "23:20",
+     "Marcus",
+     "Dad open the door. Please. I just want to talk."
+    ]
+   ]
+  },
+  "email-sofia": {
+   "type": "email",
+   "title": "Lot 47 – pigment analysis (CONFIDENTIAL)",
+   "from": "Sofia Marchetti",
+   "time": "21:47",
+   "body": "Dear Mr Hale,\n\nThe lab results for the sample I took from the lower edge of Lot 47 have come back. The white ground layer contains titanium dioxide white. Titanium white only became commercially available as an artists' pigment around 1921 – five years after Hammershøi's death in 1916.\n\nThe painting cannot be by Hammershøi. I strongly recommend that we withdraw Lot 47 from tomorrow's sale.\n\nI have told no one else.\n\nSofia"
+  },
+  "email-clara": {
+   "type": "email",
+   "title": "Your shares",
+   "from": "Clara Wren",
+   "time": "19:02",
+   "body": "Victor,\n\nMy offer stands until Friday at noon. After that I take it to the board, and you know how that ends.\n\nC."
+  },
+  "call-log": {
+   "type": "table",
+   "title": "Call log",
+   "cols": [
+    "Time",
+    "Contact",
+    "Type"
+   ],
+   "rows": [
+    [
+     "21:55",
+     "Clara Wren",
+     "Outgoing, 1 min"
+    ],
+    [
+     "22:31",
+     "Henrik Lund",
+     "Missed (incoming)"
+    ],
+    [
+     "23:21",
+     "Marcus",
+     "Missed (incoming)"
+    ],
+    [
+     "23:22",
+     "Marcus",
+     "Missed (incoming)"
+    ]
+   ]
+  },
+  "calendar": {
+   "type": "table",
+   "title": "Calendar – Thursday 12 March",
+   "cols": [
+    "Time",
+    "Event"
+   ],
+   "rows": [
+    [
+     "18:00",
+     "Gala setup"
+    ],
+    [
+     "19:30",
+     "Gala opens"
+    ],
+    [
+     "23:10",
+     "H.L. – vault"
+    ],
+    [
+     "23:45",
+     "Speech"
+    ]
+   ]
+  }
+ },
+ "locks": {
+  "security": {
+   "title": "Security system – admin login",
+   "prompt": "Enter the admin password for tonight's sale.",
+   "answers": [
+    "B0447"
+   ],
+   "after": "Access granted. Now open ENVELOPE B."
+  },
+  "phone": {
+   "title": "Victor's phone",
+   "prompt": "Enter the 4-digit passcode.",
+   "answers": [
+    "1916"
+   ],
+   "after": "Unlocked. Now open ENVELOPE C."
+  }
+ },
+ "accuse": {
+  "culprits": [
+   "henrik-lund",
+   "clara-wren",
+   "daniel-okafor",
+   "marcus-hale",
+   "sofia-marchetti"
+  ],
+  "methods": [
+   {
+    "id": "m1",
+    "text": "The killer went down with their own security card, struck Victor and wiped the statuette."
+   },
+   {
+    "id": "m2",
+    "text": "The killer used the OKAFOR-D card legitimately and later faked the radio log."
+   },
+   {
+    "id": "m3",
+    "text": "The killer took Daniel Okafor's coat – with his card in the pocket – from the cloakroom, opened the vault with it at 23:09 and returned the coat afterwards."
+   },
+   {
+    "id": "m4",
+    "text": "The killer slipped into the vault behind someone else while the door was open."
+   },
+   {
+    "id": "m5",
+    "text": "The killer stopped the door from locking during an earlier visit and walked straight in."
+   },
+   {
+    "id": "m6",
+    "text": "Nobody: Victor fell and hit his head on the statuette."
+   }
+  ],
+  "evidence": [
+   {
+    "id": "e1",
+    "text": "Cloakroom log: ticket 31 was given the navy coat from hook 32 at 23:05 and returned it at 23:24"
+   },
+   {
+    "id": "e2",
+    "text": "Door log: card OKAFOR-D opened the vault at 23:09:47"
+   },
+   {
+    "id": "e3",
+    "text": "The camera recorder clock runs about 12 minutes fast (IT ticket #4471 / the corridor wall clock)"
+   },
+   {
+    "id": "e4",
+    "text": "Photo file: Henrik Lund's 'alibi' photo was taken at 22:58:31, not at 23:24"
+   },
+   {
+    "id": "e5",
+    "text": "Bar receipt: nothing ordered at table 4 between 22:57 and 23:27"
+   },
+   {
+    "id": "e6",
+    "text": "Navy merino wool fibres on the statuette base and Victor's cuff"
+   },
+   {
+    "id": "e7",
+    "text": "Clara Wren's fingerprints on the statuette"
+   },
+   {
+    "id": "e8",
+    "text": "Marcus Hale's text: 'you will regret it'"
+   },
+   {
+    "id": "e9",
+    "text": "Door log: Marcus Hale's card was denied at 23:19"
+   },
+   {
+    "id": "e10",
+    "text": "Radio log: Daniel Okafor on the roof terrace 22:58–23:17"
+   },
+   {
+    "id": "e11",
+    "text": "Sofia Marchetti's lab results: Lot 47 cannot be by Hammershøi"
+   },
+   {
+    "id": "e12",
+    "text": "Victor's message to Henrik: 'The vault, 23:10. Come alone.'"
+   },
+   {
+    "id": "e13",
+    "text": "Henrik Lund knew the weapon was a bronze horse"
+   },
+   {
+    "id": "e14",
+    "text": "CAM-03: the person at the vault door holds the card in the LEFT hand"
+   }
+  ],
+  "pick": 4,
+  "answer": {
+   "culprit": "henrik-lund",
+   "method": "m3",
+   "must": [
+    "e1",
+    "e3"
+   ],
+   "one_of": [
+    [
+     "e4",
+     "e5"
+    ]
+   ],
+   "valid": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e12",
+    "e13",
+    "e14"
+   ]
+  }
+ },
+ "hints": {
+  "security": [
+   "The password rule is written down somewhere in envelope A – it is not in Daniel's head.",
+   "You need the vault's room code (floor plan) and the lot number of the most valuable lot (catalogue).",
+   "Room B-04 without the dash, then the top lot: B0447."
+  ],
+  "phone": [
+   "Victor wrote himself a reminder. It is in envelope B.",
+   "'The master' is the painter of Lot 47. The catalogue gives his dates.",
+   "Hammershøi died in 1916. The code is 1916."
+  ],
+  "who": [
+   "Compare the door log with the camera stills. Do the times agree?",
+   "Somebody's alibi rests on a photo. When was the photo really taken – and what did they order at the bar?",
+   "Who knew about Daniel's habit with his card, and who had a reason to meet Victor in the vault at 23:10?"
+  ],
+  "how": [
+   "The vault was opened with Daniel's card while Daniel was on the roof. Where was his card?",
+   "Read the cloakroom notes very carefully – especially hooks 31 and 32.",
+   "Ticket 31 took the navy coat (with the card) at 23:05 and brought it back at 23:24."
+  ],
+  "proof": [
+   "You need to show how the killer got in, why the camera times look wrong, and why the alibi fails.",
+   "The IT ticket explains the camera times. The photo file and the bar receipt break the alibi.",
+   "Cloakroom log + IT ticket/wall clock + photo time or bar receipt + door log."
+  ]
+ },
+ "feedback": {
+  "culprit_wrong": "The evidence does not support that accusation. Somebody in this file has a better alibi than they deserve – look again.",
+  "method_wrong": "You have the right person – but that is not how they got into the vault. How was a door opened by a card its owner never touched?",
+  "evidence_wrong": "Right person, right method – but your evidence would not convince a jury. Show how they got in, why the camera times are wrong, and why the alibi collapses.",
+  "solved": "Case closed."
+ },
+ "solution": [
+  "Henrik Lund killed Victor Hale.",
+  "At 21:47 Sofia Marchetti told Victor that Lot 47 contains titanium white – a pigment not available until about 1921, five years after Hammershøi died. The painting was a forgery, and Lund stood to collect £2.6 million for it. At 22:12 Victor texted Lund: 'The vault, 23:10. Come alone.'",
+  "Lund had no security card. But at 21:30 he had heard Daniel Okafor joke at the staff briefing that he leaves his card on its lanyard in his coat. At 23:05 Lund handed in his cloakroom ticket 31 and pointed at Okafor's navy coat on the neighbouring hook 32. In the rush, the attendant gave it to him.",
+  "At 23:09:47 Okafor's card opened the vault – while Okafor himself was on the roof terrace, as the radio log shows. Lund argued with Victor and struck him with the bronze horse from his left side (Lund is left-handed), leaving navy merino fibres from the borrowed coat on the statuette. He wiped the base and left at 23:16:20.",
+  "The camera footage seems to put the man in the navy coat at the door at 23:21 – after Lund's 'alibi' post. But the camera recorder runs about 12 minutes fast (IT ticket #4471, and the corridor wall clock shows 23:10). Corrected, the footage matches the door log exactly.",
+  "Lund's alibi photo was posted at 23:24 but taken at 22:58:31 – before he left the bar. His bar tab shows nothing ordered between 22:57 and 23:27. At 23:24 he returned the coat to the cloakroom, apologising for the 'mix-up'.",
+  "And in his second interview he named the weapon – a bronze horse – which no witness had seen.",
+  "Red herrings: Clara's fingerprints come from carrying the statuette at 18:02. Marcus's card was denied at 23:19 – he was outside a locked door while his father lay dead. Sofia was in Gallery 1 in 14 guest photos. Daniel was on the roof.",
+  "Lot 47 was withdrawn from the sale at 08:30."
+ ]
+}
