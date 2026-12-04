@@ -17,24 +17,12 @@ def img(name):
     p = IMG / name
     return p.as_uri() if p.exists() else ''
 
-def finger(seed, size=56):
-    """Procedural fingerprint (whorl / loop / arch) as inline SVG."""
-    r = random.Random(seed); kind = r.choice(['whorl', 'loop', 'arch'])
-    cx, cy = size / 2 + r.uniform(-4, 4), size / 2 + r.uniform(-3, 5)
-    paths = []
-    for i in range(1, 15):
-        rx, ry = i * 1.9 + r.uniform(-.4, .4), i * 2.4 + r.uniform(-.4, .4)
-        if kind == 'arch':
-            y = size - i * 3.6; paths.append(f'M2,{y+3} Q{size/2},{y-8-i*0.6} {size-2},{y+3}')
-            continue
-        start, end = (0, 360) if kind == 'whorl' else (200 + r.uniform(-15, 15), 520 + r.uniform(-15, 15))
-        pts = []
-        for a in range(int(start), int(end), 12):
-            t = math.radians(a); jit = r.uniform(-.5, .5)
-            pts.append(f'{cx + (rx + jit) * math.cos(t):.1f},{cy + (ry + jit) * math.sin(t):.1f}')
-        paths.append('M' + ' L'.join(pts))
-    p = ''.join(f'<path d="{d}" fill="none" stroke="#222" stroke-width="1.1" stroke-dasharray="{r.randint(6,14)} {r.randint(1,2)}"/>' for d in paths)
-    return f'<svg viewBox="0 0 {size} {size*1.25}" class="fp"><clipPath id="c{seed}"><ellipse cx="{size/2}" cy="{size*0.62}" rx="{size*0.44}" ry="{size*0.58}"/></clipPath><g clip-path="url(#c{seed})" opacity=".85">{p}</g></svg>'
+sys.path.insert(0, str(ROOT / 'tools'))
+from fingerprint import fingerprint as _fp
+def finger(seed):
+    """Realistic ink fingerprint (PNG data URI) – see tools/fingerprint.py."""
+    b = io.BytesIO(); _fp(seed).save(b, format='PNG', optimize=True)
+    return f'<img class="fp" src="data:image/png;base64,{base64.b64encode(b.getvalue()).decode()}">'
 
 def qr_data(url):
     q = qrcode.QRCode(border=1, box_size=8); q.add_data(url); q.make(fit=True)
@@ -69,7 +57,7 @@ P(f'''<div class="letterhead"><b>MAJOR CRIMES UNIT</b><span class="mono">CASE {E
 def dossier(p, photo, victim=False):
     rows = [('Name', p['name']), ('Age', p['age']), ('Date of birth', p['dob']), ('Occupation', p['occupation']), ('Height', p.get('height')), ('Weight', p.get('weight')), ('Eye colour', p.get('eyes')), ('Hair', p.get('hair')), ('Handedness', p.get('hands')), ('Security card', p.get('card'))]
     t = ''.join(f'<tr><th>{k}</th><td>{E(v)}</td></tr>' for k, v in rows if v)
-    fps = ''.join(f'<div><span>{h}-F{i}</span>{finger(sum(map(ord, p["name"])) * 13 + i * 7 + (0 if h == "L" else 50))}</div>' for h in 'LR' for i in range(1, 6))
+    fps = ''.join(f'<div><span>{h}-F{i}</span>{finger(sum(map(ord, p["name"])) * 131 + i * 7 + (0 if h == "L" else 50))}</div>' for h in 'LR' for i in range(1, 6))
     sec = lambda title, xs: f'<div class="bar">{title}</div><ul>{"".join(f"<li>{E(x)}</li>" for x in xs)}</ul>' if xs else ''
     return f'''<div class="dhead"><b>MAJOR CRIMES UNIT</b><span>{'VICTIM PROFILE' if victim else 'SUSPECT PROFILE'}</span></div>
 <div class="dgrid"><div><table class="dt">{t}</table></div><div class="photo"><img src="{photo}"></div></div>
@@ -181,7 +169,7 @@ h1,h2{{font-family:"Special Elite",monospace;font-weight:400}}h2{{font-size:20pt
 .p-nb{{background:repeating-linear-gradient(#fffdf2,#fffdf2 9.6mm,#b8cbe6 10mm)}}.notebook{{font:20pt/10mm Caveat,cursive;color:#14306b;padding-top:8mm}}.notebook p{{margin:0 0 10mm}}
 .rcpt{{width:70mm;margin:8mm auto;font:10pt "Courier Prime",monospace;border:1px solid #ccc;padding:4mm;box-shadow:1px 2px 6px rgba(0,0,0,.15)}}.rcpt p{{display:flex;justify-content:space-between;margin:.8mm 0}}.rcpt .c{{justify-content:center}}
 
-.dstamp .stamp{{top:58mm;right:auto;left:70mm}}
+.dstamp .stamp{{top:150mm;right:16mm;left:auto}}
 
 .p-wr{{font-size:11pt}}.t-green{{background:#dff3d6}}.t-blue{{background:#dbe9f6}}.t-pink{{background:#f7e1e4}}
 .wr-head{{display:flex;gap:6mm;align-items:center;margin-bottom:4mm}}.wr-head img{{width:38mm;height:38mm;object-fit:cover;border:1px solid #777;transform:rotate(-2deg)}}.wr-head b{{font:700 15pt Inter,sans-serif;letter-spacing:.06em}}
