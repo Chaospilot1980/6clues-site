@@ -56,7 +56,7 @@ const ESCAPE_ROOMS = [
         'title' => 'The Two Cabins',
         'tagline' => 'Two rooms, two players, one brass letterbox between you.',
         'teaser' => 'RMS Aurelia, 1926. A thief has stolen the Ashford sapphire and locked you and your partner into neighbouring rooms. You each see only your side – talk, swap items through the letterbox and raise the alarm.',
-        'minutes' => 60, 'players' => '2 (or solo)', 'rooms' => 4, 'puzzles' => 9, 'status' => 'New', 'level' => 1, 'engine' => true, 'partner' => true,
+        'minutes' => 60, 'players' => '2 (or solo)', 'rooms' => 4, 'puzzles' => 9, 'status' => 'New', 'level' => 1, 'engine' => true, 'invite' => '🔓 I\'m locked in cabin 7 – you\'re in the steward\'s pantry next door. We only get out if we talk to each other. Free, no sign-up, two phones:', 'partner' => true,
     ],
     'the-codebreakers-hut' => [
         'title' => 'The Codebreakers’ Hut',

@@ -381,3 +381,7 @@ tr.me td{background:#FFF3C4}
 .partner-join label{display:block;margin:10px 0}
 .net-tree,.net-tree ul{list-style:none;padding-left:18px;border-left:1px dashed #c9bfae}
 .net-tree li{margin:4px 0}
+.qr-near{display:flex;gap:14px;align-items:center;background:#f7f2e7;border-radius:10px;padding:12px;margin:12px 0;text-align:left}
+.qr-near .qr-code{width:132px;flex:0 0 132px;background:#fff;border-radius:6px}.qr-near .qr-code svg{width:100%;height:auto;display:block}
+.or-sep{text-align:center;margin:6px 0}
+@media (max-width:520px){.qr-near .qr-code{width:110px;flex-basis:110px}}

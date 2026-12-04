@@ -2015,6 +2015,12 @@ function partner_start(string $slug): void {
     redirect('/p/' . $code);
 }
 
+function partner_opened(array $p, string $ref): void {
+    if (empty($_SESSION['pl_open'][$p['code']]) && !preg_match('/bot|crawl|spider|preview|facebookexternalhit|whatsapp|slack|telegram|discord|skype|linkedin|embedly|headless/i', (string)($_SERVER['HTTP_USER_AGENT'] ?? ''))) {
+        $_SESSION['pl_open'][$p['code']] = 1; log_event('partner_link_opened', $ref);
+    }
+}
+
 function partner_state(string $code): void {
     $p = pair($code);
     header('Content-Type: application/json');
@@ -2077,7 +2083,7 @@ function partner_page(string $code): void {
     <p class="lead">This partner case already has two detectives.</p>
     <p><a class="btn" href="/mysteries/<?= e($m['slug']) ?>/play">Play it yourself</a></p>
 
-  <?php elseif (!$side): ?>
+  <?php elseif (!$side): partner_opened($p, $m['slug']); ?>
     <p class="lead"><b><?= e($hostName) ?></b> wants you as their detective partner. You each get <b>half of the evidence</b> on your own phone – talk it through on a call or across the table and agree on the culprit.</p>
     <form method="post" class="partner-join"><?= csrf_field() ?><input type="hidden" name="do" value="join">
       <label>Your detective name <small>(optional)</small> <input name="alias" maxlength="24" placeholder="e.g. Yaryna" autocomplete="nickname"></label>
@@ -2089,13 +2095,15 @@ function partner_page(string $code): void {
   <?php elseif ($side === 'A' && !$p['mate']): ?>
     <div class="partner-wait">
       <h2>Invite your partner</h2>
-      <p>Send this link to the person you want to solve it with. As soon as they join, you both get your half of the evidence.</p>
-      <div class="share-box" data-share data-url="<?= e($link) ?>" data-text="<?= e('Be my detective partner on ' . $m['title'] . ' 🕵️ You get half the clues, I get the other half.') ?>" data-mystery="<?= e($m['slug']) ?>">
+      <p>As soon as your partner joins, you both get your half of the evidence.</p>
+      <div class="qr-near"><div class="qr-code" data-qr="<?= e($link) ?>"></div><div><b>Sitting next to each other?</b><br>Your partner scans this with their phone – no link needed.</div></div>
+      <p class="small muted or-sep">– or send the link –</p>
+      <div class="share-box" data-share data-url="<?= e($link) ?>" data-text="<?= e('🕵️ I need a detective partner for \u201c' . $m['title'] . '\u201d – you get half the clues, I get the other half, and we only crack it together. Free, no sign-up, 15 min:') ?>" data-mystery="<?= e($m['slug']) ?>">
         <button class="btn btn-big" data-share-native>Send invite</button>
         <div class="share-links">
-          <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-share-ch="whatsapp" href="https://wa.me/?text=<?= rawurlencode('Be my detective partner on ' . $m['title'] . ' 🕵️ ' . $link) ?>">WhatsApp</a>
+          <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-share-ch="whatsapp" href="https://wa.me/?text=<?= rawurlencode('🕵️ I need a detective partner for \u201c' . $m['title'] . '\u201d – you get half the clues, I get the other half, and we only crack it together. Free, no sign-up, 15 min:' . ' ' . $link) ?>">WhatsApp</a>
           <a class="btn btn-ghost btn-small mobile-only" data-share-ch="messenger" href="fb-messenger://share/?link=<?= rawurlencode($link) ?>">Messenger</a>
-          <a class="btn btn-ghost btn-small mobile-only" data-share-ch="sms" href="sms:?&amp;body=<?= rawurlencode('Be my detective partner on ' . $m['title'] . ' 🕵️ ' . $link) ?>">SMS</a>
+          <a class="btn btn-ghost btn-small mobile-only" data-share-ch="sms" href="sms:?&amp;body=<?= rawurlencode('🕵️ I need a detective partner for \u201c' . $m['title'] . '\u201d – you get half the clues, I get the other half, and we only crack it together. Free, no sign-up, 15 min:' . ' ' . $link) ?>">SMS</a>
           <button class="btn btn-ghost btn-small" data-copy>Copy link</button>
         </div>
         <p class="small muted copy-out" data-copied hidden>Link copied!</p>
@@ -2160,6 +2168,8 @@ function partner_page(string $code): void {
     <?php endif; ?>
   <?php endif; ?>
 </section>
+<script src="/assets/js/qrcode.js"></script>
+<script>document.querySelectorAll('[data-qr]').forEach(function(el){try{var q=qrcode(0,'M');q.addData(el.getAttribute('data-qr'));q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});}catch(e){el.remove();}});</script>
 <script>
 (function(){var s=document.querySelector('[data-pair]');if(!s)return;var code=s.getAttribute('data-pair'),st=s.getAttribute('data-state');
   if(st.slice(3)==='1')return;
@@ -2198,7 +2208,8 @@ function admin_network(): void {
     ?>
 <section class="wrap">
   <h1>Network – who brought whom</h1>
-  <p>Partner cases: <?= $pairs ?> created · <?= $joined ?> joined · <?= $solved ?> cracked together. Links come from partner invites and challenge links (first inviter counts).</p>
+  <?php $opened = (int)db()->query("SELECT COUNT(*) FROM events WHERE type = 'partner_link_opened'")->fetchColumn(); ?>
+  <p>Partner cases: <?= $pairs ?> created · <?= $opened ?> invite links opened (since 4 Dec) · <?= $joined ?> joined · <?= $solved ?> cracked together. Links come from partner invites and challenge links (first inviter counts).</p>
   <?php if (!$roots): ?><p class="muted">No invites yet.</p><?php else: ?>
   <ul class="net-tree"><?php foreach ($roots as $r) $draw($r, 0, []); ?></ul>
   <?php endif; ?>
@@ -2238,7 +2249,7 @@ function partner_escape_lobby(array $p): void {
     if ($side && $p['mate']) redirect('/p/' . $p['code'] . '/escape');
     $link = url('/p/' . $p['code']);
     $host = key_name($p['host'], $p['host_name']);
-    $msg = 'Be my partner in the escape room “' . $r['title'] . '” 🔓 We each get one room and have to talk our way out.';
+    $msg = !empty($r['invite']) ? $r['invite'] : '🔓 I\'m locked in one room of \u201c' . $r['title'] . '\u201d – you\'re in the other. We only get out if we talk to each other. Free, no sign-up, two phones:';
     page_start(['title' => 'Partner escape: ' . $r['title'], 'path' => '/p/' . $p['code'], 'noindex' => true,
         'description' => $host . ' wants you as partner in the escape room ' . $r['title'] . '. Two rooms, two phones – talk your way out together.', 'og_image' => escape_cover($p['slug'])]);
     ?>
@@ -2247,15 +2258,18 @@ function partner_escape_lobby(array $p): void {
   <h1><?= e($r['title']) ?></h1>
   <?php if (!$side && $p['mate']): ?>
     <p class="lead">This room already has two players.</p><p><a class="btn" href="/escape/<?= e($p['slug']) ?>">Start your own</a></p>
-  <?php elseif (!$side): ?>
-    <p class="lead"><b><?= e($host) ?></b> wants you as their partner. You'll be locked in different rooms and see only your own side – talk on a call or across the table and get out together.</p>
-    <form method="post" class="partner-join"><?= csrf_field() ?><input type="hidden" name="do" value="join">
+  <?php elseif (!$side): partner_opened($p, 'esc-' . $p['slug']); ?>
+    <p class="lead"><b><?= e($host) ?></b> is waiting for you in the escape room. You'll be locked in different rooms and see only your own side – talk on a call or across the table and get out together.</p>
+        <form method="post" class="partner-join"><?= csrf_field() ?><input type="hidden" name="do" value="join">
       <label>Your name <small>(optional)</small> <input name="alias" maxlength="24" placeholder="e.g. Yaryna" autocomplete="nickname"></label>
-      <button class="btn btn-big">Join as partner</button></form>
-    <p class="small muted">Free · no sign-up · about 45 minutes · <?= e($r['teaser']) ?></p>
+      <button class="btn btn-big"><?= stripos($host, 'detective') === false ? 'Join ' . e($host) . ' now' : 'Join now' ?></button></form>
+    <p class="small muted">Free · no sign-up · takes 5 seconds to join · about 45 minutes to escape</p>
+    <img class="ch-cover" src="<?= e(escape_cover($p['slug'])) ?>" alt="" width="800" height="450" loading="lazy">
   <?php else: ?>
     <h2>Invite your partner</h2>
-    <p>Send this link. When they join, you're both taken into your own room.</p>
+    <p>When they join, you're both taken into your own room.</p>
+    <div class="qr-near"><div class="qr-code" data-qr="<?= e($link) ?>"></div><div><b>Sitting next to each other?</b><br>Your partner scans this with their phone – no link needed.</div></div>
+      <p class="small muted or-sep">– or send the link –</p>
     <div class="share-box" data-share data-url="<?= e($link) ?>" data-text="<?= e($msg) ?>" data-mystery="esc-<?= e($p['slug']) ?>">
       <button class="btn btn-big" data-share-native>Send invite</button>
       <div class="share-links">
@@ -2273,7 +2287,9 @@ function partner_escape_lobby(array $p): void {
     <p class="partner-status" aria-live="polite">⏳ Waiting for your partner to join …</p>
   <?php endif; ?>
 </section>
+<script src="/assets/js/qrcode.js"></script>
 <script>
+document.querySelectorAll('[data-qr]').forEach(function(el){try{var q=qrcode(0,'M');q.addData(el.getAttribute('data-qr'));q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true});}catch(e){el.remove();}});
 (function(){var s=document.querySelector('[data-pair]');if(!s)return;var code=s.getAttribute('data-pair');if(s.getAttribute('data-state')[0]==='1')return;
   setInterval(function(){fetch('/p/'+code+'/state',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j.joined)location.reload();}).catch(function(){});},3000);})();
 </script>
