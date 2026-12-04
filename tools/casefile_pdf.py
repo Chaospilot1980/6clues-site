@@ -79,7 +79,12 @@ def dossier(p, photo, victim=False):
 
 P(dossier(D['victim'], img(f'people-{D["victim"]["id"]}.jpg'), True), 'p-dos')
 for s in D['suspects']: P(dossier(s, img(f'people-{s["id"]}.jpg')), 'p-dos')
-P('<h2>First statements</h2><p class="mono small">Recorded at the scene, Friday 13 March 2026. Summaries signed by the witnesses.</p>' + ''.join(f'<div class="stmt"><p class="mono"><b>{E(names[s["who"]].upper())}</b> · {E(s["time"])}</p><p>{E(s["text"])}</p></div>' for s in D['statements_first']), 'p-trans')
+def wreport(who, time, text, photo, tint, title='WITNESS STATEMENT', interviewer='DS Omar Reid'):
+    nm = who.split(',')[0].split(); sig = ''.join(w[0] + '. ' for w in nm[:-1]) + nm[-1]
+    P(f'''<div class="wr-head">{f'<img src="{photo}">' if photo else ''}<div><b>MAJOR CRIMES UNIT</b><p class="mono small">"Facts first. Then conclusions."</p><div class="wr-box">{title}</div></div></div>
+<table class="wr-meta mono"><tr><th>Case</th><td>{E(D["case_no"])}</td></tr><tr><th>Subject</th><td>{E(who)}</td></tr><tr><th>Interviewer</th><td>{interviewer}</td></tr><tr><th>Location</th><td>Hale &amp; Wren, 14 Carrow Place, London W1</td></tr><tr><th>Date / time</th><td>13 March 2026, {E(time)}</td></tr></table><hr>
+<div class="wr-text mono">{''.join(f"<p>{E(x)}</p>" for x in text.split(chr(10)))}</div><p class="mono"><b>SIGNATURE</b></p><p class="mono">Witness: <span class="wsig">{E(sig)}</span></p>''', 'p-wr ' + tint)
+for s in D['statements_first']: wreport(names[s['who']], s['time'], s['text'], img(f'people-{s["who"]}.jpg'), 't-green')
 m = D['memo']
 P(f'<div class="letterhead"><b>HALE &amp; WREN · SECURITY</b><span class="mono">{E(m["date"])}</span></div><h2>{E(m["title"])}</h2><p class="mono small">From: {E(m["from"])}</p>' + ''.join(f'<p>{E(x)}</p>' for x in m['body']) + '<p class="small">— internal, do not circulate —</p>', 'p-letter')
 c = D['catalogue']
@@ -100,6 +105,14 @@ P(f'''<h2>Floor plan – Hale &amp; Wren</h2>
 <text x="80" y="710">B-01 store</text><text x="250" y="710">B-02 store</text><text x="420" y="710">B-03 store</text><text x="70" y="776">CORRIDOR B · CAM-03 · wall clock</text><text x="610" y="770" font-size="17">B-04</text><text x="610" y="792" font-size="17">VAULT</text><text x="610" y="814" font-size="11">card reader</text><text x="48" y="840" font-size="12">stairs ↑</text></g>
 <line x1="600" y1="760" x2="600" y2="790" stroke="#b3261e" stroke-width="6"/></svg>
 <p class="small">{E(" · ".join(fp["cameras"]))}</p>''', 'p-plan')
+x = D.get('extra_a', {})
+if x:
+    n = x['newspaper']
+    P(f'''<div class="clip"><p class="np">{E(n["paper"])}</p><p class="mono small npd">{E(n["date"])} · {E(n["kicker"])}</p><h3 class="nph">{E(n["headline"])}</h3><p class="nps">{E(n["sub"])}</p><div class="npc">{''.join(f"<p>{E(b)}</p>" for b in n["body"])}</div></div><p class="small c">Clipping found in Victor Hale's desk drawer, marked in red pen.</p>''', 'p-clip')
+    c2 = x['contract']
+    P(f'''<div class="contract"><div class="ch"><b>HALE &amp; WREN</b><span class="mono">{E(c2["no"])}</span></div><h2 class="c">{E(c2["title"])}</h2><p>This agreement is made on {E(c2["date"])} between:</p>{''.join(f"<p class='party'>{E(p)}</p>" for p in c2["parties"])}{''.join(f"<p><b>{E(h)}</b><br>{E(t)}</p>" for h, t in c2["clauses"])}<div class="sigs">{''.join(f"<div><span class='wsig'>{E(n)}</span><br><small>{E(n)}</small></div>" for n in c2["sign"])}</div></div>''', 'p-contract')
+    t = x['tabloid']
+    P(f'''<div class="web"><p class="mono tiny">https://{E(t["site"])}/mayfair-secrets/auction-heir-gambling</p><div class="tabh">{E(t["site"]).upper()} <span>{E(t["section"])}</span></div><p class="small">{E(t["date"])}</p><h2 class="tabt">{E(t["headline"])}</h2>{''.join(f"<p>{E(b)}</p>" for b in t["body"])}<p class="tiny mono">Printed 13/03/2026 01:52 · page 1 of 1</p></div>''', 'p-web')
 code = D['access_code']; q = qr_data(room)
 P(f'''<h2>Access card</h2><p>Cut out and keep. You need it for the evidence drive.</p>
 <div class="acard"><div><p class="ah">6CLUES · EVIDENCE DRIVE</p><p class="mono small red">CONFIDENTIAL · INVESTIGATION FILE</p><p class="mono small">CASE</p><p class="ab">{E(D["title"]).upper()} · {E(D["case_no"])}</p><p class="mono small">VICTIM</p><p class="ab">{E(D["victim"]["name"]).upper()}</p><p class="mono small">ACCESS CODE</p><p class="acode">{E(code)}</p></div><div><img src="{q}"><p class="mono tiny">{E(room.replace("https://", ""))}</p></div></div>''', 'p-card')
@@ -111,11 +124,12 @@ P(f'<div class="letterhead"><b>FORENSIC SERVICES</b><span class="mono">{E(D["cas
 nb = eb['notebook']
 P(f'<p class="mono small">{E(nb["title"])}</p><div class="notebook">' + ''.join(f'<p>{E(x)}</p>' for x in nb['lines']) + '</div>', 'p-nb')
 bt = eb['bartender']; rc = eb['receipt']
-P(f'<h2>Witness statement</h2><div class="stmt"><p class="mono"><b>{E(bt["who"].upper())}</b> · {E(bt["time"])}</p><p>{E(bt["text"])}</p></div><div class="rcpt"><p class="c"><b>HALE &amp; WREN · BAR</b></p><p>{E(rc["title"])}</p><p>Opened {E(rc["opened"])}</p><hr>' + ''.join(f'<p><span>{E(t)}</span><span>{E(x)}</span><span>{E(p)}</span></p>' for t, x, p in rc['items']) + f'<hr><p><span>Closed {E(rc["closed"])}</span><span></span><span>{E(rc["total"])}</span></p><p class="c">THANK YOU</p></div>', 'p-trans')
+wreport(bt['who'], bt['time'], bt['text'], '', 't-blue')
+P(f'<h2>Bar receipt</h2><p class="small">Till receipt, bar of Hale &amp; Wren, seized 01:50.</p><div class="rcpt"><p class="c"><b>HALE &amp; WREN · BAR</b></p><p>{E(rc["title"])}</p><p>Opened {E(rc["opened"])}</p><hr>' + ''.join(f'<p><span>{E(t)}</span><span>{E(x)}</span><span>{E(p)}</span></p>' for t, x, p in rc['items']) + f'<hr><p><span>Closed {E(rc["closed"])}</span><span></span><span>{E(rc["total"])}</span></p><p class="c">THANK YOU</p></div>', 'p-trans')
 
 # ---- ENVELOPE C
 P('<div class="envtitle"><p class="mono red">ENVELOPE</p><h1>C</h1><p>Open ONLY when the evidence drive tells you to.</p></div>', 'p-env')
-P('<h2>Second interviews</h2><p class="mono small">Friday 13 March 2026 · Major Crimes Unit</p>' + ''.join(f'<div class="stmt"><p class="mono"><b>{E(names.get(s["who"], s["who"]).upper())}</b> · {E(s["time"])}</p><p>{E(s["text"]).replace(chr(10), "<br>")}</p></div>' for s in D['envelope_c'].values()), 'p-trans')
+for s in D['envelope_c'].values(): wreport(names.get(s['who'], s['who']), s['time'], s['text'], img(f'people-{s["who"]}.jpg') if s['who'] in names else '', 't-pink', 'INTERVIEW TRANSCRIPT', 'DCI Ruth Ashby')
 
 # ---- envelope labels
 lab = lambda k, t: f'<div class="label"><p class="mono red">{E(D["case_no"])} · {E(D["title"]).upper()}</p><p class="big">ENVELOPE {k}</p><p>{t}</p>{stamp("SEALED")}</div>'
@@ -152,6 +166,14 @@ h1,h2{{font-family:"Special Elite",monospace;font-weight:400}}h2{{font-size:20pt
 .rcpt{{width:70mm;margin:8mm auto;font:10pt "Courier Prime",monospace;border:1px solid #ccc;padding:4mm;box-shadow:1px 2px 6px rgba(0,0,0,.15)}}.rcpt p{{display:flex;justify-content:space-between;margin:.8mm 0}}.rcpt .c{{justify-content:center}}
 
 .dstamp .stamp{{top:58mm;right:auto;left:70mm}}
+
+.p-wr{{font-size:11pt}}.t-green{{background:#dff3d6}}.t-blue{{background:#dbe9f6}}.t-pink{{background:#f7e1e4}}
+.wr-head{{display:flex;gap:6mm;align-items:center;margin-bottom:4mm}}.wr-head img{{width:38mm;height:38mm;object-fit:cover;border:1px solid #777;transform:rotate(-2deg)}}.wr-head b{{font:700 15pt Inter,sans-serif;letter-spacing:.06em}}
+.wr-box{{border:2px solid #222;font:700 14pt "Courier Prime",monospace;letter-spacing:.4em;padding:1.5mm 5mm;display:inline-block;margin-top:2mm}}
+.wr-meta th{{text-align:left;padding-right:5mm;font-weight:700}}.wr-text p{{line-height:1.65;margin:0 0 3mm}}.wsig{{font:700 26pt Caveat,cursive;color:#14306b;border-bottom:1px solid #333;padding:0 6mm}}
+.p-clip{{background:#e9e4d6}}.clip{{background:#f3efe2;padding:7mm;border:1px solid #bbb;transform:rotate(-1deg);margin-top:8mm;box-shadow:2px 3px 8px rgba(0,0,0,.2)}}.np{{font:700 30pt Georgia,serif;text-align:center;letter-spacing:.06em;margin:0;border-bottom:3px double #222}}.npd{{text-align:center}}.nph{{font:700 22pt Georgia,serif;margin:3mm 0}}.nps{{font-style:italic}}.npc{{columns:2;column-gap:7mm;text-align:justify}}.c{{text-align:center}}
+.contract{{font-family:Georgia,serif;font-size:10.5pt}}.ch{{display:flex;justify-content:space-between;border-bottom:2px solid #222;padding-bottom:2mm}}.party{{margin-left:8mm}}.sigs{{display:flex;justify-content:space-around;margin-top:10mm;text-align:center}}
+.web{{font-family:Inter,sans-serif}}.tabh{{background:#d6006e;color:#fff;font:700 16pt Inter,sans-serif;padding:3mm 4mm;margin:2mm 0}}.tabh span{{font-size:10pt;float:right;margin-top:1.5mm}}.tabt{{font:700 24pt Inter,sans-serif}}
 .label{{border:2px dashed #555;padding:6mm;margin:5mm 0;position:relative;height:70mm;background:#efe3c8}}.label .big{{font:44pt "Special Elite",monospace;margin:2mm 0}}.label .stamp{{top:16mm;right:10mm;font-size:22pt}}'''
 doc = f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{"".join(pages)}</body></html>'
 out_html = ROOT / f'tools/casefiles_{slug}.html'

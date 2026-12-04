@@ -100,3 +100,7 @@
 .cf-opts{display:flex;flex-direction:column;gap:6px}.cf-opts label{background:#2a241d;padding:8px 12px;border-radius:6px;cursor:pointer}.cf-opts label:has(input:checked){outline:2px solid #e6c77a}
 .cf-acc .cf-err{color:#ffb4a9;font-weight:600}
 .cf-sol{background:#f6f0e2;color:#1d1a16;border-radius:8px;padding:20px 26px;font-family:Georgia,serif}.cf-sol h2{color:#1d1a16}
+
+.cf-paper{background:#f1ede2;padding:14px 18px;font-family:Georgia,serif;column-gap:20px}.cf-ph{font:700 26px Georgia,serif;text-align:center;border-bottom:3px double #333;margin:0 0 4px;letter-spacing:.08em}
+.cf-contract{font-family:Georgia,serif}.cf-contract h3{text-align:center;letter-spacing:.12em}.cf-sigs{display:flex;justify-content:space-around;font:28px "Segoe Print","Bradley Hand",cursive;margin-top:18px}
+.cf-tab{font-family:system-ui,sans-serif}.cf-tabh{background:#d6006e;color:#fff;font-weight:700;padding:4px 8px;margin:0}.cf-tab h3{font-size:22px}

@@ -557,14 +557,14 @@
   },
   "cam01-cloak": {
    "type": "cctv",
-   "title": "CAM-01 · lobby/cloakroom",
+   "title": "CAM-01 · 23:17:30 · lobby / cloakroom",
    "img": "cctv-lobby-cloakroom.jpg",
    "stamp": "2026-03-12 23:17:30",
    "cam": "CAM-01"
   },
   "cam03-door": {
    "type": "cctv",
-   "title": "CAM-03 · basement corridor",
+   "title": "CAM-03 · 23:22:11 · basement corridor",
    "img": "cctv-corridor-door.jpg",
    "stamp": "2026-03-12 23:22:11",
    "cam": "CAM-03",
@@ -572,7 +572,7 @@
   },
   "cam03-leave": {
    "type": "cctv",
-   "title": "CAM-03 · basement corridor",
+   "title": "CAM-03 · 23:28:50 · basement corridor",
    "img": "cctv-corridor-leave.jpg",
    "stamp": "2026-03-12 23:28:50",
    "cam": "CAM-03",
@@ -580,7 +580,7 @@
   },
   "cam03-young": {
    "type": "cctv",
-   "title": "CAM-03 · basement corridor",
+   "title": "CAM-03 · 23:31:28 · basement corridor",
    "img": "cctv-corridor-young.jpg",
    "stamp": "2026-03-12 23:31:28",
    "cam": "CAM-03",
@@ -1084,5 +1084,74 @@
   "And in his second interview he named the weapon – a bronze horse – which no witness had seen.",
   "Red herrings: Clara's fingerprints come from carrying the statuette at 18:02. Marcus's card was denied at 23:19 – he was outside a locked door while his father lay dead. Sofia was in Gallery 1 in 14 guest photos. Daniel was on the roof.",
   "Lot 47 was withdrawn from the sale at 08:30."
- ]
+ ],
+ "extra_a": {
+  "newspaper": {
+   "paper": "THE ART LEDGER",
+   "date": "Tuesday 14 May 2019",
+   "kicker": "MARKET",
+   "headline": "Two 'Lund collection' paintings quietly downgraded",
+   "sub": "Experts question works sold from Copenhagen family collection",
+   "body": [
+    "Two paintings sold in the past four years from the private collection of Copenhagen collector Henrik Lund have been reattributed by the houses that sold them, The Art Ledger has learned.",
+    "A winter landscape catalogued in 2015 as by L.A. Ring is now listed as 'circle of Ring', and an interior sold in 2017 as by Carl Holsøe has been changed to 'follower of Holsøe' after a technical examination. Neither buyer has commented.",
+    "Mr Lund said the reattributions were 'a matter of scholarly fashion' and that 'every painting in my grandfather's flat came with a story and a receipt'. He added that the family collection still holds 'one or two surprises'.",
+    "Both paintings were sold with provenance letters signed by Mr Lund."
+   ]
+  },
+  "contract": {
+   "title": "CONSIGNMENT AGREEMENT",
+   "no": "Contract HW-2026-0118",
+   "date": "2 February 2026",
+   "parties": [
+    "Hale & Wren Ltd, London (“the Auctioneer”), represented by Victor Hale",
+    "Henrik Lund, Copenhagen (“the Consignor”)"
+   ],
+   "clauses": [
+    [
+     "1. Property",
+     "Vilhelm Hammershøi (1864–1916), Interior, Strandgade 30, with a woman by a white door. Oil on canvas, 64 × 55 cm (“Lot 47”)."
+    ],
+    [
+     "2. Reserve and estimate",
+     "Estimate £2,800,000 – 3,500,000. Reserve £2,400,000. Sale: Nordic Masters, 13 March 2026."
+    ],
+    [
+     "3. Advance",
+     "The Auctioneer has paid the Consignor an advance of £400,000 against the proceeds of sale (paid 5 February 2026)."
+    ],
+    [
+     "4. Warranty of authenticity",
+     "The Consignor warrants that the Property is authentic and by the artist named in clause 1, and that all provenance information supplied is true."
+    ],
+    [
+     "5. Withdrawal",
+     "If, before the sale, the Auctioneer has reasonable grounds to doubt the authenticity of the Property, the Auctioneer may withdraw it. The Consignor shall then repay the advance in full within 14 days, together with a withdrawal fee of 20 % of the low estimate (£560,000) and all costs."
+    ],
+    [
+     "6. Fraud",
+     "If the Property is shown to be a forgery, the Auctioneer will inform the police and the Art Loss Register."
+    ],
+    [
+     "7. Commission",
+     "Seller's commission 8 % of the hammer price."
+    ]
+   ],
+   "sign": [
+    "V. Hale",
+    "H. Lund"
+   ]
+  },
+  "tabloid": {
+   "site": "thelondonwhisper.co.uk",
+   "section": "MAYFAIR SECRETS",
+   "date": "28 February 2026",
+   "headline": "Auction heir's £180k gambling hole – and Daddy says NO",
+   "body": [
+    "Marcus Hale, 33, son of Mayfair auctioneer Victor Hale, has racked up debts of around £180,000 with online betting sites, friends claim.",
+    "'Victor bailed him out twice. Third time, he told him to sell his watch,' says one. The younger Hale left the family firm in January after what insiders call 'a shouting match in the vault'.",
+    "Marcus did not respond to our messages. His father told us: 'My son is an adult. Next question.'"
+   ]
+  }
+ }
 }

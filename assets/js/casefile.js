@@ -58,7 +58,7 @@
     v.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openItem(b.dataset.open));
   }
   const thumbOf = it => it.img || it.poster || null;
-  const iconOf = it => ({ table: '📊', ticket: '🧾', chat: '💬', email: '✉️', video: '🎞', statement: '🗣', letter: '📨', memo: '📄', catalogue: '📖', cloakroom: '🧥', floorplan: '🗺', list: '🔬', notebook: '📓', receipt: '🧾', dossier: '🪪', post: '📱' })[it.type] || '📄';
+  const iconOf = it => ({ table: '📊', ticket: '🧾', chat: '💬', email: '✉️', video: '🎞', statement: '🗣', letter: '📨', memo: '📄', catalogue: '📖', cloakroom: '🧥', floorplan: '🗺', list: '🔬', notebook: '📓', receipt: '🧾', dossier: '🪪', post: '📱', newspaper: '📰', contract: '📜', tabloid: '🗞' })[it.type] || '📄';
   function fileTile(id) {
     const it = D.items[id], t = thumbOf(it);
     return `<button class="cf-file" data-open="${id}">${t ? `<img src="${esc(t)}" alt="" loading="lazy">` : `<span class="cf-ico">${iconOf(it)}</span>`}<span>${esc(it.title)}</span></button>`;
@@ -96,6 +96,9 @@
       case 'catalogue': return `<div class="cf-cat"><p class="small">${esc(it.sale)}</p>${it.lots.map(l => `<div class="${l.highlight ? 'hl' : ''}">${l.highlight && it.img ? `<img src="${esc(it.img)}" alt="">` : ''}<b>Lot ${l.no}</b> · ${esc(l.artist)}<br><i>${esc(l.title)}</i><br>Estimate ${esc(l.estimate)}${l.text ? `<p>${esc(l.text)}</p>` : ''}</div>`).join('')}</div>`;
       case 'cloakroom': return `<div class="cf-hand">${table(['Ticket', 'Hook', 'Item', 'In', 'Out', 'Note'], it.rows)}${it.notes.map(n => `<p>${esc(n)}</p>`).join('')}</div>`;
       case 'floorplan': return `<div class="cf-plan">${[['Ground floor', it.ground], ['First floor', it.first], ['Basement', it.basement], ['Cameras', it.cameras]].map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+      case 'newspaper': return `<div class="cf-paper"><p class="cf-ph">${esc(it.paper)}</p><p class="small">${esc(it.date)} · ${esc(it.kicker)}</p><h3>${esc(it.headline)}</h3><p><i>${esc(it.sub)}</i></p>${it.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
+      case 'contract': return `<div class="cf-contract"><h3>${esc(it.title)}</h3><p class="small">${esc(it.no)} · ${esc(it.date)}</p>${it.parties.map(p => `<p>${esc(p)}</p>`).join('')}${it.clauses.map(([h, t]) => `<p><b>${esc(h)}</b><br>${esc(t)}</p>`).join('')}<p class="cf-sigs">${it.sign.map(n => `<span>${esc(n)}</span>`).join('')}</p></div>`;
+      case 'tabloid': return `<div class="cf-tab"><p class="cf-tabh">${esc(it.site)} · ${esc(it.section)}</p><p class="small">${esc(it.date)}</p><h3>${esc(it.headline)}</h3>${it.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
       case 'list': return `<p class="small">${esc(it.by)}</p><ul class="cf-lines">${it.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>`;
       case 'notebook': return `<div class="cf-note-p">${it.lines.map(l => `<p>${esc(l)}</p>`).join('')}</div>`;
       case 'receipt': return `<div class="cf-rcpt"><b>${esc(it.title)}</b><p>Opened ${esc(it.opened)}</p>${it.items.map(([t, x, p]) => `<p><span>${esc(t)}</span> ${esc(x)} <span>${esc(p)}</span></p>`).join('')}<p>Closed ${esc(it.closed)} · Total ${esc(it.total)}</p></div>`;

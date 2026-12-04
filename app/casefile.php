@@ -93,6 +93,12 @@ function cf_payload(array $d, array $state): array {
     $items['catalogue'] = ['type' => 'catalogue', 'env' => 'A', 'title' => 'Auction catalogue – Nordic Masters', 'img' => $img . 'lot-47.jpg'] + $d['catalogue'];
     $items['cloakroom'] = ['type' => 'cloakroom', 'env' => 'A'] + $d['cloakroom'];
     $items['floorplan'] = ['type' => 'floorplan', 'env' => 'A', 'title' => 'Floor plan – Hale & Wren'] + $d['floorplan'];
+    if (!empty($d['extra_a'])) {
+        $x = $d['extra_a'];
+        $items['newspaper'] = ['type' => 'newspaper', 'env' => 'A', 'title' => $x['newspaper']['paper'] . ' – ' . $x['newspaper']['date']] + $x['newspaper'];
+        $items['contract'] = ['type' => 'contract', 'env' => 'A'] + $x['contract'];
+        $items['tabloid'] = ['type' => 'tabloid', 'env' => 'A', 'title' => $x['tabloid']['site'] . ' – printout'] + $x['tabloid'];
+    }
     if (in_array('security', $un, true)) {
         $b = $d['envelope_b'];
         $items['forensics'] = ['type' => 'list', 'env' => 'B', 'title' => $b['forensics']['title'], 'by' => $b['forensics']['by'], 'lines' => $b['forensics']['lines']];

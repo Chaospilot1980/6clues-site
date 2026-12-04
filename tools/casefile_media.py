@@ -31,7 +31,7 @@ def cctv_frame(base, cam, stamp, clk, seed=0):
     im = ImageOps.grayscale(base).convert('RGB')
     im = Image.blend(im, Image.new('RGB', im.size, (60, 80, 70)), .12)
     dr = ImageDraw.Draw(im)
-    if clk: clock(dr, int(im.width * .11), int(im.height * .30), int(im.height * .045), clk)
+    if clk: clock(dr, int(im.width * .90), int(im.height * .30), int(im.height * .045), clk)
     small = im.resize((im.width // 2, im.height // 2)).resize(im.size, Image.NEAREST).filter(ImageFilter.GaussianBlur(.6))
     r = random.Random(seed); px = small.load()
     for _ in range(9000):
@@ -40,7 +40,7 @@ def cctv_frame(base, cam, stamp, clk, seed=0):
     dr = ImageDraw.Draw(small); f = ImageFont.truetype(MONO, int(im.height * .042))
     for txt, xy in ((stamp, (24, 18)), (cam, (24, im.height - int(im.height * .07)))):
         dr.text((xy[0] + 2, xy[1] + 2), txt, font=f, fill=(0, 0, 0)); dr.text(xy, txt, font=f, fill=(255, 255, 255))
-    dr.ellipse([im.width - 70, 26, im.width - 46, 50], fill=(220, 30, 30)); dr.text((im.width - 140, 18), 'REC', font=f, fill=(255, 255, 255))
+    dr.ellipse([im.width - 70, 26, im.width - 46, 50], fill=(220, 30, 30)); dr.text((im.width - 165, 18), 'REC', font=f, fill=(255, 255, 255))
     return small
 
 for f in sorted(src.glob(f'6clues__cf-{slug}__*.png')):
@@ -49,6 +49,7 @@ for f in sorted(src.glob(f'6clues__cf-{slug}__*.png')):
     elif name == 'cover': save(ImageOps.fit(im, (1600, 1200), Image.LANCZOS), OUT / jpg, 420000)
     elif jpg in cctv:
         v = cctv[jpg]; base = ImageOps.fit(im, (1600, 900), Image.LANCZOS)
+        if name.startswith('cctv-corridor'): base = ImageOps.mirror(base)  # card held in the LEFT hand, as the case requires
         base.save(OUT / ('raw-' + name + '.png'))
         save(cctv_frame(base, v['cam'], v['stamp'], v.get('clock')), OUT / jpg, 380000)
     else: save(ImageOps.fit(im, (1200, 900), Image.LANCZOS), OUT / jpg, 320000)
