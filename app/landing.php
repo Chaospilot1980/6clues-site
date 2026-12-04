@@ -209,7 +209,7 @@ function landings(): array {
             'h1' => 'Free detective and mystery games online',
             'kicker' => 'Detective games · free',
             'description' => 'Free online mystery and detective games: whodunit cases with six clues, a daily case, point-and-click escape rooms and printable cold case files. No download needed.',
-            'lead' => 'Read the statements, check the evidence, catch the lie and name the culprit. Every Six Clues case is a short detective game you can play in your browser – from easy thefts for beginners to fiendish murders for seasoned sleuths. A new case comes out every day.',
+            'lead' => 'Six Clues has 160+ free detective cases you play in the browser, 36 point-and-click escape rooms and 21 printable case files for a game night – no download, and no sign-up needed to start. Most cases take 10–20 minutes. Read the statements, check the evidence, catch the lie and name the culprit. Every Six Clues case is a short detective game you can play in your browser – from easy thefts for beginners to fiendish murders for seasoned sleuths. A new case comes out every day.',
             'sections' => fn() => [
                 ['Start here: easy detective cases', 'Short and fair – perfect for your first case.', $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] === 1), 0, 6))],
                 ['For experienced detectives', 'Harder cases with tighter alibis and more red herrings.', $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] === 3), 0, 6))],
