@@ -110,7 +110,7 @@ function mystery_card(array $m, array $prog = []): string {
     $meta = '';
     if ($show) $meta = '<p class="card-stats">' . (int)$st['rate'] . '% solved · ' . (int)$st['players'] . ' players'
         . ($st['ratings'] >= 3 ? ' · ★ ' . number_format((float)$st['stars'], 1) : '') . '</p>';
-    $data = ' data-level="' . (int)$m['level'] . '" data-crime="' . e(strtolower($m['crime'])) . '" data-state="' . $state . '"'
+    $data = ' data-level="' . (int)$m['level'] . '" data-crime="' . e(strtolower($m['crime'])) . '" data-state="' . $state . '" data-true="' . (empty($m['true_story']) ? 0 : 1) . '"'
         . ' data-added="' . e($m['added'] ?? '') . '" data-players="' . ($st['players'] ?? 0) . '"'
         . ' data-rate="' . ($show ? (int)$st['rate'] : -1) . '" data-stars="' . ($st && $st['ratings'] >= 3 ? $st['stars'] : 0) . '"';
     $cv = mystery_cover_url($m['slug']);
