@@ -36,7 +36,7 @@ return [
     'Each case has six clues – a witness, a statement and a piece of evidence on each. Compare times, alibis and details, then name the culprit. The fewer clues you open, the more points you score.' => 'Cada caso tiene seis pistas: en cada una hay un testigo, una declaración y una prueba. Compara horas, coartadas y detalles, y señala al culpable. Cuantas menos pistas abras, más puntos consigues.',
     'Are the mysteries suitable for kids and families?' => '¿Los misterios son aptos para niños y familias?',
     'Level 1 cases are family-friendly detective puzzles for ages 8 and up. Level 2 and 3 are trickier whodunits for teens and adults.' => 'Los casos de nivel 1 son enigmas de detectives para toda la familia, a partir de 8 años. Los niveles 2 y 3 son misterios más difíciles para adolescentes y adultos.',
-    'Are there more cases in Spanish soon?' => '¿Habrá pronto más casos en español?',
+    'Are there more cases in this language soon?' => '¿Habrá pronto más casos en español?',
     'Yes – we are translating our cases one by one. All {n} cases are already available in English.' => 'Sí: estamos traduciendo los casos uno a uno. Los {n} casos ya están disponibles en inglés.',
     'Questions & answers' => 'Preguntas y respuestas',
     'A new case every day' => 'Un caso nuevo cada día',

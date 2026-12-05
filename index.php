@@ -229,7 +229,7 @@ function home(): void {
   [t('Are the mystery games really free?'), t('Yes. Every case is free to play online. You don’t need an account – sign in only if you want to save your points and streak.')],
   [t('How does a Six Clues mystery work?'), t('Each case has six clues – a witness, a statement and a piece of evidence on each. Compare times, alibis and details, then name the culprit. The fewer clues you open, the more points you score.')],
   [t('Are the mysteries suitable for kids and families?'), t('Level 1 cases are family-friendly detective puzzles for ages 8 and up. Level 2 and 3 are trickier whodunits for teens and adults.')],
-  [t('Are there more cases in Spanish soon?'), t('Yes – we are translating our cases one by one. All {n} cases are already available in English.', ['n' => count(mysteries_en())])],
+  [t('Are there more cases in this language soon?'), t('Yes – we are translating our cases one by one. All {n} cases are already available in English.', ['n' => count(mysteries_en())])],
 ], t('Questions & answers')) ?>
 <?php endif; ?>
 <section class="wrap newsletter-box">

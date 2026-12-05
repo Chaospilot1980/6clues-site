@@ -11,8 +11,9 @@
  *  3. Only pages listed in I18N_ROUTES exist in another language; anything else redirects to the English page.
  */
 
-const LANGS = ['en' => 'English', 'es' => 'Español'];
-const LANG_LOCALE = ['en' => 'en', 'es' => 'es'];
+const LANGS = ['en' => 'English', 'es' => 'Español', 'de' => 'Deutsch', 'fr' => 'Français'];
+const LANG_LOCALE = ['en' => 'en', 'es' => 'es', 'de' => 'de', 'fr' => 'fr'];
+const LANG_OG = ['en' => 'en_GB', 'es' => 'es_ES', 'de' => 'de_DE', 'fr' => 'fr_FR'];
 /** Route handlers that are fully translated (everything they print goes through t() or translated content). */
 const I18N_ROUTES = ['home', 'library', 'show', 'play', 'answer', 'daily_redirect', 'challenge_page', 'login', 'auth_email', 'auth_verify'];
 
@@ -41,8 +42,12 @@ function lpath(string $path, ?string $lang = null): string {
     return '/' . $lang . ($path === '/' ? '' : $path);
 }
 /** Does this page exist in that language? (route translated, and for a case: a complete, current translation) */
+/** A language goes live only once it has enough translated cases to be worth visiting. */
+const LANG_MIN_CASES = 6;
+function lang_live(string $lang): bool { return $lang === 'en' || count(i18n_mystery_slugs($lang)) >= LANG_MIN_CASES; }
 function i18n_path_ok(string $path, string $lang): bool {
     if ($lang === 'en') return true;
+    if (!lang_live($lang)) return false;
     static $c = [];
     $k = $lang . $path;
     if (isset($c[$k])) return $c[$k];
@@ -171,10 +176,13 @@ function lang_switch(string $path): string {
 function local_date(int $ts, bool $short = false): string {
     $mon = (int)date('n', $ts) - 1; $d = (int)date('j', $ts);
     $names = ['en' => ['January','February','March','April','May','June','July','August','September','October','November','December'],
-              'es' => ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']];
+              'es' => ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],
+              'de' => ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],
+              'fr' => ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']];
     $n = $names[lang()] ?? $names['en'];
-    if ($short) return $d . ' ' . mb_substr($n[$mon], 0, 3);
-    return lang() === 'es' ? $d . ' de ' . $n[$mon] : $d . ' ' . $n[$mon];
+    $sep = lang() === 'de' ? '. ' : ' ';
+    if ($short) return $d . $sep . mb_substr($n[$mon], 0, 3);
+    return lang() === 'es' ? $d . ' de ' . $n[$mon] : $d . $sep . $n[$mon];
 }
 
 // ---------------------------------------------------------------- choosing a language
@@ -218,6 +226,8 @@ function lang_flag(string $l): string {
     $f = [
         'en' => '<svg viewBox="0 0 60 30" width="22" height="11" aria-hidden="true"><clipPath id="fgb"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="fgb2"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#fgb)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#fgb2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
         'es' => '<svg viewBox="0 0 60 30" width="22" height="11" aria-hidden="true"><path d="M0,0h60v30H0z" fill="#AA151B"/><path d="M0,7.5h60v15H0z" fill="#F1BF00"/></svg>',
+        'de' => '<svg viewBox="0 0 60 30" width="22" height="11" aria-hidden="true"><path d="M0,0h60v10H0z" fill="#000"/><path d="M0,10h60v10H0z" fill="#DD0000"/><path d="M0,20h60v10H0z" fill="#FFCE00"/></svg>',
+        'fr' => '<svg viewBox="0 0 60 30" width="22" height="11" aria-hidden="true"><path d="M0,0h20v30H0z" fill="#002654"/><path d="M20,0h20v30H20z" fill="#fff"/><path d="M40,0h20v30H40z" fill="#CE1126"/></svg>',
     ];
     return $f[$l] ?? '';
 }
@@ -226,6 +236,7 @@ function lang_menu(string $path): string {
     $cur = lang();
     $items = '';
     foreach (LANGS as $l => $name) {
+        if (!lang_live($l)) continue;
         $href = $path . (str_contains($path, '?') ? '&' : '?') . 'setlang=' . $l;
         $note = i18n_path_ok($path, $l) ? '' : ' <small>(' . e($l === 'en' ? 'home' : t('home page')) . ')</small>';
         $items .= '<a href="' . e($href) . '" data-nolang hreflang="' . $l . '" lang="' . $l . '"' . ($l === $cur ? ' aria-current="true"' : '') . '>' . lang_flag($l) . ' ' . e($name) . $note . '</a>';

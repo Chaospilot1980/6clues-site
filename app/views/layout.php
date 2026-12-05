@@ -24,7 +24,7 @@ function page_start(array $meta): void {
 <?php if (!empty($meta['noindex'])): ?><meta name="robots" content="noindex, nofollow">
 <?php endif; ?>
 <meta property="og:site_name" content="<?= e($site) ?>">
-<meta property="og:locale" content="<?= lang() === 'es' ? 'es_ES' : 'en_GB' ?>">
+<meta property="og:locale" content="<?= LANG_OG[lang()] ?? 'en_GB' ?>">
 <meta property="og:type" content="<?= e($meta['og_type'] ?? 'website') ?>">
 <meta property="og:title" content="<?= e($meta['title'] ?? $site) ?>">
 <meta property="og:description" content="<?= e($desc) ?>">
@@ -99,7 +99,7 @@ function page_end(): void {
       <div><b>Occasion</b><a href="/murder-mystery-dinner-party">Dinner party</a><a href="/office-murder-mystery-party">Office &amp; team building</a><a href="/how-to-host-a-murder-mystery-party">How to host a party</a><a href="/christmas-murder-mystery">Christmas</a><a href="/christmas-escape-room">Christmas escape rooms</a><a href="/christmas-murder-mystery-for-kids">Christmas for kids</a><a href="/christmas-classroom-activities">Christmas in the classroom</a><a href="/new-years-eve-murder-mystery">New Year’s Eve</a></div>
       <div><b>How to play</b><a href="/detective-games-online">Play online</a><a href="/printable-murder-mystery-games">Print &amp; play</a><a href="/escape-room-at-home">Escape room at home</a><a href="/classroom-escape-room">Escape rooms in class</a><a href="/#how">How it works</a></div>
     </nav>
-    <p><a href="/privacy">Privacy &amp; cookies</a> · <a href="#" data-cookie-settings>Cookie settings</a> · <a href="mailto:<?= e(cfg('contact_email')) ?>">Contact</a> · <a href="/?setlang=es" data-nolang lang="es">Español</a></p>
+    <p><a href="/privacy">Privacy &amp; cookies</a> · <a href="#" data-cookie-settings>Cookie settings</a> · <a href="mailto:<?= e(cfg('contact_email')) ?>">Contact</a> · <?= implode(' · ', array_map(fn($l) => '<a href="/?setlang=' . $l . '" data-nolang lang="' . $l . '">' . e(LANGS[$l]) . '</a>', array_filter(array_keys(LANGS), fn($l) => $l !== 'en' && lang_live($l)))) ?></p>
     <?php endif; ?>
   </div>
 </footer>
