@@ -32,7 +32,7 @@ function ui_strings(): array {
     $files = array_merge([$root . '/index.php'], glob($root . '/app/*.php'), glob($root . '/app/views/*.php'));
     $out = [];
     foreach ($files as $f) {
-        if (str_ends_with($f, 'mysteries.php') || str_ends_with($f, 'config.php') || str_ends_with($f, '/i18n.php')) continue;   // i18n.php defines t()
+        if (str_ends_with($f, 'mysteries.php') || str_ends_with($f, 'config.php')) continue;
         $tok = token_get_all((string)file_get_contents($f));
         $n = count($tok);
         for ($i = 0; $i < $n; $i++) {
@@ -56,7 +56,7 @@ function ui_strings(): array {
             foreach ($idx as $a) {
                 if (!isset($args[$a])) continue;
                 $s = $lit($args[$a]);
-                if ($s === null) { if ($tok[$i][1] === 't' && $args[$a]) $out['__dynamic__'][] = basename($f) . ':' . $line; continue; }
+                if ($s === null) { if ($tok[$i][1] === 't' && $args[$a] && !str_ends_with($f, '/i18n.php')) $out['__dynamic__'][] = basename($f) . ':' . $line; continue; }   // i18n.php defines t() itself
                 $out[$s][] = basename($f) . ':' . $line;
             }
         }
