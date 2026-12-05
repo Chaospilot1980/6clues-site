@@ -1109,6 +1109,9 @@ function sitemap(): void {
     foreach (gn_slugs() as $g) $urls[] = '/game-night/' . $g;
     foreach (ESCAPE_ROOMS as $s => $r) if (empty($r['draft'])) $urls[] = '/escape/' . $s;
     foreach (mysteries() as $m) { $urls[] = '/mysteries/' . $m['slug']; $urls[] = '/mysteries/' . $m['slug'] . '/play'; }
+    // Translated pages: only those that exist (complete, up-to-date translations)
+    foreach (array_keys(LANGS) as $l) if ($l !== 'en') foreach (['/', '/mysteries', ...array_map(fn($m) => '/mysteries/' . $m['slug'], mysteries_en()), ...array_map(fn($m) => '/mysteries/' . $m['slug'] . '/play', mysteries_en())] as $p)
+        if (i18n_path_ok($p, $l)) $urls[] = '/' . $l . ($p === '/' ? '' : $p);
     foreach ($urls as $u) echo '  <url><loc>' . e(url($u)) . '</loc></url>' . "\n";
     echo '</urlset>';
 }

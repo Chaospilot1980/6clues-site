@@ -27,7 +27,7 @@ names = set()
 for s in slugs:
     m = json.load(open(f'{ROOT}/app/i18n/{LANG}/mysteries/{s}.json'))
     for en, tr in m['t'].items():
-        if en == tr: names.add(en)          # kept as-is on purpose (names, places)
+        if en == tr: names.add(html.unescape(en).strip())          # kept as-is on purpose (names, places)
 
 def leaks(en_lines, tr_lines):
     en = set(en_lines)
