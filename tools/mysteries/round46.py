@@ -45,7 +45,7 @@ phone = {
        "Tue 19 – V. at the Brennans' for bridge.",
        "He called in at 20:55 and paid back the £3",
        "he owed me – all in shillings and half-crowns."],
-     "", "right")},
+     "")},
   {"name": "Mrs Florence Johns", "role": "Next-door neighbour", "label": "NEIGHBOUR'S NOTES",
    "quote": "The walls are thin. I wrote down everything I heard on Tuesday for the inspector.",
    "evidence": ev_rows("Mrs Johns' notes – Tuesday 19 January", [
