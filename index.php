@@ -145,7 +145,15 @@ function home(): void {
     <?php endif; ?>
   </div>
 </section>
-<section class="wrap"><a class="school-band" href="/classroom"><span class="sb-ico">🏫</span><span><b>Teachers: let the whole class solve a mystery</b><br>Pupils join with a code, solve on their own device and prove it with evidence. Live leaderboard, printable certificates and lesson sheets – free.</span><span class="btn">For schools →</span></a></section>
+<section class="wrap pick-game" aria-label="Choose your game">
+  <h2>What do you want to play?</h2>
+  <div class="pick-grid">
+    <a class="pick" href="/mysteries"><span class="pk-ico">🔎</span><b>Mysteries</b><span><?= count(mysteries()) ?> short whodunits · 10–20 min · alone or with a partner, online or printed</span></a>
+    <a class="pick" href="/escape"><span class="pk-ico">🔐</span><b>Escape rooms</b><span><?= count(escape_rooms()) ?> point-and-click rooms in your browser · 30–60 min · family-friendly</span></a>
+    <a class="pick" href="/game-night"><span class="pk-ico">🍷</span><b>Game Night</b><span>Printable murder mystery parties · 2–8 players · 90–120 min</span></a>
+    <a class="pick" href="/classroom"><span class="pk-ico">🏫</span><b>Schools</b><span>A live mystery for the whole class, escape rooms for the board, certificates</span></a>
+  </div>
+</section>
 
 <section id="how" class="wrap steps">
   <h2>How it works</h2>
@@ -159,7 +167,6 @@ function home(): void {
 </section>
 
 <section id="mysteries" class="wrap">
-  <?php if (array_filter(mysteries(), fn($m) => !empty($m['true_story']))): ?><p class="ts-teaser"><span class="badge badge-true">New</span> <a href="/true-crime-mystery-games"><b>True crime games</b></a> – mysteries based on real historical cases, from Dr Crippen to the theft of the Mona Lisa. Solve the case, then guess the real crime.</p><?php endif; ?>
   <?php
     $done = array_values(array_filter(mysteries(), fn($m) => isset($prog[$m['slug']]['solved_at'])));
     $open = array_values(array_filter(mysteries(), fn($m) => !isset($prog[$m['slug']]['solved_at'])));
@@ -171,7 +178,7 @@ function home(): void {
     <div class="grid"><?php foreach ($next as $m) echo mystery_card($m, $prog); ?></div>
   <?php endif; ?>
   <h2><?= $u ? 'More cases to crack' : 'All mysteries' ?> <span class="count" data-count><?= count($open) - count($nextSlugs) ?></span></h2>
-  <?php if (array_filter($all, fn($m) => !empty($m['true_story']))): ?><p class="ts-teaser"><span class="badge badge-true">New</span> <a href="/true-crime-mystery-games"><b>True crime games</b></a> – mysteries based on real historical cases. Solve the case, then guess which real crime inspired it.</p><?php endif; ?>
+  <?php if (array_filter(mysteries(), fn($m) => !empty($m['true_story']))): ?><p class="ts-teaser"><span class="badge badge-true">New</span> <a href="/true-crime-mystery-games"><b>True crime games</b></a> – mysteries based on real historical cases. Solve the case, then guess which real crime inspired it.</p><?php endif; ?>
   <?php filter_bar((bool)$u); ?>
   <div class="grid" data-grid>
     <?php foreach ($open as $m) if (!in_array($m['slug'], $nextSlugs, true)) echo mystery_card($m, $prog); ?>
