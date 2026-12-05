@@ -52,6 +52,12 @@ const ESCAPE_ROOMS = [
         'teaser' => 'Over the North Atlantic, May 1936. The giant airship Valkyrie is drifting off course with her ballast draining away. One passenger aboard is not who he says.',
         'minutes' => 60, 'players' => '1–4', 'rooms' => 4, 'puzzles' => 12, 'status' => 'New', 'level' => 2, 'engine' => true,
     ],
+    'the-frostwick-sleigh' => [
+        'title' => 'The Frostwick Sleigh',
+        'tagline' => 'A Christmas escape room for two – even if you’re miles apart.',
+        'teaser' => 'Christmas Eve in Frostwick. A snowstorm has knocked out the lights and the last sleigh can’t leave. One of you is in the post office, the other in the toy workshop – only a brass mail tube connects you. Talk, swap items and get the sleigh in the air before midnight.',
+        'minutes' => 45, 'players' => '2 (or solo)', 'rooms' => 4, 'puzzles' => 8, 'status' => 'New', 'level' => 1, 'engine' => true, 'invite' => '🎄 I\'m in the Frostwick post office – you\'re in the toy workshop across the square. We have to work together to get the sleigh in the air before midnight! Free, no sign-up, one phone each:', 'partner' => true, 'draft' => true,
+    ],
     'the-two-cabins' => [
         'title' => 'The Two Cabins',
         'tagline' => 'Two rooms, two players, one brass letterbox between you.',
@@ -241,12 +247,22 @@ function escape_migrate(PDO $pdo, string $id, string $engine): void {
         active TINYINT NOT NULL DEFAULT 1
     )$engine");
     $pdo->exec('CREATE INDEX IF NOT EXISTS escape_user ON escape_runs (user_id, slug)');
+    // Guests can play too: user_id = 0 and the browser's guest id. Their runs move to the account on sign-in.
+    try { $pdo->query('SELECT guest_id FROM escape_runs LIMIT 1'); }
+    catch (Throwable $e) { $pdo->exec('ALTER TABLE escape_runs ADD COLUMN guest_id VARCHAR(40) NULL'); }
 }
 
-function escape_run(int $uid, string $slug): ?array {
-    $st = db()->prepare('SELECT * FROM escape_runs WHERE user_id = ? AND slug = ? AND active = 1 ORDER BY id DESC LIMIT 1');
-    $st->execute([$uid, $slug]);
+/** The active run for a signed-in player ($uid > 0) or, with $uid = 0, for this browser's guest id. */
+function escape_run(int $uid, string $slug, ?string $gid = null): ?array {
+    if ($uid > 0) { $st = db()->prepare('SELECT * FROM escape_runs WHERE user_id = ? AND slug = ? AND active = 1 ORDER BY id DESC LIMIT 1'); $st->execute([$uid, $slug]); }
+    elseif ($gid) { $st = db()->prepare('SELECT * FROM escape_runs WHERE user_id = 0 AND guest_id = ? AND slug = ? AND active = 1 ORDER BY id DESC LIMIT 1'); $st->execute([$gid, $slug]); }
+    else return null;
     return $st->fetch() ?: null;
+}
+/** After sign-in: this browser's guest escape runs become the account's (keeps finished times for the leaderboard). */
+function merge_guest_escapes(int $uid): void {
+    $g = guest_id(); if (!$g) return;
+    db()->prepare('UPDATE escape_runs SET user_id = ? WHERE user_id = 0 AND guest_id = ?')->execute([$uid, $g]);
 }
 
 /** Fastest finished runs inside the time limit, best per player. */
@@ -263,7 +279,7 @@ function escape_clock(int $ms): string { $s = intdiv($ms, 1000); return sprintf(
 function escape_cover(string $slug): ?string {
     $pick = ['the-clockmakers-last-hour' => 'tower', 'the-last-night-train' => 'compartment', 'the-lighthouse-at-gull-rock' => 'lamp',
              'after-hours-at-the-museum' => 'hall', 'the-alchemists-attic' => 'attic', 'the-sealed-tomb' => 'burial', 'the-polar-night' => 'hut',
-             'the-last-airship' => 'lounge', 'the-codebreakers-hut' => 'hut', 'the-seance' => 'parlour', 'santas-locked-workshop' => 'workshop', 'the-pirates-cove' => 'grotto', 'countdown-on-the-space-station' => 'cockpit', 'the-enchanted-library' => 'tower', 'the-dinosaur-dig' => 'pit', 'the-speakeasy-raid' => 'bar', 'the-last-dive' => 'control', 'the-inventors-laboratory' => 'workshop', 'the-sheriffs-jail' => 'office', 'christmas-eve-at-holly-manor' => 'drawing', 'the-candy-factory' => 'floor', 'the-zoo-after-dark' => 'pool', 'the-snowmans-secret' => 'square', 'the-detective-academy' => 'evidence', 'the-castaway-island' => 'beach', 'the-venetian-masquerade' => 'ballroom', 'the-berlin-safehouse' => 'flat', 'the-jaguar-temple' => 'throne', 'the-castle-under-siege' => 'tower', 'the-midnight-bank-job' => 'vault', 'the-north-pole-post-office' => 'sorting', 'the-gingerbread-house' => 'kitchen', 'the-christmas-market-heist' => 'square', 'the-misers-christmas-eve' => 'office', 'locked-in-the-mall' => 'atrium', 'the-two-cabins' => 'cabin'];
+             'the-last-airship' => 'lounge', 'the-codebreakers-hut' => 'hut', 'the-seance' => 'parlour', 'santas-locked-workshop' => 'workshop', 'the-pirates-cove' => 'grotto', 'countdown-on-the-space-station' => 'cockpit', 'the-enchanted-library' => 'tower', 'the-dinosaur-dig' => 'pit', 'the-speakeasy-raid' => 'bar', 'the-last-dive' => 'control', 'the-inventors-laboratory' => 'workshop', 'the-sheriffs-jail' => 'office', 'christmas-eve-at-holly-manor' => 'drawing', 'the-candy-factory' => 'floor', 'the-zoo-after-dark' => 'pool', 'the-snowmans-secret' => 'square', 'the-detective-academy' => 'evidence', 'the-castaway-island' => 'beach', 'the-venetian-masquerade' => 'ballroom', 'the-berlin-safehouse' => 'flat', 'the-jaguar-temple' => 'throne', 'the-castle-under-siege' => 'tower', 'the-midnight-bank-job' => 'vault', 'the-north-pole-post-office' => 'sorting', 'the-gingerbread-house' => 'kitchen', 'the-christmas-market-heist' => 'square', 'the-misers-christmas-eve' => 'office', 'locked-in-the-mall' => 'atrium', 'the-two-cabins' => 'cabin', 'the-frostwick-sleigh' => 'postoffice'];
     $dir = dirname(__DIR__) . '/assets/img/escape/' . $slug . '/';
     $f = isset($pick[$slug]) && is_file($dir . $pick[$slug] . '.jpg') ? $pick[$slug] . '.jpg' : (basename((string)(glob($dir . '*.jpg')[0] ?? '')) ?: null);
     return $f ? '/assets/img/escape/' . $slug . '/' . $f : null;

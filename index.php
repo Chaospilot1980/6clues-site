@@ -1897,13 +1897,15 @@ function escape_landing(string $slug): void {
     $r = escape_room($slug);
     if (!$r) { not_found(); return; }
     $u = current_user();
-    $run = $u ? escape_run((int)$u['id'], $slug) : null;
+    $run = $u ? escape_run((int)$u['id'], $slug) : escape_run(0, $slug, guest_id());
     // Friends arriving from a shared escape-room result (bots and reloads not counted).
     if (($_GET['src'] ?? '') === 'share' && empty($_SESSION['esc_share'][$slug]) && !preg_match('/bot|crawl|spider|preview|facebookexternalhit|whatsapp|slack|telegram|discord|skype|linkedin|embedly|vkshare|pinterest|google-|headless/i', (string)($_SERVER['HTTP_USER_AGENT'] ?? ''))) {
         $_SESSION['esc_share'][$slug] = 1;
         log_event('escape_share_opened', $slug);
     }
     $board = escape_board($slug);
+    $chT = ($_GET['src'] ?? '') === 'share' ? (int)($_GET['t'] ?? 0) : 0;
+    $chN = $chT ? clean_alias((string)($_GET['n'] ?? '')) : '';
     page_start(['title' => $r['title'] . ' – free online escape room (level ' . (int)($r['level'] ?? 1) . ')', 'path' => '/escape/' . $slug, 'description' => $r['teaser'] . ' A free ' . $r['minutes'] . '-minute online escape room for ' . $r['players'] . ' players – play in your browser.',
         'og_image' => is_file(__DIR__ . '/assets/img/escape/' . $slug . '/og.jpg') ? '/assets/img/escape/' . $slug . '/og.jpg' : escape_cover($slug),
         'jsonld' => [['@context' => 'https://schema.org', '@type' => 'Game', 'name' => $r['title'], 'description' => $r['teaser'], 'url' => url('/escape/' . $slug), 'genre' => 'Escape room', 'isAccessibleForFree' => true, 'inLanguage' => 'en', 'publisher' => ['@type' => 'Organization', 'name' => cfg('site_name')]]]]);
@@ -1913,15 +1915,16 @@ function escape_landing(string $slug): void {
   <div class="wrap">
     <nav class="crumbs crumbs-light"><a href="/escape">Escape rooms</a> › <?= e($r['title']) ?></nav>
     <h1><?= e($r['title']) ?></h1>
+    <?php if ($chT > 0 && $chT < 36000000): ?><p class="esc-challenge">🔓 <b><?= e($chN !== '' ? $chN : 'Your friend') ?></b> escaped in <b><?= escape_clock($chT) ?></b>. Can you beat that?</p><?php endif; ?>
     <p class="gn-tagline"><?= e($r['tagline']) ?></p>
     <ul class="gn-facts"><li>⭐ Level <?= (int)($r['level'] ?? 1) ?></li><li>⏱ <?= $r['minutes'] ?> minutes</li><li>👥 <?= e($r['players']) ?> players</li><li>🚪 <?= $r['rooms'] ?> rooms</li><li>🔒 <?= $r['puzzles'] ?> puzzles</li></ul>
     <p class="cta-row">
       <?php if (!empty($r['partner'])): ?>
         <form method="post" action="/escape/<?= e($slug) ?>/partner" style="display:inline"><?= csrf_field() ?><button class="btn btn-big">👥 Play with a partner</button></form>
-        <a class="btn btn-ghost-l" href="<?= $u ? '/escape/' . e($slug) . '/play' : '/login?next=/escape/' . e($slug) . '/play' ?>">🕵️ Play solo</a>
+        <a class="btn btn-ghost-l" href="/escape/<?= e($slug) ?>/play">🕵️ Play solo</a>
         <br><small class="esc-note">Two phones, two rooms: you each see only your side and have to talk. No sign-up needed to play with a partner.</small>
-      <?php elseif (!$u): ?><a class="btn btn-big" href="/login?next=/escape/<?= e($slug) ?>/play">Sign in to play – it's free</a>
-      <?php else: ?><a class="btn btn-big" href="/escape/<?= e($slug) ?>/play"><?= $run && !$run['finished_at'] ? 'Continue your escape' : 'Start the escape' ?></a><?php endif; ?>
+      <?php else: ?><a class="btn btn-big" href="/escape/<?= e($slug) ?>/play"><?= $run && !$run['finished_at'] ? 'Continue your escape' : 'Play now – free' ?></a>
+        <?php if (!$u): ?><br><small class="esc-note">No sign-up needed. Sign in afterwards if you want your time on the leaderboard.</small><?php endif; ?><?php endif; ?>
     </p>
   </div>
 </section>
@@ -1952,22 +1955,22 @@ function escape_play(string $slug): void {
     $r = escape_room($slug);
     if (!$r) { not_found(); return; }
     $u = current_user();
-    if (!$u) redirect('/login?next=/escape/' . $slug . '/play');
-    $uid = (int)$u['id'];
+    $uid = $u ? (int)$u['id'] : 0;
+    $gid = $u ? null : guest_id(true);   // guests play too; sign-in only to save a time on the leaderboard
     $pdo = db();
     if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         header('Content-Type: application/json');
         $in = json_decode((string)file_get_contents('php://input'), true) ?: [];
         if (!hash_equals((string)($_SESSION['csrf'] ?? ''), (string)($in['csrf'] ?? ''))) { http_response_code(403); echo '{"ok":false}'; return; }
-        $run = escape_run($uid, $slug);
+        $run = escape_run($uid, $slug, $gid);
         $do = (string)($in['do'] ?? '');
         if ($do === 'restart') {
             if ($run) $pdo->prepare('UPDATE escape_runs SET active = 0 WHERE id = ?')->execute([$run['id']]);
             $run = null;
         }
         if (!$run && in_array($do, ['save', 'restart', 'finish'], true)) {
-            $pdo->prepare('INSERT INTO escape_runs (user_id, slug, state, started_at, updated_at) VALUES (?,?,?,?,?)')->execute([$uid, $slug, '{}', now(), now()]);
-            $run = escape_run($uid, $slug);
+            $pdo->prepare('INSERT INTO escape_runs (user_id, guest_id, slug, state, started_at, updated_at) VALUES (?,?,?,?,?,?)')->execute([$uid, $gid, $slug, '{}', now(), now()]);
+            $run = escape_run($uid, $slug, $gid);
             if (!empty($_SESSION['esc_share'][$slug]) && $_SESSION['esc_share'][$slug] === 1) { $_SESSION['esc_share'][$slug] = 2; log_event('escape_run_via_share', $slug); }
         }
         $state = json_encode($in['state'] ?? new stdClass());
@@ -1984,8 +1987,8 @@ function escape_play(string $slug): void {
         echo json_encode(['ok' => true]);
         return;
     }
-    if (!escape_run($uid, $slug) && empty($_SESSION['esc_open'][$slug])) { $_SESSION['esc_open'][$slug] = 1; log_event('escape_opened', $slug); }
-    $run = escape_run($uid, $slug);
+    if (!escape_run($uid, $slug, $gid) && empty($_SESSION['esc_open'][$slug])) { $_SESSION['esc_open'][$slug] = 1; log_event('escape_opened', $slug); }
+    $run = escape_run($uid, $slug, $gid);
     $state = $run ? (json_decode($run['state'], true) ?: new stdClass()) : new stdClass();
     if ($run && $run['finished_at']) $state = new stdClass();   // finished: a new run starts fresh
     if ($run && $run['finished_at']) { $pdo->prepare('UPDATE escape_runs SET active = 0 WHERE id = ?')->execute([$run['id']]); }
@@ -1995,9 +1998,9 @@ function escape_play(string $slug): void {
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/escape.css?v=6">
 </head><body>
-<div id="escape" data-slug="<?= e($slug) ?>" data-csrf="<?= e(csrf_token()) ?>" data-name="<?= e(first_name((string)$u['name'])) ?>"></div>
+<div id="escape" data-slug="<?= e($slug) ?>" data-csrf="<?= e(csrf_token()) ?>" data-name="<?= e($u ? first_name((string)$u['name']) : (($_SESSION['alias'] ?? '') ?: 'detective')) ?>"<?= $u ? '' : ' data-guest="1"' ?>></div>
 <script>window.ESCAPE_STATE = <?= json_encode($state, JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
-<script src="/assets/js/escape-engine.js?v=6"></script>
+<script src="/assets/js/escape-engine.js?v=7"></script>
 <script src="/assets/js/escape-<?= e($slug) ?>.js?v=14"></script>
 </body></html>
 <?php
@@ -2375,7 +2378,7 @@ function partner_escape(string $code): void {
 </head><body>
 <div id="escape" data-slug="<?= e($p['slug']) ?>" data-csrf="<?= e(csrf_token()) ?>" data-name="<?= e($me === 'A detective' ? 'Detective' : $me) ?>" data-pair="<?= e($p['code']) ?>" data-side="<?= $side ?>" data-mate="<?= e($mate === 'A detective' ? 'your partner' : $mate) ?>"></div>
 <script>window.ESCAPE_STATE = <?= json_encode($state, JSON_HEX_TAG | JSON_HEX_AMP) ?>; window.ESCAPE_SHARED = <?= json_encode($shared, JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
-<script src="/assets/js/escape-engine.js?v=6"></script>
+<script src="/assets/js/escape-engine.js?v=7"></script>
 <script src="/assets/js/escape-<?= e($p['slug']) ?>.js?v=<?= $v ?>"></script>
 </body></html>
 <?php

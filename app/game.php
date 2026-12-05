@@ -157,6 +157,7 @@ function merge_guest_plays(int $uid): void {
     }
     $pdo->prepare('UPDATE challenges SET user_id = ? WHERE guest_id = ? AND user_id IS NULL')->execute([$uid, $g]);
     if (function_exists('partner_claim_guest')) partner_claim_guest('g' . $g, 'u' . $uid);
+    if (function_exists('merge_guest_escapes')) merge_guest_escapes($uid);
 }
 
 // ---------- results ----------
@@ -289,8 +290,8 @@ function growth_stats(): array {
     $pk = "COALESCE('u' || user_id, 'g' || guest_id)";
     $started = (int)$one('SELECT COUNT(*) FROM plays WHERE mode = \'screen\' AND started_at >= ?', [$d7]);
     $done = (int)$one('SELECT COUNT(*) FROM plays WHERE mode = \'screen\' AND started_at >= ? AND answered_at IS NOT NULL', [$d7]);
-    // Players across mysteries (incl. guests), escape rooms and game nights – escape rooms and game nights need an account.
-    $who = fn(string $from, string $to) => (int)$one("SELECT COUNT(DISTINCT k) FROM (SELECT $pk k FROM plays WHERE started_at BETWEEN ? AND ? UNION SELECT 'u' || user_id FROM escape_runs WHERE updated_at BETWEEN ? AND ? UNION SELECT 'u' || user_id FROM gn_sessions WHERE started_at BETWEEN ? AND ?) x", [$from, $to, $from, $to, $from, $to]);
+    // Players across mysteries and escape rooms (incl. guests) and game nights.
+    $who = fn(string $from, string $to) => (int)$one("SELECT COUNT(DISTINCT k) FROM (SELECT $pk k FROM plays WHERE started_at BETWEEN ? AND ? UNION SELECT CASE WHEN user_id > 0 THEN 'u' || user_id ELSE 'g' || guest_id END FROM escape_runs WHERE updated_at BETWEEN ? AND ? UNION SELECT 'u' || user_id FROM gn_sessions WHERE started_at BETWEEN ? AND ?) x", [$from, $to, $from, $to, $from, $to]);
     $players7 = $who($d7, gmdate('Y-m-d H:i:s'));
     $chal = (int)$one('SELECT COUNT(*) FROM challenges WHERE created_at >= ?', [$d7]);
     $shared = (int)$one("SELECT COUNT(*) FROM events WHERE type = 'challenge_shared' AND (ref IS NULL OR ref NOT LIKE 'esc-%') AND created_at >= ?", [$d7]);

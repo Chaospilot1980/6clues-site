@@ -192,10 +192,11 @@ function win() {
     <p class="big">${S.over ? 'Overtime' : fmt(t) + ' used'}</p><p>${S.hintCount ? S.hintCount + ' hint' + (S.hintCount > 1 ? 's' : '') + ' (time added)' : 'No hints – impressive.'}</p>
     <p><button class="btn btn-big" id="shareEsc">Challenge a friend</button> <a class="btn btn-ghost" href="/escape/${SLUG}">See the leaderboard</a></p>
     <p class="esc-share small" id="escCh"></p>
+    ${root.dataset.guest && !S.over ? `<p class="small">⏱ Want your time on the leaderboard? <a href="/login?next=/escape/${SLUG}">Sign in – it's free</a>. Your escape is kept.</p>` : ''}
     ${PAIR ? `<p class="small">Good team! <a href="/escape">Pick your next room</a> – or crack a mystery together with half the clues each.</p>` : (SLUG !== 'the-two-cabins' ? `<div class="partner-nudge"><b>👥 Next: play with a friend.</b> In <a href="/escape/the-two-cabins">The Two Cabins</a> you are locked in one cabin and your friend in another – you only get out by talking to each other. Free, on two phones.</div>` : '')}
     <p class="small"><a href="/escape">More escape rooms</a> · <a href="/">Back to Six Clues</a></p></div>`;
   c.hidden = false;
-  const url = location.origin + '/escape/' + SLUG + '?src=share', title = document.title.split(' – ')[0];
+  const url = location.origin + '/escape/' + SLUG + '?src=share' + (S.over ? '' : '&t=' + Math.round(t)) + (NAME && NAME !== 'detective' ? '&n=' + encodeURIComponent(NAME) : ''), title = document.title.split(' – ')[0];
   const text = `I escaped “${title}” in ${S.over ? 'overtime' : fmt(t)}${S.hintCount ? ' with ' + S.hintCount + ' hint' + (S.hintCount === 1 ? '' : 's') : ' – no hints'} 🔓 Bet you can't beat my time. It's free, takes ${Math.max(10, Math.round(t / 60000 / 5) * 5)} minutes:`;
   const beacon = ch => { try { const f = new FormData(); f.append('t', 'challenge_shared'); f.append('r', 'esc-' + SLUG); if (ch) f.append('c', ch); navigator.sendBeacon('/event', f); } catch (e) {} };
   const mob = matchMedia('(pointer:coarse)').matches, enc = encodeURIComponent, full = text + ' ' + url;
