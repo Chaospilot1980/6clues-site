@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 BASE, LANG = sys.argv[1], sys.argv[2]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 slugs = sys.argv[3:] or [os.path.basename(f)[:-5] for f in glob.glob(f'{ROOT}/app/i18n/{LANG}/mysteries/*.json')]
-OK = re.compile(r'^([\W\d_]+|Six Clues|English.*|Español|Deutsch|Français|Contact|(\d+ )?points?|Sauternes|Champagne|Bordeaux.*|Porto.*|Rioja.*|Galerie Noir|Gull House|Greywood Manor|THE HARBOUR INN|Rummy|Barman|Investor|Sponsor|Skipper|Smartwatch|Dessert|Cocktail|Interview|Clogs|Status|Wind|Position|Pigments|Sextant|Conclusion|Message|Action|Cause|Accès|Total.*|Type|Crime|Date|Animal|Code|Sabotage|Solo|Name|Person|Detective|Détective|VS|OK|6|Facebook|WhatsApp|SMS|Messenger|Google|Dev login|Test email|\d · Detective|Detective|IMG_\d+.*|STRIP \d|CAM_\d+|DSC_\d+)$', re.I)
+OK = re.compile(r'^([\W\d_]+|Six Clues|LAKE|TRACK|English.*|Español|Deutsch|Français|Contact|(\d+ )?points?|Sauternes|Champagne|Bordeaux.*|Porto.*|Rioja.*|Galerie Noir|Gull House|Greywood Manor|THE HARBOUR INN|Rummy|Barman|Investor|Sponsor|Skipper|Smartwatch|Dessert|Cocktail|Interview|Clogs|Status|Wind|Position|Pigments|Sextant|Conclusion|Message|Action|Cause|Accès|Total.*|Type|Crime|Date|Animal|Code|Sabotage|Solo|Name|Person|Detective|Détective|VS|OK|6|Facebook|WhatsApp|SMS|Messenger|Google|Dev login|Test email|\d · Detective|Detective|IMG_\d+.*|STRIP \d|CAM_\d+|DSC_\d+)$', re.I)
 
 def lines(page):
     t = page.evaluate("""() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const out = [];
