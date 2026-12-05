@@ -108,6 +108,10 @@ function migrate(PDO $pdo): void {
     escape_migrate($pdo, $id, $engine);
     if (function_exists('partner_migrate')) partner_migrate($pdo, $id, $engine);
     if (function_exists('classroom_migrate')) classroom_migrate($pdo, $id, $engine);
+    // Who uses the site: language at sign-up + a daily count of visitors per browser language.
+    try { $pdo->query('SELECT browser_lang FROM users LIMIT 1'); }
+    catch (Throwable $e) { $pdo->exec("ALTER TABLE users ADD COLUMN lang VARCHAR(5) NOT NULL DEFAULT ''"); $pdo->exec("ALTER TABLE users ADD COLUMN browser_lang VARCHAR(12) NOT NULL DEFAULT ''"); }
+    $pdo->exec("CREATE TABLE IF NOT EXISTS visit_lang (day DATE NOT NULL, browser_lang VARCHAR(12) NOT NULL, site_lang VARCHAR(5) NOT NULL, n INT NOT NULL DEFAULT 0, PRIMARY KEY (day, browser_lang, site_lang))$engine");
     $pdo->exec("CREATE TABLE IF NOT EXISTS remember_tokens (id $id, user_id INT NOT NULL, selector VARCHAR(24) NOT NULL UNIQUE, token_hash CHAR(64) NOT NULL, expires_at DATETIME NOT NULL)$engine");
     $pdo->exec("CREATE TABLE IF NOT EXISTS leaderboard (
         user_id INT NOT NULL PRIMARY KEY,
@@ -196,8 +200,8 @@ function login_user(array $p): void {
             ->execute([$p['email'], $p['name'] ?? '', $p['name'] ?? '', $p['picture'] ?? '', $p['picture'] ?? '', now(), $id]);
         $_SESSION['ga_event'] = 'login';
     } else {
-        $pdo->prepare('INSERT INTO users (google_sub, email, name, picture, source, created_at, last_login_at) VALUES (?,?,?,?,?,?,?)')
-            ->execute([$p['sub'], $p['email'], $p['name'] ?? '', $p['picture'] ?? '', substr((string)($_SESSION['source'] ?? ''), 0, 100), now(), now()]);
+        $pdo->prepare('INSERT INTO users (google_sub, email, name, picture, source, created_at, last_login_at, lang, browser_lang) VALUES (?,?,?,?,?,?,?,?,?)')
+            ->execute([$p['sub'], $p['email'], $p['name'] ?? '', $p['picture'] ?? '', substr((string)($_SESSION['source'] ?? ''), 0, 100), now(), now(), (string)($GLOBALS['LANG'] ?? 'en'), browser_tag()]);
         $id = $pdo->lastInsertId();
         $_SESSION['ga_event'] = 'sign_up';
         $_SESSION['ask_newsletter'] = 1;

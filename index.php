@@ -916,7 +916,20 @@ function admin(): void {
     $by = []; foreach ($rows as $r) $by[$r['slug']] = $r;
     $att = []; foreach ($pdo->query('SELECT slug, COUNT(DISTINCT user_id) players FROM attempts GROUP BY slug')->fetchAll() as $r) $att[$r['slug']] = $r['players'];
     $src = $pdo->query("SELECT source, COUNT(*) n FROM users GROUP BY source ORDER BY n DESC")->fetchAll();
-    $recent = $pdo->query('SELECT id, name, email, source, newsletter, created_at, last_login_at, google_sub FROM users ORDER BY created_at DESC LIMIT 50')->fetchAll();
+    $recent = $pdo->query('SELECT id, name, email, source, newsletter, created_at, last_login_at, google_sub, lang, browser_lang FROM users ORDER BY created_at DESC LIMIT 50')->fetchAll();
+    // Who uses the site: human visitors (once a day each) by browser language, last 30 days.
+    $since = gmdate('Y-m-d', time() - 29 * 86400);
+    $vis = $pdo->prepare('SELECT browser_lang, site_lang, SUM(n) n FROM visit_lang WHERE day >= ? GROUP BY browser_lang, site_lang');
+    $vis->execute([$since]);
+    $byLang = []; $byTag = []; $bySite = []; $visTotal = 0;
+    foreach ($vis->fetchAll() as $v) {
+        $n = (int)$v['n']; $visTotal += $n; $prim = explode('-', (string)$v['browser_lang'])[0];
+        $byLang[$prim] = ($byLang[$prim] ?? 0) + $n; $byTag[$v['browser_lang']] = ($byTag[$v['browser_lang']] ?? 0) + $n; $bySite[$v['site_lang']] = ($bySite[$v['site_lang']] ?? 0) + $n;
+    }
+    arsort($byLang); arsort($byTag); arsort($bySite);
+    $sigL = []; foreach ($pdo->query("SELECT browser_lang, COUNT(*) n FROM users WHERE browser_lang <> '' GROUP BY browser_lang ORDER BY n DESC")->fetchAll() as $r) { $k = explode('-', $r['browser_lang'])[0]; $sigL[$k] = ($sigL[$k] ?? 0) + (int)$r['n']; }
+    arsort($sigL);
+    $firstDay = (string)$pdo->query('SELECT MIN(day) FROM visit_lang')->fetchColumn();
     page_start(['title' => 'Admin', 'noindex' => true, 'path' => '/admin']);
     ?>
 <section class="wrap case">
@@ -927,14 +940,25 @@ function admin(): void {
     <div><b><?= (int)$week->fetchColumn() ?></b><span>new players last 7 days</span></div>
   </div>
   <p><a class="btn" href="/admin/growth">Growth dashboard</a> <a class="btn" href="/admin/network">Network</a> <a class="btn" href="/admin/reviews">Reviews</a> <a class="btn" href="/admin/newsletter">Write newsletter</a> <a class="btn btn-ghost" href="/admin/subscribers.csv">Download subscribers (CSV)</a></p>
+  <h2>Who uses the site</h2>
+  <?php $bar = function (array $rows, int $tot, callable $label) { if (!$tot) { echo '<p class="muted">No data yet.</p>'; return; } echo '<div class="table-wrap"><table><tbody>'; foreach (array_slice($rows, 0, 12, true) as $k => $n) { $pct = round(100 * $n / $tot); echo '<tr><td>' . e($label((string)$k)) . '</td><td class="num">' . (int)$n . '</td><td style="width:55%"><span style="display:inline-block;height:10px;border-radius:5px;background:#b8860b;width:' . max(1, $pct) . '%"></span> ' . $pct . ' %</td></tr>'; } echo '</tbody></table></div>'; }; ?>
+  <p class="muted">Visitors are counted once a day each (people only – no search engines, not you), by the language their browser is set to. The region in brackets is the browser's country setting, e.g. English (US) or German (AT). Counting started <?= e($firstDay ?: 'today') ?>; sign-ups before 5 Dec 2026 have no language.</p>
+  <h3>Visitors, last 30 days (<?= $visTotal ?>) – by browser language</h3>
+  <?php $bar($byLang, $visTotal, 'lang_label'); ?>
+  <h3>… by language and region</h3>
+  <?php $bar($byTag, $visTotal, 'lang_label'); ?>
+  <h3>… by the site version they used</h3>
+  <?php $bar($bySite, $visTotal, fn($l) => LANGS[$l] ?? $l); ?>
+  <h3>Sign-ups by browser language (<?= array_sum($sigL) ?> with language)</h3>
+  <?php $bar($sigL, array_sum($sigL), 'lang_label'); ?>
   <h2>Latest sign-ups</h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>Signed up (UTC)</th><th>Name</th><th>Email</th><th>Login via</th><th>Newsletter</th><th>Came from</th><th>Played</th><th>Last login</th></tr></thead>
+    <thead><tr><th>Signed up (UTC)</th><th>Name</th><th>Email</th><th>Login via</th><th>Newsletter</th><th>Language</th><th>Came from</th><th>Played</th><th>Last login</th></tr></thead>
     <tbody>
     <?php foreach ($recent as $r): ?>
       <tr><td><?= e(substr((string)$r['created_at'], 0, 16)) ?></td><td><?= e($r['name']) ?></td><td><?= e($r['email']) ?></td>
       <td><?= str_starts_with((string)$r['google_sub'], 'email:') ? 'Email link' : 'Google' ?></td>
-      <td><?= (int)$r['newsletter'] ? 'Yes' : '–' ?></td><td><?= e($r['source'] ?: 'direct / search') ?></td><td><?= e(signup_activity((int)$r['id'])) ?></td><td><?= e(substr((string)$r['last_login_at'], 0, 16)) ?></td></tr>
+      <td><?= (int)$r['newsletter'] ? 'Yes' : '–' ?></td><td><?= $r['browser_lang'] ? e(lang_label((string)$r['browser_lang'])) . ($r['lang'] && $r['lang'] !== 'en' ? ' · ' . e(strtoupper($r['lang'])) . ' site' : '') : '–' ?></td><td><?= e($r['source'] ?: 'direct / search') ?></td><td><?= e(signup_activity((int)$r['id'])) ?></td><td><?= e(substr((string)$r['last_login_at'], 0, 16)) ?></td></tr>
     <?php endforeach; ?>
     </tbody></table></div>
   <h2>Mysteries</h2>

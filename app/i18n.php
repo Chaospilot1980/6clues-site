@@ -243,3 +243,30 @@ function lang_menu(string $path): string {
     }
     return '<details class="lang-menu"><summary aria-label="' . e(t('Language')) . ': ' . e(LANGS[$cur]) . '">' . lang_flag($cur) . ' <span>' . strtoupper($cur) . '</span></summary><div class="lang-list">' . $items . '</div></details>';
 }
+
+/** The visitor's first browser language tag, e.g. "de-at", "en-us", "fr" ('' if none). */
+function browser_tag(): string {
+    $h = strtolower(trim(explode(',', (string)($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? ''))[0]));
+    $h = trim(explode(';', $h)[0]);
+    return preg_match('/^[a-z]{2,3}(-[a-z0-9]{2,4})?$/', $h) ? $h : '';
+}
+/** Counts each human visitor once a day, by browser language and the site language they saw (for the admin dashboard). */
+function count_visit(): void {
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET' || i18n_is_bot() || is_admin_session()) return;
+    $day = gmdate('Y-m-d');
+    if (($_COOKIE['sc_v'] ?? '') === $day || headers_sent()) return;
+    setcookie('sc_v', $day, ['expires' => time() + 2 * 86400, 'path' => '/', 'samesite' => 'Lax', 'secure' => !empty($_SERVER['HTTPS'])]);
+    $b = browser_tag() ?: '?'; $l = (string)($GLOBALS['LANG'] ?? 'en');
+    try {
+        $u = db()->prepare('UPDATE visit_lang SET n = n + 1 WHERE day = ? AND browser_lang = ? AND site_lang = ?');
+        $u->execute([$day, $b, $l]);
+        if (!$u->rowCount()) db()->prepare('INSERT INTO visit_lang (day, browser_lang, site_lang, n) VALUES (?,?,?,1)')->execute([$day, $b, $l]);
+    } catch (Throwable $e) {}
+}
+/** "de-at" → "German (AT)". */
+function lang_label(string $tag): string {
+    static $names = ['en'=>'English','es'=>'Spanish','de'=>'German','fr'=>'French','da'=>'Danish','sv'=>'Swedish','nb'=>'Norwegian','no'=>'Norwegian','nl'=>'Dutch','it'=>'Italian','pt'=>'Portuguese','pl'=>'Polish','ru'=>'Russian','uk'=>'Ukrainian','fi'=>'Finnish','ja'=>'Japanese','zh'=>'Chinese','ko'=>'Korean','tr'=>'Turkish','ar'=>'Arabic','hi'=>'Hindi','cs'=>'Czech','hu'=>'Hungarian','ro'=>'Romanian','el'=>'Greek','he'=>'Hebrew','id'=>'Indonesian','th'=>'Thai','vi'=>'Vietnamese','ca'=>'Catalan'];
+    if ($tag === '' || $tag === '?') return 'unknown';
+    [$l, $r] = array_pad(explode('-', $tag, 2), 2, '');
+    return ($names[$l] ?? strtoupper($l)) . ($r !== '' ? ' (' . strtoupper($r) . ')' : '');
+}

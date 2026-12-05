@@ -3,6 +3,7 @@
  * $meta keys: title, description, path, noindex (bool), jsonld (array|array[]), og_type
  */
 function page_start(array $meta): void {
+    if (empty($meta['noindex'])) count_visit();
     $site = cfg('site_name');
     $title = isset($meta['title']) ? $meta['title'] . ' – ' . $site : $site . ' – ' . cfg('tagline');
     $desc = $meta['description'] ?? t('Free murder mystery games and detective puzzles: crack a daily whodunit online, print six clues for a mystery party, or play an online escape room.');
