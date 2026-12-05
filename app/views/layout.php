@@ -34,7 +34,7 @@ function page_start(array $meta): void {
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/special-elite-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=26">
+<link rel="stylesheet" href="/assets/css/site.css?v=27">
 <?php foreach ((array)($meta['jsonld'] ?? []) as $ld): ?>
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 <?php endforeach; ?>
@@ -52,6 +52,7 @@ window.GA4_ID = <?= json_encode($ga) ?>;
 <header class="site-header">
   <div class="wrap header-row">
     <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">6</span> <?= e($site) ?></a>
+    <?= lang_menu($path0) ?>
     <nav aria-label="<?= e(t('Main')) ?>">
       <?php if (is_en()): ?>
       <a href="/mysteries" title="Short whodunits – 10–20 minutes, online or printed">Mysteries</a>
@@ -65,7 +66,6 @@ window.GA4_ID = <?= json_encode($ga) ?>;
       <a href="/daily"><?= e(t('Today’s case')) ?></a>
       <a href="/#how"><?= e(t('How it works')) ?></a>
       <?php endif; ?>
-      <?= lang_switch($path0) ?>
       <?php if ($user): ?>
         <?php if (is_en()): ?><a href="/me">My cases</a><?php endif; ?>
         <?php if (is_admin()): ?><a href="/admin">Admin</a><?php endif; ?>
@@ -89,7 +89,7 @@ function page_end(): void {
     <?php if (!is_en()): ?>
     <p><strong><?= e(cfg('site_name')) ?></strong> – <?= e(t('Free detective mysteries. A new case every day.')) ?></p>
     <nav class="foot-links" aria-label="<?= e(t('Find a game')) ?>"><div><b><?= e(t('Play')) ?></b><a href="/mysteries"><?= e(t('All mysteries')) ?></a><a href="/daily"><?= e(t('Today’s case')) ?></a><a href="/#how"><?= e(t('How it works')) ?></a></div>
-      <div><b><?= e(t('Other languages')) ?></b><a href="/" data-nolang lang="en">English – 6clues.com</a></div></nav>
+      <div><b><?= e(t('Other languages')) ?></b><a href="/?setlang=en" data-nolang lang="en">English – 6clues.com</a></div></nav>
     <p><a href="/privacy" data-nolang><?= e(t('Privacy & cookies')) ?> (English)</a> · <a href="#" data-cookie-settings><?= e(t('Cookie settings')) ?></a> · <a href="mailto:<?= e(cfg('contact_email')) ?>"><?= e(t('Contact')) ?></a></p>
     <?php else: ?>
     <p><strong><?= e(cfg('site_name')) ?></strong> – <?= e(cfg('tagline')) ?>. A new case every day.</p>
@@ -99,7 +99,7 @@ function page_end(): void {
       <div><b>Occasion</b><a href="/murder-mystery-dinner-party">Dinner party</a><a href="/office-murder-mystery-party">Office &amp; team building</a><a href="/how-to-host-a-murder-mystery-party">How to host a party</a><a href="/christmas-murder-mystery">Christmas</a><a href="/christmas-escape-room">Christmas escape rooms</a><a href="/christmas-murder-mystery-for-kids">Christmas for kids</a><a href="/christmas-classroom-activities">Christmas in the classroom</a><a href="/new-years-eve-murder-mystery">New Year’s Eve</a></div>
       <div><b>How to play</b><a href="/detective-games-online">Play online</a><a href="/printable-murder-mystery-games">Print &amp; play</a><a href="/escape-room-at-home">Escape room at home</a><a href="/classroom-escape-room">Escape rooms in class</a><a href="/#how">How it works</a></div>
     </nav>
-    <p><a href="/privacy">Privacy &amp; cookies</a> · <a href="#" data-cookie-settings>Cookie settings</a> · <a href="mailto:<?= e(cfg('contact_email')) ?>">Contact</a> · <a href="/es" data-nolang lang="es">Español</a></p>
+    <p><a href="/privacy">Privacy &amp; cookies</a> · <a href="#" data-cookie-settings>Cookie settings</a> · <a href="mailto:<?= e(cfg('contact_email')) ?>">Contact</a> · <a href="/?setlang=es" data-nolang lang="es">Español</a></p>
     <?php endif; ?>
   </div>
 </footer>

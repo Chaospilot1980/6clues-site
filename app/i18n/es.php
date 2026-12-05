@@ -227,4 +227,6 @@ return [
     'Solved' => 'Resuelto',
     'In progress' => 'En curso',
     '{pct}% solved · {n} players' => '{pct}% lo resuelven · {n} jugadores',
+    'home page' => 'página de inicio',
+    'Language' => 'Idioma',
 ];

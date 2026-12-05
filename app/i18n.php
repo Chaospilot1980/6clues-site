@@ -78,6 +78,7 @@ function tx(string $s, array $vars = []): string { return t($s, $vars); }
 
 /** Is the current route available in this language? Otherwise send the visitor to the English page. */
 function i18n_route_guard(string $fn, string $path): void {
+    i18n_auto($path);
     if (is_en() || i18n_path_ok($path, lang())) return;
     if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') { header('Location: ' . $path . (($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : ''), true, 302); exit; }
     $GLOBALS['LANG'] = 'en';
@@ -174,4 +175,60 @@ function local_date(int $ts, bool $short = false): string {
     $n = $names[lang()] ?? $names['en'];
     if ($short) return $d . ' ' . mb_substr($n[$mon], 0, 3);
     return lang() === 'es' ? $d . ' de ' . $n[$mon] : $d . ' ' . $n[$mon];
+}
+
+// ---------------------------------------------------------------- choosing a language
+const LANG_COOKIE = 'sc_lang';
+/** The visitor's chosen language (flag menu), or null if they never chose. */
+function lang_chosen(): ?string { $c = (string)($_COOKIE[LANG_COOKIE] ?? ''); return isset(LANGS[$c]) ? $c : null; }
+/** Best language from the browser's Accept-Language header (it follows the visitor's country/settings). English by default. */
+function lang_from_browser(): string {
+    $h = strtolower((string)($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? ''));
+    $best = 'en'; $bq = -1.0;
+    foreach (explode(',', $h) as $part) {
+        if (!preg_match('/^\s*([a-z]{2})(?:-[a-z0-9]+)?\s*(?:;\s*q=([0-9.]+))?/', $part, $m)) continue;
+        $q = isset($m[2]) ? (float)$m[2] : 1.0;
+        if (isset(LANGS[$m[1]]) && $q > $bq) { $best = $m[1]; $bq = $q; }
+        if ($m[1] === 'en' && $q >= $bq) { $best = 'en'; $bq = $q; }
+    }
+    return $best;
+}
+function i18n_is_bot(): bool { return (bool)preg_match('/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|headless|lighthouse|google-|bing|yandex|baidu|duckduck/i', (string)($_SERVER['HTTP_USER_AGENT'] ?? '')); }
+/**
+ * ?setlang=xx (from the flag menu) stores the choice. On an English page, a person (never a search engine) who has not
+ * chosen and whose browser prefers another language we have this page in, is sent there once.
+ */
+function i18n_auto(string $path): void {
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') return;
+    $set = (string)($_GET['setlang'] ?? '');
+    if (isset(LANGS[$set])) {
+        setcookie(LANG_COOKIE, $set, ['expires' => time() + 400 * 86400, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']), 'samesite' => 'Lax']);
+        $_COOKIE[LANG_COOKIE] = $set;
+        $q = $_GET; unset($q['setlang']);
+        $target = i18n_path_ok($path, $set) ? ($set === 'en' ? $path : '/' . $set . ($path === '/' ? '' : $path)) : ($set === 'en' ? '/' : '/' . $set);
+        header('Location: ' . $target . ($q ? '?' . http_build_query($q) : ''), true, 302); exit;
+    }
+    if (!is_en() || i18n_is_bot() || isset($_GET['nolang'])) return;
+    $want = lang_chosen() ?? lang_from_browser();
+    if ($want === 'en' || !i18n_path_ok($path, $want)) return;
+    header('Vary: Accept-Language, Cookie');
+    header('Location: /' . $want . ($path === '/' ? '' : $path) . (($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : ''), true, 302); exit;
+}
+function lang_flag(string $l): string {
+    $f = [
+        'en' => '<svg viewBox="0 0 60 30" width="22" height="11" aria-hidden="true"><clipPath id="fgb"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="fgb2"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#fgb)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#fgb2)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
+        'es' => '<svg viewBox="0 0 60 30" width="22" height="11" aria-hidden="true"><path d="M0,0h60v30H0z" fill="#AA151B"/><path d="M0,7.5h60v15H0z" fill="#F1BF00"/></svg>',
+    ];
+    return $f[$l] ?? '';
+}
+/** The flag menu: current language's flag; click to see every language (the same page where it exists, else that language's home). */
+function lang_menu(string $path): string {
+    $cur = lang();
+    $items = '';
+    foreach (LANGS as $l => $name) {
+        $href = $path . (str_contains($path, '?') ? '&' : '?') . 'setlang=' . $l;
+        $note = i18n_path_ok($path, $l) ? '' : ' <small>(' . e($l === 'en' ? 'home' : t('home page')) . ')</small>';
+        $items .= '<a href="' . e($href) . '" data-nolang hreflang="' . $l . '" lang="' . $l . '"' . ($l === $cur ? ' aria-current="true"' : '') . '>' . lang_flag($l) . ' ' . e($name) . $note . '</a>';
+    }
+    return '<details class="lang-menu"><summary aria-label="' . e(t('Language')) . ': ' . e(LANGS[$cur]) . '">' . lang_flag($cur) . ' <span>' . strtoupper($cur) . '</span></summary><div class="lang-list">' . $items . '</div></details>';
 }
