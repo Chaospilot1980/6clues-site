@@ -14,8 +14,8 @@ e = html.escape
 
 # ---------------------------------------------------------------- data
 SERVICES = [
-  dict(slug='knx-design-programming', title='KNX Design & Programming', h1='KNX design and programming in Marbella',
-       meta='KNX system design, ETS programming and commissioning for villas in Marbella and the Costa del Sol. Bus topology, panel design and full as-built documentation.',
+  dict(slug='knx-design-programming', title='KNX Design & Programming', h1='KNX installer in Marbella – design, programming and commissioning',
+       meta='KNX installer and integrator in Marbella: KNX system design, ETS programming and on-site commissioning for villas on the Costa del Sol, with full as-built documentation. Office on Av. Ricardo Soriano.',
        short='System architecture, ETS programming, commissioning and full documentation.',
        long="We take the architect's plans and produce the bus topology, panel layout, load schedule and ETS project behind them — then commission on site and hand over a documented system, not a black box. New builds and staged renovations alike.",
        tags=['ETS6', 'Panel design', 'As-built documentation', 'Commissioning'],
@@ -31,7 +31,9 @@ SERVICES = [
          ('Taking over existing KNX systems', [
            "Many villas on the Costa del Sol have KNX installations that were never documented, or whose installer has disappeared. We can audit an existing system, recover or rebuild the ETS project, fix what does not work and document it properly."]),
        ],
-       faq=[('Do you work with my electrician?', 'Yes. We usually deliver the design and programming while a local electrician does the cabling and board installation to our drawings. We can also recommend electricians we have worked with.'),
+       faq=[('What does a KNX installer in Marbella do?', 'A KNX installer designs the system, programs it in ETS and commissions it on site. Scanditech does this for villas in Marbella, Benahavís, Nueva Andalucía, Estepona and Sotogrande from our office on Av. Ricardo Soriano 72: we draw the bus topology and panels, a local electrician pulls the cables to our drawings, and we program, commission and document the system.'),
+            ('How do I choose a KNX installer in Marbella?', 'Ask three things: will you get the ETS project file and as-built drawings at handover, will the same engineer who designed the system commission it on site, and who services it afterwards. With Scanditech the answer is yes, yes and us – and because KNX is an open standard, any qualified KNX engineer can take over later.'),
+            ('Do you work with my electrician?', 'Yes. We usually deliver the design and programming while a local electrician does the cabling and board installation to our drawings. We can also recommend electricians we have worked with.'),
             ('Can you take over a KNX system someone else installed?', 'Yes. We audit the installation, recover the ETS project where possible, and document everything so the system can be maintained by anyone qualified.'),
             ('Is KNX only for new builds?', 'No. KNX works well in renovations, and wireless KNX RF or line-by-line upgrades make staged projects possible.')]),
   dict(slug='lighting-control', title='Lighting Control', h1='Lighting control systems in Marbella – KNX and DALI scenes for villas',

@@ -1,7 +1,7 @@
 # Spanish content for scanditech.es (/es/)
 ES_SERVICES = [
-  dict(en='knx-design-programming', slug='programacion-knx', title='Diseño y programación KNX', h1='Integrador KNX en Marbella: diseño y programación',
-       meta='Integrador KNX en Marbella y la Costa del Sol: diseño de la instalación domótica, programación ETS, puesta en marcha y documentación completa para villas y promociones.',
+  dict(en='knx-design-programming', slug='programacion-knx', title='Diseño y programación KNX', h1='Instalador KNX en Marbella: diseño, programación y puesta en marcha',
+       meta='Instalador e integrador KNX en Marbella y la Costa del Sol: diseño de la instalación domótica, programación ETS, puesta en marcha y documentación completa para villas y promociones.',
        short='Arquitectura del sistema, programación ETS, puesta en marcha y documentación completa.',
        long='A partir de los planos del arquitecto definimos la topología del bus, los cuadros eléctricos, el listado de cargas y el proyecto ETS. Después ponemos el sistema en marcha en obra y entregamos una instalación documentada, no una caja negra.',
        tags=['ETS6', 'Diseño de cuadros', 'Documentación as-built', 'Puesta en marcha'],
@@ -9,7 +9,9 @@ ES_SERVICES = [
              ('Programación ETS y puesta en marcha', ['Programamos en ETS6, la herramienta oficial de KNX, y ponemos el sistema en marcha nosotros mismos. Escenas, horarios, presencia, funciones astronómicas y la relación entre iluminación, persianas y climatización se ajustan en la vivienda, a la hora en que se usan.', 'Quien diseña su sistema es quien lo pone en marcha. Por eso nuestras instalaciones se comportan como el propietario espera.']),
              ('Documentación que le pertenece', ['Cada proyecto se entrega con el archivo ETS, planos as-built y una guía sencilla para la familia. Si algún día cambia de integrador, el siguiente podrá continuar sin problemas. Para eso existe un estándar abierto.']),
              ('Instalaciones KNX existentes', ['Muchas villas de la Costa del Sol tienen instalaciones KNX sin documentar o cuyo instalador ya no está disponible. Auditamos el sistema, recuperamos o rehacemos el proyecto ETS, corregimos lo que no funciona y lo documentamos.'])],
-       faq=[('¿Trabajan con mi electricista?', 'Sí. Normalmente nosotros hacemos el diseño y la programación, y un electricista local realiza el cableado y el montaje de cuadros según nuestros planos.'),
+       faq=[('¿Qué hace un instalador KNX en Marbella?', 'Un instalador KNX diseña la instalación, la programa en ETS y la pone en marcha en obra. Scanditech lo hace para villas en Marbella, Benahavís, Nueva Andalucía, Estepona y Sotogrande desde nuestra oficina en la Av. Ricardo Soriano 72: dibujamos la topología del bus y los cuadros, un electricista local tiende el cableado según nuestros planos, y nosotros programamos, ponemos en marcha y documentamos el sistema.'),
+            ('¿Cómo elegir un instalador KNX en Marbella?', 'Pregunte tres cosas: si recibirá el proyecto ETS y los planos finales en la entrega, si el mismo ingeniero que diseña el sistema lo pone en marcha en obra, y quién lo mantiene después. Con Scanditech la respuesta es sí, sí y nosotros; y como KNX es un estándar abierto, cualquier ingeniero KNX cualificado puede hacerse cargo más adelante.'),
+            ('¿Trabajan con mi electricista?', 'Sí. Normalmente nosotros hacemos el diseño y la programación, y un electricista local realiza el cableado y el montaje de cuadros según nuestros planos.'),
             ('¿Pueden hacerse cargo de una instalación KNX de otro instalador?', 'Sí. Auditamos la instalación, recuperamos el proyecto ETS cuando es posible y lo documentamos todo.'),
             ('¿La domótica KNX es solo para obra nueva?', 'No. KNX funciona muy bien en reformas, y con KNX RF o por fases se pueden hacer proyectos escalonados.')]),
   dict(en='lighting-control', slug='control-iluminacion', title='Control de iluminación', h1='Sistemas de control de iluminación en Marbella – escenas KNX y DALI para villas',
