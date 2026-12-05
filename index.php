@@ -8,10 +8,13 @@ require __DIR__ . '/app/partner.php';
 require __DIR__ . '/app/landing.php';
 require __DIR__ . '/app/casefile.php';
 require __DIR__ . '/app/classroom.php';
+require __DIR__ . '/app/i18n.php';
 require __DIR__ . '/app/views/layout.php';
 
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $path = '/' . trim(rawurldecode($path), '/');
+$path = i18n_boot($path);
+ob_start('i18n_output');
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 // Remember where a visitor came from (QR code, campaign) for the sign-up record
@@ -88,7 +91,7 @@ $routes = [
     '#^/llms\.txt$#'                          => 'llms_txt',
 ];
 foreach ($routes as $re => $fn) {
-    if (preg_match($re, $path, $mm)) { $fn(...array_slice($mm, 1)); exit; }
+    if (preg_match($re, $path, $mm)) { i18n_route_guard($fn, $path); $fn(...array_slice($mm, 1)); exit; }
 }
 not_found();
 
@@ -111,33 +114,33 @@ function home(): void {
     $u = current_user();
     $prog = $u ? user_progress((int)$u['id']) : [];
     $site = cfg('site_name');
-    page_start(['path' => '/', 'title' => 'Free Murder Mystery Games & Daily Detective Puzzles',
-        'description' => 'Free murder mystery games and detective puzzles for adults and families. Solve a new whodunit every day online, print a murder mystery party game, or play a free online escape room.',
+    page_start(['path' => '/', 'title' => t('Free Murder Mystery Games & Daily Detective Puzzles'),
+        'description' => t('Free murder mystery games and detective puzzles for adults and families. Solve a new whodunit every day online, print a murder mystery party game, or play a free online escape room.'),
         'jsonld' => [
-        ['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => $site, 'url' => url('/'), 'description' => 'Free murder mystery games, daily detective puzzles, printable mystery party games and online escape rooms.'],
-        ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Murder mystery games',
-         'itemListElement' => array_map(fn($m, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'url' => url('/mysteries/' . $m['slug']), 'name' => $m['title']], mysteries(), array_keys(mysteries()))],
+        ['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => $site, 'url' => url(lpath('/')), 'inLanguage' => lang(), 'description' => t('Free murder mystery games, daily detective puzzles, printable mystery party games and online escape rooms.')],
+        ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => t('Murder mystery games'),
+         'itemListElement' => array_map(fn($m, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'url' => url(lpath('/mysteries/' . $m['slug'])), 'name' => $m['title']], mysteries(), array_keys(mysteries()))],
     ]]);
     ?>
-<?php $d = featured_mystery(); $dp = $d ? my_play($d['slug']) : null; $isD = $d && !empty($d['daily']); ?>
+<?php $d = featured_mystery(); $dp = $d ? my_play($d['slug']) : null; $isD = $d && !empty($d['daily']) && $d['daily'] === today(); ?>
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="kicker">6 clues. 1 culprit. Can you crack the case?</p>
-      <h1>Free murder mystery games &amp; daily detective puzzles</h1>
-      <p class="lead">A new detective case every day. Open the clues one by one, and accuse the culprit as soon as you're sure – the fewer clues you need, the higher you score. Then challenge your friends to beat you.</p>
+      <p class="kicker"><?= e(t('6 clues. 1 culprit. Can you crack the case?')) ?></p>
+      <h1><?= e(t('Free murder mystery games & daily detective puzzles')) ?></h1>
+      <p class="lead"><?= e(t('A new detective case every day. Open the clues one by one, and accuse the culprit as soon as you’re sure – the fewer clues you need, the higher you score. Then challenge your friends to beat you.')) ?></p>
       <?php if ($d): ?>
-        <p class="cta-row"><a class="btn btn-big" href="/mysteries/<?= e($d['slug']) ?>/play" data-ga-click="daily_cta" data-ga-mystery="<?= e($d['slug']) ?>"><?= $dp && $dp['answered_at'] ? 'See your result' : ($dp ? 'Continue the case' : ($isD ? 'Play today\'s mystery' : 'Play today\'s featured case')) ?></a></p>
-        <p class="small">Free · no sign-up needed to play · <a href="#mysteries">or pick any case</a></p>
+        <p class="cta-row"><a class="btn btn-big" href="/mysteries/<?= e($d['slug']) ?>/play" data-ga-click="daily_cta" data-ga-mystery="<?= e($d['slug']) ?>"><?= e($dp && $dp['answered_at'] ? t('See your result') : ($dp ? t('Continue the case') : ($isD ? t('Play today’s mystery') : t('Play today’s featured case')))) ?></a></p>
+        <p class="small"><?= e(t('Free · no sign-up needed to play')) ?> · <a href="#mysteries"><?= e(t('or pick any case')) ?></a></p>
       <?php else: ?>
-        <p class="cta-row"><a class="btn" href="#mysteries">Pick a mystery</a></p>
+        <p class="cta-row"><a class="btn" href="#mysteries"><?= e(t('Pick a mystery')) ?></a></p>
       <?php endif; ?>
-      <?php if ($u && ($s = streak((int)$u['id'])) > 0): ?><p class="streak">🔥 <?= $s ?> day<?= $s > 1 ? 's' : '' ?> in a row – keep it going!</p><?php endif; ?>
+      <?php if ($u && ($s = streak((int)$u['id'])) > 0): ?><p class="streak">🔥 <?= e(tn($s, '1 day in a row – keep it going!', '{n} days in a row – keep it going!')) ?></p><?php endif; ?>
     </div>
     <?php if ($d): ?>
     <a class="hero-card daily-card" href="/mysteries/<?= e($d['slug']) ?>/play">
-      <?php if ($isD): ?><div class="stamp">DAILY<br><b>#<?= daily_no($d['daily']) ?></b><br><?= e(strtoupper(date('j M', strtotime($d['daily'])))) ?></div>
-      <?php else: ?><div class="stamp">TODAY'S<br><b>CASE</b><br><?= e(strtoupper(date('j M'))) ?></div><?php endif; ?>
+      <?php if ($isD): ?><div class="stamp"><?= e(t('DAILY')) ?><br><b>#<?= daily_no($d['daily']) ?></b><br><?= e(mb_strtoupper(local_date(strtotime($d['daily']), true))) ?></div>
+      <?php else: ?><div class="stamp"><?= t('TODAY’S<br><b>CASE</b>') ?><br><?= e(mb_strtoupper(local_date(time(), true))) ?></div><?php endif; ?>
       <p class="small"><?= badge_row($d) ?></p>
       <h2><?= e($d['title']) ?></h2>
       <p class="type"><?= e($d['teaser']) ?></p>
@@ -145,6 +148,7 @@ function home(): void {
     <?php endif; ?>
   </div>
 </section>
+<?php if (is_en()): ?>
 <section class="wrap pick-game" aria-label="Choose your game">
   <h2>What do you want to play?</h2>
   <div class="pick-grid">
@@ -154,15 +158,16 @@ function home(): void {
     <a class="pick" href="/classroom"><span class="pk-ico">🏫</span><b>Schools</b><span>A live mystery for the whole class, escape rooms for the board, certificates</span></a>
   </div>
 </section>
+<?php endif; ?>
 
 <section id="how" class="wrap steps">
-  <h2>How it works</h2>
+  <h2><?= e(t('How it works')) ?></h2>
   <ol class="step-list">
-    <li><b>Play today's case on screen</b> – or choose any case from the library. Level 1 is perfect for a first game; level 3 will fool most grown-up detectives.</li>
-    <li><b>Print and hide six posters – or play on screen.</b> On paper, hide the clues around the house, garden or office. On screen, flip through the same six posters on your phone, tablet or TV. Each one has a witness, a statement and a piece of evidence.</li>
-    <li><b>Compare the clues.</b> Times, alibis and small details only make sense when you put them together.</li>
-    <li><b>Accuse the culprit.</b> On screen, fewer clues mean more points. On paper, scan the code on any poster. Sign in to see the solution, keep your streak and climb the rankings.</li>
-    <li><b>Challenge your friends.</b> Send them the case with one tap and find out who's the best detective.</li>
+    <li><?= t('<b>Play today’s case on screen</b> – or choose any case from the library. Level 1 is perfect for a first game; level 3 will fool most grown-up detectives.') ?></li>
+    <li><?= t('<b>Print and hide six posters – or play on screen.</b> On paper, hide the clues around the house, garden or office. On screen, flip through the same six posters on your phone, tablet or TV. Each one has a witness, a statement and a piece of evidence.') ?></li>
+    <li><?= t('<b>Compare the clues.</b> Times, alibis and small details only make sense when you put them together.') ?></li>
+    <li><?= t('<b>Accuse the culprit.</b> On screen, fewer clues mean more points. On paper, scan the code on any poster. Sign in to see the solution, keep your streak and climb the rankings.') ?></li>
+    <li><?= t('<b>Challenge your friends.</b> Send them the case with one tap and find out who’s the best detective.') ?></li>
   </ol>
 </section>
 
@@ -170,27 +175,28 @@ function home(): void {
   <?php
     $done = array_values(array_filter(mysteries(), fn($m) => isset($prog[$m['slug']]['solved_at'])));
     $open = array_values(array_filter(mysteries(), fn($m) => !isset($prog[$m['slug']]['solved_at'])));
-    $next = $u ? suggestions($u, 3) : [];
+    $next = $u ? array_values(array_filter(array_map(fn($m) => mystery($m['slug']), suggestions($u, 3)))) : [];
     $nextSlugs = array_column($next, 'slug');
   ?>
   <?php if ($next): ?>
-    <h2>Up next for you</h2>
+    <h2><?= e(t('Up next for you')) ?></h2>
     <div class="grid"><?php foreach ($next as $m) echo mystery_card($m, $prog); ?></div>
   <?php endif; ?>
-  <h2><?= $u ? 'More cases to crack' : 'All mysteries' ?> <span class="count" data-count><?= count($open) - count($nextSlugs) ?></span></h2>
-  <?php if (array_filter(mysteries(), fn($m) => !empty($m['true_story']))): ?><p class="ts-teaser"><span class="badge badge-true">New</span> <a href="/true-crime-mystery-games"><b>True crime games</b></a> – mysteries based on real historical cases. Solve the case, then guess which real crime inspired it.</p><?php endif; ?>
+  <h2><?= e($u ? t('More cases to crack') : t('All mysteries')) ?> <span class="count" data-count><?= count($open) - count($nextSlugs) ?></span></h2>
+  <?php if (is_en() && array_filter(mysteries(), fn($m) => !empty($m['true_story']))): ?><p class="ts-teaser"><span class="badge badge-true">New</span> <a href="/true-crime-mystery-games"><b>True crime games</b></a> – mysteries based on real historical cases. Solve the case, then guess which real crime inspired it.</p><?php endif; ?>
   <?php filter_bar((bool)$u); ?>
   <div class="grid" data-grid>
     <?php foreach ($open as $m) if (!in_array($m['slug'], $nextSlugs, true)) echo mystery_card($m, $prog); ?>
   </div>
   <?php if ($done): ?>
-    <h2>Cases you've closed <span class="count"><?= count($done) ?></span></h2>
+    <h2><?= e(t('Cases you’ve closed')) ?> <span class="count"><?= count($done) ?></span></h2>
     <div class="grid grid-done" data-grid><?php foreach ($done as $m) echo mystery_card($m, $prog); ?></div>
   <?php endif; ?>
-  <p class="empty" data-empty hidden>No cases match – try another search or filter.</p>
-  <p class="small"><a href="/rankings">See the rankings: hardest cases and top detectives →</a></p>
+  <p class="empty" data-empty hidden><?= e(t('No cases match – try another search or filter.')) ?></p>
+  <?php if (is_en()): ?><p class="small"><a href="/rankings">See the rankings: hardest cases and top detectives →</a></p><?php endif; ?>
 </section>
 
+<?php if (is_en()): ?>
 <?php $gn = array_map('gn_case', gn_slugs()); usort($gn, fn($a, $b) => $a['level'] <=> $b['level']); ?>
 <section class="gn-home">
   <div class="wrap gn-home-grid">
@@ -212,16 +218,24 @@ function home(): void {
 <?php endif; ?>
 
 <?= faq_block([
-  ['Are the murder mystery games really free?', 'Yes. Every daily mystery, every case in the <a href="/mysteries">library</a>, every <a href="/game-night">Game Night</a> case file and every <a href="/escape">online escape room</a> is free to play. You don\'t need an account for the mysteries; the escape rooms just ask for a free sign-in to save your progress.'],
+  ['Are the murder mystery games really free?', 'Yes. Every daily mystery, every case in the <a href="/mysteries">library</a>, every <a href="/game-night">Game Night</a> case file and every <a href="/escape">online escape room</a> is free to play. You don\'t need an account – sign in only if you want to save your points, streak and escape times.'],
   ['How does a Six Clues mystery work?', 'Each case has six clues – a witness, a statement and a piece of evidence on each. Compare times, alibis and details, then name the culprit. Play online clue by clue, or print the six clue posters for a murder mystery party.'],
   ['Can I print the murder mystery games?', 'Yes. Every case has a printable version with clue posters and a solution sheet, and the Game Night cases come as full printable cold case files with sealed envelopes.'],
   ['Are the mysteries suitable for kids and families?', 'Level 1 cases are family-friendly detective puzzles for ages 8 and up. Level 2 and 3 are trickier whodunits for teens and adults.'],
   ['Is there a new mystery every day?', 'Yes – a new daily mystery appears every day. Solve it with as few clues as you can and compare your score with friends.'],
 ]) ?>
+<?php else: ?>
+<?= faq_block([
+  [t('Are the mystery games really free?'), t('Yes. Every case is free to play online. You don’t need an account – sign in only if you want to save your points and streak.')],
+  [t('How does a Six Clues mystery work?'), t('Each case has six clues – a witness, a statement and a piece of evidence on each. Compare times, alibis and details, then name the culprit. The fewer clues you open, the more points you score.')],
+  [t('Are the mysteries suitable for kids and families?'), t('Level 1 cases are family-friendly detective puzzles for ages 8 and up. Level 2 and 3 are trickier whodunits for teens and adults.')],
+  [t('Are there more cases in Spanish soon?'), t('Yes – we are translating our cases one by one. All {n} cases are already available in English.', ['n' => count(mysteries_en())])],
+], t('Questions & answers')) ?>
+<?php endif; ?>
 <section class="wrap newsletter-box">
-  <h2>A new case every day</h2>
-  <p>Sign in once with Google or your email to save your progress. Tick the box when you submit an answer, and we'll email you about new mysteries now and then.</p>
-  <?php if (!$u): ?><p><a class="btn" href="/login?next=/me">Sign in</a></p><?php endif; ?>
+  <h2><?= e(t('A new case every day')) ?></h2>
+  <p><?= e(t('Sign in once with Google or your email to save your progress. Tick the box when you submit an answer, and we’ll email you about new mysteries now and then.')) ?></p>
+  <?php if (!$u): ?><p><a class="btn" href="/login?next=/me"><?= e(t('Sign in')) ?></a></p><?php endif; ?>
 </section>
 <?php
     page_end();
@@ -232,43 +246,47 @@ function show(string $slug): void {
     $u = current_user();
     $prog = $u ? user_progress((int)$u['id']) : [];
     $p = $prog[$slug] ?? null;
+    $ts = !empty($m['true_story']);
     page_start([
-        'title' => $m['title'] . (!empty($m['true_story']) ? ' – true crime mystery game based on a real case (free)' : ' – free murder mystery game (play online or print)'),
-        'description' => $m['teaser'] . ' A free level ' . $m['level'] . ' ' . strtolower($m['crime']) . ' whodunit' . (!empty($m['true_story']) ? ' inspired by a real historical crime – guess which one after you solve it' : ': play it online clue by clue or print the six clue posters for a mystery party') . '.',
+        'title' => $m['title'] . ($ts ? t(' – true crime mystery game based on a real case (free)') : t(' – free murder mystery game (play online or print)')),
+        'description' => $m['teaser'] . ' ' . t('A free level {n} {crime} whodunit', ['n' => $m['level'], 'crime' => mb_strtolower($m['crime'])]) . ($ts ? t(' inspired by a real historical crime – guess which one after you solve it') : (is_en() ? ': play it online clue by clue or print the six clue posters for a mystery party' : t(': play it online clue by clue'))) . '.',
         'path' => '/mysteries/' . $slug, 'og_type' => 'article',
         'og_image' => mystery_cover_url($slug) ? '/assets/img/m/' . $slug . '/cover.jpg' : null,
         'jsonld' => [
             ['@context' => 'https://schema.org', '@type' => 'Game', 'name' => $m['title'], 'description' => $m['teaser'],
-             'url' => url('/mysteries/' . $slug), 'genre' => 'Murder mystery', 'numberOfPlayers' => ['@type' => 'QuantitativeValue', 'minValue' => 1],
-             'isAccessibleForFree' => true, 'inLanguage' => 'en', 'publisher' => ['@type' => 'Organization', 'name' => cfg('site_name')]],
+             'url' => url(lpath('/mysteries/' . $slug)), 'genre' => t('Murder mystery'), 'numberOfPlayers' => ['@type' => 'QuantitativeValue', 'minValue' => 1],
+             'isAccessibleForFree' => true, 'inLanguage' => lang(), 'publisher' => ['@type' => 'Organization', 'name' => cfg('site_name')]],
             ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => [
-                ['@type' => 'ListItem', 'position' => 1, 'name' => 'Mysteries', 'item' => url('/')],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => $m['title'], 'item' => url('/mysteries/' . $slug)]]],
+                ['@type' => 'ListItem', 'position' => 1, 'name' => t('Mysteries'), 'item' => url(lpath('/'))],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => $m['title'], 'item' => url(lpath('/mysteries/' . $slug))]]],
         ],
     ]);
     ?>
 <section class="wrap case">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Mysteries</a> › <?= e($m['title']) ?></nav>
+  <nav class="crumbs" aria-label="<?= e(t('Breadcrumb')) ?>"><a href="/"><?= e(t('Mysteries')) ?></a> › <?= e($m['title']) ?></nav>
   <p><?= badge_row($m) ?></p>
   <h1><?= e($m['title']) ?></h1>
   <?php if ($cv = mystery_cover_url($m['slug'])): ?><img class="case-cover" src="<?= e($cv) ?>" alt="<?= e($m['title']) ?>"><?php endif; ?>
   <p class="lead"><?= e($m['teaser']) ?></p>
   <div class="briefing"><?= $m['intro'] ?></div>
   <?php if ($p && isset($p['solved_at'])): ?>
-    <p class="flash">You've closed this case. <a href="/answer/<?= e($slug) ?>">See the solution</a></p>
+    <p class="flash"><?= e(t('You’ve closed this case.')) ?> <a href="/answer/<?= e($slug) ?>"><?= e(t('See the solution')) ?></a></p>
   <?php endif; ?>
   <div class="choices">
+    <?php if (is_en()): ?>
     <a class="choice" href="/mysteries/<?= e($slug) ?>/print" data-ga-click="print_posters" data-ga-mystery="<?= e($slug) ?>">
       <b>Print the six posters</b><span>A4 or A3, with a QR code on every poster. Hide them in six places.</span></a>
+    <?php endif; ?>
     <a class="choice" href="/mysteries/<?= e($slug) ?>/play" data-ga-click="play_online" data-ga-mystery="<?= e($slug) ?>">
-      <b>Play on screen</b><span>Flip through the six clue posters on your phone, tablet or TV – no printer needed.</span></a>
+      <b><?= e(t('Play on screen')) ?></b><span><?= e(t('Flip through the six clue posters on your phone, tablet or TV – no printer needed.')) ?></span></a>
     <a class="choice" href="/answer/<?= e($slug) ?>">
-      <b>Name the <?= e($m['who']) ?></b><span>Ready? Submit your answer and see the solution.</span></a>
+      <b><?= e(t('Name the {who}', ['who' => $m['who']])) ?></b><span><?= e(t('Ready? Submit your answer and see the solution.')) ?></span></a>
   </div>
-  <h2>The suspects</h2>
+  <h2><?= e(t('The suspects')) ?></h2>
   <ul class="suspects">
     <?php foreach ($m['suspects'] as $s): ?><li><b><?= e($s['name']) ?></b><span><?= e($s['role']) ?></span></li><?php endforeach; ?>
   </ul>
+  <?php if (is_en()): ?>
   <h2>Hosting tips</h2>
   <ul class="tips">
     <li>Number the hiding places, or write a little hint to the next spot in the box at the bottom of each poster.</li>
@@ -276,6 +294,7 @@ function show(string $slug): void {
     <li>Allow 30–60 minutes for level 1 and up to 90 minutes for level 3.</li>
   </ul>
   <?php $rv = reviews($slug, 6); if ($rv): ?><h2>Player reviews</h2><?= render_reviews($rv) ?><?php endif; ?>
+  <?php endif; ?>
 </section>
 <?php
     page_end();
@@ -294,7 +313,7 @@ function play(string $slug): void {
         elseif ($do === 'clue' && $p) { reveal_clue($p); $_SESSION['ga_event'] = 'clue_revealed'; }
         elseif ($do === 'accuse' && $p && !$p['answered_at']) {
             $guess = (string)($_POST['guess'] ?? '');
-            if (!in_array($guess, array_column($m['suspects'], 'name'), true)) { flash('Pick one of the six suspects.'); redirect('/mysteries/' . $slug . '/play#board'); }
+            if (!in_array($guess, array_column($m['suspects'], 'name'), true)) { flash(t('Pick one of the six suspects.')); redirect('/mysteries/' . $slug . '/play#board'); }
             $p = accuse($p, $m, $guess);
             $_SESSION['ga_event'] = 'game_completed';
         }
@@ -308,51 +327,53 @@ function play(string $slug): void {
     $answer = url('/answer/' . $slug . '?src=screen');
     $c = $code ? challenge($code) : null;
     $cp = $c ? challenger_play($c) : null;
-    page_start(['title' => ($isDaily ? 'Daily case #' . daily_no($m['daily']) . ': ' : '') . $m['title'] . ' – play online',
-        'description' => 'Play ' . $m['title'] . ' on screen. Six clues, one culprit – crack the case with as few clues as you can.',
+    page_start(['title' => ($isDaily ? t('Daily case #{n}: ', ['n' => daily_no($m['daily'])]) : '') . $m['title'] . t(' – play online'),
+        'description' => t('Play {title} on screen. Six clues, one culprit – crack the case with as few clues as you can.', ['title' => $m['title']]),
         'path' => '/mysteries/' . $slug . '/play']);
     ?>
 <section class="wrap case play">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Mysteries</a> › <a href="/mysteries/<?= e($slug) ?>"><?= e($m['title']) ?></a> › Play</nav>
+  <nav class="crumbs" aria-label="<?= e(t('Breadcrumb')) ?>"><a href="/"><?= e(t('Mysteries')) ?></a> › <a href="/mysteries/<?= e($slug) ?>"><?= e($m['title']) ?></a> › <?= e(t('Play')) ?></nav>
   <div class="play-head">
     <div>
-      <?php if ($isDaily): ?><p class="kicker">Daily case #<?= daily_no($m['daily']) ?> · <?= e(date('j F', strtotime($m['daily']))) ?></p><?php endif; ?>
+      <?php if ($isDaily): ?><p class="kicker"><?= e(t('Daily case #{n}', ['n' => daily_no($m['daily'])])) ?> · <?= e(local_date(strtotime($m['daily']))) ?></p><?php endif; ?>
       <h1><?= e($m['title']) ?></h1>
       <p class="small"><?= badge_row($m) ?></p>
     </div>
-    <?php if ($p && !$answered): ?><div class="points-now"><span>Worth now</span><b><?= POINTS[$shown] ?></b><span>points</span></div><?php endif; ?>
+    <?php if ($p && !$answered): ?><div class="points-now"><span><?= e(t('Worth now')) ?></span><b><?= POINTS[$shown] ?></b><span><?= e(t('points')) ?></span></div><?php endif; ?>
   </div>
 
   <?php if ($c && $cp && $cp['answered_at'] && (!$u || (int)$c['user_id'] !== (int)$u['id'])): ?>
     <div class="challenge-banner">🕵️ <b><?= e(challenger_name($c)) ?></b>
-      <?= (int)$cp['correct'] ? 'cracked this case with <b>' . (int)$cp['clues'] . ' of 6 clues</b>. Can you do it with fewer?' : 'couldn\'t crack this one. Can you?' ?></div>
+      <?= (int)$cp['correct'] ? t('cracked this case with <b>{n} of 6 clues</b>. Can you do it with fewer?', ['n' => (int)$cp['clues']]) : e(t('couldn’t crack this one. Can you?')) ?></div>
   <?php endif; ?>
 
   <?php if (!$p): ?>
     <div class="intro-card">
       <p class="lead"><?= $m['intro'] ?></p>
-      <h2>How to play</h2>
+      <h2><?= e(t('How to play')) ?></h2>
       <ul class="rules">
-        <li>Open the clues one at a time. Each clue is a suspect's statement and a piece of evidence.</li>
-        <li>Accuse someone whenever you're sure. <b>The fewer clues you use, the more points you score:</b> 100 for 1 clue, then 85, 70, 55, 40 and 25 for all six.</li>
-        <li>Only your first accusation counts. A wrong one scores 0.</li>
+        <li><?= e(t('Open the clues one at a time. Each clue is a suspect’s statement and a piece of evidence.')) ?></li>
+        <li><?= t('Accuse someone whenever you’re sure. <b>The fewer clues you use, the more points you score:</b> 100 for 1 clue, then 85, 70, 55, 40 and 25 for all six.') ?></li>
+        <li><?= e(t('Only your first accusation counts. A wrong one scores 0.')) ?></li>
       </ul>
       <div class="mode-pick">
-        <div class="mode"><h3>🕵️ Solo</h3><p>All six clues are yours. Fewer clues, more points.</p>
-          <form method="post"><?= csrf_field() ?><input type="hidden" name="do" value="start"><button class="btn btn-big">Play solo</button></form></div>
+        <div class="mode"><h3>🕵️ <?= e(t('Solo')) ?></h3><p><?= e(t('All six clues are yours. Fewer clues, more points.')) ?></p>
+          <form method="post"><?= csrf_field() ?><input type="hidden" name="do" value="start"><button class="btn btn-big"><?= e(t('Play solo')) ?></button></form></div>
+        <?php if (is_en()): ?>
         <div class="mode"><h3>👥 With a partner</h3><p>Two phones, half the evidence each. Talk it through and crack it together.</p>
           <form method="post" action="/mysteries/<?= e($slug) ?>/partner"><?= csrf_field() ?><button class="btn btn-big btn-ghost">Invite a partner</button></form></div>
+        <?php endif; ?>
       </div>
-      <p class="small muted">Free – no sign-up needed to play. Prefer paper? <a href="/mysteries/<?= e($slug) ?>/print">Print the six posters</a>.</p>
+      <p class="small muted"><?= e(t('Free – no sign-up needed to play.')) ?><?php if (is_en()): ?> Prefer paper? <a href="/mysteries/<?= e($slug) ?>/print">Print the six posters</a>.<?php endif; ?></p>
     </div>
   <?php else: ?>
     <?php if ($answered) game_result($m, $p); ?>
-    <div id="board" class="clue-tabs" role="tablist" aria-label="Clues">
+    <div id="board" class="clue-tabs" role="tablist" aria-label="<?= e(t('Clues')) ?>">
       <?php for ($i = 0; $i < 6; $i++): $cl = $m['clues'][$i]; ?>
         <?php if ($i < $shown): ?>
           <button role="tab" class="clue-tab" data-clue="<?= $i ?>" aria-selected="false"><b><?= $i + 1 ?></b><span><?= e($cl['name']) ?></span></button>
         <?php else: ?>
-          <span class="clue-tab locked" aria-label="Clue <?= $i + 1 ?> – locked"><b><?= $i + 1 ?></b><span>🔒 Locked</span></span>
+          <span class="clue-tab locked" aria-label="<?= e(t('Clue {n} – locked', ['n' => $i + 1])) ?>"><b><?= $i + 1 ?></b><span>🔒 <?= e(t('Locked')) ?></span></span>
         <?php endif; ?>
       <?php endfor; ?>
     </div>
@@ -362,31 +383,31 @@ function play(string $slug): void {
       <?php endfor; ?>
     </div>
     <details class="clue-texts">
-      <summary>Hard to read? Show this clue as text</summary>
+      <summary><?= e(t('Hard to read? Show this clue as text')) ?></summary>
       <?php for ($i = 0; $i < $shown; $i++): $cl = $m['clues'][$i]; ?>
-        <article class="clue" data-text="<?= $i ?>" <?= $i !== ($answered ? 0 : $shown - 1) ? 'hidden' : '' ?>><header><span class="clue-no">Clue <?= $i + 1 ?> of 6</span><h2><?= e($cl['name']) ?> <small><?= e($cl['role']) ?></small></h2></header>
-        <blockquote>”<?= e($cl['quote']) ?>”</blockquote><p class="ev-label">Evidence #<?= $i + 1 ?> · <?= e($cl['label']) ?></p><div class="evidence"><?= photo_html($cl['evidence']) ?></div></article>
+        <article class="clue" data-text="<?= $i ?>" <?= $i !== ($answered ? 0 : $shown - 1) ? 'hidden' : '' ?>><header><span class="clue-no"><?= e(t('Clue {n} of 6', ['n' => $i + 1])) ?></span><h2><?= e($cl['name']) ?> <small><?= e($cl['role']) ?></small></h2></header>
+        <blockquote>”<?= e($cl['quote']) ?>”</blockquote><p class="ev-label"><?= e(t('Evidence #{n}', ['n' => $i + 1])) ?> · <?= e($cl['label']) ?></p><div class="evidence"><?= photo_html($cl['evidence']) ?></div></article>
       <?php endfor; ?>
     </details>
     <?php if (!$answered): ?>
       <div class="game-actions">
         <?php if ($shown < 6): ?>
-          <form method="post"><?= csrf_field() ?><input type="hidden" name="do" value="clue"><button class="btn btn-ghost">Open clue <?= $shown + 1 ?> <small>(case then worth <?= POINTS[$shown + 1] ?>)</small></button></form>
+          <form method="post"><?= csrf_field() ?><input type="hidden" name="do" value="clue"><button class="btn btn-ghost"><?= e(t('Open clue {n}', ['n' => $shown + 1])) ?> <small><?= e(t('(case then worth {p})', ['p' => POINTS[$shown + 1]])) ?></small></button></form>
         <?php endif; ?>
-        <a class="btn" href="#accuse">I know who did it</a>
+        <a class="btn" href="#accuse"><?= e(t('I know who did it')) ?></a>
       </div>
       <form id="accuse" method="post" class="answer-form accuse-box">
         <?= csrf_field() ?><input type="hidden" name="do" value="accuse">
         <fieldset>
-          <legend>Who is the <?= e($m['who']) ?>? <small>Right now a correct answer scores <?= POINTS[$shown] ?> points.</small></legend>
+          <legend><?= e(t('Who is the {who}?', ['who' => $m['who']])) ?> <small><?= e(t('Right now a correct answer scores {p} points.', ['p' => POINTS[$shown]])) ?></small></legend>
           <div class="suspect-pick">
           <?php foreach ($m['suspects'] as $s): ?>
             <label><input type="radio" name="guess" value="<?= e($s['name']) ?>" required> <b><?= e($s['name']) ?></b> <span><?= e($s['role']) ?></span></label>
           <?php endforeach; ?>
           </div>
         </fieldset>
-        <button class="btn btn-big">Accuse!</button>
-        <p class="small muted">Your first accusation is final.</p>
+        <button class="btn btn-big"><?= e(t('Accuse!')) ?></button>
+        <p class="small muted"><?= e(t('Your first accusation is final.')) ?></p>
       </form>
     <?php endif; ?>
   <?php endif; ?>
@@ -403,7 +424,7 @@ function true_story_block(array $m): void {
     $ord = array_keys($ts['options']); usort($ord, fn($a, $b) => crc32($slug . $a) <=> crc32($slug . $b));
     ?>
     <div class="solution true-story" id="true-story">
-      <h2>Bonus: based on a true story</h2>
+      <h2><?= e(t('Bonus: based on a true story')) ?></h2>
       <p><b><?= e($ts['question']) ?></b></p>
       <div class="ts-options">
       <?php foreach ($ord as $i): ?>
@@ -412,16 +433,16 @@ function true_story_block(array $m): void {
       </div>
       <div class="ts-reveal" hidden>
         <p class="ts-verdict"></p>
-        <h3>The real case</h3><p><?= e($ts['text']) ?></p>
+        <h3><?= e(t('The real case')) ?></h3><p><?= e($ts['text']) ?></p>
         <?php if (!empty($ts['parallels'])): ?>
-        <h3>From real life to the mystery</h3>
-        <table class="ts-map"><thead><tr><th>In the mystery</th><th>In real life</th></tr></thead><tbody>
+        <h3><?= e(t('From real life to the mystery')) ?></h3>
+        <table class="ts-map"><thead><tr><th><?= e(t('In the mystery')) ?></th><th><?= e(t('In real life')) ?></th></tr></thead><tbody>
         <?php foreach ($ts['parallels'] as [$ours, $real]): ?><tr><td><?= e($ours) ?></td><td><?= e($real) ?></td></tr><?php endforeach; ?>
         </tbody></table>
         <?php endif; ?>
         <?php if (!empty($ts['changed'])): ?><p class="small muted"><?= e($ts['changed']) ?></p><?php endif; ?>
         <?php if (!empty($ts['sources'])): ?>
-        <h3>Read more about the real case</h3><ul class="ts-src">
+        <h3><?= e(t('Read more about the real case')) ?></h3><ul class="ts-src">
         <?php foreach ($ts['sources'] as [$t, $u]): ?><li><a href="<?= e($u) ?>" target="_blank" rel="noopener nofollow"><?= e($t) ?></a></li><?php endforeach; ?>
         </ul>
         <?php endif; ?>
@@ -431,7 +452,7 @@ function true_story_block(array $m): void {
     (function(){var box=document.getElementById('true-story');if(!box)return;var opts=box.querySelectorAll('.ts-opt');
       opts.forEach(function(b){b.addEventListener('click',function(){if(box.dataset.done)return;box.dataset.done=1;var ok=b.dataset.ok==='1';
         opts.forEach(function(x){x.disabled=true;if(x.dataset.ok==='1')x.classList.add('ts-right');});if(!ok)b.classList.add('ts-wrong');
-        box.querySelector('.ts-verdict').innerHTML=ok?'<b>Correct!</b> You know your true crime.':'<b>Not quite.</b> The real case is the one marked in green.';
+        box.querySelector('.ts-verdict').innerHTML=ok?<?= json_encode(t('<b>Correct!</b> You know your true crime.')) ?>:<?= json_encode(t('<b>Not quite.</b> The real case is the one marked in green.')) ?>;
         box.querySelector('.ts-reveal').hidden=false;
         if(window.gtag)gtag('event','true_story_answer',{correct:ok?1:0,mystery:<?= json_encode($slug) ?>});});});})();
     </script>
@@ -443,64 +464,64 @@ function game_result(array $m, array $p): void {
     $slug = $m['slug'];
     echo '<div id="result" class="result-card">';
     if (!(int)$p['revealed']) {
-        echo '<div class="locked-result"><p class="big">🔒 Your accusation is locked in.</p><p class="lead">Sign in to find out if you cracked the case – and to save your points and streak.</p>';
-        google_button('/mysteries/' . $slug . '/play');
-        echo '<p class="small muted">Free. We only use your name and email. <a href="/privacy">Privacy</a>.</p></div></div>';
+        echo '<div class="locked-result"><p class="big">🔒 ' . e(t('Your accusation is locked in.')) . '</p><p class="lead">' . e(t('Sign in to find out if you cracked the case – and to save your points and streak.')) . '</p>';
+        google_button(lpath('/mysteries/' . $slug . '/play'));
+        echo '<p class="small muted">' . e(t('Free. We only use your name and email.')) . ' <a href="/privacy" data-nolang>' . e(t('Privacy')) . '</a>.</p></div></div>';
         return;
     }
     $pct = percentile($p);
     if ((int)$p['correct']) {
-        echo '<p class="verdict-big">🎉 Congratulations, detective!</p>';
-        echo '<p class="lead">You cracked <b>' . e($m['title']) . '</b> with <b>' . (int)$p['clues'] . ' of 6 clue' . ((int)$p['clues'] > 1 ? 's' : '') . '</b> – <b>' . (int)$p['points'] . ' points</b>.'
-            . ($pct !== null ? ' That\'s better than <b>' . $pct . '%</b> of players.' : '') . '</p>';
+        echo '<p class="verdict-big">🎉 ' . e(t('Congratulations, detective!')) . '</p>';
+        echo '<p class="lead">' . t('You cracked <b>{title}</b> with <b>{n} of 6 clues</b> – <b>{p} points</b>.', ['title' => e($m['title']), 'n' => (int)$p['clues'], 'p' => (int)$p['points']])
+            . ($pct !== null ? ' ' . t('That’s better than <b>{pct}%</b> of players.', ['pct' => $pct]) : '') . '</p>';
     } else {
-        echo '<p class="verdict-big">Not quite, detective.</p>';
-        echo '<p class="lead">' . e((string)$p['guess']) . ' is innocent. No points this time – but you can still find the real ' . e($m['who']) . '.</p>';
+        echo '<p class="verdict-big">' . e(t('Not quite, detective.')) . '</p>';
+        echo '<p class="lead">' . e(t('{name} is innocent. No points this time – but you can still find the real {who}.', ['name' => (string)$p['guess'], 'who' => $m['who']])) . '</p>';
     }
     if ($u && ($m['daily'] ?? '') === cph_date((string)$p['answered_at'])) {
         $s = streak((int)$u['id']);
-        if ($s > 0) echo '<p class="streak">🔥 ' . $s . ' day' . ($s > 1 ? 's' : '') . ' in a row</p>';
+        if ($s > 0) echo '<p class="streak">🔥 ' . e(tn($s, '1 day in a row', '{n} days in a row')) . '</p>';
     }
     // Duel with the challenger, if this game came from a challenge link
     if ($p['challenge'] && ($c = challenge((string)$p['challenge'])) && ($cp = challenger_play($c)) && $cp['answered_at'] && (int)$cp['id'] !== (int)$p['id']) {
         $w = duel($p, $cp);
         $them = challenger_name($c);
-        echo '<div class="vs"><div><b>You</b><span>' . clues_txt($p) . '</span></div><div class="vs-mid">VS</div><div><b>' . e($them) . '</b><span>' . clues_txt($cp) . '</span></div></div>';
-        echo '<p class="vs-verdict">' . ($w > 0 ? '🏆 You beat ' . e($them) . '!' : ($w < 0 ? e($them) . ' wins this one.' : 'It\'s a draw!')) . '</p>';
-        echo '<p><a class="btn btn-ghost" href="/rematch/' . e($c['code']) . '">Rematch on a new case</a></p>';
+        echo '<div class="vs"><div><b>' . e(t('You')) . '</b><span>' . e(clues_txt($p)) . '</span></div><div class="vs-mid">VS</div><div><b>' . e($them) . '</b><span>' . e(clues_txt($cp)) . '</span></div></div>';
+        echo '<p class="vs-verdict">' . e($w > 0 ? '🏆 ' . t('You beat {name}!', ['name' => $them]) : ($w < 0 ? t('{name} wins this one.', ['name' => $them]) : t('It’s a draw!'))) . '</p>';
+        if (is_en()) echo '<p><a class="btn btn-ghost" href="/rematch/' . e($c['code']) . '">Rematch on a new case</a></p>';
     }
     $code = create_challenge($slug);
-    $link = url('/c/' . $code);
+    $link = url(lpath('/c/' . $code));
     $isDaily = ($m['daily'] ?? '') !== '' && ($m['daily'] ?? '') === cph_date((string)$p['answered_at']);
-    $text = ($isDaily ? 'Six Clues daily #' . daily_no($m['daily']) . ' 🕵️ ' : 'Six Clues 🕵️ ') . $m['title'] . "\n" . emoji_row($p)
-        . ((int)$p['correct'] ? ' · ' . (int)$p['points'] . ' pts' : '') . "\n" . ((int)$p['correct'] ? 'Can you crack it with fewer clues?' : 'I got it wrong – can you crack it?');
+    $text = ($isDaily ? t('Six Clues daily #{n}', ['n' => daily_no($m['daily'])]) . ' 🕵️ ' : 'Six Clues 🕵️ ') . $m['title'] . "\n" . emoji_row($p)
+        . ((int)$p['correct'] ? ' · ' . t('{p} pts', ['p' => (int)$p['points']]) : '') . "\n" . ((int)$p['correct'] ? t('Can you crack it with fewer clues?') : t('I got it wrong – can you crack it?'));
     $c0 = challenge($code);
     ?>
   <div class="share-box" data-share data-url="<?= e($link) ?>" data-text="<?= e($text) ?>" data-mystery="<?= e($slug) ?>">
-    <h2>Challenge a friend to beat your score</h2>
-    <p>Who's the best detective among your friends? Send them this case – they'll see your score, but not the answer.</p>
-    <p class="emoji-row" aria-label="Your result"><?= e(emoji_row($p)) ?></p>
+    <h2><?= e(t('Challenge a friend to beat your score')) ?></h2>
+    <p><?= e(t('Who’s the best detective among your friends? Send them this case – they’ll see your score, but not the answer.')) ?></p>
+    <p class="emoji-row" aria-label="<?= e(t('Your result')) ?>"><?= e(emoji_row($p)) ?></p>
     <?php if (!$u): ?>
       <form method="post" action="/c/<?= e($code) ?>/name" class="alias-form"><?= csrf_field() ?>
-        <label>Your detective name <small>(so friends know who challenged them)</small>
-        <span><input name="alias" maxlength="24" value="<?= e((string)($c0['alias'] ?? '')) ?>" placeholder="e.g. Dennis" autocomplete="nickname"><button class="btn btn-small btn-ghost">Save</button></span></label></form>
+        <label><?= e(t('Your detective name')) ?> <small><?= e(t('(so friends know who challenged them)')) ?></small>
+        <span><input name="alias" maxlength="24" value="<?= e((string)($c0['alias'] ?? '')) ?>" placeholder="<?= e(t('e.g. Dennis')) ?>" autocomplete="nickname"><button class="btn btn-small btn-ghost"><?= e(t('Save')) ?></button></span></label></form>
     <?php endif; ?>
-    <button class="btn btn-big" data-share-native>Challenge a friend</button>
+    <button class="btn btn-big" data-share-native><?= e(t('Challenge a friend')) ?></button>
     <div class="share-links">
       <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-share-ch="whatsapp" href="https://wa.me/?text=<?= rawurlencode($text . ' ' . $link) ?>">WhatsApp</a>
       <a class="btn btn-ghost btn-small mobile-only" data-share-ch="messenger" href="fb-messenger://share/?link=<?= rawurlencode($link) ?>">Messenger</a>
       <a class="btn btn-ghost btn-small mobile-only" data-share-ch="sms" href="sms:?&amp;body=<?= rawurlencode($text . ' ' . $link) ?>">SMS</a>
-      <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-share-ch="facebook" href="https://www.facebook.com/sharer/sharer.php?u=<?= rawurlencode($link) ?>">Post on Facebook</a>
-      <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-share-ch="email" href="mailto:?subject=<?= rawurlencode('Can you beat me?') ?>&amp;body=<?= rawurlencode($text . "\n\n" . $link) ?>">Email</a>
-      <button class="btn btn-ghost btn-small" data-copy>Copy link</button>
+      <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-share-ch="facebook" href="https://www.facebook.com/sharer/sharer.php?u=<?= rawurlencode($link) ?>"><?= e(t('Post on Facebook')) ?></a>
+      <a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-share-ch="email" href="mailto:?subject=<?= rawurlencode(t('Can you beat me?')) ?>&amp;body=<?= rawurlencode($text . "\n\n" . $link) ?>"><?= e(t('Email')) ?></a>
+      <button class="btn btn-ghost btn-small" data-copy><?= e(t('Copy link')) ?></button>
     </div>
-    <p class="small muted copy-out" data-copied hidden>Link copied!</p>
+    <p class="small muted copy-out" data-copied hidden><?= e(t('Link copied!')) ?></p>
   </div>
   <?php if ((int)$p['correct']) true_story_block($m); ?>
   <p class="result-links">
-    <?php if ($u): ?><a class="btn" href="/answer/<?= e($slug) ?>"><?= (int)$p['correct'] ? 'Read the full solution' : 'Keep investigating' ?></a>
-    <?php else: ?><a class="btn" href="/login?next=/answer/<?= e($slug) ?>">Sign in to save your points</a><?php endif; ?>
-    <a class="btn btn-ghost" href="/rankings">Rankings</a>
+    <?php if ($u): ?><a class="btn" href="/answer/<?= e($slug) ?>"><?= e((int)$p['correct'] ? t('Read the full solution') : t('Keep investigating')) ?></a>
+    <?php else: ?><a class="btn" href="/login?next=<?= e(urlencode(lpath('/answer/' . $slug))) ?>"><?= e(t('Sign in to save your points')) ?></a><?php endif; ?>
+    <?php if (is_en()): ?><a class="btn btn-ghost" href="/rankings">Rankings</a><?php endif; ?>
   </p>
 </div>
 <?php
@@ -508,6 +529,7 @@ function game_result(array $m, array $p): void {
 
 function challenge_page(string $code): void {
     $c = challenge($code);
+    if ($c && !is_en() && !mystery($c['slug'])) { header('Location: /c/' . $c['code'], true, 302); exit; }   // case not translated: English page
     if (!$c || !($m = mystery($c['slug']))) { not_found(); return; }
     $_SESSION['challenge'][$m['slug']] = $c['code'];
     $u = current_user();
@@ -515,7 +537,7 @@ function challenge_page(string $code): void {
     $cp = challenger_play($c);
     $name = challenger_name($c);
     $p = my_play($m['slug']);
-    $score = $cp && $cp['answered_at'] ? ((int)$cp['correct'] ? 'cracked it with ' . (int)$cp['clues'] . ' of 6 clues' : 'couldn\'t crack it') : 'is on the case';
+    $score = $cp && $cp['answered_at'] ? ((int)$cp['correct'] ? t('cracked it with {n} of 6 clues', ['n' => (int)$cp['clues']]) : t('couldn’t crack it')) : t('is on the case');
     // Count each real person once: link-preview bots (WhatsApp, Messenger, iMessage, Slack …) and reloads inflated 'opens'.
     $bot = (bool)preg_match('/bot|crawl|spider|preview|facebookexternalhit|whatsapp|slack|telegram|discord|skype|linkedin|embedly|vkshare|pinterest|google-|headless/i', (string)($_SERVER['HTTP_USER_AGENT'] ?? ''));
     if (!$mine && !$bot && empty($_SESSION['opened'][$c['code']])) {
@@ -523,33 +545,33 @@ function challenge_page(string $code): void {
         $_SESSION['ga_event'] = 'challenge_opened';
         log_event('challenge_opened', $c['code']);
     }
-    page_start(['title' => $name . ' challenges you: ' . $m['title'], 'path' => '/c/' . $c['code'], 'noindex' => true,
+    page_start(['title' => t('{name} challenges you: {title}', ['name' => $name, 'title' => $m['title']]), 'path' => '/c/' . $c['code'], 'noindex' => true,
         'og_image' => mystery_cover_url($m['slug']) ? '/assets/img/m/' . $m['slug'] . '/cover.jpg' : null,
-        'description' => $name . ' ' . $score . '. Six clues, one culprit – can you beat that? Free to play.']);
+        'description' => $name . ' ' . $score . '. ' . t('Six clues, one culprit – can you beat that? Free to play.')]);
     ?>
 <section class="wrap narrow case challenge-page">
-  <p class="kicker">You've been challenged!</p>
+  <p class="kicker"><?= e(t('You’ve been challenged!')) ?></p>
   <h1><?= e($m['title']) ?></h1>
   <p><?= badge_row($m) ?></p>
   <?php if ($mine): ?>
-    <p class="lead">This is your challenge link. Send it to friends – everyone who plays shows up here.</p>
+    <p class="lead"><?= e(t('This is your challenge link. Send it to friends – everyone who plays shows up here.')) ?></p>
   <?php else: ?>
-    <div class="vs"><div><b><?= e($name) ?></b><span><?= $cp && $cp['answered_at'] ? clues_txt($cp) : '–' ?></span></div><div class="vs-mid">VS</div><div><b>You</b><span><?= $p && $p['answered_at'] ? ((int)$p['revealed'] ? clues_txt($p) : '🔒') : 'not played' ?></span></div></div>
-    <p class="lead"><b><?= e($name) ?></b> <?= $score ?>. Can you do it with fewer clues?</p>
-    <p><a class="btn btn-big" href="/mysteries/<?= e($m['slug']) ?>/play?c=<?= e($c['code']) ?>"><?= $p ? 'Back to the case' : 'Accept the challenge' ?></a></p>
-    <p class="small muted">Free · no sign-up · about <?= (int)$m['level'] === 1 ? 5 : ((int)$m['level'] === 2 ? 10 : 15) ?> minutes on your phone</p>
+    <div class="vs"><div><b><?= e($name) ?></b><span><?= $cp && $cp['answered_at'] ? clues_txt($cp) : '–' ?></span></div><div class="vs-mid">VS</div><div><b><?= e(t('You')) ?></b><span><?= $p && $p['answered_at'] ? ((int)$p['revealed'] ? clues_txt($p) : '🔒') : e(t('not played')) ?></span></div></div>
+    <p class="lead"><b><?= e($name) ?></b> <?= e($score) ?>. <?= e(t('Can you do it with fewer clues?')) ?></p>
+    <p><a class="btn btn-big" href="/mysteries/<?= e($m['slug']) ?>/play?c=<?= e($c['code']) ?>"><?= e($p ? t('Back to the case') : t('Accept the challenge')) ?></a></p>
+    <p class="small muted"><?= e(t('Free · no sign-up · about {n} minutes on your phone', ['n' => (int)$m['level'] === 1 ? 5 : ((int)$m['level'] === 2 ? 10 : 15)])) ?></p>
     <?php if (mystery_cover_url($m['slug'])): ?><img class="ch-cover" src="/assets/img/m/<?= e($m['slug']) ?>/cover.jpg" alt="" width="800" height="600" loading="lazy"><?php endif; ?>
     <p class="intro-text"><?= $m['intro'] ?></p>
-    <p><a class="btn" href="/mysteries/<?= e($m['slug']) ?>/play?c=<?= e($c['code']) ?>"><?= $p ? 'Back to the case' : 'Start the case' ?></a></p>
+    <p><a class="btn" href="/mysteries/<?= e($m['slug']) ?>/play?c=<?= e($c['code']) ?>"><?= e($p ? t('Back to the case') : t('Start the case')) ?></a></p>
   <?php endif; ?>
   <?php
     $st = db()->prepare('SELECT * FROM plays WHERE challenge = ? AND answered_at IS NOT NULL AND revealed = 1 ORDER BY points DESC, ms ASC LIMIT 20');
     $st->execute([$c['code']]);
     $rows = $st->fetchAll();
     if ($rows): ?>
-    <h2>Who has played this challenge</h2>
-    <div class="table-wrap"><table><thead><tr><th>Detective</th><th class="num">Clues</th><th class="num">Points</th></tr></thead><tbody>
-    <?php if ($cp && $cp['answered_at']): ?><tr><td><?= e($name) ?> (challenger)</td><td class="num"><?= (int)$cp['correct'] ? (int)$cp['clues'] : '–' ?></td><td class="num"><?= (int)$cp['points'] ?></td></tr><?php endif; ?>
+    <h2><?= e(t('Who has played this challenge')) ?></h2>
+    <div class="table-wrap"><table><thead><tr><th><?= e(t('Detective')) ?></th><th class="num"><?= e(t('Clues')) ?></th><th class="num"><?= e(t('Points')) ?></th></tr></thead><tbody>
+    <?php if ($cp && $cp['answered_at']): ?><tr><td><?= e($name) ?> (<?= e(t('challenger')) ?>)</td><td class="num"><?= (int)$cp['correct'] ? (int)$cp['clues'] : '–' ?></td><td class="num"><?= (int)$cp['points'] ?></td></tr><?php endif; ?>
     <?php foreach ($rows as $r): ?><tr><td><?= e(player_name($r['user_id'] ? (int)$r['user_id'] : null)) ?></td><td class="num"><?= (int)$r['correct'] ? (int)$r['clues'] : '–' ?></td><td class="num"><?= (int)$r['points'] ?></td></tr><?php endforeach; ?>
     </tbody></table></div>
   <?php endif; ?>
@@ -623,8 +645,8 @@ function login(): void {
     $next = (string)($_GET['next'] ?? '/me');
     if (!preg_match('#^/[a-z0-9/\-]*$#i', $next)) $next = '/me';
     if (current_user()) redirect($next);
-    page_start(['title' => 'Sign in', 'noindex' => true, 'path' => '/login']);
-    echo '<section class="wrap narrow"><h1>Sign in</h1><p>Sign in to submit answers and keep track of the cases you have solved – with Google or just your email.</p>';
+    page_start(['title' => t('Sign in'), 'noindex' => true, 'path' => '/login']);
+    echo '<section class="wrap narrow"><h1>' . e(t('Sign in')) . '</h1><p>' . e(t('Sign in to submit answers and keep track of the cases you have solved – with Google or just your email.')) . '</p>';
     google_button($next);
     echo '</section>';
     page_end();
@@ -634,7 +656,7 @@ function google_button(string $next): void {
     $cid = (string)cfg('google_client_id');
     ?>
 <div class="login-box">
-<label class="check remember"><input type="checkbox" id="remember-me" checked> This is a private computer – keep me signed in for 30 days</label>
+<label class="check remember"><input type="checkbox" id="remember-me" checked> <?= e(t('This is a private computer – keep me signed in for 30 days')) ?></label>
 <script>function rememberVal(){var c=document.getElementById('remember-me');return c&&c.checked?'1':'0';}</script>
 <?php if ($cid): ?>
 <form id="g-form" method="post" action="/auth/google"><?= csrf_field() ?><input type="hidden" name="credential" id="g-credential"><input type="hidden" name="remember" id="g-remember" value="1"><input type="hidden" name="next" value="<?= e($next) ?>"></form>
@@ -642,15 +664,15 @@ function google_button(string $next): void {
 <div class="g_id_signin" data-type="standard" data-size="large" data-theme="filled_black" data-text="continue_with" data-shape="rectangular"></div>
 <script>function onGoogleSignIn(r){document.getElementById('g-credential').value=r.credential;document.getElementById('g-remember').value=rememberVal();document.getElementById('g-form').submit();}</script>
 <script src="https://accounts.google.com/gsi/client" async></script>
-<p class="or"><span>or use your email</span></p>
+<p class="or"><span><?= e(t('or use your email')) ?></span></p>
 <?php endif; ?>
 <form method="post" action="/auth/email" class="email-login" onsubmit="this.remember.value=rememberVal()">
   <?= csrf_field() ?><input type="hidden" name="next" value="<?= e($next) ?>"><input type="hidden" name="remember" value="1">
-  <label>Your name <input name="name" autocomplete="name" required maxlength="80"></label>
-  <label>Email <input type="email" name="email" autocomplete="email" required maxlength="190"></label>
-  <label class="check"><input type="checkbox" name="newsletter" value="1"> <span><b>Yes, email me new mysteries</b> – a free new case about once a month. Unsubscribe with one click.</span></label>
-  <button class="btn">Send me a sign-in link</button>
-  <p class="small muted">No password needed – we email you a link that signs you in.</p>
+  <label><?= e(t('Your name')) ?> <input name="name" autocomplete="name" required maxlength="80"></label>
+  <label><?= e(t('Email')) ?> <input type="email" name="email" autocomplete="email" required maxlength="190"></label>
+  <label class="check"><input type="checkbox" name="newsletter" value="1"> <span><?= t('<b>Yes, email me new mysteries</b> – a free new case about once a month. Unsubscribe with one click.') ?></span></label>
+  <button class="btn"><?= e(t('Send me a sign-in link')) ?></button>
+  <p class="small muted"><?= e(t('No password needed – we email you a link that signs you in.')) ?></p>
 </form>
 </div>
 <?php if (cfg('dev_login')): ?>
@@ -666,16 +688,16 @@ function auth_email(): void {
     $next = safe_next((string)($_POST['next'] ?? '/me'));
     $email = trim((string)($_POST['email'] ?? ''));
     $name = trim(mb_substr((string)($_POST['name'] ?? ''), 0, 80));
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $name === '') { flash('Please enter your name and a valid email address.'); redirect('/login?next=' . urlencode($next)); }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $name === '') { flash(t('Please enter your name and a valid email address.')); redirect('/login?next=' . urlencode($next)); }
     $last = $_SESSION['last_link'] ?? 0;
-    if (time() - $last < 30) { flash('We just sent you a link – please check your inbox (and spam folder).'); redirect('/login?next=' . urlencode($next)); }
+    if (time() - $last < 30) { flash(t('We just sent you a link – please check your inbox (and spam folder).')); redirect('/login?next=' . urlencode($next)); }
     $_SESSION['last_link'] = time();
     $_SESSION['remember_pref'] = (($_POST['remember'] ?? '0') === '1') ? '1' : '0';
     $ok = send_login_link($email, $name, !empty($_POST['newsletter']), $next);
-    page_start(['title' => 'Check your email', 'noindex' => true, 'path' => '/auth/email']);
-    echo '<section class="wrap narrow"><h1>Check your email</h1>';
-    echo $ok ? '<p class="lead">We sent a sign-in link to <b>' . e($email) . '</b>. Click it within an hour to continue. Can\'t find it? Check your spam folder.</p>'
-             : '<p class="lead">Sorry, we could not send the email right now. Please try again in a moment, or continue with Google.</p>';
+    page_start(['title' => t('Check your email'), 'noindex' => true, 'path' => '/auth/email']);
+    echo '<section class="wrap narrow"><h1>' . e(t('Check your email')) . '</h1>';
+    echo $ok ? '<p class="lead">' . t('We sent a sign-in link to <b>{email}</b>. Click it within an hour to continue. Can’t find it? Check your spam folder.', ['email' => e($email)]) . '</p>'
+             : '<p class="lead">' . e(t('Sorry, we could not send the email right now. Please try again in a moment, or continue with Google.')) . '</p>';
     echo '</section>';
     page_end();
 }
@@ -685,7 +707,7 @@ function auth_verify(): void {
     $st = db()->prepare('SELECT * FROM login_tokens WHERE token_hash = ? AND expires_at >= ?');
     $st->execute([hash('sha256', $t), now()]);
     $row = $st->fetch();
-    if (!$row) { flash('That sign-in link has expired or was already used. Please request a new one.'); redirect('/login'); }
+    if (!$row) { flash(t('That sign-in link has expired or was already used. Please request a new one.')); redirect('/login'); }
     db()->prepare('DELETE FROM login_tokens WHERE token_hash = ?')->execute([$row['token_hash']]);
     login_user(['sub' => 'email:' . strtolower($row['email']), 'email' => $row['email'], 'name' => $row['name']]);
     if ((int)$row['newsletter']) { db()->prepare('UPDATE users SET newsletter = 1, newsletter_at = COALESCE(newsletter_at, ?) WHERE id = ?')->execute([now(), $_SESSION['uid']]); unset($_SESSION['ask_newsletter']); }
@@ -719,13 +741,13 @@ function logout(): void {
 function answer(string $slug): void {
     $m = need_mystery($slug);
     $u = current_user();
-    $meta = ['title' => 'Name the ' . $m['who'] . ' – ' . $m['title'], 'noindex' => true, 'path' => '/answer/' . $slug];
+    $meta = ['title' => t('Name the {who}', ['who' => $m['who']]) . ' – ' . $m['title'], 'noindex' => true, 'path' => '/answer/' . $slug];
     if (!$u) {
         page_start($meta);
         echo '<section class="wrap narrow case"><p>' . badge_row($m) . '</p><h1>' . e($m['title']) . '</h1>';
-        echo '<p class="lead">Think you know who did it? Sign in to submit your answer, see the full solution and save your progress.</p>';
-        google_button('/answer/' . $slug);
-        echo '<p class="small muted">We only use your name and email address. See our <a href="/privacy">privacy policy</a>.</p></section>';
+        echo '<p class="lead">' . e(t('Think you know who did it? Sign in to submit your answer, see the full solution and save your progress.')) . '</p>';
+        google_button(lpath('/answer/' . $slug));
+        echo '<p class="small muted">' . t('We only use your name and email address. See our <a href="/privacy" data-nolang>privacy policy</a>.') . '</p></section>';
         page_end();
         return;
     }
@@ -750,7 +772,7 @@ function answer(string $slug): void {
         } else {
             $guess = (string)($_POST['guess'] ?? '');
             $names = array_column($m['suspects'], 'name');
-            if (!in_array($guess, $names, true)) { flash('Pick one of the suspects.'); redirect('/answer/' . $slug); }
+            if (!in_array($guess, $names, true)) { flash(t('Pick one of the suspects.')); redirect('/answer/' . $slug); }
             $ok = $guess === $m['solution']['killer'];
             record_print_play($uid, $slug, $guess, $ok);
             $pdo->prepare('INSERT INTO attempts (user_id, slug, guess, correct, created_at) VALUES (?,?,?,?,?)')->execute([$uid, $slug, $guess, $ok ? 1 : 0, now()]);
@@ -767,27 +789,27 @@ function answer(string $slug): void {
     page_start($meta);
     ?>
 <section class="wrap narrow case">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Mysteries</a> › <a href="/mysteries/<?= e($slug) ?>"><?= e($m['title']) ?></a> › Answer</nav>
+  <nav class="crumbs" aria-label="<?= e(t('Breadcrumb')) ?>"><a href="/"><?= e(t('Mysteries')) ?></a> › <a href="/mysteries/<?= e($slug) ?>"><?= e($m['title']) ?></a> › <?= e(t('Answer')) ?></nav>
   <h1><?= e($m['title']) ?></h1>
   <?php if ($res && !$res['ok']): ?>
-    <div class="verdict wrong" role="alert"><b>Not quite.</b> <?= e($res['guess']) ?> has an alibi – look at the clues again. Times and small details matter.</div>
+    <div class="verdict wrong" role="alert"><?= t('<b>Not quite.</b> {name} has an alibi – look at the clues again. Times and small details matter.', ['name' => e($res['guess'])]) ?></div>
   <?php endif; ?>
   <?php if ($closed): $s = $m['solution']; $gaveUp = !empty($prog[$slug]['gave_up']); ?>
-    <div class="verdict <?= $gaveUp ? '' : 'right' ?>"><?= $gaveUp ? '<b>Case closed.</b> Here is how it happened.' : '<b>Case solved!</b> Brilliant detective work.' ?></div>
+    <div class="verdict <?= $gaveUp ? '' : 'right' ?>"><?= $gaveUp ? t('<b>Case closed.</b> Here is how it happened.') : t('<b>Case solved!</b> Brilliant detective work.') ?></div>
     <div class="solution">
-      <h2>The <?= e($m['who']) ?> is <?= e($s['killer']) ?></h2>
-      <h3>Motive</h3><p><?= $s['motive'] ?></p>
-      <h3>How the evidence gives it away</h3><ol><?php foreach ($s['proof'] as $x) echo "<li>$x</li>"; ?></ol>
-      <h3>Why the others are innocent</h3><ul><?php foreach ($s['cleared'] as $x) echo "<li>$x</li>"; ?></ul>
+      <h2><?= e(t('The {who} is {name}', ['who' => $m['who'], 'name' => $s['killer']])) ?></h2>
+      <h3><?= e(t('Motive')) ?></h3><p><?= $s['motive'] ?></p>
+      <h3><?= e(t('How the evidence gives it away')) ?></h3><ol><?php foreach ($s['proof'] as $x) echo "<li>$x</li>"; ?></ol>
+      <h3><?= e(t('Why the others are innocent')) ?></h3><ul><?php foreach ($s['cleared'] as $x) echo "<li>$x</li>"; ?></ul>
     </div>
     <?php true_story_block($m); ?>
-    <?php review_form($uid, $slug); ?>
+    <?php if (is_en()) review_form($uid, $slug); ?>
     <?php next_cases($u, $slug); ?>
   <?php else: ?>
     <form method="post" class="answer-form">
       <?= csrf_field() ?>
       <fieldset>
-        <legend>Who is the <?= e($m['who']) ?>?</legend>
+        <legend><?= e(t('Who is the {who}?', ['who' => $m['who']])) ?></legend>
         <div class="suspect-pick">
         <?php foreach ($m['suspects'] as $i => $s): ?>
           <label><input type="radio" name="guess" value="<?= e($s['name']) ?>" required> <b><?= e($s['name']) ?></b> <span><?= e($s['role']) ?></span></label>
@@ -795,12 +817,12 @@ function answer(string $slug): void {
         </div>
       </fieldset>
       <?php if (!(int)$u['newsletter']): ?>
-        <label class="check"><input type="checkbox" name="newsletter" value="1"> Email me when a new mystery is released (about once a month – unsubscribe any time).</label>
+        <label class="check"><input type="checkbox" name="newsletter" value="1"> <?= e(t('Email me when a new mystery is released (about once a month – unsubscribe any time).')) ?></label>
       <?php endif; ?>
-      <button class="btn btn-big">Accuse!</button>
+      <button class="btn btn-big"><?= e(t('Accuse!')) ?></button>
     </form>
-    <form method="post" class="reveal" onsubmit="return confirm('Show the solution? This closes the case without solving it.');">
-      <?= csrf_field() ?><input type="hidden" name="action" value="reveal"><button class="linkbtn">I give up – show me the solution</button>
+    <form method="post" class="reveal" onsubmit="return confirm(<?= e(json_encode(t('Show the solution? This closes the case without solving it.'))) ?>);">
+      <?= csrf_field() ?><input type="hidden" name="action" value="reveal"><button class="linkbtn"><?= e(t('I give up – show me the solution')) ?></button>
     </form>
   <?php endif; ?>
 </section>
@@ -810,8 +832,9 @@ function answer(string $slug): void {
 
 function next_cases(?array $u, string $except = ''): void {
     $s = suggestions($u, 3, $except);
-    if (!$s) { echo '<p class="flash">You have solved every case so far – new mysteries are on the way.</p>'; return; }
-    echo '<h2>Your next case</h2><div class="grid">';
+    $s = array_values(array_filter(array_map(fn($m) => mystery($m['slug']), $s)));
+    if (!$s) { echo '<p class="flash">' . e(t('You have solved every case so far – new mysteries are on the way.')) . '</p>'; return; }
+    echo '<h2>' . e(t('Your next case')) . '</h2><div class="grid">';
     foreach ($s as $m) echo mystery_card($m);
     echo '</div>';
 }
@@ -845,7 +868,7 @@ function me(): void {
 
 /* Newly signed-up players get one clear yes/no question about the newsletter (consent must be an active choice under GDPR). */
 function after_login(string $next): string {
-    if (empty($_SESSION['ask_newsletter'])) return $next;
+    if (empty($_SESSION['ask_newsletter']) || !is_en()) return $next;
     $u = current_user();
     if (!$u || (int)$u['newsletter']) { unset($_SESSION['ask_newsletter']); return $next; }
     return '/welcome?next=' . urlencode($next);
@@ -1073,7 +1096,7 @@ function hook_scanditech_enquiry(): void {
 /** FAQ block with FAQPage structured data. $qa = [[question, answer-html], ...] */
 function faq_block(array $qa, string $heading = 'Questions & answers'): string {
     $ld = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn($x) => ['@type' => 'Question', 'name' => $x[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => strip_tags($x[1])]], $qa)];
-    $h = '<section class="wrap faq"><h2>' . e($heading) . '</h2>';
+    $h = '<section class="wrap faq"><h2>' . e(tx($heading)) . '</h2>';
     foreach ($qa as $x) $h .= '<details><summary>' . e($x[0]) . '</summary><p>' . $x[1] . '</p></details>';
     return $h . '<script type="application/ld+json">' . json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script></section>';
 }
@@ -1306,33 +1329,33 @@ function admin_reviews(): void {
 
 function filter_bar(bool $signedIn): void {
     $crimes = [];
-    foreach (mysteries() as $m) { $c = strtolower($m['crime']); $crimes[$c] = ($crimes[$c] ?? 0) + 1; }
+    foreach (mysteries() as $m) { $c = mb_strtolower($m['crime']); $crimes[$c] = ($crimes[$c] ?? 0) + 1; }
     ksort($crimes);
     ?>
-<form class="filters" data-filters onsubmit="return false" aria-label="Filter mysteries">
-  <label class="search"><span>Search</span><input type="search" name="q" placeholder="Title, place, crime…" autocomplete="off"></label>
-  <fieldset><legend>Difficulty</legend>
-    <label><input type="radio" name="level" value="" checked> All</label>
+<form class="filters" data-filters onsubmit="return false" aria-label="<?= e(t('Filter mysteries')) ?>">
+  <label class="search"><span><?= e(t('Search')) ?></span><input type="search" name="q" placeholder="<?= e(t('Title, place, crime…')) ?>" autocomplete="off"></label>
+  <fieldset><legend><?= e(t('Difficulty')) ?></legend>
+    <label><input type="radio" name="level" value="" checked> <?= e(t('All')) ?></label>
     <?php foreach ([1, 2, 3] as $l): ?><label><input type="radio" name="level" value="<?= $l ?>"> <?= $l ?> · <?= e(level_name($l)) ?></label><?php endforeach; ?>
   </fieldset>
-  <fieldset><legend>Crime</legend>
-    <label><input type="radio" name="crime" value="" checked> All</label>
-    <?php foreach ($crimes as $c => $n): ?><label><input type="radio" name="crime" value="<?= e($c) ?>"> <?= e(ucwords($c)) ?> <small><?= $n ?></small></label><?php endforeach; ?>
+  <fieldset><legend><?= e(t('Crime')) ?></legend>
+    <label><input type="radio" name="crime" value="" checked> <?= e(t('All')) ?></label>
+    <?php foreach ($crimes as $c => $n): ?><label><input type="radio" name="crime" value="<?= e($c) ?>"> <?= e(mb_convert_case($c, MB_CASE_TITLE)) ?> <small><?= $n ?></small></label><?php endforeach; ?>
   </fieldset>
   <?php $nt = count(array_filter(mysteries(), fn($m) => !empty($m['true_story']))); if ($nt): ?>
-  <fieldset><legend>Type</legend>
-    <label><input type="checkbox" name="true" value="1"> Based on a true story <small><?= $nt ?></small></label>
+  <fieldset><legend><?= e(t('Type')) ?></legend>
+    <label><input type="checkbox" name="true" value="1"> <?= e(t('Based on a true story')) ?> <small><?= $nt ?></small></label>
   </fieldset>
   <?php endif; ?>
   <div class="filter-row">
-    <label class="sort">Sort by
+    <label class="sort"><?= e(t('Sort by')) ?>
       <select name="sort">
-        <option value="">Recommended</option>
-        <option value="new">Newest</option>
-        <option value="popular">Most played</option>
-        <option value="easy">Highest solve rate</option>
-        <option value="hard">Lowest solve rate</option>
-        <option value="stars">Best rated</option>
+        <option value=""><?= e(t('Recommended')) ?></option>
+        <option value="new"><?= e(t('Newest')) ?></option>
+        <option value="popular"><?= e(t('Most played')) ?></option>
+        <option value="easy"><?= e(t('Highest solve rate')) ?></option>
+        <option value="hard"><?= e(t('Lowest solve rate')) ?></option>
+        <option value="stars"><?= e(t('Best rated')) ?></option>
       </select>
     </label>
 
@@ -2012,18 +2035,24 @@ function library(): void {
     $u = current_user();
     $prog = $u ? user_progress((int)$u['id']) : [];
     $all = mysteries();
-    page_start(['title' => 'Free Murder Mystery Games – Whodunit Puzzles to Play or Print', 'path' => '/mysteries',
-        'description' => count($all) . ' free murder mystery games and detective puzzles. Play each whodunit online clue by clue, or print the six clue posters for a mystery party at home, school or the office.',
-        'jsonld' => [['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Free murder mystery games',
-            'itemListElement' => array_map(fn($m, $k) => ['@type' => 'ListItem', 'position' => $k + 1, 'url' => url('/mysteries/' . $m['slug']), 'name' => $m['title']], $all, array_keys($all))]]]);
+    page_start(['title' => t('Free Murder Mystery Games – Whodunit Puzzles to Play or Print'), 'path' => '/mysteries',
+        'description' => is_en() ? count($all) . ' free murder mystery games and detective puzzles. Play each whodunit online clue by clue, or print the six clue posters for a mystery party at home, school or the office.'
+            : t('{n} free murder mystery games and detective puzzles. Play each whodunit online clue by clue – the fewer clues you need, the more points you score.', ['n' => count($all)]),
+        'jsonld' => [['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => t('Free murder mystery games'),
+            'itemListElement' => array_map(fn($m, $k) => ['@type' => 'ListItem', 'position' => $k + 1, 'url' => url(lpath('/mysteries/' . $m['slug'])), 'name' => $m['title']], $all, array_keys($all))]]]);
     ?>
 <section class="wrap">
-  <h1>Free murder mystery games</h1>
+  <h1><?= e(t('Free murder mystery games')) ?></h1>
+  <?php if (is_en()): ?>
   <p class="lead">Every case is a complete whodunit: six clues, a handful of suspects and one culprit. Play online clue by clue – the fewer clues you need, the more points you score – or print the six clue posters and turn your living room, classroom or office into a crime scene.</p>
   <p>Easy cases (level 1) take 5–10 minutes; level 3 “Mastermind” cases hide the truth across four or more documents. New cases arrive as the <a href="/daily">daily mystery</a>, and there are longer <a href="/game-night">Game Night</a> cases for 2–6 players and free <a href="/escape">online escape rooms</a>.</p>
+  <?php else: ?>
+  <p class="lead"><?= e(t('Every case is a complete whodunit: six clues, a handful of suspects and one culprit. Play online clue by clue – the fewer clues you need, the more points you score.')) ?></p>
+  <p><?= e(t('Easy cases (level 1) take 5–10 minutes; level 3 “Mastermind” cases hide the truth across four or more documents. We are translating new cases every week.')) ?></p>
+  <?php endif; ?>
   <?php filter_bar((bool)$u); ?>
   <div class="grid" data-grid><?php foreach ($all as $m) echo mystery_card($m, $prog); ?></div>
-  <p class="empty" data-empty hidden>No cases match – try another search or filter.</p>
+  <p class="empty" data-empty hidden><?= e(t('No cases match – try another search or filter.')) ?></p>
 </section>
 <?php
     page_end();

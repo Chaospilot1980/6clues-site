@@ -23,7 +23,7 @@ function daily_mystery(?string $date = null): ?array {
 /** Today's daily case, or – if there is none – a library case featured for the day. */
 function featured_mystery(): ?array {
     if ($d = daily_mystery()) return $d;
-    $lib = array_values(array_filter(mysteries(), fn($m) => empty($m['daily']) && $m['level'] <= 2));
+    $lib = array_values(array_filter(mysteries(), fn($m) => (empty($m['daily']) || !is_en()) && $m['level'] <= 2));
     return $lib ? $lib[crc32(today()) % count($lib)] : null;
 }
 
@@ -188,17 +188,17 @@ function streak(int $uid): int {
     return $n;
 }
 function player_name(?int $uid): string {
-    if (!$uid) return 'A detective';
+    if (!$uid) return t('A detective');
     $st = db()->prepare('SELECT name FROM users WHERE id = ?'); $st->execute([$uid]);
     $n = first_name((string)$st->fetchColumn());
-    return $n !== '' ? $n : 'A detective';
+    return $n !== '' ? $n : t('A detective');
 }
 
 /** Name shown for whoever made a challenge: their first name, the detective name a guest typed, or 'A detective'. */
 function challenger_name(array $c): string {
     if ($c['user_id']) return player_name((int)$c['user_id']);
     $a = trim((string)($c['alias'] ?? ''));
-    return $a !== '' ? $a : 'A detective';
+    return $a !== '' ? $a : t('A detective');
 }
 function clean_alias(string $s): string { return mb_substr(trim((string)preg_replace('/[^\p{L}\p{N} \'._\-]/u', '', $s)), 0, 24); }
 
@@ -273,7 +273,7 @@ function emoji_row(array $p): string {
     $n = max(1, min(6, (int)$p['clues']));
     return (int)$p['correct'] ? str_repeat('🔍', $n) . str_repeat('⬛', 6 - $n) . ' ' . $n . '/6' : str_repeat('🔍', $n) . str_repeat('⬛', 6 - $n) . ' ❌';
 }
-function clues_txt(array $p): string { return (int)$p['correct'] ? (int)$p['clues'] . ((int)$p['clues'] === 1 ? ' clue' : ' clues') : 'wrong'; }
+function clues_txt(array $p): string { return (int)$p['correct'] ? tn((int)$p['clues'], '1 clue', '{n} clues') : t('wrong'); }
 
 /** Light first-party event log for the growth dashboard (no personal data beyond an opaque player key). */
 function log_event(string $type, ?string $ref = null): void {

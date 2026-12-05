@@ -1,0 +1,3 @@
+#!/bin/sh
+# Blocks the commit if any language misses a UI text or holds a translation made from older English text.
+php tools/i18n.php check || { echo "Commit blocked: fix the translations above (php tools/i18n.php todo <lang> / extract <lang> <slug>)."; exit 1; }

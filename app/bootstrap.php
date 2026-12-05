@@ -12,7 +12,7 @@ require_once __DIR__ . '/smtp.php';
 function cfg(string $k, $default = null) { global $CFG; return $CFG[$k] ?? $default; }
 function e($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 function url(string $path = '/'): string { return rtrim((string)cfg('base_url'), '/') . $path; }
-function redirect(string $path): never { header('Location: ' . $path, true, 303); exit; }
+function redirect(string $path): never { header('Location: ' . (function_exists('lpath') ? lpath($path) : $path), true, 303); exit; }
 
 // ---------- session ----------
 $secure = (($_SERVER['HTTPS'] ?? '') === 'on') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
@@ -126,7 +126,8 @@ function migrate(PDO $pdo): void {
 function now(): string { return gmdate('Y-m-d H:i:s'); }
 
 // ---------- mysteries ----------
-function mysteries(): array {
+/** All public cases in English (the source language). */
+function mysteries_en(): array {
     static $all = null;
     if ($all === null) {
         $t = today();
@@ -135,11 +136,22 @@ function mysteries(): array {
     }
     return $all;
 }
+/** Public cases in the visitor's language: in other languages only cases with a complete, up-to-date translation exist. */
+function mysteries(): array {
+    static $by = [];
+    $l = function_exists('lang') ? lang() : 'en';
+    if (!isset($by[$l])) {
+        $all = mysteries_en();
+        if ($l !== 'en') { $ok = i18n_mystery_slugs($l); $all = array_values(array_filter(array_map(fn($m) => isset($ok[$m['slug']]) ? i18n_mystery($m) : null, $all))); }
+        $by[$l] = $all;
+    }
+    return $by[$l];
+}
 function mystery(string $slug): ?array {
     foreach (mysteries() as $m) if ($m['slug'] === $slug) return $m;
     return null;
 }
-function level_name(int $l): string { return [1 => 'Rookie', 2 => 'Detective', 3 => 'Mastermind'][$l] ?? "Level $l"; }
+function level_name(int $l): string { return [1 => t('Rookie'), 2 => t('Detective'), 3 => t('Mastermind')][$l] ?? t('Level {n}', ['n' => $l]); }
 
 // ---------- users ----------
 function current_user(): ?array {
@@ -273,11 +285,11 @@ function send_login_link(string $email, string $name, bool $newsletter, string $
     db()->prepare('DELETE FROM login_tokens WHERE expires_at < ?')->execute([now()]);
     db()->prepare('INSERT INTO login_tokens (token_hash, email, name, newsletter, next_path, expires_at, created_at) VALUES (?,?,?,?,?,?,?)')
         ->execute([hash('sha256', $token), $email, $name, $newsletter ? 1 : 0, $next, gmdate('Y-m-d H:i:s', time() + 3600), now()]);
-    $link = url('/auth/verify?t=' . $token);
+    $link = url((function_exists('lpath') ? lpath('/auth/verify') : '/auth/verify') . '?t=' . $token);
     $site = (string)cfg('site_name');
     $from = (string)cfg('contact_email');
-    $body = "Hi " . ($name ?: 'detective') . ",\r\n\r\nClick the link below to sign in to $site. It works for one hour.\r\n\r\n$link\r\n\r\nIf you didn't ask for this, just ignore this email.\r\n\r\n– $site";
-    return smtp_send($email, "Your sign-in link for $site", $body, [$from, $site], ["Reply-To: $from"]);
+    $body = t('Hi {name},', ['name' => $name ?: t('detective')]) . "\r\n\r\n" . t('Click the link below to sign in to {site}. It works for one hour.', ['site' => $site]) . "\r\n\r\n$link\r\n\r\n" . t('If you didn’t ask for this, just ignore this email.') . "\r\n\r\n– $site";
+    return smtp_send($email, t('Your sign-in link for {site}', ['site' => $site]), $body, [$from, $site], ["Reply-To: $from"]);
 }
 
 function app_secret(): string {

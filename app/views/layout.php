@@ -5,12 +5,14 @@
 function page_start(array $meta): void {
     $site = cfg('site_name');
     $title = isset($meta['title']) ? $meta['title'] . ' – ' . $site : $site . ' – ' . cfg('tagline');
-    $desc = $meta['description'] ?? 'Free murder mystery games and detective puzzles: crack a daily whodunit online, print six clues for a mystery party, or play an online escape room.';
-    $canon = url($meta['path'] ?? '/');
+    $desc = $meta['description'] ?? t('Free murder mystery games and detective puzzles: crack a daily whodunit online, print six clues for a mystery party, or play an online escape room.');
+    $path0 = $meta['path'] ?? '/';
+    $canon = url(lpath($path0));
+    $langs = array_values(array_filter(array_keys(LANGS), fn($l) => i18n_path_ok($path0, $l)));
     $user = current_user();
     $ga = (string)cfg('ga4_id', '');
     ?><!doctype html>
-<html lang="en">
+<html lang="<?= e(lang()) ?>">
 <head>
 <meta charset="utf-8">
 <meta name="p:domain_verify" content="e2e799d4d1fc84686cae668635784dde">
@@ -18,9 +20,11 @@ function page_start(array $meta): void {
 <title><?= e($title) ?></title>
 <meta name="description" content="<?= e($desc) ?>">
 <link rel="canonical" href="<?= e($canon) ?>">
+<?php if (count($langs) > 1 && empty($meta['noindex'])) echo hreflang_tags($path0, $langs); ?>
 <?php if (!empty($meta['noindex'])): ?><meta name="robots" content="noindex, nofollow">
 <?php endif; ?>
 <meta property="og:site_name" content="<?= e($site) ?>">
+<meta property="og:locale" content="<?= lang() === 'es' ? 'es_ES' : 'en_GB' ?>">
 <meta property="og:type" content="<?= e($meta['og_type'] ?? 'website') ?>">
 <meta property="og:title" content="<?= e($meta['title'] ?? $site) ?>">
 <meta property="og:description" content="<?= e($desc) ?>">
@@ -44,28 +48,35 @@ window.GA4_ID = <?= json_encode($ga) ?>;
 <?php endif; ?>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main"><?= e(t('Skip to content')) ?></a>
 <header class="site-header">
   <div class="wrap header-row">
     <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">6</span> <?= e($site) ?></a>
-    <nav aria-label="Main">
+    <nav aria-label="<?= e(t('Main')) ?>">
+      <?php if (is_en()): ?>
       <a href="/mysteries" title="Short whodunits – 10–20 minutes, online or printed">Mysteries</a>
       <a href="/escape" title="Point-and-click escape rooms in your browser – 30–60 minutes">Escape rooms</a>
       <a href="/game-night" title="Printable murder mystery parties for 2–8 players">Game Night</a>
       <?php $xmas = (int)date('n') >= 11; ?><a href="/seasonal"><?= $xmas ? 'Christmas' : 'Seasonal' ?></a>
       <a href="/classroom" title="Everything for teachers">Schools</a>
       <a href="/rankings">Rankings</a>
+      <?php else: ?>
+      <a href="/mysteries"><?= e(t('Mysteries')) ?></a>
+      <a href="/daily"><?= e(t('Today’s case')) ?></a>
+      <a href="/#how"><?= e(t('How it works')) ?></a>
+      <?php endif; ?>
+      <?= lang_switch($path0) ?>
       <?php if ($user): ?>
-        <a href="/me">My cases</a>
+        <?php if (is_en()): ?><a href="/me">My cases</a><?php endif; ?>
         <?php if (is_admin()): ?><a href="/admin">Admin</a><?php endif; ?>
       <?php else: ?>
-        <a class="btn btn-small" href="/login?next=<?= e(urlencode($meta['path'] ?? '/')) ?>">Sign in</a>
+        <a class="btn btn-small" href="/login?next=<?= e(urlencode(lpath($path0))) ?>"><?= e(t('Sign in')) ?></a>
       <?php endif; ?>
     </nav>
   </div>
 </header>
 <main id="main">
-<?php if ($f = flash()): ?><div class="wrap"><p class="flash" role="status"><?= e($f) ?></p></div><?php endif; ?>
+<?php if ($f = flash()): ?><div class="wrap"><p class="flash" role="status"><?= e(tx($f)) ?></p></div><?php endif; ?>
 <?php
 }
 
@@ -75,6 +86,12 @@ function page_end(): void {
 </main>
 <footer class="site-footer">
   <div class="wrap footer-row">
+    <?php if (!is_en()): ?>
+    <p><strong><?= e(cfg('site_name')) ?></strong> – <?= e(t('Free detective mysteries. A new case every day.')) ?></p>
+    <nav class="foot-links" aria-label="<?= e(t('Find a game')) ?>"><div><b><?= e(t('Play')) ?></b><a href="/mysteries"><?= e(t('All mysteries')) ?></a><a href="/daily"><?= e(t('Today’s case')) ?></a><a href="/#how"><?= e(t('How it works')) ?></a></div>
+      <div><b><?= e(t('Other languages')) ?></b><a href="/" data-nolang lang="en">English – 6clues.com</a></div></nav>
+    <p><a href="/privacy" data-nolang><?= e(t('Privacy & cookies')) ?> (English)</a> · <a href="#" data-cookie-settings><?= e(t('Cookie settings')) ?></a> · <a href="mailto:<?= e(cfg('contact_email')) ?>"><?= e(t('Contact')) ?></a></p>
+    <?php else: ?>
     <p><strong><?= e(cfg('site_name')) ?></strong> – <?= e(cfg('tagline')) ?>. A new case every day.</p>
     <nav class="foot-links" aria-label="Find a game">
       <div><b>Play</b><a href="/mysteries">All mysteries</a><a href="/daily">Today’s case</a><a href="/escape">Escape rooms</a><a href="/game-night">Game Night</a><a href="/true-crime-mystery-games">Based on true stories</a><a href="/rankings">Rankings</a></div>
@@ -82,15 +99,16 @@ function page_end(): void {
       <div><b>Occasion</b><a href="/murder-mystery-dinner-party">Dinner party</a><a href="/office-murder-mystery-party">Office &amp; team building</a><a href="/how-to-host-a-murder-mystery-party">How to host a party</a><a href="/christmas-murder-mystery">Christmas</a><a href="/christmas-escape-room">Christmas escape rooms</a><a href="/christmas-murder-mystery-for-kids">Christmas for kids</a><a href="/christmas-classroom-activities">Christmas in the classroom</a><a href="/new-years-eve-murder-mystery">New Year’s Eve</a></div>
       <div><b>How to play</b><a href="/detective-games-online">Play online</a><a href="/printable-murder-mystery-games">Print &amp; play</a><a href="/escape-room-at-home">Escape room at home</a><a href="/classroom-escape-room">Escape rooms in class</a><a href="/#how">How it works</a></div>
     </nav>
-    <p><a href="/privacy">Privacy &amp; cookies</a> · <a href="#" data-cookie-settings>Cookie settings</a> · <a href="mailto:<?= e(cfg('contact_email')) ?>">Contact</a></p>
+    <p><a href="/privacy">Privacy &amp; cookies</a> · <a href="#" data-cookie-settings>Cookie settings</a> · <a href="mailto:<?= e(cfg('contact_email')) ?>">Contact</a> · <a href="/es" data-nolang lang="es">Español</a></p>
+    <?php endif; ?>
   </div>
 </footer>
 <?php if (cfg('ga4_id')): ?>
 <div class="cookie" id="cookie" hidden>
-  <p>We use Google Analytics cookies to see which mysteries people enjoy. No ads, no selling of data. <a href="/privacy">Read more</a></p>
+  <p><?= e(t('We use Google Analytics cookies to see which mysteries people enjoy. No ads, no selling of data.')) ?> <a href="/privacy" data-nolang><?= e(t('Read more')) ?></a></p>
   <div class="cookie-actions">
-    <button class="btn btn-ghost" data-consent="denied">Decline</button>
-    <button class="btn" data-consent="granted">Accept</button>
+    <button class="btn btn-ghost" data-consent="denied"><?= e(t('Decline')) ?></button>
+    <button class="btn" data-consent="granted"><?= e(t('Accept')) ?></button>
   </div>
 </div>
 <?php endif; ?>
@@ -102,7 +120,7 @@ function page_end(): void {
 }
 
 function badge_row(array $m): string {
-    return '<span class="badge lvl lvl' . (int)$m['level'] . '">Level ' . (int)$m['level'] . ' · ' . e(level_name($m['level'])) . '</span> <span class="badge">' . e($m['crime']) . '</span>';
+    return '<span class="badge lvl lvl' . (int)$m['level'] . '">' . e(t('Level {n}', ['n' => (int)$m['level']])) . ' · ' . e(level_name($m['level'])) . '</span> <span class="badge">' . e($m['crime']) . '</span>';
 }
 
 function mystery_card(array $m, array $prog = []): string {
@@ -110,12 +128,12 @@ function mystery_card(array $m, array $prog = []): string {
     $st = mystery_stats()[$m['slug']] ?? null;
     $show = $st && $st['players'] >= STATS_MIN_PLAYERS;
     $status = ''; $state = 'new';
-    if ($p && isset($p['solved_at'])) { $status = !empty($p['gave_up']) ? '<span class="status">Solution revealed</span>' : '<span class="status solved">Solved</span>'; $state = 'done'; }
-    elseif ($p) { $status = '<span class="status open">In progress</span>'; $state = 'open'; }
+    if ($p && isset($p['solved_at'])) { $status = !empty($p['gave_up']) ? '<span class="status">' . e(t('Solution revealed')) . '</span>' : '<span class="status solved">' . e(t('Solved')) . '</span>'; $state = 'done'; }
+    elseif ($p) { $status = '<span class="status open">' . e(t('In progress')) . '</span>'; $state = 'open'; }
     $meta = '';
-    if ($show) $meta = '<p class="card-stats">' . (int)$st['rate'] . '% solved · ' . (int)$st['players'] . ' players'
+    if ($show) $meta = '<p class="card-stats">' . e(t('{pct}% solved · {n} players', ['pct' => (int)$st['rate'], 'n' => (int)$st['players']]))
         . ($st['ratings'] >= 3 ? ' · ★ ' . number_format((float)$st['stars'], 1) : '') . '</p>';
-    $data = ' data-level="' . (int)$m['level'] . '" data-crime="' . e(strtolower($m['crime'])) . '" data-state="' . $state . '" data-true="' . (empty($m['true_story']) ? 0 : 1) . '"'
+    $data = ' data-level="' . (int)$m['level'] . '" data-crime="' . e(mb_strtolower($m['crime'])) . '" data-state="' . $state . '" data-true="' . (empty($m['true_story']) ? 0 : 1) . '"'
         . ' data-added="' . e($m['added'] ?? '') . '" data-players="' . ($st['players'] ?? 0) . '"'
         . ' data-rate="' . ($show ? (int)$st['rate'] : -1) . '" data-stars="' . ($st && $st['ratings'] >= 3 ? $st['stars'] : 0) . '"';
     $cv = mystery_cover_url($m['slug']);
