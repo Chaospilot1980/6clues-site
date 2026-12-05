@@ -145,6 +145,7 @@ function home(): void {
     <?php endif; ?>
   </div>
 </section>
+<section class="wrap"><a class="school-band" href="/classroom"><span class="sb-ico">🏫</span><span><b>Teachers: let the whole class solve a mystery</b><br>Pupils join with a code, solve on their own device and prove it with evidence. Live leaderboard, printable certificates and lesson sheets – free.</span><span class="btn">For schools →</span></a></section>
 
 <section id="how" class="wrap steps">
   <h2>How it works</h2>

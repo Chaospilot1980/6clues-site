@@ -30,7 +30,7 @@ function page_start(array $meta): void {
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/special-elite-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=22">
+<link rel="stylesheet" href="/assets/css/site.css?v=23">
 <?php foreach ((array)($meta['jsonld'] ?? []) as $ld): ?>
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 <?php endforeach; ?>
@@ -53,6 +53,7 @@ window.GA4_ID = <?= json_encode($ga) ?>;
       <a href="/game-night">Game Night</a>
       <a href="/escape">Escape rooms</a>
       <a href="/seasonal">Seasonal</a>
+      <a href="/classroom">Schools</a>
       <a href="/rankings">Rankings</a>
       <a href="/#how">How it works</a>
       <?php if ($user): ?>
