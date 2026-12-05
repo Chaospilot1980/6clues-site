@@ -152,18 +152,28 @@ function classroom_home(): void {
     }
     $mine = cls_my_classes();
     $groups = cls_case_groups();
-    page_start(['title' => 'Free Classroom Detective Game – Whole-Class Mystery with Leaderboard & Certificates',
-        'description' => 'Run a free detective mystery with your whole class in 2 minutes: pupils join with a code, solve on their own device, prove it with evidence – you get a live leaderboard, printable certificates and a lesson sheet.',
+    page_start(['title' => 'Detective Games for Schools – Class Mysteries, Escape Rooms & Group Cases (Free)',
+        'description' => 'Everything for teachers in one place: a live whole-class mystery with leaderboard and certificates, escape rooms for the whiteboard, group case files for a double lesson, printable mysteries and true-story cases for history. Free.',
         'path' => '/classroom',
         'jsonld' => [['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn($q) => ['@type' => 'Question', 'name' => $q[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $q[1]]], cls_faq())]]]);
     ?>
 <section class="wrap cls">
-  <p class="kicker">For teachers · free</p>
-  <h1>The whole class solves a mystery – you just press start</h1>
-  <p class="lead">Six Clues Classroom is a free detective game for a whole class. Pick a case, put the join code on the board and every pupil solves it on their own device. They don’t just guess: they have to <b>tick the clues that prove it and explain why in one sentence</b>. You get a live leaderboard, a winner, printable certificates and a ready-made lesson sheet.</p>
+  <p class="kicker">Six Clues for schools · free</p>
+  <h1>Detective games for the classroom</h1>
+  <p class="lead">Everything for teachers in one place: a live mystery the whole class solves at once, escape rooms for the whiteboard, case files for group work over a double lesson, printable cases and true stories for history. Logic, close reading and arguing with evidence – disguised as a crime to solve.</p>
+  <nav class="cls-chips" aria-label="For teachers">
+    <a href="#live">🏫 Whole-class mystery <small>live · leaderboard</small></a>
+    <a href="#escape">🔐 Escape rooms <small>on the board</small></a>
+    <a href="#groups">🗂 Group case files <small>double lesson</small></a>
+    <a href="#print">🖨 Print &amp; play <small>no devices</small></a>
+    <a href="#history">📜 True stories <small>history</small></a>
+    <a href="#pairs">👥 Pair work <small>2 devices</small></a>
+  </nav>
+  <h2 id="live">The whole class solves a mystery – you just press start</h2>
+  <p>Pick a case, put the join code on the board and every pupil solves it on their own device. They don’t just guess: they have to <b>tick the clues that prove it and explain why in one sentence</b>. You get a live leaderboard, a winner, printable certificates and a ready-made lesson sheet.</p>
   <div class="cls-steps">
     <div><b>1</b><h3>Create the class</h3><p>Give it a name and pick a case. Paste your pupil list if you like – or let pupils add themselves.</p></div>
-    <div><b>2</b><h3>Show the code</h3><p>Pupils go to <b>6clues.com/class</b>, type the code and pick their name. No emails, no passwords to remember.</p></div>
+    <div><b>2</b><h3>Show the code</h3><p>Pupils go to <b>6clues.com/class</b>, type the code and pick their name. No emails, just a 4-digit PIN.</p></div>
     <div><b>3</b><h3>Reveal &amp; print</h3><p>Your screen shows who is working – never the answers. Press <i>Reveal</i> for the podium, then print certificates.</p></div>
   </div>
   <?php if ($mine): ?>
@@ -193,14 +203,67 @@ function classroom_home(): void {
       <li><b>Thinking before guessing:</b> the fewer clues they open, the more points – but a wrong guess scores nothing.</li>
     </ul>
   </div>
+  <?php cls_hub_sections(); ?>
   <div class="cls-faq"><h2>Questions from teachers</h2><?php foreach (cls_faq() as [$q, $a]): ?><details><summary><?= e($q) ?></summary><p><?= e($a) ?></p></details><?php endforeach; ?></div>
-  <p>Want a room to play together on the board instead? See our <a href="/classroom-escape-room">classroom escape rooms</a>.</p>
 </section>
 <script>
 (function(){var a=document.getElementById('cls-age'),s=document.getElementById('cls-case');function f(){var v=a.value,first=null;s.querySelectorAll('optgroup').forEach(function(g){var on=g.dataset.age===v;g.hidden=!on;g.disabled=!on;if(on&&!first)first=g.querySelector('option');});if(first&&(s.selectedOptions[0]||{}).parentNode&&s.selectedOptions[0].parentNode.disabled)s.value=first.value;}a.addEventListener('change',f);f();})();
 </script>
 <?php
     page_end();
+}
+/** Curated school content from every part of the site. */
+const CLS_GN = ['the-dinosaur-egg' => '8+', 'the-burnt-showstopper' => '9+', 'the-christmas-market-cash-box' => '9+', 'the-glass-wall' => '11+', 'the-silicon-mole' => '11+',
+    'the-empty-frame' => '11+', 'the-silent-stradivarius' => '11+', 'still-water' => '12+', 'the-blue-folder' => '13+', 'the-white-silence' => '14+'];
+const CLS_ESC_HISTORY = ['the-codebreakers-hut', 'the-castle-under-siege', 'the-sealed-tomb', 'the-speakeasy-raid', 'the-berlin-safehouse', 'the-jaguar-temple', 'the-venetian-masquerade', 'the-last-airship', 'the-alchemists-attic'];
+function cls_hub_sections(): void {
+    $rooms = escape_rooms(); $u = current_user(); $prog = $u ? user_progress((int)$u['id']) : [];
+    $eg = function (array $slugs) use ($rooms) { $h = ''; foreach ($slugs as $s) if (isset($rooms[$s])) $h .= escape_card($s, $rooms[$s]); return $h ? '<div class="grid">' . $h . '</div>' : ''; };
+    $mg = fn(array $ms) => $ms ? '<div class="grid">' . implode('', array_map(fn($m) => mystery_card($m, $prog), $ms)) . '</div>' : '';
+    $solo = array_keys(array_filter($rooms, fn($r) => empty($r['partner'])));
+    $young = array_values(array_filter($solo, fn($s) => (int)($rooms[$s]['level'] ?? 1) === 1));
+    $older = array_values(array_filter($solo, fn($s) => (int)($rooms[$s]['level'] ?? 1) >= 2 && !in_array($s, CLS_ESC_HISTORY, true)));
+    $pairs = array_keys(array_filter($rooms, fn($r) => !empty($r['partner'])));
+    $gn = []; foreach (CLS_GN as $s => $age) if (($c = gn_case($s)) && in_array($s, gn_slugs(), true)) $gn[] = [$c, $age];
+    $kidsPrint = array_slice(array_values(array_filter(mysteries(), fn($m) => (int)$m['level'] === 1 && stripos($m['crime'], 'murder') === false)), 0, 6);
+    $true = array_values(array_filter(mysteries(), fn($m) => !empty($m['true_story'])));
+    ?>
+  <section class="cls-sec" id="escape">
+    <h2>🔐 Escape rooms on the whiteboard</h2>
+    <p>Put a room on the board and let the class vote on every move – one pupil drives the mouse. 30–60 minutes. Great for the last lesson before a holiday.</p>
+    <h3>Ages 7–11</h3><?= $eg(array_slice($young, 0, 6)) ?>
+    <h3>Ages 11+</h3><?= $eg(array_slice($older, 0, 6)) ?>
+    <p><a href="/classroom-escape-room">All classroom escape rooms →</a></p>
+  </section>
+  <section class="cls-sec" id="groups">
+    <h2>🗂 Group case files – a double lesson of real detective work</h2>
+    <p>Our Game Night cases aren’t only for evenings. Split the class into groups of 3–6: each group gets the case file (print it or play on one screen per group) and works through witness statements, documents and evidence in rounds. 60–120 minutes – split over two lessons if you like. Ages are our suggestion.</p>
+    <?php if ($gn): ?><div class="grid"><?php foreach ($gn as [$c, $age]): ?><div class="cls-agewrap"><span class="cls-age"><?= e($age) ?></span><?= gn_card($c, $u) ?></div><?php endforeach; ?></div><?php endif; ?>
+    <p><a href="/game-night">All Game Night cases →</a></p>
+  </section>
+  <section class="cls-sec" id="print">
+    <h2>🖨 Print &amp; play – no devices needed</h2>
+    <p>Every one of our <?= count(mysteries()) ?> mysteries prints as six clue posters. Hang them around the classroom (or the school yard) and let teams walk from clue to clue. Level 1 cases without murders, good from age 8:</p>
+    <?= $mg($kidsPrint) ?>
+    <p><a href="/murder-mystery-for-kids">More cases for kids →</a> · <a href="/printable-murder-mystery-games">All printable games →</a></p>
+  </section>
+  <?php if ($true): ?>
+  <section class="cls-sec" id="history">
+    <h2>📜 True stories – for history lessons</h2>
+    <p>These cases are inspired by real historical crimes. After solving, pupils guess which real case it was, compare the fiction with the facts and follow the sources. A natural start for source criticism.</p>
+    <?= $mg($true) ?>
+    <h3>Escape rooms set in the past</h3>
+    <?= $eg(CLS_ESC_HISTORY) ?>
+  </section>
+  <?php endif; ?>
+  <?php if ($pairs): ?>
+  <section class="cls-sec" id="pairs">
+    <h2>👥 Pair work – two devices, one solution</h2>
+    <p>In our partner rooms each pupil only sees half of the clues. They have to talk, describe and explain to each other to get out – communication practice that doesn’t feel like it. Every mystery can also be played in pairs: press <i>With a partner</i> on any case.</p>
+    <?= $eg($pairs) ?>
+  </section>
+  <?php endif; ?>
+<?php
 }
 function cls_faq(): array {
     return [
