@@ -25,7 +25,7 @@ $routes = [
     '#^/daily$#'                              => 'daily_redirect',
     '#^/game-night$#'                         => 'gn_index',
     '#^/christmas-murder-mystery$#'           => 'christmas_page',
-    '#^/(free-escape-rooms-for-kids|classroom-escape-room|christmas-escape-room|murder-mystery-for-kids|whodunit-puzzles-for-adults|printable-murder-mystery-games|how-to-host-a-murder-mystery-party|black-friday-murder-mystery|detective-games-online|escape-room-at-home|new-years-eve-murder-mystery|christmas-murder-mystery-for-kids|murder-mystery-games-for-adults|murder-mystery-dinner-party|office-murder-mystery-party|murder-mystery-for-teens|true-crime-mystery-games)$#' => 'landing_page',
+    '#^/(free-escape-rooms-for-kids|classroom-escape-room|christmas-escape-room|murder-mystery-for-kids|whodunit-puzzles-for-adults|printable-murder-mystery-games|how-to-host-a-murder-mystery-party|black-friday-murder-mystery|detective-games-online|escape-room-at-home|new-years-eve-murder-mystery|christmas-murder-mystery-for-kids|murder-mystery-games-for-adults|murder-mystery-dinner-party|office-murder-mystery-party|murder-mystery-for-teens|true-crime-mystery-games|christmas-classroom-activities)$#' => 'landing_page',
     '#^/seasonal$#' => 'seasonal_page',
     '#^/escape$#'                             => 'escape_index',
     '#^/escape/([a-z0-9\-]+)$#'               => 'escape_landing',
@@ -1884,6 +1884,10 @@ function escape_index(): void {
   ['How long does an online escape room take?', 'Most rooms are designed for about 60 minutes. You can pause and come back later – your progress is saved to your free account.'],
   ['Can I play an escape room at home with friends?', 'Yes. Gather around one screen – a laptop, tablet or TV – and solve the puzzles together. They work on phones too.'],
   ['What if we get stuck?', 'Every room has hints. Use as many as you like – but the fewer you use, the better your time.'],
+  ['Are there free escape rooms for kids?', 'Yes – the level 1 rooms are made for children from about 7 and for families. See <a href="/free-escape-rooms-for-kids">escape rooms for kids</a>.'],
+  ['Are there Christmas escape rooms?', 'Yes – Santa’s locked workshop, a gingerbread house, a Christmas market heist and more. See <a href="/christmas-escape-room">free Christmas escape rooms</a>.'],
+  ['Can two people play on two phones?', 'Yes. In our rooms for two, each player sees a different part of the room and you have to talk to get out. Try <a href="/escape/the-two-cabins">The Two Cabins</a>.'],
+  ['Can I use an escape room in class?', 'Yes – put it on the whiteboard and let the class vote on every move. See <a href="/classroom">Six Clues for schools</a>.'],
 ]) ?>
 <?php
     page_end();

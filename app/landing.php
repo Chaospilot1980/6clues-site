@@ -88,8 +88,26 @@ function landings(): array {
                 ['Are they free?', 'Yes. Every mystery and escape room on Six Clues is free to play and print.'],
             ],
         ],
+        'christmas-classroom-activities' => [
+            'title' => 'Christmas Classroom Activities – Free Christmas Escape Rooms & Mystery Games for Students',
+            'h1' => 'Christmas activities for the classroom',
+            'kicker' => 'Last lessons before the holidays · free',
+            'description' => 'Free Christmas classroom activities: Christmas escape rooms for the whiteboard, a whole-class Christmas mystery with a live leaderboard and printable certificates, and printable festive detective cases. No sign-up for pupils.',
+            'lead' => 'The last lessons before Christmas, sorted: put a Christmas escape room on the whiteboard and let the class vote on every move, or run a festive mystery where every pupil solves the case on their own device and must prove it with evidence – with a live leaderboard and a winner’s certificate at the end. Everything is free and works on a classroom computer, tablets and Chromebooks.',
+            'sections' => fn() => [
+                ['A Christmas mystery for the whole class', 'Pick a festive case, show the join code, and every pupil solves it on their own device. You get a live leaderboard, printable certificates and a lesson sheet. Pupils only need a first name – no email.', '<p><a class="btn btn-big" href="/classroom#create">Start a class game – free</a></p>' . $mysGrid(array_slice($mys(fn($m) => $isXmas($m['title'] . ' ' . $m['teaser']) && stripos($m['crime'], 'murder') === false), 0, 6))],
+                ['Christmas escape rooms for the whiteboard', 'One pupil drives the mouse, the class votes on what to try. 30–60 minutes. Level 1 rooms suit ages 7–11.', $escGrid($esc(fn($r, $s) => $isXmas($r['title'] . ' ' . $r['teaser'] . ' ' . $s)))],
+                ['A Christmas case for group work', 'A full case file for groups of 3–6 – witness statements, documents and evidence. Print it or play it on one screen per group; split it over two lessons if you like.', $gnGrid(fn($c) => $isXmas(($c['title'] ?? '') . ' ' . ($c['teaser'] ?? '')) && (int)($c['level'] ?? 1) <= 2 && stripos($c['title'] ?? '', 'secret santa') === false)],
+            ],
+            'faq' => [
+                ['What can I do with my class in the last lesson before Christmas?', 'Run a Christmas escape room on the whiteboard (30–60 minutes) or a whole-class Christmas mystery where pupils solve the case on their own devices and the winner gets a printable certificate. Both are free on Six Clues.'],
+                ['Do pupils need accounts or email addresses?', 'No. For the class mystery pupils type a class code and their first name and get a 4-digit PIN. Escape rooms can be played from the teacher’s computer.'],
+                ['Which ages are the Christmas activities for?', 'From about 7. The level 1 escape rooms and the mysteries without murders suit ages 7–11; level 2 rooms suit ages 11 and up.'],
+                ['Can I print the Christmas mysteries?', 'Yes. Every mystery prints as six clue posters you can hang around the classroom.'],
+            ],
+        ],
         'christmas-escape-room' => [
-            'title' => 'Free Christmas Escape Rooms Online – Family Games, No Download',
+            'title' => 'Free Christmas Escape Rooms Online – No Download, for Kids, Families & Classrooms',
             'h1' => 'Free Christmas escape rooms',
             'kicker' => 'Holiday escape games · free',
             'description' => 'Play free Christmas escape rooms online: Santa’s locked workshop, a gingerbread house, a Christmas market heist and more. For kids, families and adults – no download.',
@@ -100,6 +118,7 @@ function landings(): array {
             ],
             'faq' => [
                 ['Are the Christmas escape rooms free?', 'Yes, all of them. Play in the browser – no download.'],
+                ['Can I play a Christmas escape room with my class?', 'Yes – put a room on the whiteboard and let the class vote on every move. See our <a href="/christmas-classroom-activities">Christmas classroom activities</a>.'],
                 ['Are they suitable for kids?', 'Santa’s Locked Workshop and The Snowman’s Secret are level 1 and made for families. Christmas Eve at Holly Manor is level 2 – better for teens and adults.'],
             ],
         ],
