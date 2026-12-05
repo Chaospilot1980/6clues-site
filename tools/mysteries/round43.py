@@ -137,7 +137,7 @@ toyf = {
        ("Weapon", "Spanner from line 3 toolbox"),
        ("In his hand", "Pink teddy stuffing"),
      ])},
-  {"name": "Nick Dyer", "role": "Line 3 supervisor", "label": "NICK'S STATEMENT",
+  {"name": "Nick Dyer", "role": "Line 2 supervisor", "label": "NICK'S STATEMENT",
    "quote": "I was running line 2 all night – the blue teddies. I never went to line 3.",
    "evidence": ev_rows("Jack's email to HR", [
        ("Subject", "Nick Dyer"),
