@@ -1890,7 +1890,7 @@ function escape_index(): void {
   <div class="wrap">
     <p class="kicker">Sixty minutes. Can you get out?</p>
     <h1>Free online escape rooms</h1>
-    <p class="lead">Point-and-click escape games you play in your browser – an escape room at home, alone or together around one screen. Nothing to download – just a free sign-in to save your progress. Search the rooms, combine what you find, crack the locks and beat the clock.</p>
+    <p class="lead">Point-and-click escape games you play in your browser – an escape room at home, alone or together around one screen. Nothing to download and no sign-up – press play and start; sign in only if you want your time on the leaderboard. Search the rooms, combine what you find, crack the locks and beat the clock.</p>
   </div>
 </section>
 <section class="wrap">
@@ -1906,7 +1906,7 @@ function escape_index(): void {
 <?php
 ?>
 <?= faq_block([
-  ['Are these online escape rooms free?', 'Yes, every escape room on Six Clues is free to play in your browser. There is nothing to download – you only sign in (free, with Google or your email) so your progress and time are saved.'],
+  ['Are these online escape rooms free?', 'Yes, every escape room on Six Clues is free to play in your browser. There is nothing to download and no sign-up: press play and start. Your progress is saved on your device; sign in (free) only if you want your time on the leaderboard.'],
   ['How long does an online escape room take?', 'Most rooms are designed for about 60 minutes. You can pause and come back later – your progress is saved to your free account.'],
   ['Can I play an escape room at home with friends?', 'Yes. Gather around one screen – a laptop, tablet or TV – and solve the puzzles together. They work on phones too.'],
   ['What if we get stuck?', 'Every room has hints. Use as many as you like – but the fewer you use, the better your time.'],

@@ -44,14 +44,15 @@ function landings(): array {
             'h1' => 'Free online escape rooms for kids',
             'kicker' => 'Family escape games · free',
             'description' => 'Free online escape rooms for kids and families: friendly point-and-click puzzles with pirates, dinosaurs, space stations and Santa’s workshop. Nothing to download.',
-            'lead' => 'Gentle escape games for children from about 7, and for families playing together around one screen. No scary stuff – just pirates, dinosaurs, robots, reindeer and a lot of clever locks. Every room has hints, so nobody gets stuck for long. New: <a href="/escape/the-two-cabins">The Two Cabins</a> is played on two phones – one child in each cabin, and they only get out by talking to each other.',
+            'lead' => '<b>Six Clues has ' . count($esc(fn($r) => (int)($r['level'] ?? 1) === 1)) . ' free online escape rooms for kids</b> – no download and no sign-up: press play and start. Each takes 30–60 minutes, works on a laptop, tablet or TV, and suits ages 7 and up. Gentle escape games for children, and for families playing together around one screen. No scary stuff – just pirates, dinosaurs, robots, reindeer and a lot of clever locks. Every room has hints, so nobody gets stuck for long. New: <a href="/escape/the-two-cabins">The Two Cabins</a> is played on two phones – one child in each cabin, and they only get out by talking to each other.',
             'sections' => fn() => [
                 ['Escape rooms for kids', 'Level 1 rooms – short, friendly and full of hints.', $escGrid($esc(fn($r) => (int)($r['level'] ?? 1) === 1))],
                 ['Ready for more?', 'Older kids can try the level 1 detective cases: six clues, one culprit.', $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] === 1), 0, 6))],
             ],
             'faq' => [
                 ['What age are these escape rooms for?', 'The level 1 rooms work well from about age 7 with a grown-up, and from 9–10 on their own. Reading is needed, so younger children enjoy them most as a family.'],
-                ['Are they really free?', 'Yes. Every escape room is free to play in the browser. A free sign-in saves progress so you can stop and come back.'],
+                ['Are they really free?', 'Yes. Every escape room is free to play in the browser – no sign-up needed. Your progress is saved on your device; sign in (free) only if you want your time on the leaderboard.'],
+                ['Do we need to create an account?', 'No. Press play and start. An account is optional and only keeps your escape times on the leaderboard and across devices.'],
                 ['Can we play on a tablet?', 'Yes – the rooms work on tablets, phones, laptops and on a TV screen.'],
             ],
         ],
@@ -68,7 +69,7 @@ function landings(): array {
             ],
             'faq' => [
                 ['How do I run an escape room with a whole class?', 'Show the room on the board. Split the class into teams that each research one part of the room, then vote on what to try. One pupil “drives” the mouse.'],
-                ['Do pupils need accounts?', 'No. Printable mysteries need nothing at all. For escape rooms, the teacher can sign in once (free) on the classroom computer.'],
+                ['Do pupils need accounts?', 'No. Printable mysteries and escape rooms need no account at all. For the live class mystery, pupils join with a class code, their first name and a 4-digit PIN – no email.'],
                 ['Which subjects do they fit?', 'Reading comprehension, logic and maths reasoning, and history – several rooms are set in the past, from a medieval castle to 1920s Chicago.'],
             ],
         ],
@@ -355,7 +356,7 @@ function landing_page(string $slug): void {
     $L = landings()[$slug] ?? null;
     if (!$L) { not_found(); return; }
     page_start(['title' => $L['title'], 'path' => '/' . $slug, 'description' => $L['description']]);
-    echo '<section class="gn-hero"><div class="wrap"><p class="kicker">' . e($L['kicker']) . '</p><h1>' . e($L['h1']) . '</h1><p class="lead">' . e($L['lead']) . '</p></div></section>';
+    echo '<section class="gn-hero"><div class="wrap"><p class="kicker">' . e($L['kicker']) . '</p><h1>' . e($L['h1']) . '</h1><p class="lead">' . $L['lead'] . '</p></div></section>';
     foreach (($L['sections'])() as [$h, $intro, $html]) {
         if ($html === '') continue;
         echo '<section class="wrap"><h2>' . e($h) . '</h2><p>' . $intro . '</p>' . $html . '</section>';
