@@ -81,6 +81,7 @@ $routes = [
     '#^/admin/reviews$#'                      => 'admin_reviews',
     '#^/admin/growth$#'                       => 'admin_growth',
     '#^/admin/popular\.json$#'               => 'admin_popular',
+    '#^/img-queue\.json$#'                   => 'img_queue',
     '#^/admin/outreach$#'                     => 'admin_outreach',
     '#^/hook/scanditech-enquiry$#'            => 'hook_scanditech_enquiry',
     '#^/admin/smtp$#'                         => 'admin_smtp',
@@ -1484,6 +1485,12 @@ function event_endpoint(): void {
     $t = (string)($_POST['t'] ?? '');
     if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && in_array($t, ['challenge_shared', 'print_opened'], true)) log_event($t, substr((string)($_POST['r'] ?? ''), 0, 100));
     http_response_code(204);
+}
+
+/** Image queue for the ChatGPT driver tab (prompts only, nothing secret). */
+function img_queue(): void {
+    header('Content-Type: application/json'); header('Access-Control-Allow-Origin: https://chatgpt.com');
+    $f = __DIR__ . '/tools/img_queue.json'; echo is_file($f) ? file_get_contents($f) : '[]';
 }
 
 function admin_popular(): void {
