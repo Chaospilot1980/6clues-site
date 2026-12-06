@@ -1490,6 +1490,7 @@ function event_endpoint(): void {
 /** Image queue for the ChatGPT driver tab (prompts only, nothing secret). */
 function img_queue(): void {
     header('Content-Type: application/json'); header('Access-Control-Allow-Origin: https://chatgpt.com');
+    if (isset($_GET['driver'])) { header('Content-Type: text/plain'); echo file_get_contents(__DIR__ . '/tools/img_driver.js'); return; }
     $f = __DIR__ . '/tools/img_queue.json'; echo is_file($f) ? file_get_contents($f) : '[]';
 }
 
