@@ -1027,7 +1027,8 @@ function christmas_page(): void {
   <div class="wrap">
     <p class="kicker">Holiday whodunits · free</p>
     <h1>Free Christmas murder mystery games</h1>
-    <p class="lead">Looking for a Christmas murder mystery game for the family, the office party or a festive game night? These free whodunits are set at Christmas markets, snowy villages and winter fairs. Print the clues and hide them under the tree, or play online on the sofa.</p>
+    <?php $xrN = count(array_filter(escape_rooms(), fn($r, $s) => preg_match(CHRISTMAS_RE, $r['title'] . ' ' . $r['teaser'] . ' ' . $s), ARRAY_FILTER_USE_BOTH)); $kidsN = count(array_filter($ms, fn($m) => (int)$m['level'] === 1)); ?>
+    <p class="lead"><b>Six Clues has <?= count($ms) ?> free Christmas murder mystery games<?= $xrN ? ' and ' . $xrN . ' Christmas escape rooms' : '' ?></b> – play online or print the clues, with no download and no sign-up to start. A case takes 15–30 minutes, works for 1–8 players, and <?= $kidsN ?> of them are family-friendly level 1 cases for kids from about 8. Set at Christmas markets, snowy villages, winter balls and Santa’s grotto – perfect for the family, the office party or a festive game night.</p>
   </div>
 </section>
 <?php $xr = array_filter(escape_rooms(), fn($r, $s) => preg_match(CHRISTMAS_RE, $r['title'] . ' ' . $r['teaser'] . ' ' . $s), ARRAY_FILTER_USE_BOTH); if ($xr): ?>
@@ -1044,6 +1045,8 @@ function christmas_page(): void {
   ['How do I host a Christmas murder mystery party?', 'Pick a case, print the clues and hide them around the room or under the tree. Your guests find the clues, compare the alibis and vote on the culprit – then reveal the solution. It takes 15 minutes to set up.'],
   ['Are these Christmas murder mysteries suitable for kids?', 'The level 1 cases are family-friendly detective puzzles with no gore – great for children from about 8. Level 2 and 3 cases are aimed at teens and adults.'],
   ['Are they really free?', 'Yes – every case, printable and online, is free. No download or sign-up needed.'],
+  ['What is the best free Christmas murder mystery game?', 'For a party of adults, try a level 3 case or a printable Game Night case file – they have six clues, red herrings and one clever trick. For a mixed family table, start with a level 1 case: short, fair and solvable in about 15 minutes. Every case on this page is free.'],
+  ['How many players do you need?', 'Any number from 1 to 8 works. Solo players can solve online; groups print the six clues and share them out, then vote on the culprit together.'],
 ], 'Christmas murder mystery – questions') ?>
 <?= pin_box('page-christmas-murder-mystery', '/christmas-murder-mystery', 'Free Christmas murder mystery games – printable whodunits and Christmas escape rooms.') ?>
 <?php
