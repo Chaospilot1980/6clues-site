@@ -430,5 +430,157 @@ Setting: At the Grand Hotel Monte Sereno, reached only by funicular railway, own
 ### `death-at-the-funicular-hotel/rosa-gatti.jpg`
 > Portrait of Rosa Gatti, Funicular driver, a character in the detective mystery “Death at the Funicular Hotel”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
 
+## Murder at the Beach Club (library – on the site now)
+
+Setting: At the Ola Beach Club on the Costa Serena, owner Carlos Vidal was found dead in his office behind the bar during the Saturday sunset party.
+
+### `murder-at-the-beach-club/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “Murder at the Beach Club” (murder): At the Ola Beach Club on the Costa Serena, owner Carlos Vidal was found dead in his office behind the bar during the Saturday sunset party. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `murder-at-the-beach-club/ana-torres.jpg`
+> Portrait of Ana Torres, Bartender, a character in the detective mystery “Murder at the Beach Club”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-beach-club/dr-elena-ruiz.jpg`
+> Portrait of Dr Elena Ruiz, Guest, doctor, a character in the detective mystery “Murder at the Beach Club”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-beach-club/jonas-berg.jpg`
+> Portrait of Jonas Berg, Guest, travel blogger, a character in the detective mystery “Murder at the Beach Club”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-beach-club/lucas-moreno.jpg`
+> Portrait of Lucas Moreno, Jet-ski hire, Carlos's ex-partner, a character in the detective mystery “Murder at the Beach Club”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-beach-club/max-rivera.jpg`
+> Portrait of Max Rivera, Resident DJ, a character in the detective mystery “Murder at the Beach Club”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-beach-club/sofia-marin.jpg`
+> Portrait of Sofía Marín, Club manager, a character in the detective mystery “Murder at the Beach Club”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-beach-club/photo-dj-booth.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Grainy black-and-white security-camera still with a wide-angle lens – “DJ booth” at 17:47, from “Jonas's camera – sunset party” in the detective mystery “Murder at the Beach Club”: The DJ booth: laptop playing, nobody at the decks. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `murder-at-the-beach-club/photo-pool-bar.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Grainy black-and-white security-camera still with a wide-angle lens – “Pool bar” at 17:55, from “Jonas's camera – sunset party” in the detective mystery “Murder at the Beach Club”: Sofía at the pool bar, laughing with a group of guests. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `murder-at-the-beach-club/photo-decks.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Grainy black-and-white security-camera still with a wide-angle lens – “Decks” at 18:10, from “Jonas's camera – sunset party” in the detective mystery “Murder at the Beach Club”: Max back at the decks, sleeves pushed up, one hand on the mixer. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## Death at the Christmas Lights Switch-On (library – on the site now)
+
+Setting: In the market town of Ashwell, event organiser Harriet Cole was found dead in the fuse room under the town hall on the evening of the Christmas lights switch-on.
+
+### `death-at-the-christmas-lights-switch-on/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “Death at the Christmas Lights Switch-On” (murder): In the market town of Ashwell, event organiser Harriet Cole was found dead in the fuse room under the town hall on the evening of the Christmas lights switch-on. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `death-at-the-christmas-lights-switch-on/brenda-shaw.jpg`
+> Portrait of Brenda Shaw, Choir leader, a character in the detective mystery “Death at the Christmas Lights Switch-On”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-christmas-lights-switch-on/dev-patel.jpg`
+> Portrait of Dev Patel, Electrician, a character in the detective mystery “Death at the Christmas Lights Switch-On”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-christmas-lights-switch-on/jo-banks.jpg`
+> Portrait of Jo Banks, Paramedic on duty, a character in the detective mystery “Death at the Christmas Lights Switch-On”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-christmas-lights-switch-on/kim-lowe.jpg`
+> Portrait of Kim Lowe, Press photographer, a character in the detective mystery “Death at the Christmas Lights Switch-On”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-christmas-lights-switch-on/ollie-cole.jpg`
+> Portrait of Ollie Cole, Harriet's son, a character in the detective mystery “Death at the Christmas Lights Switch-On”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-christmas-lights-switch-on/ricky-bloom.jpg`
+> Portrait of Ricky Bloom, TV chef, switching on the lights, a character in the detective mystery “Death at the Christmas Lights Switch-On”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-christmas-lights-switch-on/photo-stage.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Grainy black-and-white security-camera still with a wide-angle lens – “Stage” at 17:44, from “Kim's camera – the switch-on” in the detective mystery “Death at the Christmas Lights Switch-On”: The choir on stage with the children. No Ricky. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `death-at-the-christmas-lights-switch-on/photo-dark.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Grainy black-and-white security-camera still with a wide-angle lens – “Dark” at 17:53, from “Kim's camera – the switch-on” in the detective mystery “Death at the Christmas Lights Switch-On”: Power cut: the choir singing by torchlight. Still no Ricky. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `death-at-the-christmas-lights-switch-on/photo-countdown.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Grainy black-and-white security-camera still with a wide-angle lens – “Countdown” at 18:02, from “Kim's camera – the switch-on” in the detective mystery “Death at the Christmas Lights Switch-On”: Ricky bounds onto the stage, straightening his Santa hat. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## Murder at the Christmas Cookery Show (library – on the site now)
+
+Setting: At Studio 4, during the live recording of the Christmas special of Festive Kitchen, producer Diane Holt was found dead in the prop store behind the set.
+
+### `murder-at-the-christmas-cookery-show/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “Murder at the Christmas Cookery Show” (murder): At Studio 4, during the live recording of the Christmas special of Festive Kitchen, producer Diane Holt was found dead in the prop store behind the set. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `murder-at-the-christmas-cookery-show/bruno-castelli.jpg`
+> Portrait of Bruno Castelli, Star chef, a character in the detective mystery “Murder at the Christmas Cookery Show”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-christmas-cookery-show/holly-day.jpg`
+> Portrait of Holly Day, Co-presenter, a character in the detective mystery “Murder at the Christmas Cookery Show”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-christmas-cookery-show/kate-owusu.jpg`
+> Portrait of Kate Owusu, Floor manager, a character in the detective mystery “Murder at the Christmas Cookery Show”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-christmas-cookery-show/pat-gill.jpg`
+> Portrait of Pat Gill, Studio nurse, a character in the detective mystery “Murder at the Christmas Cookery Show”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-christmas-cookery-show/sam-hart.jpg`
+> Portrait of Sam Hart, Runner, a character in the detective mystery “Murder at the Christmas Cookery Show”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-christmas-cookery-show/tilly-moss.jpg`
+> Portrait of Tilly Moss, Make-up artist, a character in the detective mystery “Murder at the Christmas Cookery Show”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+## Death at the Tide Mill (library – on the site now)
+
+Setting: On Holm Island, reached from the village of Kirkmeadow by a causeway that floods twice a day, Agnes Brodie was found dead in her old tide mill.
+
+### `death-at-the-tide-mill/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “Death at the Tide Mill” (murder): On Holm Island, reached from the village of Kirkmeadow by a causeway that floods twice a day, Agnes Brodie was found dead in her old tide mill. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `death-at-the-tide-mill/callum-reid.jpg`
+> Portrait of Callum Reid, Agnes's nephew, a character in the detective mystery “Death at the Tide Mill”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-tide-mill/dougie-mackay.jpg`
+> Portrait of Dougie Mackay, Coastguard volunteer, a character in the detective mystery “Death at the Tide Mill”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-tide-mill/dr-ross-kerr.jpg`
+> Portrait of Dr Ross Kerr, Village doctor, a character in the detective mystery “Death at the Tide Mill”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-tide-mill/fiona-grant.jpg`
+> Portrait of Fiona Grant, Mill volunteer, a character in the detective mystery “Death at the Tide Mill”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-tide-mill/iain-munro.jpg`
+> Portrait of Iain Munro, Island warden, a character in the detective mystery “Death at the Tide Mill”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-tide-mill/rab-gilmour.jpg`
+> Portrait of Rab Gilmour, Landlord, the Anchor, a character in the detective mystery “Death at the Tide Mill”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+## Murder at the Hogmanay Party (library – on the site now)
+
+Setting: At 14 Heriot Crescent in Edinburgh's New Town, whisky distiller Hamish Gordon was found dead in his study at 00:25 on New Year's Day, while his guests were still toasting on the roof terrace.
+
+### `murder-at-the-hogmanay-party/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “Murder at the Hogmanay Party” (murder): At 14 Heriot Crescent in Edinburgh's New Town, whisky distiller Hamish Gordon was found dead in his study at 00:25 on New Year's Day, while his guests were still toasting on the roof terrace. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `murder-at-the-hogmanay-party/angus-reid.jpg`
+> Portrait of Angus Reid, Piper, a character in the detective mystery “Murder at the Hogmanay Party”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-hogmanay-party/douglas-fraser.jpg`
+> Portrait of Douglas Fraser, Distillery manager, a character in the detective mystery “Murder at the Hogmanay Party”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-hogmanay-party/dr-neil-grant.jpg`
+> Portrait of Dr Neil Grant, Guest, physician, a character in the detective mystery “Murder at the Hogmanay Party”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-hogmanay-party/euan-gordon.jpg`
+> Portrait of Euan Gordon, Hamish's son, a character in the detective mystery “Murder at the Hogmanay Party”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-hogmanay-party/isla-gordon.jpg`
+> Portrait of Isla Gordon, Hamish's daughter, a character in the detective mystery “Murder at the Hogmanay Party”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-hogmanay-party/morag-baird.jpg`
+> Portrait of Morag Baird, Housekeeper, a character in the detective mystery “Murder at the Hogmanay Party”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-hogmanay-party/photo-champagne.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “Champagne” at 23:52, from “Phone photos – the roof terrace” in the detective mystery “Murder at the Hogmanay Party”: Guests arriving on the roof: Euan, Dr Grant and three friends. Morag pouring champagne. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `murder-at-the-hogmanay-party/photo-bells.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “Bells” at 00:00, from “Phone photos – the roof terrace” in the detective mystery “Murder at the Hogmanay Party”: Fireworks over the castle. Euan, Dr Grant, Morag and the guests raise their glasses. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `murder-at-the-hogmanay-party/photo-selfie.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “Selfie” at 00:04, from “Phone photos – the roof terrace” in the detective mystery “Murder at the Hogmanay Party”: Group selfie on the roof: Euan, Dr Grant, Morag and the three friends. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
 ---
-Status: 1679 of 1799 images delivered (one cover and six portraits per case, plus evidence photos).
+Status: 1679 of 1843 images delivered (one cover and six portraits per case, plus evidence photos).
