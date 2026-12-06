@@ -63,10 +63,10 @@
     "Charming, precise, generous with champagne."
    ],
    "private": [
-    "Sold most of the family collection over the last ten years; rumoured to be short of money.",
-    "Two earlier paintings he sold through other houses were later 'downgraded' to 'circle of'.",
+    "Has sold much of the family collection over the last ten years.",
     "Becomes very quiet when he is angry.",
-    "Checks his phone constantly – and posts everything."
+    "Checks his phone constantly – and posts everything.",
+    "Flew in from Copenhagen on the morning of the gala; flies home on Saturday."
    ],
    "relation": "Business partner of the evening. Victor personally negotiated the consignment of Lot 47."
   },
@@ -80,7 +80,7 @@
    "weight": "58 kg",
    "eyes": "Grey-green",
    "hair": "Dark, sharp bob",
-   "hands": "Right-handed",
+   "hands": "Left-handed (writes and plays tennis left; uses scissors right)",
    "features": [
     "Pearl earrings",
     "Emerald evening dress on the night"
@@ -93,8 +93,9 @@
    ],
    "private": [
     "Owns 40 % of the company and has tried for a year to buy Victor out.",
-    "Victor blocked her offer twice; she threatened to take it to the board.",
+    "Learned on the evening of the gala that Victor was talking to a rival house, Bellmont's, about selling them his 60 % – which would leave her a minority partner in her own firm.",
     "Carried the bronze horse statuette from the saleroom to the vault during setup.",
+    "Knows every card, every door and every habit of her staff.",
     "Cool under pressure – some say cold."
    ],
    "relation": "Business partner of 28 years. The relationship had become openly hostile."
@@ -112,7 +113,8 @@
    "hands": "Right-handed",
    "features": [
     "Earpiece on duty",
-    "Navy merino wool overcoat"
+    "Navy merino wool overcoat",
+    "Dark dinner suit"
    ],
    "card": "OKAFOR-D · card 0412 · all doors",
    "public": [
@@ -122,8 +124,9 @@
    ],
    "private": [
     "Was reprimanded by Victor in January for 'losing' a set of keys for a week.",
-    "Has a habit of leaving his security card on its lanyard in his coat pocket at events, 'because it ruins the line of the suit'.",
-    "Reported a fault in the camera recorder ten days before the gala."
+    "Hates wearing his lanyard over a dinner suit – colleagues tease him that his card spends more time in his coat than on him.",
+    "Reported a fault in the camera recorder ten days before the gala.",
+    "Was told by Victor on Monday that his contract would not be renewed after the sale. He has not told his wife."
    ],
    "relation": "Employee. Victor called him 'the best hire I ever made' – and also 'careless'."
   },
@@ -140,6 +143,7 @@
    "hands": "Left-handed",
    "features": [
     "Loosened bow tie",
+    "Long dark-brown leather coat",
     "Restless, bites his nails"
    ],
    "card": "HALE-M · card 0118 · public floors only (no vault access since January)",
@@ -179,9 +183,10 @@
     "Arrived in the vault right after Clara and called 999 at 23:41."
    ],
    "private": [
+    "In October she wrote the first attribution note that let Lot 47 into the sale: 'fully consistent with Hammershøi's late technique'. Her name is on it.",
     "Sent a paint sample from Lot 47 to an independent lab last week – without telling anyone but Victor.",
     "Received the results on the night of the gala.",
-    "Afraid of losing her job if the sale collapses."
+    "Afraid of losing her job – and her reputation – if the sale collapses."
    ],
    "relation": "Employee. Victor trusted her eye – and asked her to keep quiet."
   }
@@ -290,10 +295,10 @@
    [
     "27",
     "27",
-    "brown leather jacket",
-    "19:38",
-    "",
-    "M. Hale? no ticket at first"
+    "long dark-brown leather coat",
+    "20:30",
+    "23:07",
+    "back 23:31 – 'just a smoke'"
    ],
    [
     "31",
@@ -301,15 +306,15 @@
     "camel cashmere coat, grey scarf",
     "19:41",
     "23:24",
-    "see note *"
+    "*"
    ],
    [
     "32",
     "32",
-    "navy wool overcoat – STAFF (Daniel) lanyard in pocket",
+    "navy wool overcoat",
     "20:02",
     "23:44",
-    "see note *"
+    "*"
    ],
    [
     "35",
@@ -338,10 +343,10 @@
    [
     "44",
     "44",
-    "black puffer",
+    "black wool overcoat, long",
     "20:31",
-    "",
-    ""
+    "23:06",
+    "back 23:29"
    ],
    [
     "47",
@@ -369,9 +374,9 @@
    ]
   ],
   "notes": [
-   "* 23:05 – T31 – rush, 6 in queue – guest pointed at navy one on hook 32, 'that's mine'. Gave it. ??",
-   "* 23:24 – same guest back with navy coat: 'wrong coat, so sorry, mine is the camel one.' Hung navy back on 32. Gave camel (31). Kept T31.",
-   "23:44 – Daniel collected 32 (police).",
+   "23:05–23:15 rush – 6 in queue, did it alone (Jas on break).",
+   "* 23:24 – navy back on 32 – 'wrong one, so sorry'. T31 → camel. Kept T31.",
+   "23:44 – D.O. collected 32.",
    "Radiator by hooks 30–40 not working again!!"
   ]
  },
@@ -419,11 +424,11 @@
    "title": "Victor Hale – notebook, last page (found in jacket)",
    "lines": [
     "Phone – the year the master died. (Lot 47's master!) Same as always.",
-    "S.M. pigment report → talk to H.L. BEFORE the sale. Not on the phone.",
-    "Clara buy-out: NO. Not this year.",
+    "S.M. pigment report → who else knows?? Settle it BEFORE the sale. Not on the phone.",
+    "Bellmont's 23:00 – C. must hear it from me first.",
     "Marcus – NO MORE MONEY. Mean it this time.",
-    "D.O. – recorder clock?? vendor 16/3",
-    "Speech 23:45 – thank Sofia, thank Henrik(?)"
+    "D.O. – contract ends 31/3. Recorder clock?? vendor 16/3",
+    "Speech 23:45 – thank Sofia(?), thank Henrik(?)"
    ]
   },
   "bartender": {
@@ -466,19 +471,37 @@
    "id": "st-henrik-2",
    "who": "henrik-lund",
    "time": "05:10",
-   "text": "Detective: Do you know how Mr Hale died?\nLund: Clara said he'd fallen. Terrible. Hitting your head on a bronze horse at a party – what a stupid way to go for a man like Victor.\nDetective: Who told you about the horse?\nLund: Everyone was talking about it. I don't remember who.\n[Note DCI Ashby: the weapon has NOT been disclosed to any witness. It lay under the chair and was not visible from the door. Clara Wren and Sofia Marchetti both say they did not see it.]"
+   "text": "Detective: Do you know how Mr Hale died?\nLund: Clara said he'd fallen. Terrible. Hitting your head on a bronze horse at a party – what a stupid way to go for a man like Victor.\nDetective: You spoke to Mr Hale on the phone at 22:33. What about?\nLund: The speech. He wanted to thank me in it. I told him not to make a fuss.\nDetective: And after that?\nLund: The bar. I told you. Champagne, a photo, more champagne."
+  },
+  "clara_2": {
+   "id": "st-clara-2",
+   "who": "clara-wren",
+   "time": "05:20",
+   "text": "Detective: You told us you were in the saleroom all evening. Three clients say you left at about eleven and came back at twenty past.\nWren: All right. Victor texted me about Bellmont's. I was not going to walk into that vault and be told my company had been sold over my head. I went up to my office and phoned our lawyer – twenty minutes, you can check. Then I went back to my clients and smiled.\nDetective: Did you go down to the vault?\nWren: Not until 23:38. You have the door log."
+  },
+  "sofia_2": {
+   "id": "st-sofia-2",
+   "who": "sofia-marchetti",
+   "time": "05:40",
+   "text": "Detective: Mr Hale asked you to come to the vault at ten past eleven. You didn't badge in.\nMarchetti: I went down. At about quarter past. The door was closed and I could hear him through it – shouting, and a man answering, low and fast. I couldn't hear the words. I thought: this is the meeting about my report, and I am not going in there in the middle of it. So I went back up to Gallery 1. I'm ashamed of that.\nDetective: Did you see anyone in the corridor?\nMarchetti: No one. I took the staff stairs both ways."
+  },
+  "thorne": {
+   "id": "st-thorne",
+   "who": "Caspar Thorne, guest (table 11)",
+   "time": "06:20",
+   "text": "The security chap? Big fellow, beard. He came up on to the roof terrace a few minutes after eleven and stood there like a lighthouse until we all gave in. Took a good ten minutes. I remember his radio crackling about taxis and him saying 'two minutes'. He was the last one off the roof – he locked the door behind us. No coat, poor man. It was freezing."
   },
   "daniel_2": {
    "id": "st-daniel-2",
    "who": "daniel-okafor",
    "time": "05:30",
-   "text": "Detective: Where was your card between 20:00 and 23:44?\nOkafor: In my coat, on the lanyard, on hook 32. I know. It's against my own memo. Everybody at the staff briefing heard me joke about it – the Danish gentleman was there too, Victor introduced him to the team at 21:30. When I collected my coat at 23:44 the card was where I left it. The coat was cold, though, like it had been outside."
+   "text": "Detective: Where was your card between 20:00 and 23:44?\nOkafor: In my coat, on the lanyard, on hook 32. I know. It's against my own memo. I joked about it at the staff briefing at 21:30 – half the house was in that room. Staff, Marcus, Clara, Sofia, and Victor brought the Danish consignor in to say hello to the team. When I collected my coat at 23:44 the card was where I left it. The coat was cold, though – colder than the others on that rail."
   },
   "tom_2": {
    "id": "st-tom",
    "who": "Tom Bryce, cloakroom attendant",
    "time": "06:00",
-   "text": "Ticket 31 – the tall Danish man with glasses. At about five past eleven he came with his ticket and pointed straight at the navy coat on 32. Hooks 31 and 32 are next to each other and I had six people waiting, so I gave it to him. He came back about twenty minutes later, very apologetic: wrong coat. I wrote it down because it's the second time this month that's happened with those two hooks. He was a bit out of breath."
+   "text": "Ticket 31? Tall gentleman in black tie – glasses, I think. Honestly, in black tie they all look the same. At about five past eleven he came with his ticket and pointed at a navy coat, 'that one, that's mine'. Hooks 31 and 32 are next to each other and I had six people waiting, so I gave it to him. About twenty minutes later he came back with it, very apologetic: wrong coat. I wrote it down because it's the second time this month that's happened with those two hooks. Tickets go out in the order people arrive, by the way – I start at 1 every night."
   },
   "invoice": {
    "title": "INVOICE",
@@ -579,6 +602,9 @@
     "lock": "phone",
     "items": [
      "sms-henrik",
+     "sms-sofia",
+     "sms-clara",
+     "sms-daniel",
      "sms-marcus",
      "email-sofia",
      "email-clara",
@@ -666,10 +692,10 @@
    "title": "@emily.collects – post",
    "img": null,
    "account": "emily.collects",
-   "posted": "12 March 2026 · 23:12",
+   "posted": "12 March 2026 · 23:28",
    "caption": "Getting the full story of the Krøyer from the wonderful Sofia at @haleandwren – Gallery 1 is the place to be tonight ✨",
    "likes": 38,
-   "note": "Photo shows Sofia Marchetti presenting Lot 12. 14 other guest photos from Gallery 1 between 23:01 and 23:33 show her there."
+   "note": "Photo shows Sofia Marchetti presenting Lot 12. Other guest photos from Gallery 1 show her there at 23:01–23:06 and again from 23:24 to 23:33. No photo of her between 23:06 and 23:24."
   },
   "keycard-log": {
    "type": "table",
@@ -772,7 +798,7 @@
   "radio-log": {
    "type": "table",
    "title": "Security radio – channel 1 – control room log",
-   "note": "Typed live by control-room operator P. Shah. Control-room PC time (NTP) – OK.",
+   "note": "Typed live by control-room operator P. Shah from what she hears on the radio. Control-room PC time (NTP) – OK. Radios work everywhere in the building, including the basement.",
    "cols": [
     "Time",
     "From",
@@ -787,7 +813,7 @@
     [
      "23:04",
      "OKAFOR",
-     "On roof. Approx. 12 guests. Asking them to finish and move inside."
+     "On roof. Asking guests to finish and move inside."
     ],
     [
      "23:11",
@@ -795,14 +821,14 @@
      "Lobby asking for you re taxis."
     ],
     [
-     "23:11",
+     "23:13",
      "OKAFOR",
-     "Two minutes. Still on roof, last few guests."
+     "Two minutes. Last few guests."
     ],
     [
      "23:17",
      "OKAFOR",
-     "Roof clear, door locked. Coming down to lobby."
+     "All clear, door locked. Coming down to lobby."
     ],
     [
      "23:21",
@@ -854,12 +880,12 @@
     [
      "22:12",
      "Victor",
-     "Sofia's lab results are in. Titanium white in the ground layer. We both know what that means. The vault, 23:10. Come alone."
+     "We need to talk before the sale. In person – not on the phone."
     ],
     [
      "22:14",
      "Henrik",
-     "You are making a terrible mistake, Victor. I will be there."
+     "Of course. Name the time and place, my friend."
     ]
    ]
   },
@@ -918,6 +944,16 @@
      "Missed (incoming)"
     ],
     [
+     "22:33",
+     "Henrik Lund",
+     "Outgoing, 2 min"
+    ],
+    [
+     "22:47",
+     "Daniel Okafor",
+     "Outgoing, 1 min"
+    ],
+    [
      "23:21",
      "Marcus",
      "Missed (incoming)"
@@ -946,12 +982,69 @@
      "Gala opens"
     ],
     [
+     "23:00",
+     "Vault – C. (Bellmont's)"
+    ],
+    [
      "23:10",
-     "H.L. – vault"
+     "Vault – the Lot 47 conversation"
     ],
     [
      "23:45",
      "Speech"
+    ]
+   ]
+  },
+  "sms-sofia": {
+   "type": "chat",
+   "title": "Messages – Sofia",
+   "msgs": [
+    [
+     "21:52",
+     "Victor",
+     "Thank you. Not a word to anyone – your name is on that attribution note too. Come to the vault at ten past eleven and bring the report."
+    ],
+    [
+     "21:53",
+     "Sofia",
+     "Understood."
+    ]
+   ]
+  },
+  "sms-clara": {
+   "type": "chat",
+   "title": "Messages – Clara",
+   "msgs": [
+    [
+     "22:20",
+     "Victor",
+     "Bellmont's have made an offer for my 60 %. You should hear it from me, not from the board. Vault, just after eleven."
+    ],
+    [
+     "22:21",
+     "Clara",
+     "You wouldn't dare."
+    ],
+    [
+     "22:21",
+     "Clara",
+     "I'll be there."
+    ]
+   ]
+  },
+  "sms-daniel": {
+   "type": "chat",
+   "title": "Messages – Daniel",
+   "msgs": [
+    [
+     "22:40",
+     "Victor",
+     "Daniel – I'm in the vault from eleven, private meetings. Nobody comes down. That includes you."
+    ],
+    [
+     "22:41",
+     "Daniel",
+     "Understood. I'll keep the corridor clear."
     ]
    ]
   }
@@ -1055,7 +1148,7 @@
    },
    {
     "id": "e12",
-    "text": "Victor's message to Henrik: 'The vault, 23:10. Come alone.'"
+    "text": "Victor's calendar: '23:10 Vault – the Lot 47 conversation'"
    },
    {
     "id": "e13",
@@ -1072,6 +1165,22 @@
    {
     "id": "e16",
     "text": "Guest list: the second guest at Henrik Lund's table 4 never arrived"
+   },
+   {
+    "id": "e17",
+    "text": "Victor's message to Sofia: 'Come to the vault at ten past eleven'"
+   },
+   {
+    "id": "e18",
+    "text": "Victor's message to Clara: 'Vault, just after eleven'"
+   },
+   {
+    "id": "e19",
+    "text": "Cloakroom: ticket 27 (long dark coat) out 23:07, back 23:31"
+   },
+   {
+    "id": "e20",
+    "text": "Photos: no picture of Sofia in Gallery 1 between 23:06 and 23:24"
    }
   ],
   "pick": 4,
@@ -1116,14 +1225,14 @@
    "Hammershøi died in 1916. The code is 1916."
   ],
   "who": [
-   "Compare the door log with the camera stills. Do the times agree?",
-   "Somebody's alibi rests on a photo. When was the photo really taken – and what did they order at the bar?",
-   "Who knew about Daniel's habit with his card, and who had a reason to meet Victor in the vault at 23:10?"
+   "Five people had a reason – and three were invited to the vault. Only one person walked through the door at 23:09. Who could have used that card?",
+   "Compare the door log with the camera stills. The cameras lie about the time – by how much?",
+   "Somebody's alibi rests on a photo. When was the photo really taken – and what did they order at the bar?"
   ],
   "how": [
-   "The vault was opened with Daniel's card while Daniel was on the roof. Where was his card?",
-   "Read the cloakroom notes very carefully – especially hooks 31 and 32.",
-   "Ticket 31 took the navy coat (with the card) at 23:05 and brought it back at 23:24."
+   "The vault was opened with Daniel's card. Was Daniel's card on Daniel?",
+   "Read the cloakroom log very carefully – which coats left the cloakroom during the time of death, and which came back to the wrong hook?",
+   "Ticket 31 was handed back with the navy coat from hook 32 at 23:24. Whose ticket is 31 – and what does CAM-01 show at 23:17:30 on the recorder clock?"
   ],
   "proof": [
    "You need to show how the killer got in, why the camera times look wrong, and why the alibi fails.",
@@ -1132,35 +1241,34 @@
   ]
  },
  "feedback": {
-  "culprit_wrong": "The evidence does not support that accusation. Somebody in this file has a better alibi than they deserve – look again.",
+  "culprit_wrong": "The evidence does not support that accusation. Several people in this file had a reason and were near the vault – but only one of them could have opened the door at 23:09. Look again.",
   "method_wrong": "You have the right person – but that is not how they got into the vault. How was a door opened by a card its owner never touched?",
   "evidence_wrong": "Right person, right method – but your evidence would not convince a jury. Show how they got in, why the camera times are wrong, and why the alibi collapses.",
   "solved": "Case closed."
  },
  "solution": [
   "Henrik Lund killed Victor Hale.",
-  "At 21:47 Sofia Marchetti told Victor that Lot 47 contains titanium white – a pigment not available until about 1921, five years after Hammershøi died. The painting was a forgery, and Lund stood to collect £2.6 million for it. At 22:12 Victor texted Lund: 'The vault, 23:10. Come alone.'",
-  "Lund had no security card. But at 21:30 he had heard Daniel Okafor joke at the staff briefing that he leaves his card on its lanyard in his coat. At 23:05 Lund handed in his cloakroom ticket 31 and pointed at Okafor's navy coat on the neighbouring hook 32. In the rush, the attendant gave it to him.",
-  "At 23:09:47 Okafor's card opened the vault – while Okafor himself was on the roof terrace, as the radio log shows. Lund argued with Victor and struck him with the bronze horse from his left side (Lund is left-handed), leaving navy merino fibres from the borrowed coat on the statuette. He wiped the base and left at 23:16:20.",
-  "The camera footage seems to put the man in the navy coat at the door at 23:21 – after Lund's 'alibi' post. But the camera recorder runs about 12 minutes fast (IT ticket #4471, and the corridor wall clock shows 23:10). Corrected, the footage matches the door log exactly.",
-  "Lund's alibi photo was posted at 23:24 but taken at 22:58:31 – before he left the bar. His bar tab shows nothing ordered between 22:57 and 23:27. At 23:24 he returned the coat to the cloakroom, apologising for the 'mix-up'.",
-  "And in his second interview he named the weapon – a bronze horse – which no witness had seen.",
-  "Red herrings: Clara's fingerprints come from carrying the statuette at 18:02. Marcus's card was denied at 23:19 – he was outside a locked door while his father lay dead. Sofia was in Gallery 1 in 14 guest photos. Daniel was on the roof.",
-  "Extra details for the sharp-eyed: the guest list shows that Lund's table-4 companion, Pieter de Vries, never arrived – nobody sat with Lund to confirm his 'alibi'. Marcus signed the list twice (20:30 and 21:40) because he left to smoke after the argument with his father – a red herring. And the Atelier Brandt invoice is a forger's bill: a pre-aged canvas, a titanium-white ground and fourteen studio days 'after V.H.'. Its lines add up to DKK 100,000, but the subtotal says 118,000 – the missing 18,000 is on page 2, which Lund never kept.",
+  "At 21:47 Sofia Marchetti told Victor that Lot 47 contains titanium white – a pigment not available until about 1921, five years after Hammershøi died. The painting was a forgery. Lund stood to lose the £400,000 advance, a £560,000 withdrawal fee and his freedom. Victor phoned Lund at 22:33 and set up 'the Lot 47 conversation' in the vault at 23:10 – the slot in his calendar. He wanted Sofia's report on the table, so he asked her to come at 23:10 too.",
+  "Lund had no security card. But at 21:30 he had heard Daniel Okafor joke at the staff briefing that his card lives in his coat. At 23:05, in the cloakroom rush, Lund handed in ticket 31 and pointed at Okafor's navy coat on the neighbouring hook 32. CAM-01 shows a tall man with glasses taking a dark coat at 23:17:30 recorder time – 23:05 in real time.",
+  "At 23:09:47 Okafor's card opened the vault – while Okafor himself was on the roof terrace without his coat, as the radio log and Caspar Thorne confirm. Lund argued with Victor (Sofia heard a man's voice through the door at about 23:15 and lost her nerve) and struck him with the bronze horse from his left side – Lund is left-handed – leaving navy merino fibres from the borrowed coat on the statuette. He wiped the base and left at 23:16:20.",
+  "The camera footage seems to put the man in the dark coat at the door at 23:22 – after Lund's 'alibi' post. But the recorder runs about 12 minutes fast (IT ticket #4471, and the corridor wall clock shows 23:10). Corrected, the footage matches the door log exactly.",
+  "Lund's alibi photo was posted at 23:24 but taken at 22:58:31 – before he left the bar. His bar tab shows nothing ordered between 22:57 and 23:27. At 23:24 he returned the navy coat to hook 32, apologising for the 'mix-up'. And in his second interview he named the weapon – a bronze horse – which lay hidden under the chair and which nobody had described to him.",
+  "The smoke: Clara was summoned to the vault 'just after eleven' and lied about the saleroom – she was on the phone to her lawyer in her office, and her card never opened the vault before 23:38. Sofia was summoned for 23:10 and vanished from the gallery photos from 23:06 to 23:24 – she went down, heard the argument, and fled up the staff stairs without badging in. Marcus took his long dark coat out at 23:07 to smoke and was refused by the door at 23:19 – while his father already lay dead, which is why he kept texting and calling. Daniel's card opened the door and the fibres match his coat – but he was on the roof, coatless, and Victor had told him to keep everyone out of the basement.",
+  "Extra details for the sharp-eyed: the guest list shows that Lund's table-4 companion, Pieter de Vries, never arrived – nobody sat with Lund to confirm his 'alibi'. And the Atelier Brandt invoice is a forger's bill: a pre-aged canvas, a titanium-white ground and fourteen studio days 'after V.H.'. Its lines add up to DKK 100,000, but the subtotal says 118,000 – the missing 18,000 is on page 2, which Lund never kept.",
   "Lot 47 was withdrawn from the sale at 08:30."
  ],
  "extra_a": {
   "newspaper": {
    "paper": "THE ART LEDGER",
-   "date": "Tuesday 14 May 2019",
+   "date": "Thursday 5 March 2026",
    "kicker": "MARKET",
-   "headline": "Two 'Lund collection' paintings quietly downgraded",
-   "sub": "Experts question works sold from Copenhagen family collection",
+   "headline": "Boardroom chill at Hale & Wren ahead of Nordic sale",
+   "sub": "Partners at odds – and a 'rediscovered' Hammershøi to carry the night",
    "body": [
-    "Two paintings sold in the past four years from the private collection of Copenhagen collector Henrik Lund have been reattributed by the houses that sold them, The Art Ledger has learned.",
-    "A winter landscape catalogued in 2015 as by L.A. Ring is now listed as 'circle of Ring', and an interior sold in 2017 as by Carl Holsøe has been changed to 'follower of Holsøe' after a technical examination. Neither buyer has commented.",
-    "Mr Lund said the reattributions were 'a matter of scholarly fashion' and that 'every painting in my grandfather's flat came with a story and a receipt'. He added that the family collection still holds 'one or two surprises'.",
-    "Both paintings were sold with provenance letters signed by Mr Lund."
+    "Relations between the two founders of Mayfair auction house Hale & Wren have reached 'freezing point', staff say. Clara Wren is understood to have made a third offer for Victor Hale's 60 % stake; rival house Bellmont's is said to be circling.",
+    "The house is staking its season on Lot 47, an interior attributed to Vilhelm Hammershøi and 'unseen in public for a century'. Its consignor, Copenhagen collector Henrik Lund, has sold through London before; two of those works were later reattributed – 'a matter of scholarly fashion', Mr Lund says.",
+    "The attribution note for Lot 47 was written by the house's young specialist Sofia Marchetti, whom colleagues describe as 'the best eye in the building'.",
+    "Mr Hale's son Marcus, who left the firm in January, was unavailable for comment. Head of security Daniel Okafor confirmed that the preview would be 'the most secure night in the building's history'."
    ]
   },
   "contract": {
