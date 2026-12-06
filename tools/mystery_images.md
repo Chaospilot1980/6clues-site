@@ -153,5 +153,148 @@ Setting: At a reindeer farm near Kaamosvaara in Finnish Lapland, farmer Aki Leht
 ### `death-at-the-reindeer-farm/photo-barn.jpg`  (evidence photo, 1024 × 768 px, 4:3)
 > Candid snapshot as taken with that camera – “Barn” at 16:31, from “Stills from Sanna's camera” in the detective mystery “Death at the Reindeer Farm”: Across the field: an orange snowmobile leaving the hay barn towards the road. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
 
+## Murder at Villa Bellavista (library – on the site now)
+
+Setting: At Villa Bellavista on Lake Vello, Countess Livia Moretti was found dead in her boathouse during the fireworks at her 70th birthday party.
+
+### `murder-at-villa-bellavista/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “Murder at Villa Bellavista” (murder): At Villa Bellavista on Lake Vello, Countess Livia Moretti was found dead in her boathouse during the fireworks at her 70th birthday party. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `murder-at-villa-bellavista/chiara-lanza.jpg`
+> Portrait of Chiara Lanza, Fireworks technician, a character in the detective mystery “Murder at Villa Bellavista”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-villa-bellavista/dr-paola-ricci.jpg`
+> Portrait of Dr Paola Ricci, Guest, family doctor, a character in the detective mystery “Murder at Villa Bellavista”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-villa-bellavista/enzo-bassi.jpg`
+> Portrait of Enzo Bassi, Gardener, a character in the detective mystery “Murder at Villa Bellavista”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-villa-bellavista/federico-riva.jpg`
+> Portrait of Federico Riva, Art dealer, guest, a character in the detective mystery “Murder at Villa Bellavista”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-villa-bellavista/giulia-fontana.jpg`
+> Portrait of Giulia Fontana, Livia's secretary, a character in the detective mystery “Murder at Villa Bellavista”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-villa-bellavista/marco-moretti.jpg`
+> Portrait of Marco Moretti, Livia's stepson, a character in the detective mystery “Murder at Villa Bellavista”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-villa-bellavista/photo-terrace.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Grainy black-and-white security-camera still with a wide-angle lens – “Terrace” at 22:04, from “Federico's camera – the terrace” in the detective mystery “Murder at Villa Bellavista”: The guests on the terrace watching the first rockets: Dr Ricci, and Enzo with a tray of drinks. No sign of Giulia. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `murder-at-villa-bellavista/photo-selfie.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Grainy black-and-white security-camera still with a wide-angle lens – “Selfie” at 22:12, from “Federico's camera – the terrace” in the detective mystery “Murder at Villa Bellavista”: Federico with Dr Ricci and Enzo, the golden waterfall behind them. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `murder-at-villa-bellavista/photo-raft.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Grainy black-and-white security-camera still with a wide-angle lens – “Raft” at 22:19, from “Federico's camera – the terrace” in the detective mystery “Murder at Villa Bellavista”: Out on the lake: Chiara on the firing raft lighting the finale. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## Death at the Christmas Tree Farm (library – on the site now)
+
+Setting: At Penn's Christmas Tree Farm, owner Walter Penn was found dead in the tree-netting shed on the busiest Saturday before Christmas.
+
+### `death-at-the-christmas-tree-farm/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “Death at the Christmas Tree Farm” (murder): At Penn's Christmas Tree Farm, owner Walter Penn was found dead in the tree-netting shed on the busiest Saturday before Christmas. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `death-at-the-christmas-tree-farm/dr-neil-ashworth.jpg`
+> Portrait of Dr Neil Ashworth, Village doctor, a character in the detective mystery “Death at the Christmas Tree Farm”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-christmas-tree-farm/gareth-lowe.jpg`
+> Portrait of Gareth Lowe, Neighbouring farmer, a character in the detective mystery “Death at the Christmas Tree Farm”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-christmas-tree-farm/holly-penn.jpg`
+> Portrait of Holly Penn, Walter's daughter, a character in the detective mystery “Death at the Christmas Tree Farm”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-christmas-tree-farm/joyce-penn.jpg`
+> Portrait of Joyce Penn, Walter's wife, a character in the detective mystery “Death at the Christmas Tree Farm”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-christmas-tree-farm/kev-dunn.jpg`
+> Portrait of Kev Dunn, Hayride driver, a character in the detective mystery “Death at the Christmas Tree Farm”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-christmas-tree-farm/sam-okafor.jpg`
+> Portrait of Sam Okafor, Seasonal worker, a character in the detective mystery “Death at the Christmas Tree Farm”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-christmas-tree-farm/photo-grotto-1.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “Grotto 1” at 14:15, from “Santa's grotto – photos for families” in the detective mystery “Death at the Christmas Tree Farm”: A little girl on Father Christmas's knee. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `death-at-the-christmas-tree-farm/photo-grotto-2.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “Grotto 2” at 14:27, from “Santa's grotto – photos for families” in the detective mystery “Death at the Christmas Tree Farm”: Twins with Father Christmas. Through the window: a red pick-up with a ladder rack by the netting shed. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `death-at-the-christmas-tree-farm/photo-grotto-3.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “Grotto 3” at 14:41, from “Santa's grotto – photos for families” in the detective mystery “Death at the Christmas Tree Farm”: A family of five with Santa. The pick-up is gone. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## Murder at the Riviera Casino (library – on the site now)
+
+Setting: At the Casino du Cap on the Riviera, owner Raymond Valéry was found dead in his office during the Saturday night baccarat tournament.
+
+### `murder-at-the-riviera-casino/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “Murder at the Riviera Casino” (murder): At the Casino du Cap on the Riviera, owner Raymond Valéry was found dead in his office during the Saturday night baccarat tournament. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `murder-at-the-riviera-casino/dr-camille-faure.jpg`
+> Portrait of Dr Camille Faure, Casino doctor, a character in the detective mystery “Murder at the Riviera Casino”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-riviera-casino/elsa-kim.jpg`
+> Portrait of Elsa Kim, Croupier, a character in the detective mystery “Murder at the Riviera Casino”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-riviera-casino/hugo-ferrand.jpg`
+> Portrait of Hugo Ferrand, Owner of a rival casino, a character in the detective mystery “Murder at the Riviera Casino”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-riviera-casino/lucien-bonnet.jpg`
+> Portrait of Lucien Bonnet, Head of security, a character in the detective mystery “Murder at the Riviera Casino”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-riviera-casino/margot-valery.jpg`
+> Portrait of Margot Valéry, Raymond's wife, singer, a character in the detective mystery “Murder at the Riviera Casino”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-riviera-casino/nico-laval.jpg`
+> Portrait of Nico Laval, Professional player, a character in the detective mystery “Murder at the Riviera Casino”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+## Death on the Paddle Steamer (library – on the site now)
+
+Setting: On the old paddle steamer Rheinperle, owner Konrad Vogel was found dead in his cabin during an afternoon cruise along the Rhine gorge.
+
+### `death-on-the-paddle-steamer/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “Death on the Paddle Steamer” (murder): On the old paddle steamer Rheinperle, owner Konrad Vogel was found dead in his cabin during an afternoon cruise along the Rhine gorge. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `death-on-the-paddle-steamer/captain-jurgen-falk.jpg`
+> Portrait of Captain Jürgen Falk, Captain, a character in the detective mystery “Death on the Paddle Steamer”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-on-the-paddle-steamer/dr-henrik-maas.jpg`
+> Portrait of Dr Henrik Maas, Passenger, doctor, a character in the detective mystery “Death on the Paddle Steamer”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-on-the-paddle-steamer/lena-arndt.jpg`
+> Portrait of Lena Arndt, Chief purser, a character in the detective mystery “Death on the Paddle Steamer”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-on-the-paddle-steamer/mila-brauer.jpg`
+> Portrait of Mila Brauer, Accordion player, a character in the detective mystery “Death on the Paddle Steamer”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-on-the-paddle-steamer/sabine-roth.jpg`
+> Portrait of Sabine Roth, Cabin stewardess, a character in the detective mystery “Death on the Paddle Steamer”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-on-the-paddle-steamer/tobias-vogel.jpg`
+> Portrait of Tobias Vogel, Konrad's son, a character in the detective mystery “Death on the Paddle Steamer”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+## Murder at the Christmas Ball (library – on the site now)
+
+Setting: At the Palais Auerberg in Vienna, Baron Felix von Arnim was found dead in his library during his own Christmas ball, just after the midnight quadrille.
+
+### `murder-at-the-christmas-ball/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “Murder at the Christmas Ball” (murder): At the Palais Auerberg in Vienna, Baron Felix von Arnim was found dead in his library during his own Christmas ball, just after the midnight quadrille. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `murder-at-the-christmas-ball/clara-von-arnim.jpg`
+> Portrait of Clara von Arnim, The Baron's daughter, a character in the detective mystery “Murder at the Christmas Ball”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-christmas-ball/countess-elise-von-kroll.jpg`
+> Portrait of Countess Elise von Kroll, Art collector, a character in the detective mystery “Murder at the Christmas Ball”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-christmas-ball/dr-anton-weiss.jpg`
+> Portrait of Dr Anton Weiss, Guest, physician, a character in the detective mystery “Murder at the Christmas Ball”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-christmas-ball/ingrid-bauer.jpg`
+> Portrait of Ingrid Bauer, Guest, a character in the detective mystery “Murder at the Christmas Ball”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-christmas-ball/johann-gruber.jpg`
+> Portrait of Johann Gruber, Butler, a character in the detective mystery “Murder at the Christmas Ball”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-christmas-ball/leopold-hahn.jpg`
+> Portrait of Leopold Hahn, Guest, a character in the detective mystery “Murder at the Christmas Ball”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
 ---
-Status: 1679 of 1720 images delivered (one cover and six portraits per case, plus evidence photos).
+Status: 1679 of 1761 images delivered (one cover and six portraits per case, plus evidence photos).
