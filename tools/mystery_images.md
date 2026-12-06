@@ -296,5 +296,139 @@ Setting: At the Palais Auerberg in Vienna, Baron Felix von Arnim was found dead 
 ### `murder-at-the-christmas-ball/leopold-hahn.jpg`
 > Portrait of Leopold Hahn, Guest, a character in the detective mystery “Murder at the Christmas Ball”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
 
+## Death at the Ski Jump (library – on the site now)
+
+Setting: At the Holmeberg ski jump, national coach Arne Brekke was found dead in the storeroom on level 4 of the judges' tower during a World Cup trial.
+
+### `death-at-the-ski-jump/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “Death at the Ski Jump” (murder): At the Holmeberg ski jump, national coach Arne Brekke was found dead in the storeroom on level 4 of the judges' tower during a World Cup trial. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `death-at-the-ski-jump/dr-kari-moen.jpg`
+> Portrait of Dr Kari Moen, Team doctor, a character in the detective mystery “Death at the Ski Jump”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-ski-jump/hedda-brekke.jpg`
+> Portrait of Hedda Brekke, Arne's wife, a character in the detective mystery “Death at the Ski Jump”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-ski-jump/ingrid-lie.jpg`
+> Portrait of Ingrid Lie, TV producer, a character in the detective mystery “Death at the Ski Jump”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-ski-jump/lars-haugen.jpg`
+> Portrait of Lars Haugen, Ski jumper, a character in the detective mystery “Death at the Ski Jump”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-ski-jump/mats-berg.jpg`
+> Portrait of Mats Berg, Hill marshal, a character in the detective mystery “Death at the Ski Jump”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-ski-jump/sven-degaard.jpg`
+> Portrait of Sven Ødegaard, TV commentator, a character in the detective mystery “Death at the Ski Jump”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+## Murder at the Jazz Club (library – on the site now)
+
+Setting: At the Blue Lantern jazz club, owner Lou Marchetti was found dead in his cellar office at one in the morning, after the Saturday late show.
+
+### `murder-at-the-jazz-club/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “Murder at the Jazz Club” (murder): At the Blue Lantern jazz club, owner Lou Marchetti was found dead in his cellar office at one in the morning, after the Saturday late show. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `murder-at-the-jazz-club/ds-mark-fry.jpg`
+> Portrait of DS Mark Fry, Police, a character in the detective mystery “Murder at the Jazz Club”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-jazz-club/eddie-shaw.jpg`
+> Portrait of Eddie Shaw, Saxophonist, a character in the detective mystery “Murder at the Jazz Club”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-jazz-club/frankie-doyle.jpg`
+> Portrait of Frankie Doyle, Barman, a character in the detective mystery “Murder at the Jazz Club”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-jazz-club/maya-lopez.jpg`
+> Portrait of Maya Lopez, Club manager, a character in the detective mystery “Murder at the Jazz Club”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-jazz-club/rosa-vane.jpg`
+> Portrait of Rosa Vane, Singer, a character in the detective mystery “Murder at the Jazz Club”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-jazz-club/theo-grant.jpg`
+> Portrait of Theo Grant, Pianist, a character in the detective mystery “Murder at the Jazz Club”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+## Murder at the Northern Lights Lodge (library – on the site now)
+
+Setting: At the Nordlys Lodge, a stone's throw from the Finnish border, owner Bjørn Nilsen was found dead in the aurora-viewing hut on a dark December afternoon.
+
+### `murder-at-the-northern-lights-lodge/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “Murder at the Northern Lights Lodge” (murder): At the Nordlys Lodge, a stone's throw from the Finnish border, owner Bjørn Nilsen was found dead in the aurora-viewing hut on a dark December afternoon. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `murder-at-the-northern-lights-lodge/aino-laine.jpg`
+> Portrait of Aino Laine, Finnish hiking guide, a character in the detective mystery “Murder at the Northern Lights Lodge”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-northern-lights-lodge/dr-sigrid-haug.jpg`
+> Portrait of Dr Sigrid Haug, Guest, doctor, a character in the detective mystery “Murder at the Northern Lights Lodge”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-northern-lights-lodge/erik-nilsen.jpg`
+> Portrait of Erik Nilsen, Bjørn's son, a character in the detective mystery “Murder at the Northern Lights Lodge”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-northern-lights-lodge/kjersti-dahl.jpg`
+> Portrait of Kjersti Dahl, Chef, a character in the detective mystery “Murder at the Northern Lights Lodge”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-northern-lights-lodge/tor-lund.jpg`
+> Portrait of Tor Lund, Receptionist, a character in the detective mystery “Murder at the Northern Lights Lodge”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-northern-lights-lodge/ville-makinen.jpg`
+> Portrait of Ville Mäkinen, Finnish snowmobile guide, a character in the detective mystery “Murder at the Northern Lights Lodge”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-northern-lights-lodge/photo-gate-1.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “Gate 1” at 15:48, from “Lodge gate camera (Norwegian time)” in the detective mystery “Murder at the Northern Lights Lodge”: A snowmobile arrives from the border trail. Rider in a red Finnish-guide jacket. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `murder-at-the-northern-lights-lodge/photo-gate-2.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “Gate 2” at 16:12, from “Lodge gate camera (Norwegian time)” in the detective mystery “Murder at the Northern Lights Lodge”: Snow falling. The lodge's own snowmobiles parked, none moving. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `murder-at-the-northern-lights-lodge/photo-gate-3.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “Gate 3” at 16:34, from “Lodge gate camera (Norwegian time)” in the detective mystery “Murder at the Northern Lights Lodge”: The rider in the red jacket leaves fast towards the border. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## Murder at the Tennis Club (library – on the site now)
+
+Setting: At the Elmhurst Lawn Tennis Club, chairman Gerald Finch was found dead in the trophy room on the afternoon of the club championship finals.
+
+### `murder-at-the-tennis-club/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “Murder at the Tennis Club” (murder): At the Elmhurst Lawn Tennis Club, chairman Gerald Finch was found dead in the trophy room on the afternoon of the club championship finals. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `murder-at-the-tennis-club/dave-price.jpg`
+> Portrait of Dave Price, Bar steward, a character in the detective mystery “Murder at the Tennis Club”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-tennis-club/dr-fiona-marsh.jpg`
+> Portrait of Dr Fiona Marsh, Club member, GP, a character in the detective mystery “Murder at the Tennis Club”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-tennis-club/jenny-hale.jpg`
+> Portrait of Jenny Hale, Physio and umpire, a character in the detective mystery “Murder at the Tennis Club”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-tennis-club/kwame-okafor.jpg`
+> Portrait of Kwame Okafor, Beaten finalist, a character in the detective mystery “Murder at the Tennis Club”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-tennis-club/miles-carter.jpg`
+> Portrait of Miles Carter, Club champion, a character in the detective mystery “Murder at the Tennis Club”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-at-the-tennis-club/patricia-finch.jpg`
+> Portrait of Patricia Finch, Gerald's wife, a character in the detective mystery “Murder at the Tennis Club”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+## Death at the Funicular Hotel (library – on the site now)
+
+Setting: At the Grand Hotel Monte Sereno, reached only by funicular railway, owner Vittorio Sala was found dead in the hotel's wine store on a December evening.
+
+### `death-at-the-funicular-hotel/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “Death at the Funicular Hotel” (murder): At the Grand Hotel Monte Sereno, reached only by funicular railway, owner Vittorio Sala was found dead in the hotel's wine store on a December evening. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `death-at-the-funicular-hotel/alba-ferri.jpg`
+> Portrait of Alba Ferri, Sommelier, a character in the detective mystery “Death at the Funicular Hotel”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-funicular-hotel/dr-elena-conti.jpg`
+> Portrait of Dr Elena Conti, Hotel guest, doctor, a character in the detective mystery “Death at the Funicular Hotel”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-funicular-hotel/giorgio-bruni.jpg`
+> Portrait of Giorgio Bruni, Night porter, a character in the detective mystery “Death at the Funicular Hotel”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-funicular-hotel/lucia-sala.jpg`
+> Portrait of Lucia Sala, Vittorio's daughter, a character in the detective mystery “Death at the Funicular Hotel”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-funicular-hotel/paolo-benedetti.jpg`
+> Portrait of Paolo Benedetti, Hotel accountant, a character in the detective mystery “Death at the Funicular Hotel”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-funicular-hotel/rosa-gatti.jpg`
+> Portrait of Rosa Gatti, Funicular driver, a character in the detective mystery “Death at the Funicular Hotel”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
 ---
-Status: 1679 of 1761 images delivered (one cover and six portraits per case, plus evidence photos).
+Status: 1679 of 1799 images delivered (one cover and six portraits per case, plus evidence photos).
