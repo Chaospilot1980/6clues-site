@@ -29,7 +29,7 @@
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const ls = (k, v) => v === undefined ? JSON.parse(localStorage.getItem(k) || 'null') : localStorage.setItem(k, JSON.stringify(v));
-  const S = window.__6c = { running: false, queue: [], failed: [], log: [], current: null, version: 9 };
+  const S = window.__6c = { running: false, queue: [], failed: [], log: [], current: null, version: 13 };
   const log = m => { const line = new Date().toISOString().slice(11, 19) + ' ' + m; S.log.push(line); if (S.log.length > 300) S.log.shift(); console.log('[6c] ' + line); };
 
   setInterval(() => { if (document.title !== BADGE) document.title = BADGE; }, 2000);
@@ -42,7 +42,7 @@
     return `Lav ét billede: ${row[0]}.jpg – ${sp.shape}. Alt du skal bruge står her; hent ikke noget og spørg ikke – bare generér.\n\n${p}\n\n${sp.style}\n\nSkriv bagefter præcis: "${row[0]}.jpg er genereret".`;
   }
 
-  const composer = () => document.querySelector('div.ProseMirror[contenteditable="true"]');
+  const composer = () => [...document.querySelectorAll('div.ProseMirror[contenteditable="true"]')].find(e => e.offsetParent !== null) || null;
   const btn = label => $$('button[aria-label]').find(b => b.getAttribute('aria-label') === label);
   const busy = () => !!$$('button[aria-label]').find(b => /^(Stop|Stop streaming|Stop generering|Stop med at streame)/i.test(b.getAttribute('aria-label')));
 
