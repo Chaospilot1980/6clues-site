@@ -131,7 +131,7 @@
   // ---------------- red-string board ----------------
   function board() {
     const m = document.getElementById('cfm');
-    m.innerHTML = `<div class="cf-btools"><button class="btn btn-small" id="addn">🗒 Add note</button> <span class="small" id="bhelp">Drag cards to move them. 🧵 on a card, then another card, ties red string. Click a string to label or cut it.</span> <button class="cf-link" id="reset">Reset board</button></div>
+    m.innerHTML = `<div class="cf-btools"><button class="btn btn-small" id="addn">🗒 Add note</button> <span class="small" id="bhelp">Drag cards to move them (on a phone: drag the red pin). 🧵 on a card ties red string to another card. Tap a string to label or cut it.</span> <button class="cf-link" id="reset">Reset board</button></div>
       <div class="cf-boardwrap"><div class="cf-board" id="bd"><svg id="bs" class="cf-strings"></svg></div></div>`;
     const bd = m.querySelector('#bd');
     B.cards.forEach(c => bd.appendChild(cardEl(c)));
@@ -150,8 +150,10 @@
     const ta = el.querySelector('textarea'); if (ta) ta.oninput = () => { c.text = ta.value; saveBoard(); };
     el.addEventListener('pointerdown', e => {
       if (e.target.closest('button,textarea')) return;
-      if (linkFrom && linkFrom !== c.id) { addLink(linkFrom, c.id); return; }
-      dragging = true; el.setPointerCapture(e.pointerId); const sx = e.clientX, sy = e.clientY, ox = c.x, oy = c.y; el.classList.add('drag');
+      if (linkFrom && linkFrom !== c.id) { e.preventDefault(); addLink(linkFrom, c.id); return; }
+      // On touch screens, only the red pin (✥ handle) drags, so the board can still be scrolled with a finger.
+      if (e.pointerType !== 'mouse' && !e.target.closest('.cf-pin')) return;
+      e.preventDefault(); dragging = true; el.setPointerCapture(e.pointerId); const sx = e.clientX, sy = e.clientY, ox = c.x, oy = c.y; el.classList.add('drag');
       const mv = ev => { c.x = Math.max(0, ox + ev.clientX - sx); c.y = Math.max(0, oy + ev.clientY - sy); el.style.left = c.x + 'px'; el.style.top = c.y + 'px'; drawStrings(); };
       const up = () => { dragging = false; el.classList.remove('drag'); el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); saveBoard(); };
       el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up);
@@ -162,7 +164,17 @@
     if (a === 'open') return openItem(c.ref);
     if (a === 'out') { c.out = !c.out; saveBoard(); return board(); }
     if (a === 'del') { B.cards = B.cards.filter(x => x !== c); B.links = B.links.filter(l => l.a !== c.id && l.b !== c.id); saveBoard(); return board(); }
-    if (a === 'link') { linkFrom = linkFrom === c.id ? null : c.id; document.getElementById('bhelp').textContent = linkFrom ? 'Now click the card to tie the string to (or 🧵 again to cancel).' : 'Drag cards to move them.'; return board(); }
+    if (a === 'link') return pickLink(c);
+  }
+  // 🧵 opens a list of the other cards on the board – works on phones, where the target card is often off-screen.
+  function pickLink(c) {
+    const name = x => x.ref === 'note' ? '🗒 ' + (x.text || 'Note').slice(0, 40) : (D.items[x.ref]?.title || 'Locked evidence');
+    const others = B.cards.filter(x => x.id !== c.id);
+    if (!others.length) return modal('<h2>Red string</h2><p>Pin at least one more card to the board first.</p>');
+    const tied = id => B.links.some(l => (l.a === c.id && l.b === id) || (l.b === c.id && l.a === id));
+    modal(`<h2>🧵 Tie red string</h2><p>From <b>${esc(name(c))}</b> to …</p><div class="cf-pick">${others.map(x => { const it = D.items[x.ref]; const th = it && thumbOf(it);
+      return `<button type="button" data-id="${esc(x.id)}" ${tied(x.id) ? 'disabled' : ''}>${th ? `<img src="${esc(th)}" alt="">` : `<span>${x.ref === 'note' ? '🗒' : it ? iconOf(it) : '🔒'}</span>`}<em>${esc(name(x))}</em>${tied(x.id) ? '<small>already tied</small>' : ''}</button>`; }).join('')}</div>`);
+    document.querySelectorAll('.cf-pick button').forEach(b => b.onclick = () => { document.getElementById('modal').hidden = true; addLink(c.id, b.dataset.id); });
   }
   function addLink(a, b) {
     linkFrom = null;
