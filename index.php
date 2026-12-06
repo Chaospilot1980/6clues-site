@@ -80,6 +80,7 @@ $routes = [
     '#^/review/([a-z0-9\-]+)$#'              => 'review',
     '#^/admin/reviews$#'                      => 'admin_reviews',
     '#^/admin/growth$#'                       => 'admin_growth',
+    '#^/admin/popular\.json$#'               => 'admin_popular',
     '#^/admin/outreach$#'                     => 'admin_outreach',
     '#^/hook/scanditech-enquiry$#'            => 'hook_scanditech_enquiry',
     '#^/admin/smtp$#'                         => 'admin_smtp',
@@ -1483,6 +1484,18 @@ function event_endpoint(): void {
     $t = (string)($_POST['t'] ?? '');
     if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && in_array($t, ['challenge_shared', 'print_opened'], true)) log_event($t, substr((string)($_POST['r'] ?? ''), 0, 100));
     http_response_code(204);
+}
+
+function admin_popular(): void {
+    if (!is_admin()) { not_found(); return; }
+    $st = mystery_stats(); $rows = []; $by = ['crime' => [], 'level' => []];
+    foreach (mysteries() as $m) {
+        $p = $st[$m['slug']]['players'] ?? 0;
+        $rows[] = ['slug' => $m['slug'], 'crime' => $m['crime'], 'level' => $m['level'], 'public' => $m['public'] ?? '', 'players' => $p, 'solved' => $st[$m['slug']]['solved'] ?? 0, 'stars' => $st[$m['slug']]['stars'] ?? null];
+        foreach (['crime', 'level'] as $k) { $v = (string)$m[$k]; $by[$k][$v]['cases'] = ($by[$k][$v]['cases'] ?? 0) + 1; $by[$k][$v]['players'] = ($by[$k][$v]['players'] ?? 0) + $p; }
+    }
+    usort($rows, fn($a, $b) => $b['players'] <=> $a['players']);
+    header('Content-Type: application/json'); echo json_encode(['by' => $by, 'cases' => $rows]);
 }
 
 function admin_growth(): void {
