@@ -1,4 +1,4 @@
-/* Six Clues – ChatGPT image driver (v9).
+/* Six Clues – ChatGPT image driver (v13).
  * Runs inside a chatgpt.com tab (logged in to Dennis' ChatGPT Plus). Generates the missing
  * mystery images one at a time, crops/resizes them to the site's size, saves them as JPG
  * and downloads them as  6c__<case>__<name>.jpg  (plus a copy in IndexedDB "6c"/"img").
@@ -66,8 +66,12 @@
 
   // ChatGPT has several <main> elements and no role attributes any more: look at the whole page.
   // Each image gets its own fresh chat, so the only large visible generated image is ours (old chats stay in the DOM, hidden).
+  // v13: ChatGPT can still show earlier images (other chats, image strip) – only accept an image whose
+  // src was NOT on the page when the prompt was sent, and never an image we already saved (content hash).
+  let seenAtSend = new Set();
+  const snapSrcs = () => new Set($$('img').map(i => i.src));
   function resultImage() {
-    const imgs = $$('img').filter(i => i.complete && i.naturalWidth >= 512 && i.offsetParent !== null && (/^(Genereret billede|Generated image)/i.test(i.alt || '') || !/avatar|profile/i.test(i.src)));
+    const imgs = $$('img').filter(i => i.complete && i.naturalWidth >= 512 && i.offsetParent !== null && !seenAtSend.has(i.src) && (/^(Genereret billede|Generated image)/i.test(i.alt || '') || !/avatar|profile/i.test(i.src)));
     return imgs.sort((a, b) => b.naturalWidth * b.naturalHeight - a.naturalWidth * a.naturalHeight)[0] || null;
   }
 
@@ -115,9 +119,14 @@
     const k = kindOf(row);
     S.current = row[0]; log('start ' + row[0] + ' (' + k + ')');
     await newChat();
+    await sleep(1500); seenAtSend = snapSrcs();
     await send(promptFor(row));
     const im = await waitImage();
     const jpg = await toJpeg(im, k);
+    const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-1', await jpg.arrayBuffer()))].map(b => b.toString(16).padStart(2, '0')).join('');
+    const hashes = new Set(ls('__6cHashes') || []);
+    if (hashes.has(hash)) throw new Error('duplicate image (same as an earlier one) – not saved');
+    hashes.add(hash); ls('__6cHashes', [...hashes]);
     await idbPut(row[0], jpg);
     download(row[0], jpg);
     const saved = new Set(ls('__6cSaved') || []); saved.add(row[0].replace('/', '__')); ls('__6cSaved', [...saved]);
@@ -167,5 +176,5 @@
   window.__6cStop = () => { S.running = false; return 'stopping after current image'; };
   window.__6cRequeue = () => { S.queue.push(...S.failed.map(r => (r.tries = 0, r))); S.failed = []; if (!S.running) loop(); return S.queue.length; };
   window.__6cStatus = () => ({ running: S.running, current: S.current, left: S.queue.length, failed: S.failed.map(r => r[0]), log: S.log.slice(-8) });
-  log('driver v9 loaded');
+  log('driver v13 loaded');
 })();
