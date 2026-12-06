@@ -142,6 +142,11 @@ def schedule(ms):
     library = sum(1 for v in sched.values() if not v.get("daily"))
     pool = [m for m in ms if m["slug"] not in sched]
     today = datetime.date.today().isoformat()
+    # Cases marked publish_now skip the daily reserve: they join the library as soon as their cover exists.
+    for m in [m for m in pool if m.get("publish_now")]:
+        pool.remove(m)
+        if os.path.isfile(os.path.join(ROOT, "assets", "img", "m", m["slug"], "cover.jpg")):
+            sched[m["slug"]] = {"daily": None, "public": today}
     while pool and library < LIBRARY_SIZE:
         m = pool.pop(0)
         sched[m["slug"]] = {"daily": None, "public": m.get("added") or today}
