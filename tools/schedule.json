@@ -906,5 +906,25 @@
  "the-aquarium-pearl-theft": {
   "daily": "2027-01-19",
   "public": "2027-01-19"
+ },
+ "the-igloo-contest-wrecker": {
+  "daily": "2027-01-20",
+  "public": "2027-01-20"
+ },
+ "the-ice-sculpture-meltdown": {
+  "daily": "2027-01-21",
+  "public": "2027-01-21"
+ },
+ "the-husky-pup-that-vanished": {
+  "daily": "2027-01-22",
+  "public": "2027-01-22"
+ },
+ "the-silver-curling-stone": {
+  "daily": "2027-01-23",
+  "public": "2027-01-23"
+ },
+ "the-snowflake-disco-blackout": {
+  "daily": "2027-01-24",
+  "public": "2027-01-24"
  }
 }
