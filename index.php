@@ -1236,8 +1236,8 @@ function admin_maildiag(): void {
     echo 'MX: ', implode(', ', array_map(fn($x) => $x['target'], $mx)), "\n";
     if (($_GET['send'] ?? '') === '1') {
         $u = current_user();
-        $ok = smtp_send($u['email'], 'Six Clues delivery test ' . gmdate('H:i'), "Delivery test from 6clues.com.\r\n", [(string)cfg('contact_email'), (string)cfg('site_name')]);
-        echo 'send to ', $u['email'], ': ', $ok ? 'OK ' . ($GLOBALS['smtp_last'] ?? '') : 'FAIL ' . ($GLOBALS['smtp_error'] ?? ''), "\n";
+        $ok = smtp_send($u['email'], 'Six Clues delivery test ' . gmdate('H:i'), "Delivery test from 6clues.com.\r\n", [($_GET['from'] ?? '') === 'mail' ? 'mail@6clues.com' : (string)cfg('contact_email'), (string)cfg('site_name')]);
+        echo 'from ', ($_GET['from'] ?? '') === 'mail' ? 'mail@' : 'contact', ' send to ', $u['email'], ': ', $ok ? 'OK ' . ($GLOBALS['smtp_last'] ?? '') : 'FAIL ' . ($GLOBALS['smtp_error'] ?? ''), "\n";
     }
     exit;
 }
