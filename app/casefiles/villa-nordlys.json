@@ -152,7 +152,7 @@
    "hands": "Right-handed",
    "card": "Staff card STAFF-1 (master – all doors)",
    "features": [
-    "Green work shirt",
+    "Green work shirt; grey staff jumper in the cold plant room",
     "Keys and a torch on his belt",
     "Phone: +45 28 55 01 46"
    ],
@@ -206,8 +206,9 @@
    "hands": "Left-handed",
    "card": "Staff card STAFF-2",
    "features": [
-    "Cream blouse; grey knitted cardigan after dinner",
+    "Cream blouse; grey staff cardigan after dinner",
     "Small gold hoops",
+    "Usually carries two phones – her own and a basic work phone",
     "Phone: +45 31 08 55 72"
    ],
    "public": [
@@ -368,9 +369,10 @@
      "Nora Vale – navy wool blazer, black silk dress.",
      "Mara Voss – burgundy dress, grey wrap over the shoulders.",
      "Elias Lund – grey three-piece suit.",
-     "Viktor Holm – green work shirt.",
+     "Viktor Holm – green work shirt; a grey staff jumper over it in the plant room.",
      "Emil Voss – black knitted jumper.",
-     "Liv Brandt – cream blouse; put on a grey knitted cardigan after dinner ('the house was cold')."
+     "Liv Brandt – cream blouse; put on her grey staff cardigan after dinner ('the house was cold').",
+     "Staff knitwear (cardigans and jumpers) is issued by the house – the same grey yarn for everyone."
     ]
    },
    {
@@ -389,7 +391,7 @@
     "by": "Dr Ida Kjær, Department of Forensic Medicine, Aarhus",
     "lines": [
      "Time of death: between 22:20 and 22:45.",
-     "Cause: one heavy blow to the LEFT side of the back of the head, from behind. The angle fits a blow struck with the LEFT hand by someone standing behind him.",
+     "Cause: one heavy blow to the left side of the back of the head, from behind and slightly to his left. A left-handed swing is the most likely explanation; a right-handed backhand blow cannot be excluded.",
      "Weapon: bronze sculpture 'Brænding' (4.8 kg), normally on the study bookshelf. Found on the floor by the desk. Wiped – no usable fingerprints.",
      "No defensive injuries. He was turned away from the attacker – towards the window or the safe.",
      "Fibres: grey knitted fibres on his left shoulder and on the base of the sculpture. Composition: about 70 % merino wool, 30 % acrylic.",
@@ -415,7 +417,7 @@
      ],
      [
       "Liv Brandt",
-      "Cardigan",
+      "Cardigan (staff issue)",
       "Grey",
       "70 % merino wool, 30 % acrylic"
      ],
@@ -439,9 +441,9 @@
      ],
      [
       "Viktor Holm",
-      "Fleece (in plant room)",
+      "Jumper (staff issue)",
       "Grey",
-      "100 % polyester"
+      "70 % merino wool, 30 % acrylic"
      ]
     ]
    },
@@ -450,7 +452,7 @@
     "type": "notebook",
     "title": "Alexander Voss – notebook, last page (desk)",
     "lines": [
-     "Phone: Mum's day + month, then the house. Same as always.",
+     "Phone: Mum's day + month, then the house number. Same as always.",
      "417 → NV. Who IS NV? Nora swears it isn't her. Check the number.",
      "22:30 – end it. Quietly. Then the police.",
      "Elias 09:30 – new will: Sofie only. Mara will explode.",
@@ -547,9 +549,9 @@
    {
     "id": "st-sara",
     "type": "statement",
-    "who": "Sara Mikkelsen (Liv Brandt's sister, by phone)",
+    "who": "Sara Mikkelsen (by phone)",
     "time": "20 Oct, 15:20",
-    "text": "Liv and I were on the phone the whole evening. Well – she put the phone down once. She said Alexander wanted something and she'd keep me on the line. I heard her on the stairs. It was quiet for a while. I don't know – five minutes? Ten? Then she was back, a bit out of breath.\nNV Advisory is my company. Consultancy. Liv helped me set it up. I don't discuss my clients."
+    "text": "Liv's my little sister. We were on the phone the whole evening. Well – at one point she said Alexander wanted something and she'd keep me on the line. Then it was just rustling, like the phone was in her pocket. Footsteps. A door. Quiet for a while – five minutes? Ten? Then she was back, a bit out of breath.\nNV Advisory is my company. Consultancy. Liv helped me set it up, and she keeps the company phone for me – she's better at bookings than I am. I don't discuss my clients."
    },
    {
     "id": "invoice-417",
@@ -717,7 +719,7 @@
     [
      "22:51:48",
      "#0418",
-     "Man in a green shirt runs through the hall with a torch."
+     "Man in a grey jumper runs through the hall with a torch."
     ]
    ]
   },
@@ -795,7 +797,7 @@
   "k2": {
    "type": "table",
    "title": "Card reader K2 – east corridor – 17/10/2026",
-   "note": "K2 runs on battery and kept logging during the power cut.",
+   "note": "Complete log for 17/10 – the first card of the day was at 21:49:58. K2 runs on battery and kept logging during the power cut.",
    "cols": [
     "Time",
     "Card",
@@ -880,7 +882,7 @@
      "21:49:59",
      "Opened (handle, outside)",
      "—",
-     "K2 card ALEX-01"
+     "—"
     ],
     [
      "22:01:55",
@@ -1354,69 +1356,69 @@
   "methods": [
    {
     "id": "m1",
-    "text": "The killer used their own guest card at K2, struck Alexander, and the night schedule locked the door behind them."
+    "text": "The killer went in on their own guest card at 22:13, struck Alexander during an argument and left at 22:19; the study was then locked from the lock app."
    },
    {
     "id": "m2",
-    "text": "The killer climbed in and out through the garden window during the power cut."
+    "text": "The killer left the house by the conservatory's terrace door, came in through the study window during the power cut (22:43–22:50), struck Alexander and left the same way – leaving the window ajar."
    },
    {
     "id": "m3",
-    "text": "The killer took Nora Vale's card from her handbag on the hall console, went in at 22:30, struck Alexander, came out at 22:36, put the card back – and locked the study from upstairs with the lock app at 22:39."
+    "text": "The killer took Nora Vale's guest card from the handbag on the hall console at 22:29, went in at 22:30, struck Alexander, came out at 22:36, put the card back at 22:37 and locked the study from the lock app at 22:39."
    },
    {
     "id": "m4",
-    "text": "The killer struck Alexander during their own visit to the study earlier in the evening; he locked the door himself afterwards and died later."
+    "text": "Nora Vale went in on her own card for the 22:30 'NV' meeting, struck Alexander and left at 22:36; the study was then locked from the lock app at 22:39 to make it look like he had locked himself in."
    },
    {
     "id": "m5",
-    "text": "The killer went in with the house manager's master card, which does not show in the K2 log, and locked the door with the emergency key."
+    "text": "The killer used the master card STAFF-1 during the power cut, struck Alexander in the dark and locked the door with the mechanical emergency key before 'finding' him at 22:52."
    },
    {
     "id": "m6",
-    "text": "The killer was hiding in the study wing before 22:00 and slipped out when Viktor and Elias opened the door at 22:52."
+    "text": "The killer went in behind Mara Voss at 22:13 while the door was open, hid in the study wing, struck Alexander after 22:27 and slipped out when the door was opened at 22:52."
    }
   ],
   "evidence": [
    {
     "id": "e1",
-    "text": "K2: card GUEST-3 (Nora Vale) in at 22:30:04 and out at 22:36:37"
+    "text": "K2 log: GUEST-3 in at 22:30:04, out at 22:36:37"
    },
    {
     "id": "e2",
-    "text": "Wi-Fi log + DHCP table: the phone 'iPhone-4' was on the study access point AP-EAST from 22:30:09 to 22:36:44"
+    "text": "Wi-Fi roaming log: device 0A:E3:5B:D2:41:7E on AP-EAST from 22:30:09 to 22:36:44"
    },
    {
     "id": "e3",
-    "text": "Smart lock: LOCKED at 22:39:02 from the lock app on 'iPhone-4'"
+    "text": "Smart lock log: LOCKED at 22:39:02 from device iPhone-4"
    },
    {
     "id": "e4",
-    "text": "Device sheet: 'iPhone-4' is Liv Brandt's phone"
+    "text": "DHCP table and device sheet: who 0A:E3:5B:D2:41:7E / iPhone-4 belongs to"
    },
    {
     "id": "e5",
-    "text": "CVR: NV Advisory ApS – phone +45 31 62 90 14, director Sara Mikkelsen, Jægersborggade 41"
+    "text": "CVR extract: NV Advisory ApS – phone, director and address"
    },
    {
     "id": "e6",
-    "text": "Alexander's text at 22:27 to 'NV': 'Study. Now. Bring the 417 file – all of it. Alone.'"
+    "text": "Alexander's 22:27 message to 'NV' and the reply '2 min.'"
    },
    {
     "id": "e7",
-    "text": "Sara Mikkelsen: Liv put the phone down and went down the stairs for 'five or ten minutes'"
+    "text": "Sara Mikkelsen's statement about the phone call that evening"
    },
    {
     "id": "e8",
-    "text": "Forensics: the blow was struck with the left hand, from behind"
+    "text": "Forensic summary: the direction of the blow"
    },
    {
     "id": "e9",
-    "text": "Fibres: 70 % merino / 30 % acrylic – the same as Liv Brandt's grey cardigan, not Mara's cashmere wrap"
+    "text": "Fibre composition compared with the seized clothing"
    },
    {
     "id": "e10",
-    "text": "CAM-HALL 22:29 and 22:37: a grey knitted sleeve takes something from Nora's handbag and drops a card back"
+    "text": "CAM-HALL stills #0415 (22:29:14) and #0416 (22:37:02)"
    },
    {
     "id": "e11",
@@ -1424,54 +1426,55 @@
    },
    {
     "id": "e12",
-    "text": "Nora's text: 'Don't do anything stupid tonight.'"
+    "text": "Nora Vale's text at 22:05: 'Don't do anything stupid tonight.'"
    },
    {
     "id": "e13",
-    "text": "K2: Mara Voss in the study wing from 22:13 to 22:19"
+    "text": "K2 log: GUEST-2 in at 22:13:47, out at 22:19:33"
    },
    {
     "id": "e14",
-    "text": "Kitchen sensor M3: nobody in the kitchen between 21:46 and 22:43 (Emil lied)"
+    "text": "Motion sensor M3 (kitchen), 21:46–22:43"
    },
    {
     "id": "e15",
-    "text": "The power cut at 22:43 was a known inverter fault"
+    "text": "Battery inverter service log"
    },
    {
     "id": "e16",
-    "text": "Emil Voss is left-handed"
+    "text": "Handedness in the suspect profiles"
    },
    {
     "id": "e17",
-    "text": "Jens Halberg: Nora was on a video call in the conservatory from 22:26 to 22:43"
+    "text": "Jens Halberg's statement"
    },
    {
     "id": "e18",
-    "text": "Elias Lund: Alexander phoned him at 22:22"
+    "text": "Call log: 22:22 call to Elias Lund"
    },
    {
     "id": "e19",
-    "text": "Sara Mikkelsen's post: she and 'little sis' Liv moved into Jægersborggade in February 2024"
+    "text": "@sara.mikkelsen.cph – post of 3 February 2024"
    },
    {
     "id": "e20",
-    "text": "Invoices 401, 409 and 417 to NV Advisory ApS, DKK 4.31 million, approved with Alexander's e-signature"
+    "text": "Invoices 401, 409 and 417 and the auditor's email"
    }
   ],
   "answer": {
    "culprit": "liv-brandt",
    "method": "m3",
-   "must": [],
+   "must": [
+    "e2",
+    "e4"
+   ],
    "one_of": [
     [
-     "e2",
-     "e7",
-     "e10"
-    ],
-    [
+     "e1",
      "e3",
-     "e4"
+     "e7",
+     "e9",
+     "e10"
     ],
     [
      "e5",
@@ -1488,7 +1491,6 @@
     "e5",
     "e6",
     "e7",
-    "e8",
     "e9",
     "e10",
     "e19",
@@ -1518,9 +1520,9 @@
    "Look at the device that locked it, then find that device in the Wi-Fi log between 22:30 and 22:36."
   ],
   "proof": [
-   "You need to place one person in the study wing at the time of the murder, link them to the lock, and show why they did it.",
-   "Wi-Fi log + DHCP table + device sheet put one phone in AP-EAST from 22:30 to 22:36. The lock log names the same phone at 22:39.",
-   "Motive: Alexander's 22:27 text to 'NV' → CVR (phone number, director, address) → the director's own post."
+   "A jury needs: one person in the study wing at the time of the murder, how it was done, and why.",
+   "The Wi-Fi log, read with the DHCP table and the device sheet, puts one person in AP-EAST from 22:30 to 22:36. Add one piece that shows how (card, lock or the phone call) and one that shows why (the money trail).",
+   "e2 + e4, then one of e1/e3/e7/e9/e10, then one of e5/e6/e19/e20."
   ]
  },
  "feedback": {
@@ -1532,9 +1534,9 @@
  "solution": [
   "Liv Brandt killed Alexander Voss.",
   "Since February 2024 Liv had stolen DKK 4.31 million from Voss Ejendomme through fake consultancy invoices from NV Advisory ApS – a company registered in the name of her sister, Sara Mikkelsen, at the flat the sisters share in Jægersborggade. Liv booked the invoices and approved them with Alexander's e-signature from the office laptop. On 16 October the auditors asked who NV Advisory was. Alexander suspected Nora at first; Nora denied it, so he decided to 'check the number'.",
-  "At 22:27 Alexander texted NV's number: 'Study. Now. Bring the 417 file – all of it. Alone.' The message reached Liv's second phone. She answered '2 min.', put her sister on hold ('Alexander wants something') and went downstairs.",
+  "At 22:27 Alexander texted NV's number: 'Study. Now. Bring the 417 file – all of it. Alone.' The message reached the NV company phone – which Liv, not Sara, carries. She answered '2 min.', told her sister 'Alexander wants something', slipped her own phone – still on the call – into her pocket and went downstairs.",
   "Liv's own staff card would have put her name in the K2 log. At 22:29 she took Nora's guest card from the handbag Nora had left on the hall console (CAM-HALL 22:29:14 – a grey knitted sleeve and a left hand) and went in at 22:30:04. Her phone came with her: iPhone-4 joined the study access point AP-EAST at 22:30:09.",
-  "Alexander confronted her. When he turned towards the safe, she struck him once from behind with the bronze sculpture – a left-handed blow to the left side of the back of the head – leaving fibres from her grey merino/acrylic cardigan on his shoulder and on the sculpture's base. She wiped the sculpture, took the 417 folder and left at 22:36:37 with Nora's card. At 22:37:02 she dropped the card back into Nora's bag and went upstairs (AP-UP 22:37:31).",
+  "Alexander confronted her. When he turned towards the safe, she struck him once from behind with the bronze sculpture – a left-handed blow to the left side of the back of the head – leaving fibres from her grey staff cardigan on his shoulder and on the sculpture's base (Viktor's staff jumper is the same yarn – but Viktor's phone never left the plant room). She wiped the sculpture, took the 417 folder and left at 22:36:37 with Nora's card. At 22:37:02 she dropped the card back into Nora's bag and went upstairs (AP-UP 22:37:31).",
   "At 22:39 she locked the study from the lock app on her phone, so that he would look like a man who had locked himself in and fallen. Alexander's 19:05 text ('lock the study when I go up') gave her a ready excuse. The open window was a coincidence – nothing came in through it.",
   "Everyone else lied, but not about murder. Nora was on a secret video call with Halberg Capital (M5, AP-CONS, Jens Halberg). Mara had been in the study from 22:13 to 22:19, but Alexander was alive after that: he phoned Elias at 22:22 and texted NV at 22:27. Emil was upstairs stealing his IOU, not in the kitchen (M3, Pixel-8 on AP-UP). Viktor covered up a power cut he had been warned about three times – it came at 22:43, after the murder. Elias heard Mara's argument, not the killing.",
   "The proof: Wi-Fi log + DHCP + device sheet (Liv's phone in the study wing from 22:30 to 22:36), the lock log (the same phone locked the door at 22:39), and the money trail from Alexander's 22:27 text to NV Advisory, Sara Mikkelsen and the flat in Jægersborggade."
