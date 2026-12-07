@@ -1139,6 +1139,7 @@ function sitemap(): void {
     $urls = ['/', '/mysteries', '/game-night', '/escape', '/seasonal', '/christmas-murder-mystery', '/rankings', '/privacy', '/classroom'];
     foreach (array_keys(landings()) as $l) $urls[] = '/' . $l;
     foreach (gn_slugs() as $g) $urls[] = '/game-night/' . $g;
+    $urls[] = '/case-files'; foreach (array_keys(CASEFILES) as $cf) if (cf_visible_case($cf)) $urls[] = '/case-files/' . $cf;
     foreach (ESCAPE_ROOMS as $s => $r) if (empty($r['draft'])) $urls[] = '/escape/' . $s;
     foreach (mysteries() as $m) { $urls[] = '/mysteries/' . $m['slug']; $urls[] = '/mysteries/' . $m['slug'] . '/play'; }
     // Translated pages: only those that exist (complete, up-to-date translations)
@@ -1151,8 +1152,8 @@ function sitemap(): void {
 function llms_txt(): void {
     header('Content-Type: text/plain; charset=utf-8');
     $n = count(mysteries()); $x = count(escape_rooms());
-    $o = "# Six Clues (6clues.com)\n\n> Free online detective mysteries and murder mystery games. {$n} whodunit cases to solve online or print as PDF, a new daily mystery, {$x} free online escape rooms in the browser, and printable murder mystery party / game-night kits. Free, no download, no app; family-friendly (no gore). For kids, families, classrooms, teens and adults.\n\n";
-    $o .= "## Key pages\n- [All mysteries](" . url('/mysteries') . "): free whodunit cases, levels 1–3, play online or print\n- [Daily mystery](" . url('/') . "): a new detective case every day\n- [Free online escape rooms](" . url('/escape') . "): point-and-click escape games in the browser, hints included\n- [Game nights](" . url('/game-night') . "): printable murder mystery party kits with sealed envelopes\n";
+    $o = "# Six Clues (6clues.com)\n\n> Free online detective mysteries and murder mystery games. {$n} whodunit cases to solve online or print as PDF, a new daily mystery, {$x} free online escape rooms in the browser, and printable murder mystery party / game-night kits, plus premium Case Files (hard 3–4 hour dossiers with an online evidence room). Free, no download, no app; family-friendly (no gore). For kids, families, classrooms, teens and adults.\n\n";
+    $o .= "## Key pages\n- [All mysteries](" . url('/mysteries') . "): free whodunit cases, levels 1–3, play online or print\n- [Daily mystery](" . url('/') . "): a new detective case every day\n- [Free online escape rooms](" . url('/escape') . "): point-and-click escape games in the browser, hints included\n- [Game nights](" . url('/game-night') . "): printable murder mystery party kits with sealed envelopes\n- [Case Files](" . url('/case-files') . "): premium hard murder mystery – printable police dossier plus online evidence room (CCTV, phone data, red-string board), 1–6 players, 3–4 hours\n";
     $o .= "- [Six Clues Classroom](" . url('/classroom') . "): everything for teachers in one place – a live whole-class mystery (pupils join with a code (no email), solve on their own device and justify their answer with evidence; live leaderboard, printable certificates, lesson sheets), escape rooms for the whiteboard, group case files for a double lesson, printable cases and true-story mysteries for history\n";
     foreach (landings() as $slug => $l) $o .= "- [" . $l['h1'] . "](" . url('/' . $slug) . "): " . $l['description'] . "\n";
     $o .= "\n## How a case works\nEach mystery has six numbered clues (evidence posters). Players open as few clues as possible, then name the culprit; the score is higher the fewer clues used. Every case is logically fair with exactly one culprit.\n\n## Contact\nhello@6clues.com\n";
@@ -1585,6 +1586,15 @@ function gn_index(): void {
       <?php foreach (array_slice($cases, 0, 3) as $i => $c) echo '<div class="gn-stack-' . $i . '">' . gn_art($c) . '</div>'; ?>
     </div>
   </div>
+</section>
+<section class="wrap cf-promo" id="premium">
+  <a class="cf-promo-card" href="/case-files/lot-47">
+    <img src="/assets/img/casefiles/lot-47/cover.jpg" alt="Lot 47 – premium murder mystery case file" loading="lazy" width="480" height="300">
+    <div><p class="kicker">New · Premium Case File · Hard</p>
+    <h2>Lot 47 – our hardest murder mystery yet</h2>
+    <p>A gala night, a locked auction-house vault and five suspects with a motive. A printable police dossier plus an online evidence room with CCTV footage, phone data and a red-string investigation board. 1–6 players, 3–4 hours.</p>
+    <span class="btn">Open the case file</span></div>
+  </a>
 </section>
 <section class="wrap" id="cases">
   <h2>Choose your level</h2>
