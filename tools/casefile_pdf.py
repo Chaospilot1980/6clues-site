@@ -184,7 +184,14 @@ else:
     <p class="r">Subtotal {E(iv["subtotal"])}<br>{E(iv["vat"])}<br><b class="ivtot">TOTAL {E(iv["total"])}</b></p><p class="small">{E(iv["pay"])}</p><p class="hand" style="font-size:18pt">{E(iv["note"])}</p><p class="small r">Page 1 of 2</p></div><p class="small c" style="margin-top:8mm">{E(iv["found"])}</p>''', 'p-inv')
 # ---- envelope labels
 lab = lambda k, t: f'<div class="label"><p class="mono red">{E(D["case_no"])} · {E(D["title"]).upper()}</p><p class="big">ENVELOPE {k}</p><p>{t}</p>{stamp("SEALED")}</div>'
-P('<h2>Envelope labels</h2><p class="small">Cut out and stick on three envelopes.</p>' + lab('A', 'Open first') + lab('B', 'Do NOT open until the evidence drive tells you to') + lab('C', 'Do NOT open until the evidence drive tells you to'))
+if GEN and D.get('solution'):
+    P('<h2>Envelope labels</h2><p class="small">Cut out and stick on four envelopes.</p>' + lab('A', 'Open first') + lab('B', 'Do NOT open until the evidence drive tells you to') + lab('C', 'Do NOT open until the evidence drive tells you to'))
+    P(lab('THE TRUTH', 'Open ONLY when your team has agreed on who, how and why – or has given up.'))
+    P('<div class="envtitle"><p class="mono red">SEALED ENVELOPE</p><h1>The Truth</h1><p>Have you written down who did it, how it was done and your four pieces of evidence? Then – and only then – turn the page.</p></div>', 'p-env')
+    sol = ''.join(f'<p>{E(x)}</p>' for x in D['solution'])
+    P(f'<div class="letterhead"><b>{UNIT}</b><span class="mono">CASE {E(D["case_no"])} – CLOSED</span></div><h2>What really happened</h2>{sol}{stamp("SOLVED")}', 'p-letter')
+else:
+    P('<h2>Envelope labels</h2><p class="small">Cut out and stick on three envelopes.</p>' + lab('A', 'Open first') + lab('B', 'Do NOT open until the evidence drive tells you to') + lab('C', 'Do NOT open until the evidence drive tells you to'))
 
 CSS = f'''@font-face{{font-family:"Special Elite";src:url({FONT}/special-elite-latin-400-normal.woff2)}}
 @font-face{{font-family:"Courier Prime";src:url({FONT}/courier-prime-latin-400-normal.woff2)}}@font-face{{font-family:"Courier Prime";font-weight:700;src:url({FONT}/courier-prime-latin-700-normal.woff2)}}
