@@ -128,7 +128,7 @@ function landings(): array {
             'h1' => 'Murder mystery games for adults',
             'kicker' => 'Hard cases · free',
             'description' => 'Free murder mystery games for adults: hard level 3 whodunits with alibis, timelines and red herrings. Play online or print the case files for a dinner party or game night.',
-            'lead' => 'These are the cases written to fool grown-ups: real murders, overlapping alibis, forged timelines and at least one red herring per case. Six clues, five suspects, one culprit – and no hints unless you ask. Play solo online, or print the case file for a dinner party.',
+            'lead' => '<b>Six Clues has ' . count($mys(fn($m) => (int)$m['level'] === 3)) . ' hard (level 3) murder mysteries for adults</b>, free to play in the browser – no sign-up and no download needed to start. Each takes 20–30 minutes: break the alibis, rebuild the timeline and spot the red herring. For a 3–4 hour challenge, try our premium <a href="/case-files/lot-47">Case File Lot 47</a> – a printable police dossier plus an online evidence room. These are the cases written to fool grown-ups: six clues, five suspects, one culprit – and no hints unless you ask.',
             'sections' => fn() => [
                 ['Hardest murder mysteries (level 3)', 'Full murders with timelines, phone records and alibis to break. Best for experienced armchair detectives. See <a href="/mysteries">all mysteries</a> for the full list.', $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] === 3), 0, 24))],
                 ['Warm-up cases (level 2)', 'Trickier than they look – a good place to start a game night before the hard ones. For printed party versions, see our <a href="/printable-murder-mystery-games">printable murder mystery games</a> and <a href="/how-to-host-a-murder-mystery-party">how to host a murder mystery party</a>.', $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] === 2), 0, 12))],
@@ -138,6 +138,8 @@ function landings(): array {
                 ['Are these murder mystery games really for adults?', 'Yes. Level 3 cases involve real murders, false alibis and deliberate red herrings. They contain no graphic violence, but they are written to challenge adults rather than children.'],
                 ['Can we play as a group at a dinner party?', 'Yes. Print the case file, give each guest a suspect statement to read out, and let the table argue over the clues before revealing the solution.'],
                 ['Are they free?', 'Yes. Every mystery and escape room on Six Clues is free to play online and to print.'],
+                ['What is the hardest murder mystery game on Six Clues?', 'Our Case Files. Lot 47 is a full police dossier with 30+ documents, CCTV, phone data and an online evidence room with locked folders – it takes a team of 1–6 players 3–4 hours.'],
+                ['How long does a murder mystery game for adults take?', 'A level 3 online case takes 20–30 minutes. A printable game night takes 90–120 minutes, and a Case File 3–4 hours.'],
             ],
         ],
         'murder-mystery-for-kids' => [
@@ -230,7 +232,7 @@ function landings(): array {
             'h1' => 'Free detective and mystery games online',
             'kicker' => 'Detective games · free',
             'description' => 'Free online mystery and detective games: whodunit cases with six clues, a daily case, point-and-click escape rooms and printable cold case files. No download needed.',
-            'lead' => 'Six Clues has 160+ free detective cases you play in the browser, 36 point-and-click escape rooms and 21 printable case files for a game night – no download, and no sign-up needed to start. Most cases take 10–20 minutes. Read the statements, check the evidence, catch the lie and name the culprit. Every Six Clues case is a short detective game you can play in your browser – from easy thefts for beginners to fiendish murders for seasoned sleuths. A new case comes out every day.',
+            'lead' => 'Six Clues has ' . count($mys(fn($m) => true)) . ' free detective cases you play in the browser, ' . count(escape_rooms()) . ' point-and-click escape rooms and ' . count(gn_slugs()) . ' printable case files for a game night – no download, and no sign-up needed to start. Most cases take 10–20 minutes. Read the statements, check the evidence, catch the lie and name the culprit. Every Six Clues case is a short detective game you can play in your browser – from easy thefts for beginners to fiendish murders for seasoned sleuths. A new case comes out every day.',
             'sections' => fn() => [
                 ['Start here: easy detective cases', 'Short and fair – perfect for your first case.', $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] === 1), 0, 6))],
                 ['For experienced detectives', 'Harder cases with tighter alibis and more red herrings.', $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] === 3), 0, 6))],
