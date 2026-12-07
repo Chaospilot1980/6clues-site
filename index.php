@@ -1234,6 +1234,18 @@ function admin_maildiag(): void {
     }
     $mx = @dns_get_record('6clues.com', DNS_MX) ?: [];
     echo 'MX: ', implode(', ', array_map(fn($x) => $x['target'], $mx)), "\n";
+    if (($_GET['nl'] ?? '') !== '') {
+        // Newsletter variants: a = exact newsletter path, b = same body without list headers, c = short body with list headers
+        [$subj, $body] = default_newsletter();
+        $last = db()->query('SELECT subject, body FROM newsletters ORDER BY id DESC LIMIT 1')->fetch();
+        $u = current_user(); $v = (string)$_GET['nl'];
+        $from = [(string)cfg('contact_email'), (string)cfg('site_name')];
+        $b = (string)($_POST['body'] ?? '') ?: (string)@file_get_contents(__DIR__ . '/app/nl_draft.txt');
+        if ($v === 'a') $ok = send_newsletter_mail($u, 'Variant A ' . gmdate('H:i'), $b);
+        elseif ($v === 'b') $ok = smtp_send($u['email'], 'Variant B ' . gmdate('H:i'), str_replace('{name}', 'Dennis', $b), $from);
+        else $ok = send_newsletter_mail($u, 'Variant C ' . gmdate('H:i'), "Short test with list headers.\r\n");
+        echo 'variant ', $v, ': ', $ok ? 'OK ' . ($GLOBALS['smtp_last'] ?? '') : 'FAIL ' . ($GLOBALS['smtp_error'] ?? ''), ' bodylen ', strlen($b), "\n";
+    }
     if (($_GET['send'] ?? '') === '1') {
         $u = current_user();
         $ok = smtp_send($u['email'], 'Six Clues delivery test ' . gmdate('H:i'), "Delivery test from 6clues.com.\r\n", [($_GET['from'] ?? '') === 'mail' ? 'mail@6clues.com' : (string)cfg('contact_email'), (string)cfg('site_name')]);
