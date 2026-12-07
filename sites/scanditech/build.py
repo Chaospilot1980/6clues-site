@@ -506,7 +506,7 @@ about = f'''
   <div><h2 class="h2 s" style="font-size:34px;margin-bottom:32px">Company details</h2>
   <dl class="rows">{''.join(f'<div><dt>{k}</dt><dd>{e(v)}</dd></div>' for k, v in COMPANY)}</dl></div>
   <div><h2 class="h2 s" style="font-size:34px;margin-bottom:32px">Where we work</h2>
-  <p class="body">Our office is in central Marbella. We work on villas and developments along the Costa del Sol — Marbella, <a href="/areas/nueva-andalucia/" style="color:var(--brass-d)">Nueva Andalucía, the Golden Mile</a>, <a href="/areas/benahavis/" style="color:var(--brass-d)">Benahavís</a>, La Zagaleta, <a href="/areas/estepona/" style="color:var(--brass-d)">Estepona</a>, San Pedro de Alcántara, <a href="/areas/sotogrande/" style="color:var(--brass-d)">Sotogrande</a>, Mijas, Fuengirola and Málaga.</p>
+  <p class="body">Our office is in central Marbella. We work on villas and developments along the Costa del Sol — Marbella, <a href="/areas/nueva-andalucia/" style="color:var(--brass-d)">Nueva Andalucía, the Golden Mile</a>, <a href="/areas/benahavis/" style="color:var(--brass-d)">Benahavís</a>, La Zagaleta, <a href="/areas/estepona/" style="color:var(--brass-d)">Estepona</a>, <a href="/areas/san-pedro-de-alcantara/" style="color:var(--brass-d)">San Pedro de Alcántara</a>, <a href="/areas/sotogrande/" style="color:var(--brass-d)">Sotogrande</a>, Mijas, Fuengirola and Málaga.</p>
   <p class="body" style="margin-top:18px">Many of our clients are from Scandinavia and Northern Europe and spend part of the year elsewhere. We speak English, Swedish and Danish with owners, and Spanish on site.</p>
   <div class="btns"><a class="btn dark" href="/contact/">Get in touch</a></div></div>
 </div></section>
@@ -850,6 +850,18 @@ AREAS = [
             ('¿A qué distancia está San Pedro de su oficina?', 'Nuestra oficina está en la Avenida Ricardo Soriano, en el centro de Marbella, a unos 15 minutos de San Pedro de Alcántara.'),
             ('¿Todo es confidencial?', 'Siempre. Nunca publicamos nombres de clientes, direcciones ni fotos de su casa, y firmamos un acuerdo de confidencialidad antes de la primera visita si lo desea.')])),
 ]
+
+def area_links(text, lang):
+    """Link area names in the 'nearby' sentence to their area pages (internal linking between areas)."""
+    out = e(text)
+    names = sorted(((A['name'], A['slug']) for A in AREAS), key=lambda x: -len(x[0]))
+    extra = [('Golden Mile', 'nueva-andalucia'), ('Milla de Oro', 'nueva-andalucia')]
+    for name, slug in names + extra:
+        if name in out and f'>{name}<' not in out:
+            href = f'/areas/{slug}/' if lang == 'en' else f'/es/zonas/{slug}/'
+            out = out.replace(name, f'<a href="{href}" style="color:var(--brass-d)">{name}</a>', 1)
+    return out
+
 for A in AREAS:
     for lang in ('en', 'es'):
         L = A[lang]
@@ -868,7 +880,7 @@ for A in AREAS:
 <div class="btns"><a class="btn dark" href="{contact_u}">{e(L['cta'])}</a><a class="btn ghost" href="{WA}" rel="noopener">WhatsApp</a></div></div></section>
 {disc_html(lang, '02')}
 <section class="sec"><div class="wrap"><div class="cap-top"><h2 class="h2 s">{'Services' if lang == 'en' else 'Servicios'}</h2><a href="{svc}">{'All services' if lang == 'en' else 'Todos los servicios'} →</a></div>{grid}
-<p class="body muted" style="margin-top:40px">{e(L['also'])}</p></div></section>
+<p class="body muted" style="margin-top:40px">{area_links(L['also'], lang)}</p></div></section>
 {faq_html(L['faq'], 'Questions we are often asked' if lang == 'en' else 'Preguntas frecuentes')}
 """
         ld = [crumbs_ld([(home, lbl[0]), (path, A['name'])]), faq_ld(L['faq']),
