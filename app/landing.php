@@ -376,6 +376,13 @@ function pin_box(string $name, string $path, string $desc): string {
     return '<section class="wrap pinbox"><a href="' . e($href) . '" target="_blank" rel="noopener"><img src="' . e($f) . '" alt="' . e($desc) . '" width="200" height="300" loading="lazy"></a><div><h2>Save it for later</h2><p>Planning a game night, a party or a rainy afternoon? Save this to Pinterest so you can find it again.</p><p><a class="btn btn-ghost" href="' . e($href) . '" target="_blank" rel="noopener">Save to Pinterest</a></p></div></section>';
 }
 
+/** Teachers already share our games through Google Classroom – make it one click. */
+function classroom_box(string $path, string $title, string $kind): string {
+    $u = url($path);
+    $href = 'https://classroom.google.com/share?url=' . rawurlencode($u) . '&title=' . rawurlencode($title . ' – free ' . $kind . ' (Six Clues)');
+    return '<section class="wrap classroom-share"><div><h2>Using this in class?</h2><p>Share it to Google Classroom in one click – pupils open it straight from the assignment, with no sign-up and no download. More ideas for teachers on <a href="/classroom">Six Clues Classroom</a>.</p></div><p><a class="btn btn-ghost" href="' . e($href) . '" target="_blank" rel="noopener" data-share-ch="classroom">Share to Google Classroom</a></p></section>';
+}
+
 /** Seasonal hub: every season with live content, ordered so the current/next season comes first. */
 function seasons(): array {
     return [
