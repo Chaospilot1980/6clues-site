@@ -599,6 +599,33 @@
     ]
    },
    {
+    "id": "soco",
+    "title": "Scene photos (SOCO)",
+    "items": [
+     "body",
+     "doorlock",
+     "window",
+     "cardreader",
+     "console",
+     "conservatory",
+     "wineglass",
+     "bedside",
+     "inverter"
+    ]
+   },
+   {
+    "id": "bags",
+    "title": "Evidence bags",
+    "items": [
+     "bag-card",
+     "bag-phone",
+     "bag-cardigan",
+     "bag-wrap",
+     "fibres",
+     "iou"
+    ]
+   },
+   {
     "id": "cctv",
     "title": "Hall camera (CAM-HALL)",
     "items": [
@@ -1339,6 +1366,96 @@
    "from": "Kronborg Revision, partner P. Juhl",
    "time": "16 Oct 15:20",
    "body": "Dear Alexander,\n\nIn our review we found three payments to NV Advisory ApS: invoices 401 (12 March), 409 (3 June) and 417 (2 October), in total DKK 4,310,000. We have found no contract and no work delivered. All three were approved with your e-signature from the office laptop.\n\nPlease confirm by Monday whether you know this supplier. If not, we are obliged to report the matter.\n\nKind regards,\nPeter Juhl"
+  },
+  "body": {
+   "type": "photo",
+   "title": "Study – victim as found (22:58)",
+   "img": "body.jpg",
+   "caption": "Photographed by the first officer from the doorway. Alexander lies face down between the desk and the safe, head towards the window. Desk chair overturned."
+  },
+  "doorlock": {
+   "type": "photo",
+   "title": "Study door – smart lock, inside",
+   "img": "doorlock.jpg",
+   "caption": "Status LED red (locked). The emergency key was turned by Viktor Holm at 22:52. No marks on the lock."
+  },
+  "window": {
+   "type": "photo",
+   "title": "Study window – outside, 23:20",
+   "img": "window.jpg",
+   "caption": "Window ajar about 5 cm. Flower bed below: wet, smooth, no footprints. Rain since 21:00."
+  },
+  "cardreader": {
+   "type": "photo",
+   "title": "Card reader K2 – east corridor",
+   "img": "cardreader.jpg",
+   "caption": "Exhibit 3. Reader and battery checked 18/10: working, clock correct."
+  },
+  "console": {
+   "type": "photo",
+   "title": "Hall console – 18 October, 08:10",
+   "img": "console.jpg",
+   "caption": "Nora Vale's handbag where she left it. Exhibit 7 (guest card GUEST-3) was found inside."
+  },
+  "conservatory": {
+   "type": "photo",
+   "title": "Conservatory – 23:40",
+   "img": "conservatory.jpg",
+   "caption": "Phone stand on the side table. Motion sensor M5 above the door."
+  },
+  "wineglass": {
+   "type": "photo",
+   "title": "Dining room – after dinner",
+   "img": "wineglass.jpg",
+   "caption": "Six places. Glass at Mara Voss's place with red lipstick. Elias Lund's papers and iPad at the end of the table."
+  },
+  "bedside": {
+   "type": "photo",
+   "title": "Master bedroom – bedside table",
+   "img": "bedside.jpg",
+   "caption": "Top drawer pulled out and searched. Alexander's watch and cash untouched."
+  },
+  "inverter": {
+   "type": "photo",
+   "title": "Plant room – battery inverter",
+   "img": "inverter.jpg",
+   "caption": "Fault lamp lit. A grey staff jumper (Viktor Holm's) over the chair."
+  },
+  "bag-card": {
+   "type": "photo",
+   "title": "Exhibit 7 – guest card GUEST-3",
+   "img": "bag-card.jpg",
+   "caption": "From Nora Vale's handbag on the hall console. Fingerprints: smudged, none usable."
+  },
+  "bag-phone": {
+   "type": "photo",
+   "title": "Exhibit 9 – Alexander's iPhone",
+   "img": "bag-phone.jpg",
+   "caption": "On the desk, face down. Locked (6-digit code)."
+  },
+  "bag-cardigan": {
+   "type": "photo",
+   "title": "Exhibit 12 – grey staff cardigan (L. Brandt)",
+   "img": "bag-cardigan.jpg",
+   "caption": "Seized 18/10, 02:30, from her room."
+  },
+  "bag-wrap": {
+   "type": "photo",
+   "title": "Exhibit 13 – grey wrap (M. Voss)",
+   "img": "bag-wrap.jpg",
+   "caption": "Seized 18/10, 02:35, from her room."
+  },
+  "fibres": {
+   "type": "photo",
+   "title": "Exhibit 15 – fibres from the victim's shoulder (x40)",
+   "img": "fibres.jpg",
+   "caption": "Grey knitted fibres. Composition: see the forensic summary."
+  },
+  "iou": {
+   "type": "photo",
+   "title": "Exhibit 18 – torn IOU (Emil Voss's bag)",
+   "img": "iou.jpg",
+   "caption": "DKK 1,200,000, signed E. Voss, 2024. Torn into 23 pieces."
   }
  },
  "locks": {
