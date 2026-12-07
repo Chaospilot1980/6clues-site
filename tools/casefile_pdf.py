@@ -30,6 +30,8 @@ def qr_data(url):
     return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode()
 
 names = {s['id']: s['name'] for s in D['suspects']}
+UNIT = E(D.get('unit', 'MAJOR CRIMES UNIT'))
+GEN = 'docs' in D
 pages = []
 P = lambda inner, cls='': pages.append(f'<section class="page {cls}">{inner}<div class="foot">{E(D["case_no"])} · {E(D["title"])} · 6clues.com</div></section>')
 stamp = lambda t='CLASSIFIED': f'<div class="stamp">{t}</div>'
@@ -40,26 +42,26 @@ P(f'''<div class="cover"><p class="mono red">CASE FILE · {E(D["case_no"])}</p><
 room = f'https://6clues.com/case-files/{slug}/room'
 P(f'''<h2>How to play</h2><ol class="how">
 <li><b>Print</b> this file. Put the pages for envelope A, B and C into three envelopes (or folders) and stick the labels from the last page on them.</li>
-<li><b>Open envelope A</b>. It holds the briefing, the suspect profiles, the first statements, the cloakroom log, the floor plan and your access card.</li>
+<li><b>Open envelope A</b>. It holds {E(D.get('env_a_desc', 'the briefing, the suspect profiles, the first statements, the cloakroom log, the floor plan'))} and your access card.</li>
 <li><b>Open the evidence drive</b> at <span class="mono">6clues.com/case-files/{slug}/room</span> (or scan the QR code on the access card), sign in and enter the access code. Two folders on the drive are locked – you will have to work out the passwords from the documents.</li>
 <li><b>Only open envelopes B and C when the drive tells you to.</b> No peeking – they would spoil the case.</li>
 <li><b>Build your board</b> on the website: pin suspects and evidence, connect them with red string, rule people out. Invite your team with one link – everybody sees the same board.</li>
-<li><b>Make the accusation</b> online: who did it, how they got into the vault, and the four pieces of evidence that prove it. All three parts must be right.</li></ol>
+<li><b>Make the accusation</b> online: who did it, {E(D.get('how_desc', 'how they got into the vault'))}, and the four pieces of evidence that prove it. All three parts must be right.</li></ol>
 <p>Hints are on the website in three steps per question. Each hint costs a few points – real detectives don't need them.</p>
 <p class="small">Everything in this case – people, companies, events – is fiction. Real artists and real history are mentioned for colour only.</p>''')
 
 # ---- ENVELOPE A
 P('<div class="envtitle"><p class="mono red">ENVELOPE</p><h1>A</h1><p>Open first.</p></div>', 'p-env')
 b = D['briefing']
-P(f'''<div class="letterhead"><b>MAJOR CRIMES UNIT</b><span class="mono">CASE {E(D["case_no"])}</span></div>
-<p class="mono small">FROM: {E(b["from"])}<br>TO: {E(b["to"])}<br>DATE: {E(b["date"])}</p>{''.join(f'<p>{E(x)}</p>' for x in b["body"])}<p class="sig">R. Ashby</p>{stamp("CONFIDENTIAL")}''', 'p-letter')
+P(f'''<div class="letterhead"><b>{UNIT}</b><span class="mono">CASE {E(D["case_no"])}</span></div>
+<p class="mono small">FROM: {E(b["from"])}<br>TO: {E(b["to"])}<br>DATE: {E(b["date"])}</p>{''.join(f'<p>{E(x)}</p>' for x in b["body"])}<p class="sig">{E(D.get("sig", "R. Ashby"))}</p>{stamp("CONFIDENTIAL")}''', 'p-letter')
 
 def dossier(p, photo, victim=False):
     rows = [('Name', p['name']), ('Age', p['age']), ('Date of birth', p['dob']), ('Occupation', p['occupation']), ('Height', p.get('height')), ('Weight', p.get('weight')), ('Eye colour', p.get('eyes')), ('Hair', p.get('hair')), ('Handedness', p.get('hands')), ('Security card', p.get('card'))]
     t = ''.join(f'<tr><th>{k}</th><td>{E(v)}</td></tr>' for k, v in rows if v)
     fps = ''.join(f'<div><span>{h}-F{i}</span>{finger(sum(map(ord, p["name"])) * 131 + i * 7 + (0 if h == "L" else 50))}</div>' for h in 'LR' for i in range(1, 6))
     sec = lambda title, xs: f'<div class="bar">{title}</div><ul>{"".join(f"<li>{E(x)}</li>" for x in xs)}</ul>' if xs else ''
-    return f'''<div class="dhead"><b>MAJOR CRIMES UNIT</b><span>{'VICTIM PROFILE' if victim else 'SUSPECT PROFILE'}</span></div>
+    return f'''<div class="dhead"><b>{UNIT}</b><span>{'VICTIM PROFILE' if victim else 'SUSPECT PROFILE'}</span></div>
 <div class="dgrid"><div><table class="dt">{t}</table></div><div class="photo"><img src="{photo}"></div></div>
 <div class="prints">{fps}</div><div class="dstamp">{stamp()}</div>
 {sec('DISTINGUISHING FEATURES', p.get('features'))}{sec('PUBLIC PERSONA', p.get('public'))}{sec('PRIVATE PERSONALITY', p.get('private'))}{sec('NOTES', p.get('notes'))}
@@ -67,74 +69,117 @@ def dossier(p, photo, victim=False):
 
 P(dossier(D['victim'], img(f'people-{D["victim"]["id"]}.jpg'), True), 'p-dos')
 for s in D['suspects']: P(dossier(s, img(f'people-{s["id"]}.jpg')), 'p-dos')
-def wreport(who, time, text, photo, tint, title='WITNESS STATEMENT', interviewer='DS Omar Reid'):
-    nm = who.split(',')[0].split(); sig = ''.join(w[0] + '. ' for w in nm[:-1]) + nm[-1]
-    P(f'''<div class="wr-head">{f'<img src="{photo}">' if photo else ''}<div><b>MAJOR CRIMES UNIT</b><p class="mono small">"Facts first. Then conclusions."</p><div class="wr-box">{title}</div></div></div>
-<table class="wr-meta mono"><tr><th>Case</th><td>{E(D["case_no"])}</td></tr><tr><th>Subject</th><td>{E(who)}</td></tr><tr><th>Interviewer</th><td>{interviewer}</td></tr><tr><th>Location</th><td>Hale &amp; Wren, 14 Carrow Place, London W1</td></tr><tr><th>Date / time</th><td>13 March 2026, {E(time)}</td></tr></table><hr>
+def wreport(who, time, text, photo, tint, title='WITNESS STATEMENT', interviewer=None):
+    interviewer = interviewer or D.get('interviewer', 'DS Omar Reid')
+    nm = who.split(' (')[0].split(',')[0].split(); sig = ''.join(w[0] + '. ' for w in nm[:-1]) + nm[-1]
+    P(f'''<div class="wr-head">{f'<img src="{photo}">' if photo else ''}<div><b>{UNIT}</b><p class="mono small">"Facts first. Then conclusions."</p><div class="wr-box">{title}</div></div></div>
+<table class="wr-meta mono"><tr><th>Case</th><td>{E(D["case_no"])}</td></tr><tr><th>Subject</th><td>{E(who)}</td></tr><tr><th>Interviewer</th><td>{interviewer}</td></tr><tr><th>Location</th><td>{E(D.get('location', 'Hale & Wren, 14 Carrow Place, London W1'))}</td></tr><tr><th>Date / time</th><td>{E(time) if GEN else '13 March 2026, ' + E(time)}</td></tr></table><hr>
 <div class="wr-text mono">{''.join(f"<p>{E(x)}</p>" for x in text.split(chr(10)))}</div><p class="mono"><b>SIGNATURE</b></p><p class="mono">Witness: <span class="wsig">{E(sig)}</span></p>''', 'p-wr ' + tint)
 for s in D['statements_first']: wreport(names[s['who']], s['time'], s['text'], img(f'people-{s["who"]}.jpg'), 't-green')
-m = D['memo']
-P(f'<div class="letterhead"><b>HALE &amp; WREN · SECURITY</b><span class="mono">{E(m["date"])}</span></div><h2>{E(m["title"])}</h2><p class="mono small">From: {E(m["from"])}</p>' + ''.join(f'<p>{E(x)}</p>' for x in m['body']) + '<p class="small">— internal, do not circulate —</p>', 'p-letter')
-c = D['catalogue']
-lots = ''.join(f'<div class="lot {"hl" if l.get("highlight") else ""}">{"<img src=" + chr(34) + img("lot-47.jpg") + chr(34) + ">" if l.get("highlight") else ""}<p class="lotno">LOT {l["no"]}</p><p><b>{E(l["artist"])}</b><br><i>{E(l["title"])}</i></p><p class="mono">Estimate {E(l["estimate"])}</p>{f"<p>{E(l["text"])}</p>" if l.get("text") else ""}</div>' for l in c['lots'])
-P(f'<div class="cat"><p class="cathead">HALE &amp; WREN</p><p class="mono small">{E(c["sale"])}</p>{lots}</div>', 'p-cat')
-cl = D['cloakroom']
-rows = ''.join('<tr>' + ''.join(f'<td>{E(x)}</td>' for x in r) + '</tr>' for r in cl['rows'])
-P(f'<div class="hand"><h2>{E(cl["title"])}</h2><table class="ct"><tr><th>Ticket</th><th>Hook</th><th>Item</th><th>In</th><th>Out</th><th>Note</th></tr>{rows}</table>' + ''.join(f'<p>{E(n)}</p>' for n in cl['notes']) + '</div>', 'p-hand')
-fp = D['floorplan']
-P(f'''<h2>Floor plan – Hale &amp; Wren</h2>
-<svg viewBox="0 0 760 900" class="plan" font-family="Special Elite" font-size="15">
-<g stroke="#222" stroke-width="2" fill="#fbf8f0">
-<text x="10" y="24" font-size="18">FIRST FLOOR</text><rect x="10" y="34" width="740" height="170"/><line x1="300" y1="34" x2="300" y2="204"/><line x1="520" y1="34" x2="520" y2="204"/><line x1="640" y1="34" x2="640" y2="204"/>
-<text x="20" y="300" font-size="18">GROUND FLOOR</text><rect x="10" y="310" width="740" height="280"/><line x1="230" y1="310" x2="230" y2="590"/><line x1="560" y1="310" x2="560" y2="590"/><line x1="10" y1="480" x2="230" y2="480"/><rect x="500" y="540" width="60" height="50"/>
-<text x="10" y="660" font-size="18">BASEMENT</text><rect x="10" y="670" width="740" height="210"/><rect x="40" y="740" width="560" height="60"/><rect x="600" y="690" width="140" height="180" fill="#eee"/><line x1="200" y1="670" x2="200" y2="740"/><line x1="380" y1="670" x2="380" y2="740"/><rect x="40" y="800" width="80" height="70"/></g>
-<g fill="#222"><text x="60" y="125">GALLERY 1 (Lot 12)</text><text x="340" y="125">GALLERY 2</text><text x="545" y="125">OFFICES</text><text x="650" y="105">STAIRS</text><text x="650" y="125">to roof</text>
-<text x="40" y="400">LOBBY</text><text x="40" y="540">CLOAKROOM</text><text x="40" y="560" font-size="12">hooks 1–60 · CAM-01</text><text x="320" y="450">SALEROOM · CAM-02</text><text x="600" y="400">BAR</text><text x="600" y="420" font-size="12">tables 1–12</text><text x="505" y="570" font-size="11">S-01</text><text x="440" y="610" font-size="12">staff stairs ↓</text>
-<text x="80" y="710">B-01 store</text><text x="250" y="710">B-02 store</text><text x="420" y="710">B-03 store</text><text x="70" y="776">CORRIDOR B · CAM-03 · wall clock</text><text x="610" y="770" font-size="17">B-04</text><text x="610" y="792" font-size="17">VAULT</text><text x="610" y="814" font-size="11">card reader</text><text x="48" y="840" font-size="12">stairs ↑</text></g>
-<line x1="600" y1="760" x2="600" y2="790" stroke="#b3261e" stroke-width="6"/></svg>
-<p class="small">{E(" · ".join(fp["cameras"]))}</p>''', 'p-plan')
-x = D.get('extra_a', {})
-if x:
-    n = x['newspaper']
-    P(f'''<div class="clip"><p class="np">{E(n["paper"])}</p><p class="mono small npd">{E(n["date"])} · {E(n["kicker"])}</p><h3 class="nph">{E(n["headline"])}</h3><p class="nps">{E(n["sub"])}</p><div class="npc">{''.join(f"<p>{E(b)}</p>" for b in n["body"])}</div></div><p class="small c">Clipping found in Victor Hale's desk drawer, marked in red pen.</p>''', 'p-clip')
-    c2 = x['contract']
-    P(f'''<div class="contract"><div class="ch"><b>HALE &amp; WREN</b><span class="mono">{E(c2["no"])}</span></div><h2 class="c">{E(c2["title"])}</h2><p>This agreement is made on {E(c2["date"])} between:</p>{''.join(f"<p class='party'>{E(p)}</p>" for p in c2["parties"])}{''.join(f"<p><b>{E(h)}</b><br>{E(t)}</p>" for h, t in c2["clauses"])}<div class="sigs">{''.join(f"<div><span class='wsig'>{E(n)}</span><br><small>{E(n)}</small></div>" for n in c2["sign"])}</div></div>''', 'p-contract')
-    t = x['tabloid']
-    P(f'''<div class="web"><p class="mono tiny">https://{E(t["site"])}/mayfair-secrets/auction-heir-gambling</p><div class="tabh">{E(t["site"]).upper()} <span>{E(t["section"])}</span></div><p class="small">{E(t["date"])}</p><h2 class="tabt">{E(t["headline"])}</h2>{''.join(f"<p>{E(b)}</p>" for b in t["body"])}<p class="tiny mono">Printed 13/03/2026 01:52 · page 1 of 1</p></div>''', 'p-web')
-def scrib(name, alt=False):
-    r = random.Random(sum(map(ord, name)) + (7 if alt else 0)); w = name.split(',')[0]
-    txt = (name.split(',')[1].strip()[0] + '. ' + w) if alt and ',' in name else w
-    fl = f'M{r.randint(5,20)},{r.randint(26,32)} q{r.randint(30,60)},{r.randint(-14,6)} {r.randint(90,150)},{r.randint(-4,8)}'
-    fam = '"Permanent Marker"' if alt else 'Caveat'
-    return f'<svg viewBox="0 0 170 38" class="gsig"><text x="{r.randint(4,24)}" y="26" font-family={fam!s} font-size="{24 if not alt else 17}" font-weight="700" fill="#16306b" transform="rotate({r.randint(-5,3)} 60 20)">{E(txt)}</text><path d="{fl}" fill="none" stroke="#16306b" stroke-width="1.4"/></svg>'
-gl = D.get('extra_a', {}).get('guestlist')
-if gl:
-    rows = ''.join(f'<tr><td>{E(r[0])}</td><td>{E(r[1])}</td><td>{E(r[2])}</td><td>{E(r[3])}</td><td>{scrib(r[1], r[4] == "sig2") if r[4] else ""}</td></tr>' for r in gl['rows'])
-    P(f'''<div class="guest"><p class="gv">{E(gl["venue"])}</p><p class="gt">GUEST LIST</p><p class="c"><b>{E(gl["event"])}</b> · {E(gl["date"])} · Host: {E(gl["host"])}</p><table class="gtab"><tr>{''.join(f"<th>{E(c)}</th>" for c in gl["cols"])}</tr>{rows}</table><p class="hand" style="font-size:16pt">{E(gl["foot"])}</p></div>''', 'p-guest')
+
+def T(cols, rows, cls='gtab'):
+    return f'<table class="{cls}"><tr>{"".join(f"<th>{E(c)}</th>" for c in cols)}</tr>' + ''.join('<tr>' + ''.join(f'<td>{E(x)}</td>' for x in r) + '</tr>' for r in rows) + '</table>'
+def doc(it, env):
+    t = it['type']; ti = E(it.get('title', ''))
+    if t == 'memo':
+        P(f'<div class="letterhead"><b>{E(it.get("from", ""))}</b><span class="mono">{E(it.get("date", ""))}</span></div><h2>{ti}</h2>' + ''.join(f'<p>{E(x)}</p>' for x in it['body']) + '<p class="small">— internal, do not circulate —</p>', 'p-letter')
+    elif t == 'plan':
+        P(f'<h2>{ti}</h2><img class="planimg" src="{img(it["img"])}"><ul>' + ''.join(f'<li>{E(x)}</li>' for x in it.get('notes', [])) + '</ul>', 'p-plan')
+    elif t == 'table':
+        P(f'<h2>{ti}</h2>' + (f'<p class="small">{E(it["note"])}</p>' if it.get('note') else '') + T(it['cols'], it['rows']), 'p-table')
+    elif t == 'newspaper':
+        body = ''.join(f'<p>{E(b)}</p>' for b in it['body'])
+        P(f'<div class="clip"><p class="np">{E(it["paper"])}</p><p class="mono small npd">{E(it["date"])} · {E(it["kicker"])}</p><h3 class="nph">{E(it["headline"])}</h3><p class="nps">{E(it["sub"])}</p><div class="npc">{body}</div></div>', 'p-clip')
+    elif t == 'list':
+        P(f'<div class="letterhead"><b>{UNIT}</b><span class="mono">{E(D["case_no"])}</span></div><h2>{ti}</h2><p class="mono small">{E(it.get("by", ""))}</p><ul class="lines">' + ''.join(f'<li>{E(x)}</li>' for x in it['lines']) + '</ul>', 'p-letter')
+    elif t == 'photo':
+        P(f'<h2>{ti}</h2><img class="coverimg" src="{img(it["img"])}"><p>{E(it.get("caption", ""))}</p>', 'p-photo')
+    elif t == 'notebook':
+        P(f'<p class="mono small">{ti}</p><div class="notebook">' + ''.join(f'<p>{E(x)}</p>' for x in it['lines']) + '</div>', 'p-nb')
+    elif t == 'ticket':
+        P(f'<h2>{ti}</h2>' + T(['When', 'Who', 'Entry'], it['lines']), 'p-table')
+    elif t == 'statement':
+        w = names.get(it['who'], it['who'])
+        wreport(w, it['time'], it['text'], img(f'people-{it["who"]}.jpg') if it['who'] in names else '', 't-pink' if env == 'C' else 't-blue', 'INTERVIEW TRANSCRIPT')
+    elif t == 'invoice':
+        lines = ''.join(f'<tr><td>{E(a)}</td><td class="r">{E(b)}</td><td class="r">{E(c)}</td><td class="r">{E(d)}</td></tr>' for a, b, c, d in it['lines'])
+        P(f'<div class="inv"><div class="ivh"><div><b class="ivf">{E(it["from"])}</b><br><span class="small">{E(it["addr"])}</span></div><div class="ivt">INVOICE</div></div>'
+          f'<p class="small">{E(it["no"])} · {E(it["date"])}<br>To: {E(it["to"])}</p><table class="ivtab"><tr><th>Description</th><th>Qty</th><th>Price DKK</th><th>Amount DKK</th></tr>{lines}</table>'
+          f'<p class="r">Subtotal {E(it["subtotal"])}<br>{E(it["vat"])}<br><b class="ivtot">TOTAL {E(it["total"])}</b></p><p class="small">{E(it["pay"])}</p><p class="hand" style="font-size:18pt">{E(it["note"])}</p></div><p class="small c" style="margin-top:8mm">{E(it["found"])}</p>', 'p-inv')
+    else:
+        raise SystemExit('no PDF renderer for type ' + t)
+
+if GEN:
+    for it in D['docs']['A']: doc(it, 'A')
+else:
+    m = D['memo']
+    P(f'<div class="letterhead"><b>HALE &amp; WREN · SECURITY</b><span class="mono">{E(m["date"])}</span></div><h2>{E(m["title"])}</h2><p class="mono small">From: {E(m["from"])}</p>' + ''.join(f'<p>{E(x)}</p>' for x in m['body']) + '<p class="small">— internal, do not circulate —</p>', 'p-letter')
+    c = D['catalogue']
+    lots = ''.join(f'<div class="lot {"hl" if l.get("highlight") else ""}">{"<img src=" + chr(34) + img("lot-47.jpg") + chr(34) + ">" if l.get("highlight") else ""}<p class="lotno">LOT {l["no"]}</p><p><b>{E(l["artist"])}</b><br><i>{E(l["title"])}</i></p><p class="mono">Estimate {E(l["estimate"])}</p>{f"<p>{E(l["text"])}</p>" if l.get("text") else ""}</div>' for l in c['lots'])
+    P(f'<div class="cat"><p class="cathead">HALE &amp; WREN</p><p class="mono small">{E(c["sale"])}</p>{lots}</div>', 'p-cat')
+    cl = D['cloakroom']
+    rows = ''.join('<tr>' + ''.join(f'<td>{E(x)}</td>' for x in r) + '</tr>' for r in cl['rows'])
+    P(f'<div class="hand"><h2>{E(cl["title"])}</h2><table class="ct"><tr><th>Ticket</th><th>Hook</th><th>Item</th><th>In</th><th>Out</th><th>Note</th></tr>{rows}</table>' + ''.join(f'<p>{E(n)}</p>' for n in cl['notes']) + '</div>', 'p-hand')
+    fp = D['floorplan']
+    P(f'''<h2>Floor plan – Hale &amp; Wren</h2>
+    <svg viewBox="0 0 760 900" class="plan" font-family="Special Elite" font-size="15">
+    <g stroke="#222" stroke-width="2" fill="#fbf8f0">
+    <text x="10" y="24" font-size="18">FIRST FLOOR</text><rect x="10" y="34" width="740" height="170"/><line x1="300" y1="34" x2="300" y2="204"/><line x1="520" y1="34" x2="520" y2="204"/><line x1="640" y1="34" x2="640" y2="204"/>
+    <text x="20" y="300" font-size="18">GROUND FLOOR</text><rect x="10" y="310" width="740" height="280"/><line x1="230" y1="310" x2="230" y2="590"/><line x1="560" y1="310" x2="560" y2="590"/><line x1="10" y1="480" x2="230" y2="480"/><rect x="500" y="540" width="60" height="50"/>
+    <text x="10" y="660" font-size="18">BASEMENT</text><rect x="10" y="670" width="740" height="210"/><rect x="40" y="740" width="560" height="60"/><rect x="600" y="690" width="140" height="180" fill="#eee"/><line x1="200" y1="670" x2="200" y2="740"/><line x1="380" y1="670" x2="380" y2="740"/><rect x="40" y="800" width="80" height="70"/></g>
+    <g fill="#222"><text x="60" y="125">GALLERY 1 (Lot 12)</text><text x="340" y="125">GALLERY 2</text><text x="545" y="125">OFFICES</text><text x="650" y="105">STAIRS</text><text x="650" y="125">to roof</text>
+    <text x="40" y="400">LOBBY</text><text x="40" y="540">CLOAKROOM</text><text x="40" y="560" font-size="12">hooks 1–60 · CAM-01</text><text x="320" y="450">SALEROOM · CAM-02</text><text x="600" y="400">BAR</text><text x="600" y="420" font-size="12">tables 1–12</text><text x="505" y="570" font-size="11">S-01</text><text x="440" y="610" font-size="12">staff stairs ↓</text>
+    <text x="80" y="710">B-01 store</text><text x="250" y="710">B-02 store</text><text x="420" y="710">B-03 store</text><text x="70" y="776">CORRIDOR B · CAM-03 · wall clock</text><text x="610" y="770" font-size="17">B-04</text><text x="610" y="792" font-size="17">VAULT</text><text x="610" y="814" font-size="11">card reader</text><text x="48" y="840" font-size="12">stairs ↑</text></g>
+    <line x1="600" y1="760" x2="600" y2="790" stroke="#b3261e" stroke-width="6"/></svg>
+    <p class="small">{E(" · ".join(fp["cameras"]))}</p>''', 'p-plan')
+    x = D.get('extra_a', {})
+    if x:
+        n = x['newspaper']
+        P(f'''<div class="clip"><p class="np">{E(n["paper"])}</p><p class="mono small npd">{E(n["date"])} · {E(n["kicker"])}</p><h3 class="nph">{E(n["headline"])}</h3><p class="nps">{E(n["sub"])}</p><div class="npc">{''.join(f"<p>{E(b)}</p>" for b in n["body"])}</div></div><p class="small c">Clipping found in Victor Hale's desk drawer, marked in red pen.</p>''', 'p-clip')
+        c2 = x['contract']
+        P(f'''<div class="contract"><div class="ch"><b>HALE &amp; WREN</b><span class="mono">{E(c2["no"])}</span></div><h2 class="c">{E(c2["title"])}</h2><p>This agreement is made on {E(c2["date"])} between:</p>{''.join(f"<p class='party'>{E(p)}</p>" for p in c2["parties"])}{''.join(f"<p><b>{E(h)}</b><br>{E(t)}</p>" for h, t in c2["clauses"])}<div class="sigs">{''.join(f"<div><span class='wsig'>{E(n)}</span><br><small>{E(n)}</small></div>" for n in c2["sign"])}</div></div>''', 'p-contract')
+        t = x['tabloid']
+        P(f'''<div class="web"><p class="mono tiny">https://{E(t["site"])}/mayfair-secrets/auction-heir-gambling</p><div class="tabh">{E(t["site"]).upper()} <span>{E(t["section"])}</span></div><p class="small">{E(t["date"])}</p><h2 class="tabt">{E(t["headline"])}</h2>{''.join(f"<p>{E(b)}</p>" for b in t["body"])}<p class="tiny mono">Printed 13/03/2026 01:52 · page 1 of 1</p></div>''', 'p-web')
+    def scrib(name, alt=False):
+        r = random.Random(sum(map(ord, name)) + (7 if alt else 0)); w = name.split(',')[0]
+        txt = (name.split(',')[1].strip()[0] + '. ' + w) if alt and ',' in name else w
+        fl = f'M{r.randint(5,20)},{r.randint(26,32)} q{r.randint(30,60)},{r.randint(-14,6)} {r.randint(90,150)},{r.randint(-4,8)}'
+        fam = '"Permanent Marker"' if alt else 'Caveat'
+        return f'<svg viewBox="0 0 170 38" class="gsig"><text x="{r.randint(4,24)}" y="26" font-family={fam!s} font-size="{24 if not alt else 17}" font-weight="700" fill="#16306b" transform="rotate({r.randint(-5,3)} 60 20)">{E(txt)}</text><path d="{fl}" fill="none" stroke="#16306b" stroke-width="1.4"/></svg>'
+    gl = D.get('extra_a', {}).get('guestlist')
+    if gl:
+        rows = ''.join(f'<tr><td>{E(r[0])}</td><td>{E(r[1])}</td><td>{E(r[2])}</td><td>{E(r[3])}</td><td>{scrib(r[1], r[4] == "sig2") if r[4] else ""}</td></tr>' for r in gl['rows'])
+        P(f'''<div class="guest"><p class="gv">{E(gl["venue"])}</p><p class="gt">GUEST LIST</p><p class="c"><b>{E(gl["event"])}</b> · {E(gl["date"])} · Host: {E(gl["host"])}</p><table class="gtab"><tr>{''.join(f"<th>{E(c)}</th>" for c in gl["cols"])}</tr>{rows}</table><p class="hand" style="font-size:16pt">{E(gl["foot"])}</p></div>''', 'p-guest')
 code = D['access_code']; q = qr_data(room)
 P(f'''<h2>Access card</h2><p>Cut out and keep. You need it for the evidence drive.</p>
 <div class="acard"><div><p class="ah">6CLUES · EVIDENCE DRIVE</p><p class="mono small red">CONFIDENTIAL · INVESTIGATION FILE</p><p class="mono small">CASE</p><p class="ab">{E(D["title"]).upper()} · {E(D["case_no"])}</p><p class="mono small">VICTIM</p><p class="ab">{E(D["victim"]["name"]).upper()}</p><p class="mono small">ACCESS CODE</p><p class="acode">{E(code)}</p></div><div><img src="{q}"><p class="mono tiny">{E(room.replace("https://", ""))}</p></div></div>''', 'p-card')
 
-# ---- ENVELOPE B
-P('<div class="envtitle"><p class="mono red">ENVELOPE</p><h1>B</h1><p>Open ONLY when the evidence drive tells you to.</p></div>', 'p-env')
-eb = D['envelope_b']; f = eb['forensics']
-P(f'<div class="letterhead"><b>FORENSIC SERVICES</b><span class="mono">{E(D["case_no"])}</span></div><h2>{E(f["title"])}</h2><p class="mono small">{E(f["by"])}</p><ul class="lines">' + ''.join(f'<li>{E(x)}</li>' for x in f['lines']) + f'</ul>{stamp("PRELIMINARY")}', 'p-letter')
-nb = eb['notebook']
-P(f'<p class="mono small">{E(nb["title"])}</p><div class="notebook">' + ''.join(f'<p>{E(x)}</p>' for x in nb['lines']) + '</div>', 'p-nb')
-bt = eb['bartender']; rc = eb['receipt']
-wreport(bt['who'], bt['time'], bt['text'], '', 't-blue')
-P(f'<h2>Bar receipt</h2><p class="small">Till receipt, bar of Hale &amp; Wren, seized 01:50.</p><div class="rcpt"><p class="c"><b>HALE &amp; WREN · BAR</b></p><p>{E(rc["title"])}</p><p>Opened {E(rc["opened"])}</p><hr>' + ''.join(f'<p><span>{E(t)}</span><span>{E(x)}</span><span>{E(p)}</span></p>' for t, x, p in rc['items']) + f'<hr><p><span>Closed {E(rc["closed"])}</span><span></span><span>{E(rc["total"])}</span></p><p class="c">THANK YOU</p></div>', 'p-trans')
+# ---- ENVELOPE B / C
+if GEN:
+    for k in 'BC':
+        P(f'<div class="envtitle"><p class="mono red">ENVELOPE</p><h1>{k}</h1><p>Open ONLY when the evidence drive tells you to.</p></div>', 'p-env')
+        for it in D['docs'][k]: doc(it, k)
+else:
+    # ---- ENVELOPE B
+    P('<div class="envtitle"><p class="mono red">ENVELOPE</p><h1>B</h1><p>Open ONLY when the evidence drive tells you to.</p></div>', 'p-env')
+    eb = D['envelope_b']; f = eb['forensics']
+    P(f'<div class="letterhead"><b>FORENSIC SERVICES</b><span class="mono">{E(D["case_no"])}</span></div><h2>{E(f["title"])}</h2><p class="mono small">{E(f["by"])}</p><ul class="lines">' + ''.join(f'<li>{E(x)}</li>' for x in f['lines']) + f'</ul>{stamp("PRELIMINARY")}', 'p-letter')
+    nb = eb['notebook']
+    P(f'<p class="mono small">{E(nb["title"])}</p><div class="notebook">' + ''.join(f'<p>{E(x)}</p>' for x in nb['lines']) + '</div>', 'p-nb')
+    bt = eb['bartender']; rc = eb['receipt']
+    wreport(bt['who'], bt['time'], bt['text'], '', 't-blue')
+    P(f'<h2>Bar receipt</h2><p class="small">Till receipt, bar of Hale &amp; Wren, seized 01:50.</p><div class="rcpt"><p class="c"><b>HALE &amp; WREN · BAR</b></p><p>{E(rc["title"])}</p><p>Opened {E(rc["opened"])}</p><hr>' + ''.join(f'<p><span>{E(t)}</span><span>{E(x)}</span><span>{E(p)}</span></p>' for t, x, p in rc['items']) + f'<hr><p><span>Closed {E(rc["closed"])}</span><span></span><span>{E(rc["total"])}</span></p><p class="c">THANK YOU</p></div>', 'p-trans')
 
-# ---- ENVELOPE C
-P('<div class="envtitle"><p class="mono red">ENVELOPE</p><h1>C</h1><p>Open ONLY when the evidence drive tells you to.</p></div>', 'p-env')
-for s in [v for k, v in D['envelope_c'].items() if k != 'invoice']: wreport(names.get(s['who'], s['who']), s['time'], s['text'], img(f'people-{s["who"]}.jpg') if s['who'] in names else '', 't-pink', 'INTERVIEW TRANSCRIPT', 'DCI Ruth Ashby')
+    # ---- ENVELOPE C
+    P('<div class="envtitle"><p class="mono red">ENVELOPE</p><h1>C</h1><p>Open ONLY when the evidence drive tells you to.</p></div>', 'p-env')
+    for s in [v for k, v in D['envelope_c'].items() if k != 'invoice']: wreport(names.get(s['who'], s['who']), s['time'], s['text'], img(f'people-{s["who"]}.jpg') if s['who'] in names else '', 't-pink', 'INTERVIEW TRANSCRIPT', 'DCI Ruth Ashby')
 
-iv = D['envelope_c'].get('invoice')
-if iv:
-    lines = ''.join(f'<tr><td>{E(a)}</td><td class="r">{E(b)}</td><td class="r">{E(c)}</td><td class="r">{E(d)}</td></tr>' for a, b, c, d in iv['lines'])
-    P(f'''<div class="inv"><div class="ivh"><div><b class="ivf">{E(iv["from"])}</b><br><span class="small">{E(iv["addr"])}</span></div><div class="ivt">{E(iv["title"])}</div></div>
-<p class="small">{E(iv["no"])} · {E(iv["date"])}<br>To: {E(iv["to"])}</p><table class="ivtab"><tr><th>Description</th><th>Qty</th><th>Price DKK</th><th>Amount DKK</th></tr>{lines}</table>
-<p class="r">Subtotal {E(iv["subtotal"])}<br>{E(iv["vat"])}<br><b class="ivtot">TOTAL {E(iv["total"])}</b></p><p class="small">{E(iv["pay"])}</p><p class="hand" style="font-size:18pt">{E(iv["note"])}</p><p class="small r">Page 1 of 2</p></div><p class="small c" style="margin-top:8mm">{E(iv["found"])}</p>''', 'p-inv')
+    iv = D['envelope_c'].get('invoice')
+    if iv:
+        lines = ''.join(f'<tr><td>{E(a)}</td><td class="r">{E(b)}</td><td class="r">{E(c)}</td><td class="r">{E(d)}</td></tr>' for a, b, c, d in iv['lines'])
+        P(f'''<div class="inv"><div class="ivh"><div><b class="ivf">{E(iv["from"])}</b><br><span class="small">{E(iv["addr"])}</span></div><div class="ivt">{E(iv["title"])}</div></div>
+    <p class="small">{E(iv["no"])} · {E(iv["date"])}<br>To: {E(iv["to"])}</p><table class="ivtab"><tr><th>Description</th><th>Qty</th><th>Price DKK</th><th>Amount DKK</th></tr>{lines}</table>
+    <p class="r">Subtotal {E(iv["subtotal"])}<br>{E(iv["vat"])}<br><b class="ivtot">TOTAL {E(iv["total"])}</b></p><p class="small">{E(iv["pay"])}</p><p class="hand" style="font-size:18pt">{E(iv["note"])}</p><p class="small r">Page 1 of 2</p></div><p class="small c" style="margin-top:8mm">{E(iv["found"])}</p>''', 'p-inv')
 # ---- envelope labels
 lab = lambda k, t: f'<div class="label"><p class="mono red">{E(D["case_no"])} · {E(D["title"]).upper()}</p><p class="big">ENVELOPE {k}</p><p>{t}</p>{stamp("SEALED")}</div>'
 P('<h2>Envelope labels</h2><p class="small">Cut out and stick on three envelopes.</p>' + lab('A', 'Open first') + lab('B', 'Do NOT open until the evidence drive tells you to') + lab('C', 'Do NOT open until the evidence drive tells you to'))
@@ -163,7 +208,7 @@ h1,h2{{font-family:"Special Elite",monospace;font-weight:400}}h2{{font-size:20pt
 .p-trans .stmt p:last-child{{font-family:"Courier Prime",monospace;font-size:10.5pt}}
 .cat{{font-family:Georgia,serif}}.cathead{{font:700 22pt Inter,sans-serif;letter-spacing:.3em;text-align:center;margin:0}}.lot{{border-top:1px solid #ccc;padding:3mm 0}}.lot.hl img{{width:70%;display:block;margin:2mm auto}}.lotno{{font:700 12pt Inter,sans-serif;margin:0}}.lot p{{margin:1mm 0}}
 .hand{{font:15pt/1.25 Caveat,cursive;color:#1a2a6b}}.hand h2{{font:700 22pt Caveat,cursive}}.ct{{border-collapse:collapse;width:100%}}.ct td,.ct th{{border:1px solid #9aa;padding:.6mm 2mm;vertical-align:top}}.p-hand{{background:repeating-linear-gradient(#fff,#fff 7.8mm,#dfe6f2 8mm)}}.hand p{{margin:1.5mm 0}}
-.plan{{width:100%}}
+.plan{{width:100%}}.planimg{{width:100%;border:1px solid #999;margin-bottom:4mm}}.p-table .gtab td{{height:auto;padding:1mm 2mm;font-size:9pt}}.p-table .gtab{{margin-top:3mm}}
 .acard{{display:grid;grid-template-columns:1fr 46mm;gap:5mm;width:150mm;border:2px dashed #555;padding:6mm;margin:10mm auto;background:#fff}}.acard img{{width:46mm}}.acard p{{margin:0}}.ah{{font:700 15pt Inter,sans-serif;letter-spacing:.08em}}.ab{{font:700 12pt Inter,sans-serif;margin-bottom:2mm!important}}.acode{{font:700 18pt "Courier Prime",monospace;border:2px solid #b3261e;padding:1mm 3mm;display:inline-block;margin-top:1mm!important}}
 .lines li{{margin:2mm 0}}
 .p-nb{{background:repeating-linear-gradient(#fffdf2,#fffdf2 9.6mm,#b8cbe6 10mm)}}.notebook{{font:20pt/10mm Caveat,cursive;color:#14306b;padding-top:8mm}}.notebook p{{margin:0 0 10mm}}

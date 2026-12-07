@@ -1,0 +1,1542 @@
+{
+ "slug": "villa-nordlys",
+ "case_no": "NJP-2026-1017-R",
+ "title": "Villa Nordlys",
+ "tagline": "Six guests. One locked study. Everyone thinks they know who did it.",
+ "teaser": "Saturday 17 October 2026. Property investor Alexander Voss tells six dinner guests that tomorrow morning the auditors get everything. At 22:52 he is found dead in his locked study. The first investigation called it a fall. The second one had a suspect within an hour. Both were wrong.",
+ "level": "Very hard",
+ "players": "1–6",
+ "hours": "3–4",
+ "access_code": "VN-KYST-1017",
+ "img": "/assets/img/casefiles/villa-nordlys/",
+ "premium_of": "the-last-invitation",
+ "unit": "NORTH JUTLAND POLICE",
+ "sig": "J. Krogh",
+ "interviewer": "Kriminalkommissær J. Krogh",
+ "location": "Hjørring Police Station / Villa Nordlys",
+ "env_a_desc": "the briefing, the suspect profiles, the first statements, the house manual, the floor plan and a few papers from the house",
+ "how_desc": "how they got into the study and how the door was locked",
+ "labels": {
+  "security": "Getting into the alarm & network panel",
+  "phone": "Unlocking Alexander's phone",
+  "how": "How was it done?",
+  "who": "Who killed Alexander Voss?",
+  "method": "How did the killer get in – and how was the door locked?"
+ },
+ "briefing": {
+  "title": "Briefing – Commissioner Krogh",
+  "from": "Kriminalkommissær Jonas Krogh, North Jutland Police",
+  "to": "Consulting investigator",
+  "date": "Monday 9 November 2026",
+  "body": [
+   "Thank you for taking this on.",
+   "On Saturday 17 October, at 22:52, Alexander Voss (54) was found dead in his study at Villa Nordlys, Kystvejen 18, near Løkken. The door was locked from the outside. A window was ajar. He had been hit on the head with a bronze sculpture from his own bookshelf. The first officers called it a fall. The forensic re-examination says it was murder.",
+   "Six people were in the house. All six had a reason. Several of them have already changed their story.",
+   "Envelope A holds the profiles, the first statements, the house manual, the floor plan and a few papers from the house. The digital evidence is on the evidence drive: the hall camera, open sources – and, locked, the house systems and Alexander's phone. Your access card is in this envelope.",
+   "A word of warning. The last team that looked at this case was sure it was Nora Vale within the hour. In this house, the first answer is usually the wrong one.",
+   "I need three things: who did it, how it was done – how they got in and how that door was locked – and the four pieces of evidence that will hold up in court."
+  ]
+ },
+ "victim": {
+  "id": "alexander-voss",
+  "name": "Alexander Voss",
+  "age": 54,
+  "dob": "19 March 1972",
+  "occupation": "Property investor, majority owner of Voss Ejendomme A/S",
+  "height": "1.83 m",
+  "hands": "Right-handed",
+  "card": "ALEX-01 (all doors)",
+  "notes": [
+   "Found dead in his locked study at 22:52 on Saturday 17 October 2026.",
+   "Single blow to the back of the head with a bronze sculpture from his own bookshelf.",
+   "Announced at dinner that the auditors' report goes out on Sunday at 09:00 – 'and some of you will not enjoy reading it'.",
+   "Inherited Villa Nordlys from his mother Inge in February 2025."
+  ]
+ },
+ "suspects": [
+  {
+   "id": "nora-vale",
+   "name": "Nora Vale",
+   "age": 46,
+   "dob": "11 June 1980",
+   "occupation": "Co-owner (50 %) and CFO, Voss Ejendomme A/S",
+   "height": "1.70 m",
+   "weight": "61 kg",
+   "eyes": "Grey-green",
+   "hair": "Dark brown, chin-length bob",
+   "hands": "Right-handed",
+   "card": "Guest card GUEST-3",
+   "features": [
+    "Navy blazer with gold buttons over a black silk dress",
+    "Pearl stud earrings",
+    "Phone: +45 22 41 18 07"
+   ],
+   "public": [
+    "Built Voss Ejendomme with Alexander over eleven years.",
+    "Known in the industry as 'the one who actually reads the numbers'.",
+    "One daughter, 19, studying in Copenhagen."
+   ],
+   "private": [
+    "Has been at odds with Alexander for months over how the company is run.",
+    "Hates being cornered. Gets very calm when she is angry.",
+    "Told a friend in September: 'One of us has to go.'"
+   ],
+   "relation": "Business partner. Alexander received the auditor's questions about invoices 401, 409 and 417 on 16 October."
+  },
+  {
+   "id": "mara-voss",
+   "name": "Mara Voss",
+   "age": 49,
+   "dob": "2 February 1977",
+   "occupation": "Gallery owner, Aarhus",
+   "height": "1.68 m",
+   "weight": "64 kg",
+   "eyes": "Green",
+   "hair": "Auburn, pinned up",
+   "hands": "Right-handed",
+   "card": "Guest card GUEST-2",
+   "features": [
+    "Burgundy dress",
+    "Grey cashmere wrap",
+    "Phone: +45 40 17 63 22"
+   ],
+   "public": [
+    "Married to Alexander 2001–2019. Their daughter Sofie is 22.",
+    "Runs a respected contemporary gallery in Aarhus."
+   ],
+   "private": [
+    "The divorce was 'civilised' on paper and bitter in reality.",
+    "Believes Alexander is about to cut Sofie out of his will.",
+    "Has a temper – and says so herself."
+   ],
+   "relation": "Ex-wife. Mother of his only child."
+  },
+  {
+   "id": "elias-lund",
+   "name": "Elias Lund",
+   "age": 58,
+   "dob": "30 August 1968",
+   "occupation": "Lawyer (advokat), Lund & Partnere, Aalborg",
+   "height": "1.81 m",
+   "weight": "88 kg",
+   "eyes": "Brown",
+   "hair": "Grey, with a full grey beard",
+   "hands": "Right-handed",
+   "card": "Guest card GUEST-4",
+   "features": [
+    "Grey three-piece suit, navy tie",
+    "Black-framed glasses",
+    "Carries an iPad everywhere",
+    "Phone: +45 21 70 44 13"
+   ],
+   "public": [
+    "The Voss family's lawyer for 25 years.",
+    "Drew up Alexander's prenuptial agreement, his company articles and his will."
+   ],
+   "private": [
+    "Knows where every document in the family is buried.",
+    "Owes his biggest client a lot – and Alexander knows it."
+   ],
+   "relation": "Family lawyer. Was due to witness a new will on Sunday morning."
+  },
+  {
+   "id": "viktor-holm",
+   "name": "Viktor Holm",
+   "age": 39,
+   "dob": "14 April 1987",
+   "occupation": "House manager, Villa Nordlys",
+   "height": "1.86 m",
+   "weight": "84 kg",
+   "eyes": "Blue",
+   "hair": "Dark blond, short",
+   "hands": "Right-handed",
+   "card": "Staff card STAFF-1 (master – all doors)",
+   "features": [
+    "Green work shirt",
+    "Keys and a torch on his belt",
+    "Phone: +45 28 55 01 46"
+   ],
+   "public": [
+    "Has run the house for six years: maintenance, keys, alarm, power.",
+    "Lives in the staff cottage by the gate."
+   ],
+   "private": [
+    "Alexander threatened to fire him twice this autumn.",
+    "Proud. Does not like admitting mistakes."
+   ],
+   "relation": "Employee. Holds the only mechanical emergency key to the study."
+  },
+  {
+   "id": "emil-voss",
+   "name": "Emil Voss",
+   "age": 42,
+   "dob": "23 November 1983",
+   "occupation": "Restaurateur (two restaurants closed in 2025)",
+   "height": "1.79 m",
+   "weight": "80 kg",
+   "eyes": "Brown",
+   "hair": "Dark, curly",
+   "hands": "Left-handed",
+   "card": "Guest card GUEST-5",
+   "features": [
+    "Black knitted wool jumper",
+    "Stubble",
+    "Phone: +45 61 39 27 80"
+   ],
+   "public": [
+    "Alexander's younger brother.",
+    "Charming, generous, always on the edge of the next big idea."
+   ],
+   "private": [
+    "Owes Alexander DKK 1.2 million on a signed IOU.",
+    "Alexander told him at dinner that the IOU goes to the lawyer on Monday."
+   ],
+   "relation": "Brother. Stands to inherit under the old will – not under the new one."
+  },
+  {
+   "id": "liv-brandt",
+   "name": "Liv Brandt",
+   "age": 31,
+   "dob": "8 September 1995",
+   "occupation": "Personal assistant to Alexander Voss (since 2022)",
+   "height": "1.67 m",
+   "weight": "57 kg",
+   "eyes": "Hazel",
+   "hair": "Light brown, low ponytail",
+   "hands": "Left-handed",
+   "card": "Staff card STAFF-2",
+   "features": [
+    "Cream blouse; grey knitted cardigan after dinner",
+    "Small gold hoops",
+    "Phone: +45 31 08 55 72"
+   ],
+   "public": [
+    "Runs Alexander's diary, travel, invoices and the house systems (lock app, Wi-Fi, guest cards).",
+    "Described by everyone as 'indispensable'.",
+    "Lives in Nørrebro, Copenhagen. Close to her older sister Sara."
+   ],
+   "private": [
+    "Works 70-hour weeks. Paid well, but not as well as people think.",
+    "Very calm under pressure – almost too calm, one colleague says."
+   ],
+   "relation": "Assistant. Stayed in the house overnight to help with Sunday's meetings."
+  }
+ ],
+ "statements_first": [
+  {
+   "id": "st-nora-1",
+   "who": "nora-vale",
+   "time": "18 Oct, 00:40",
+   "text": "After dinner I left my handbag on the console table in the hall – my guest card was in it. At about 22:25 I went to the conservatory to phone my daughter in Copenhagen. I was still on the phone when the lights went out.\nAlexander and I disagreed about the audit. We agreed to talk in the morning. I did not go near the study.\nIf my card was used tonight, somebody took it out of my bag."
+  },
+  {
+   "id": "st-mara-1",
+   "who": "mara-voss",
+   "time": "18 Oct, 00:55",
+   "text": "After dinner I went up to the guest room at about ten. I stayed there until the lights went out. I didn't see Alexander after dinner.\nYes, we argued at the table. We always argued. That is not a reason to kill a man."
+  },
+  {
+   "id": "st-elias-1",
+   "who": "elias-lund",
+   "time": "18 Oct, 01:05",
+   "text": "I went in to Alexander at about two minutes past ten with the new will – he wanted to read it overnight. I was back in the dining room before ten past and worked there until the lights went out.\nHe phoned me at 22:22 to move our Sunday meeting to half past nine.\nA little while after I came back from the study I heard raised voices from the study wing. A woman, I think. Then it went quiet. I didn't look at the clock."
+  },
+  {
+   "id": "st-viktor-1",
+   "who": "viktor-holm",
+   "time": "18 Oct, 01:15",
+   "text": "At about twenty past ten the battery system started beeping, so I went to the plant room. At 22:43 everything died – somebody must have tampered with the inverter, it has never done that before.\nThe generator came on at 22:50. I ran up through the hall. Alexander's door was locked and he didn't answer. Elias and I opened it with the emergency key at 22:52."
+  },
+  {
+   "id": "st-emil-1",
+   "who": "emil-voss",
+   "time": "18 Oct, 01:25",
+   "text": "At about twenty-five past ten I went to the kitchen to make coffee. I sat there with my phone until the lights went. I didn't go anywhere near the study.\nI owe my brother money. Everybody knows. He was going to get it back."
+  },
+  {
+   "id": "st-liv-1",
+   "who": "liv-brandt",
+   "time": "18 Oct, 01:35",
+   "text": "I went up to my room at about 22:20. At 22:24 I called my sister Sara and we talked until the lights went out. I never left my room.\nI look after Alexander's diary, his invoices and the house systems – the lock app, the Wi-Fi, the guest cards. If you need logs, I can show you where they are."
+  }
+ ],
+ "docs": {
+  "A": [
+   {
+    "id": "house-manual",
+    "type": "memo",
+    "title": "Villa Nordlys – house manual (staff copy)",
+    "from": "V. Holm, house manager",
+    "date": "rev. 1 September 2026",
+    "body": [
+     "GUEST CARDS: guests receive a card (GUEST-1 to GUEST-6) on arrival. Card reader K2 guards the east corridor to the study wing and logs every card, in and out. K2 runs on battery and keeps logging during a power cut.",
+     "STUDY DOOR: smart lock. It opens from the inside with the handle. It locks with the mechanical key, from the lock app (users 'admin' and 'viktor'), or by the nightly schedule.",
+     "WI-FI: six mesh access points (see floor plan). All phones and tablets must be signed in on the device sheet in the hall – L. Brandt keeps it.",
+     "SENSORS: motion sensors M1 (hall), M3 (kitchen), M5 (conservatory), M6 (dining room). Hall camera CAM-HALL saves a still image each time it detects motion. Sensors, camera and Wi-Fi run on mains power.",
+     "ALARM & NETWORK PANEL: the admin password is the house number followed by the year the house was built. Do not write it down anywhere else."
+    ]
+   },
+   {
+    "id": "floorplan",
+    "type": "plan",
+    "title": "Floor plan – Villa Nordlys, Kystvejen 18",
+    "img": "floorplan.png",
+    "caption": "Ground floor and first floor. Access points shown as AP-…",
+    "notes": [
+     "The study can only be reached through the east corridor (card reader K2).",
+     "There is no inside door between the conservatory and the study wing.",
+     "The study window faces the garden. It was standing ajar when the study was opened – the flower bed under it was untouched in the rain."
+    ]
+   },
+   {
+    "id": "device-sheet",
+    "type": "table",
+    "title": "Guest Wi-Fi – device sheet (hall)",
+    "note": "Signed in by each guest on arrival. Staff devices pre-registered by L. Brandt.",
+    "cols": [
+     "Name",
+     "Device name",
+     "Phone",
+     "Signed"
+    ],
+    "rows": [
+     [
+      "Nora Vale",
+      "iPhone",
+      "22 41 18 07",
+      "N. Vale"
+     ],
+     [
+      "Mara Voss",
+      "iPhone-2",
+      "40 17 63 22",
+      "M. V."
+     ],
+     [
+      "Elias Lund",
+      "iPad, iPhone-5",
+      "21 70 44 13",
+      "E. Lund"
+     ],
+     [
+      "Emil Voss",
+      "Pixel-8",
+      "61 39 27 80",
+      "Emil"
+     ],
+     [
+      "Viktor Holm (staff)",
+      "iPhone-3",
+      "28 55 01 46",
+      "pre-reg."
+     ],
+     [
+      "Liv Brandt (staff)",
+      "iPhone-4",
+      "31 08 55 72",
+      "pre-reg."
+     ],
+     [
+      "Alexander Voss",
+      "Alexanders-iPhone",
+      "—",
+      "—"
+     ]
+    ]
+   },
+   {
+    "id": "clipping",
+    "type": "newspaper",
+    "title": "Kystposten – 14 February 2025",
+    "paper": "KYSTPOSTEN",
+    "date": "Friday 14 February 2025",
+    "kicker": "LOCAL",
+    "headline": "Villa Nordlys stays in the family",
+    "sub": "Inge Voss, who built the house on the dunes, has died at 83",
+    "body": [
+     "Inge Voss, born on 3 May 1941 in Hjørring, died last week. She commissioned Villa Nordlys from the architect Poul Kragh in 1962 – the concrete house on Kystvejen was mocked as 'the bunker' then and is protected now.",
+     "Her elder son Alexander, the property investor, inherits the house. 'Mum's birthday was the one date in the year everybody in this family remembered,' he said at the funeral. His brother Emil did not speak."
+    ]
+   },
+   {
+    "id": "clothes",
+    "type": "list",
+    "title": "Officer's note – what everyone wore",
+    "by": "PC Hansen, 18 October 01:50, from statements and dinner photos",
+    "lines": [
+     "Alexander Voss – charcoal roll-neck, dark blazer.",
+     "Nora Vale – navy wool blazer, black silk dress.",
+     "Mara Voss – burgundy dress, grey wrap over the shoulders.",
+     "Elias Lund – grey three-piece suit.",
+     "Viktor Holm – green work shirt.",
+     "Emil Voss – black knitted jumper.",
+     "Liv Brandt – cream blouse; put on a grey knitted cardigan after dinner ('the house was cold')."
+    ]
+   },
+   {
+    "id": "dinner",
+    "type": "photo",
+    "title": "Dinner – 21:05",
+    "img": "dinner.jpg",
+    "caption": "From Mara Voss's phone, 21:05 – a few minutes after Alexander announced that the auditors' report goes out on Sunday at 09:00."
+   }
+  ],
+  "B": [
+   {
+    "id": "forensics",
+    "type": "list",
+    "title": "Forensic re-examination – summary",
+    "by": "Dr Ida Kjær, Department of Forensic Medicine, Aarhus",
+    "lines": [
+     "Time of death: between 22:20 and 22:45.",
+     "Cause: one heavy blow to the LEFT side of the back of the head, from behind. The angle fits a blow struck with the LEFT hand by someone standing behind him.",
+     "Weapon: bronze sculpture 'Brænding' (4.8 kg), normally on the study bookshelf. Found on the floor by the desk. Wiped – no usable fingerprints.",
+     "No defensive injuries. He was turned away from the attacker – towards the window or the safe.",
+     "Fibres: grey knitted fibres on his left shoulder and on the base of the sculpture. Composition: about 70 % merino wool, 30 % acrylic.",
+     "Nothing came in through the window: no soil, no water on the floor below it, no marks on the sill."
+    ]
+   },
+   {
+    "id": "seized",
+    "type": "table",
+    "title": "Clothing seized 18 October – fibre composition (labels)",
+    "cols": [
+     "Owner",
+     "Item",
+     "Colour",
+     "Composition"
+    ],
+    "rows": [
+     [
+      "Mara Voss",
+      "Wrap",
+      "Grey",
+      "100 % cashmere"
+     ],
+     [
+      "Liv Brandt",
+      "Cardigan",
+      "Grey",
+      "70 % merino wool, 30 % acrylic"
+     ],
+     [
+      "Emil Voss",
+      "Jumper",
+      "Black",
+      "100 % lambswool"
+     ],
+     [
+      "Nora Vale",
+      "Blazer",
+      "Navy",
+      "100 % wool"
+     ],
+     [
+      "Elias Lund",
+      "Waistcoat",
+      "Grey",
+      "Wool / silk"
+     ],
+     [
+      "Viktor Holm",
+      "Fleece (in plant room)",
+      "Grey",
+      "100 % polyester"
+     ]
+    ]
+   },
+   {
+    "id": "notebook",
+    "type": "notebook",
+    "title": "Alexander Voss – notebook, last page (desk)",
+    "lines": [
+     "Phone: Mum's day + month, then the house. Same as always.",
+     "417 → NV. Who IS NV? Nora swears it isn't her. Check the number.",
+     "22:30 – end it. Quietly. Then the police.",
+     "Elias 09:30 – new will: Sofie only. Mara will explode.",
+     "Emil – IOU to Elias on Monday. No more chances.",
+     "Viktor – inverter warning AGAIN. Fix it before winter or he goes."
+    ]
+   },
+   {
+    "id": "fault",
+    "type": "ticket",
+    "title": "Battery inverter – service log (plant room)",
+    "lines": [
+     [
+      "03/10 08:12",
+      "System",
+      "Inverter fault E-31 (cell temperature). Automatic reset."
+     ],
+     [
+      "10/10 19:40",
+      "System",
+      "Inverter fault E-31. Automatic reset."
+     ],
+     [
+      "10/10 20:05",
+      "V. Holm",
+      "Seen. Will book service after the weekend of the 17th."
+     ],
+     [
+      "15/10 06:55",
+      "System",
+      "Inverter fault E-31. Warning: next fault may trip the house supply."
+     ],
+     [
+      "17/10 22:18",
+      "System",
+      "Inverter fault E-31 – warning beep in plant room."
+     ],
+     [
+      "17/10 22:43",
+      "System",
+      "Inverter TRIP. House supply off. Grid supply normal."
+     ],
+     [
+      "17/10 22:50",
+      "System",
+      "Generator auto-start. House supply restored."
+     ]
+    ]
+   },
+   {
+    "id": "st-mara-2",
+    "type": "statement",
+    "who": "mara-voss",
+    "time": "19 Oct, 11:10",
+    "text": "Detective: Card GUEST-2 went into the study wing at 22:13 and out at 22:19. Your card.\nMara Voss: ...Fine. I went to see him. He told me at dinner that Sofie gets nothing unless she 'grows up'. I wanted to see the new will. We shouted. I took the draft out of his drawer and read it in front of him.\nDetective: And then?\nMara Voss: Then I left. He was alive and shouting at me when I closed the door. I went up to my room. I lied because I knew how it would look."
+   },
+   {
+    "id": "st-viktor-2",
+    "type": "statement",
+    "who": "viktor-holm",
+    "time": "19 Oct, 11:40",
+    "text": "Detective: The service log shows the inverter warned you three times.\nViktor Holm: I know. I should have fixed it. When it tripped I panicked – if Alexander found out, I was finished. So I said 'tampering'. Nobody tampered with anything.\nDetective: Who did you see on your way up?\nViktor Holm: Nobody. It was dark. Liv came down the stairs just after I'd opened the door – in that grey cardigan of hers. She'd been wearing it since dinner."
+   }
+  ],
+  "C": [
+   {
+    "id": "st-nora-2",
+    "type": "statement",
+    "who": "nora-vale",
+    "time": "20 Oct, 10:00",
+    "text": "Detective: There was no call to your daughter on Saturday night.\nNora Vale: No. I was on a video call with Jens Halberg of Halberg Capital. I am selling my half of the company. Alexander didn't know. If he had found out the night before the audit, he would have destroyed the deal.\nDetective: And invoice 417 – NV Advisory?\nNora Vale: Not mine. I told Alexander that on Friday. NV Advisory is not me. I don't know who it is."
+   },
+   {
+    "id": "st-halberg",
+    "type": "statement",
+    "who": "Jens Halberg (Halberg Capital, by phone)",
+    "time": "20 Oct, 11:30",
+    "text": "Yes, Ms Vale and I were on a video call on Saturday evening from about 22:26. She was in a glass room full of plants – rain on the glass behind her. She never left the screen; we were going through figures the whole time. The picture froze at 22:43 and the call dropped."
+   },
+   {
+    "id": "st-emil-2",
+    "type": "statement",
+    "who": "emil-voss",
+    "time": "20 Oct, 12:15",
+    "text": "Detective: Nobody was in the kitchen between ten and a quarter to eleven. The motion sensor saw nothing.\nEmil Voss: All right. I went upstairs to Alexander's bedroom and took my IOU out of his bedside drawer. He'd told me where it was – he wanted me to know he had it. I tore it up. It's in my bag.\nDetective: How long were you upstairs?\nEmil Voss: From about twenty-five past until a couple of minutes before the lights went. I was looking for it in the wrong drawer for ages."
+   },
+   {
+    "id": "st-liv-2",
+    "type": "statement",
+    "who": "liv-brandt",
+    "time": "20 Oct, 14:00",
+    "text": "Detective: The study was locked from the lock app at 22:39. From your phone.\nLiv Brandt: Yes. Alexander always asked me to lock the study when he went up to bed – he texted me about it again on Saturday. I heard someone on the stairs and thought it was him, so I pressed lock. I never left my room.\nDetective: What is NV Advisory ApS?\nLiv Brandt: A supplier. I book the invoices Alexander approves. I don't know the people behind every supplier."
+   },
+   {
+    "id": "st-sara",
+    "type": "statement",
+    "who": "Sara Mikkelsen (Liv Brandt's sister, by phone)",
+    "time": "20 Oct, 15:20",
+    "text": "Liv and I were on the phone the whole evening. Well – she put the phone down once. She said Alexander wanted something and she'd keep me on the line. I heard her on the stairs. It was quiet for a while. I don't know – five minutes? Ten? Then she was back, a bit out of breath.\nNV Advisory is my company. Consultancy. Liv helped me set it up. I don't discuss my clients."
+   },
+   {
+    "id": "invoice-417",
+    "type": "invoice",
+    "title": "Invoice 417 – NV Advisory ApS",
+    "from": "NV Advisory ApS",
+    "addr": "Jægersborggade 41, 3. tv · 2200 København N · CVR 4218 7733",
+    "no": "Invoice no. 417",
+    "date": "2 October 2026",
+    "to": "Voss Ejendomme A/S, Kystvejen 18, 9480 Løkken",
+    "lines": [
+     [
+      "Strategic advisory, Q3 2026",
+      "1",
+      "1,472,000.00",
+      "1,472,000.00"
+     ]
+    ],
+    "subtotal": "DKK 1,472,000.00",
+    "vat": "VAT 25 %: DKK 368,000.00",
+    "total": "DKK 1,840,000.00",
+    "pay": "Payment within 8 days to the account on file.",
+    "note": "Approved – A.V. (e-signature, 3/10 09:40)",
+    "found": "Copy from the auditors' file (Kronborg Revision). Invoices 401 and 409 from the same company are in the same form."
+   }
+  ]
+ },
+ "drive": {
+  "folders": [
+   {
+    "id": "scene",
+    "title": "Crime scene",
+    "items": [
+     "scene-study",
+     "sculpture"
+    ]
+   },
+   {
+    "id": "cctv",
+    "title": "Hall camera (CAM-HALL)",
+    "items": [
+     "cam-list",
+     "cam-2229",
+     "cam-2237",
+     "cam-2252"
+    ]
+   },
+   {
+    "id": "open",
+    "title": "Open sources",
+    "items": [
+     "cvr",
+     "post-sara",
+     "gossip"
+    ]
+   },
+   {
+    "id": "security",
+    "title": "House systems (alarm & network panel)",
+    "lock": "security",
+    "items": [
+     "k2",
+     "lock",
+     "wifi",
+     "dhcp",
+     "motion"
+    ]
+   },
+   {
+    "id": "phone",
+    "title": "Alexander's phone",
+    "lock": "phone",
+    "items": [
+     "sms-nv",
+     "sms-nora",
+     "sms-emil",
+     "sms-mara",
+     "sms-liv",
+     "calls",
+     "calendar",
+     "email-audit"
+    ]
+   }
+  ]
+ },
+ "items": {
+  "scene-study": {
+   "type": "photo",
+   "title": "Study – scene photo",
+   "img": "scene-study.jpg",
+   "caption": "Taken 23:31. The desk chair is overturned. The folder marked '417' that Alexander had on his desk at dinner time is missing. The window is ajar; the sill and the floor below it are dry."
+  },
+  "sculpture": {
+   "type": "photo",
+   "title": "Bronze sculpture 'Brænding'",
+   "img": "sculpture.jpg",
+   "caption": "4.8 kg. Wiped. Fibres caught on the rough base (see forensic summary, envelope B)."
+  },
+  "cam-2229": {
+   "type": "cctv",
+   "title": "CAM-HALL · 22:29:14 · hall console",
+   "img": "cam-hall-2229.jpg",
+   "stamp": "2026-10-17 22:29:14",
+   "cam": "CAM-HALL"
+  },
+  "cam-2237": {
+   "type": "cctv",
+   "title": "CAM-HALL · 22:37:02 · hall console",
+   "img": "cam-hall-2237.jpg",
+   "stamp": "2026-10-17 22:37:02",
+   "cam": "CAM-HALL"
+  },
+  "cam-2252": {
+   "type": "cctv",
+   "title": "CAM-HALL · 22:51:48 · hall (generator power)",
+   "img": "cam-hall-2252.jpg",
+   "stamp": "2026-10-17 22:51:48",
+   "cam": "CAM-HALL"
+  },
+  "cam-list": {
+   "type": "table",
+   "title": "CAM-HALL – motion stills saved 22:00–23:00",
+   "note": "The camera saves one still per motion event. Camera clock checked against the alarm panel on 18/10: correct to the second.",
+   "cols": [
+    "Time",
+    "Still",
+    "Police description"
+   ],
+   "rows": [
+    [
+     "22:19:41",
+     "#0412",
+     "Woman in a burgundy dress and grey wrap crosses towards the stairs."
+    ],
+    [
+     "22:23:58",
+     "#0413",
+     "Woman in a navy blazer puts a black handbag on the console and walks towards the conservatory."
+    ],
+    [
+     "22:24:51",
+     "#0414",
+     "Man in a black jumper walks to the stairs."
+    ],
+    [
+     "22:29:14",
+     "#0415",
+     "Grey knitted sleeve, a hand in the black handbag. Face out of frame."
+    ],
+    [
+     "22:37:02",
+     "#0416",
+     "Grey knitted sleeve, a hand drops a white card into the handbag. Face out of frame."
+    ],
+    [
+     "22:41:49",
+     "#0417",
+     "Man in a black jumper comes down the stairs, towards the dining room."
+    ],
+    [
+     "22:43:00",
+     "—",
+     "Power off. No stills until 22:50."
+    ],
+    [
+     "22:51:48",
+     "#0418",
+     "Man in a green shirt runs through the hall with a torch."
+    ]
+   ]
+  },
+  "cvr": {
+   "type": "table",
+   "title": "Company register (CVR) – NV Advisory ApS",
+   "note": "Printed from the public Danish company register.",
+   "cols": [
+    "Field",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Name",
+     "NV Advisory ApS"
+    ],
+    [
+     "CVR no.",
+     "4218 7733"
+    ],
+    [
+     "Founded",
+     "9 February 2024"
+    ],
+    [
+     "Address",
+     "Jægersborggade 41, 3. tv, 2200 København N"
+    ],
+    [
+     "Phone",
+     "+45 31 62 90 14"
+    ],
+    [
+     "Director",
+     "Sara Mikkelsen"
+    ],
+    [
+     "Owner",
+     "Sara Mikkelsen (100 %)"
+    ],
+    [
+     "Industry",
+     "70.22 Business consultancy"
+    ],
+    [
+     "Employees",
+     "0"
+    ],
+    [
+     "Name history",
+     "'N.V. Consult' (2024) → 'NV Advisory ApS' (2025)"
+    ]
+   ]
+  },
+  "post-sara": {
+   "type": "post",
+   "title": "@sara.mikkelsen.cph – post",
+   "account": "sara.mikkelsen.cph",
+   "posted": "3 February 2024",
+   "caption": "Moving day! Little sis and I finally have our own place in Jægersborggade 🏡🔑 @liv.brandt #nørrebro #newhome",
+   "likes": 87
+  },
+  "gossip": {
+   "type": "tabloid",
+   "title": "ejendomsnyt.dk – printout",
+   "site": "ejendomsnyt.dk",
+   "section": "RUMOURS",
+   "date": "12 October 2026",
+   "headline": "Is Halberg Capital circling Voss Ejendomme?",
+   "body": [
+    "Investment fund Halberg Capital has held 'informal talks' about buying into Voss Ejendomme, two sources tell us. Co-owner and CFO Nora Vale is said to be 'very open' to the idea; Alexander Voss is said to know nothing.",
+    "Insiders also whisper about an auditors' review of 'consultancy payments' that could land on the board table before Christmas."
+   ]
+  },
+  "k2": {
+   "type": "table",
+   "title": "Card reader K2 – east corridor – 17/10/2026",
+   "note": "K2 runs on battery and kept logging during the power cut.",
+   "cols": [
+    "Time",
+    "Card",
+    "Holder",
+    "Direction"
+   ],
+   "rows": [
+    [
+     "21:49:58",
+     "ALEX-01",
+     "A. Voss",
+     "IN"
+    ],
+    [
+     "22:01:52",
+     "GUEST-4",
+     "E. Lund",
+     "IN"
+    ],
+    [
+     "22:09:21",
+     "GUEST-4",
+     "E. Lund",
+     "OUT"
+    ],
+    [
+     "22:13:47",
+     "GUEST-2",
+     "M. Voss",
+     "IN"
+    ],
+    [
+     "22:19:33",
+     "GUEST-2",
+     "M. Voss",
+     "OUT"
+    ],
+    [
+     "22:30:04",
+     "GUEST-3",
+     "N. Vale",
+     "IN"
+    ],
+    [
+     "22:36:37",
+     "GUEST-3",
+     "N. Vale",
+     "OUT"
+    ],
+    [
+     "22:52:10",
+     "STAFF-1",
+     "V. Holm",
+     "IN"
+    ],
+    [
+     "22:52:14",
+     "GUEST-4",
+     "E. Lund",
+     "IN"
+    ]
+   ]
+  },
+  "lock": {
+   "type": "table",
+   "title": "Study door – smart lock event log – 17/10/2026",
+   "note": "Lock users: 'admin' (shared by A. Voss and L. Brandt) and 'viktor'. Devices registered for 'admin': Alexanders-iPhone, iPhone-4.",
+   "cols": [
+    "Time",
+    "Event",
+    "User",
+    "Device / source"
+   ],
+   "rows": [
+    [
+     "19:12:30",
+     "Night schedule set: lock 23:30",
+     "admin",
+     "iPhone-4"
+    ],
+    [
+     "21:49:59",
+     "Opened (handle, outside)",
+     "—",
+     "K2 card ALEX-01"
+    ],
+    [
+     "22:01:55",
+     "Opened (handle, outside)",
+     "—",
+     "—"
+    ],
+    [
+     "22:13:50",
+     "Opened (handle, outside)",
+     "—",
+     "—"
+    ],
+    [
+     "22:30:07",
+     "Opened (handle, outside)",
+     "—",
+     "—"
+    ],
+    [
+     "22:39:02",
+     "LOCKED",
+     "admin",
+     "App – iPhone-4 (remote, via bridge)"
+    ],
+    [
+     "22:43:00",
+     "Bridge offline (power)",
+     "—",
+     "—"
+    ],
+    [
+     "22:52:31",
+     "UNLOCKED",
+     "—",
+     "Mechanical key"
+    ]
+   ]
+  },
+  "wifi": {
+   "type": "table",
+   "title": "Mesh Wi-Fi – roaming log 22:00–22:55",
+   "note": "Shows when a device joins an access point. Devices that stay put do not appear. Private Wi-Fi addresses – see the DHCP table for device names.",
+   "cols": [
+    "Time",
+    "Device address",
+    "Access point",
+    "Event"
+   ],
+   "rows": [
+    [
+     "22:01:58",
+     "72:C8:41:9B:0E:F3",
+     "AP-EAST",
+     "joined"
+    ],
+    [
+     "22:09:30",
+     "72:C8:41:9B:0E:F3",
+     "AP-DINING",
+     "joined"
+    ],
+    [
+     "22:13:55",
+     "5A:07:E4:19:C3:6D",
+     "AP-EAST",
+     "joined"
+    ],
+    [
+     "22:19:40",
+     "5A:07:E4:19:C3:6D",
+     "AP-HALL",
+     "joined"
+    ],
+    [
+     "22:20:15",
+     "5A:07:E4:19:C3:6D",
+     "AP-UP",
+     "joined"
+    ],
+    [
+     "22:20:31",
+     "D6:4B:A1:3C:88:02",
+     "AP-PLANT",
+     "joined"
+    ],
+    [
+     "22:20:52",
+     "0A:E3:5B:D2:41:7E",
+     "AP-UP",
+     "joined"
+    ],
+    [
+     "22:24:05",
+     "3E:91:0C:7A:22:B1",
+     "AP-CONS",
+     "joined"
+    ],
+    [
+     "22:24:50",
+     "F2:19:7E:55:A0:C9",
+     "AP-HALL",
+     "joined"
+    ],
+    [
+     "22:25:30",
+     "F2:19:7E:55:A0:C9",
+     "AP-UP",
+     "joined"
+    ],
+    [
+     "22:28:58",
+     "0A:E3:5B:D2:41:7E",
+     "AP-HALL",
+     "joined"
+    ],
+    [
+     "22:30:09",
+     "0A:E3:5B:D2:41:7E",
+     "AP-EAST",
+     "joined"
+    ],
+    [
+     "22:36:44",
+     "0A:E3:5B:D2:41:7E",
+     "AP-HALL",
+     "joined"
+    ],
+    [
+     "22:37:31",
+     "0A:E3:5B:D2:41:7E",
+     "AP-UP",
+     "joined"
+    ],
+    [
+     "22:41:20",
+     "F2:19:7E:55:A0:C9",
+     "AP-HALL",
+     "joined"
+    ],
+    [
+     "22:42:05",
+     "F2:19:7E:55:A0:C9",
+     "AP-DINING",
+     "joined"
+    ],
+    [
+     "22:43:00",
+     "—",
+     "ALL",
+     "mesh offline (power)"
+    ],
+    [
+     "22:50:20",
+     "—",
+     "ALL",
+     "mesh online"
+    ]
+   ]
+  },
+  "dhcp": {
+   "type": "table",
+   "title": "Router – DHCP address table 17/10",
+   "note": "Which device name belongs to which Wi-Fi address.",
+   "cols": [
+    "Device address",
+    "Device name",
+    "IP"
+   ],
+   "rows": [
+    [
+     "3E:91:0C:7A:22:B1",
+     "iPhone",
+     "192.168.8.21"
+    ],
+    [
+     "5A:07:E4:19:C3:6D",
+     "iPhone-2",
+     "192.168.8.22"
+    ],
+    [
+     "72:C8:41:9B:0E:F3",
+     "iPad",
+     "192.168.8.23"
+    ],
+    [
+     "9E:2D:66:B0:17:4A",
+     "iPhone-5",
+     "192.168.8.24"
+    ],
+    [
+     "D6:4B:A1:3C:88:02",
+     "iPhone-3",
+     "192.168.8.11"
+    ],
+    [
+     "F2:19:7E:55:A0:C9",
+     "Pixel-8",
+     "192.168.8.25"
+    ],
+    [
+     "0A:E3:5B:D2:41:7E",
+     "iPhone-4",
+     "192.168.8.12"
+    ],
+    [
+     "B6:70:2F:E8:93:15",
+     "Alexanders-iPhone",
+     "192.168.8.10"
+    ],
+    [
+     "44:17:93:A0:5C:11",
+     "nordlock-bridge",
+     "192.168.8.50"
+    ],
+    [
+     "44:17:93:A0:5C:12",
+     "alarm-panel",
+     "192.168.8.51"
+    ]
+   ]
+  },
+  "motion": {
+   "type": "table",
+   "title": "Motion sensors – 21:45–22:55",
+   "note": "A sensor that sees movement reports every 30 seconds. All sensors were off from 22:43 to 22:50 (power).",
+   "cols": [
+    "Sensor",
+    "Room",
+    "Movement"
+   ],
+   "rows": [
+    [
+     "M1",
+     "Hall",
+     "22:19:35–22:20:20 · 22:23:50–22:25:35 · 22:28:55–22:30:00 · 22:36:40–22:37:35 · 22:41:45–22:42:30 · 22:51:40–22:52:05"
+    ],
+    [
+     "M3",
+     "Kitchen",
+     "21:30–21:46 (staff clearing up) · nothing from 21:46 to 22:43"
+    ],
+    [
+     "M5",
+     "Conservatory",
+     "22:24:00–22:43:00, without a break"
+    ],
+    [
+     "M6",
+     "Dining room",
+     "21:00–22:43:00, without a break"
+    ]
+   ]
+  },
+  "sms-nv": {
+   "type": "chat",
+   "me": "Alexander",
+   "title": "Messages – NV (+45 31 62 90 14)",
+   "msgs": [
+    [
+     "3 Jun 09:12",
+     "NV",
+     "Invoice 409 sent for approval."
+    ],
+    [
+     "3 Jun 09:40",
+     "Alexander",
+     "Approved."
+    ],
+    [
+     "3 Oct 09:10",
+     "NV",
+     "Invoice 417 sent for approval."
+    ],
+    [
+     "3 Oct 09:40",
+     "Alexander",
+     "Approved."
+    ],
+    [
+     "17 Oct 22:27",
+     "Alexander",
+     "Study. Now. Bring the 417 file – all of it. Alone."
+    ],
+    [
+     "17 Oct 22:27",
+     "NV",
+     "2 min."
+    ]
+   ]
+  },
+  "sms-nora": {
+   "type": "chat",
+   "me": "Alexander",
+   "title": "Messages – Nora",
+   "msgs": [
+    [
+     "16 Oct 18:02",
+     "Alexander",
+     "Is NV Advisory you?"
+    ],
+    [
+     "16 Oct 18:30",
+     "Nora",
+     "No. I have never heard of it. Ask whoever books your invoices."
+    ],
+    [
+     "17 Oct 20:55",
+     "Nora",
+     "Don't say anything at dinner. Please. We talk tomorrow."
+    ],
+    [
+     "17 Oct 21:20",
+     "Alexander",
+     "Too late. 9 am the auditors get everything."
+    ],
+    [
+     "17 Oct 22:05",
+     "Nora",
+     "Don't do anything stupid tonight."
+    ]
+   ]
+  },
+  "sms-emil": {
+   "type": "chat",
+   "me": "Alexander",
+   "title": "Messages – Emil",
+   "msgs": [
+    [
+     "17 Oct 19:40",
+     "Emil",
+     "I'll pay. Give me until Christmas."
+    ],
+    [
+     "17 Oct 19:41",
+     "Alexander",
+     "The IOU is in my bedside drawer. It goes to Elias on Monday."
+    ]
+   ]
+  },
+  "sms-mara": {
+   "type": "chat",
+   "me": "Alexander",
+   "title": "Messages – Mara",
+   "msgs": [
+    [
+     "17 Oct 22:20",
+     "Mara",
+     "You can't cut Sofie out. I'll fight you in every court in this country."
+    ]
+   ]
+  },
+  "sms-liv": {
+   "type": "chat",
+   "me": "Alexander",
+   "title": "Messages – Liv (+45 31 08 55 72)",
+   "msgs": [
+    [
+     "17 Oct 19:05",
+     "Alexander",
+     "As usual – lock the study when I go up tonight."
+    ],
+    [
+     "17 Oct 19:06",
+     "Liv",
+     "Of course 👍"
+    ],
+    [
+     "17 Oct 21:58",
+     "Liv",
+     "Printouts for Elias are on the sideboard."
+    ]
+   ]
+  },
+  "calls": {
+   "type": "table",
+   "title": "Call log – 17/10",
+   "cols": [
+    "Time",
+    "Direction",
+    "Number",
+    "Contact",
+    "Length"
+   ],
+   "rows": [
+    [
+     "20:40",
+     "Outgoing",
+     "+45 98 12 40 00",
+     "Kronborg Revision (voicemail)",
+     "0:42"
+    ],
+    [
+     "21:12",
+     "Incoming – missed",
+     "+45 22 41 18 07",
+     "Nora",
+     "—"
+    ],
+    [
+     "22:22",
+     "Outgoing",
+     "+45 21 70 44 13",
+     "Elias",
+     "1:10"
+    ]
+   ]
+  },
+  "calendar": {
+   "type": "table",
+   "title": "Calendar – Saturday 17 / Sunday 18 October",
+   "cols": [
+    "When",
+    "Entry"
+   ],
+   "rows": [
+    [
+     "Sat 19:00",
+     "Dinner – all six"
+    ],
+    [
+     "Sat 22:30",
+     "NV – 417 (end it)"
+    ],
+    [
+     "Sun 09:00",
+     "Kronborg Revision – send audit file. If no answer: police."
+    ],
+    [
+     "Sun 09:30",
+     "Elias – new will (moved from 08:00)"
+    ]
+   ]
+  },
+  "email-audit": {
+   "type": "email",
+   "title": "Consultancy payments – please confirm by Monday",
+   "from": "Kronborg Revision, partner P. Juhl",
+   "time": "16 Oct 15:20",
+   "body": "Dear Alexander,\n\nIn our review we found three payments to NV Advisory ApS: invoices 401 (12 March), 409 (3 June) and 417 (2 October), in total DKK 4,310,000. We have found no contract and no work delivered. All three were approved with your e-signature from the office laptop.\n\nPlease confirm by Monday whether you know this supplier. If not, we are obliged to report the matter.\n\nKind regards,\nPeter Juhl"
+  }
+ },
+ "locks": {
+  "security": {
+   "title": "Alarm & network panel – admin login",
+   "prompt": "Enter the admin password.",
+   "answers": [
+    "181962"
+   ],
+   "after": "Access granted. Now open ENVELOPE B."
+  },
+  "phone": {
+   "title": "Alexander's phone",
+   "prompt": "Enter the 6-digit passcode.",
+   "answers": [
+    "030518"
+   ],
+   "after": "Unlocked. Now open ENVELOPE C."
+  }
+ },
+ "accuse": {
+  "culprits": [
+   "nora-vale",
+   "mara-voss",
+   "elias-lund",
+   "viktor-holm",
+   "emil-voss",
+   "liv-brandt"
+  ],
+  "pick": 4,
+  "methods": [
+   {
+    "id": "m1",
+    "text": "The killer used their own guest card at K2, struck Alexander, and the night schedule locked the door behind them."
+   },
+   {
+    "id": "m2",
+    "text": "The killer climbed in and out through the garden window during the power cut."
+   },
+   {
+    "id": "m3",
+    "text": "The killer took Nora Vale's card from her handbag on the hall console, went in at 22:30, struck Alexander, came out at 22:36, put the card back – and locked the study from upstairs with the lock app at 22:39."
+   },
+   {
+    "id": "m4",
+    "text": "The killer struck Alexander during their own visit to the study earlier in the evening; he locked the door himself afterwards and died later."
+   },
+   {
+    "id": "m5",
+    "text": "The killer went in with the house manager's master card, which does not show in the K2 log, and locked the door with the emergency key."
+   },
+   {
+    "id": "m6",
+    "text": "The killer was hiding in the study wing before 22:00 and slipped out when Viktor and Elias opened the door at 22:52."
+   }
+  ],
+  "evidence": [
+   {
+    "id": "e1",
+    "text": "K2: card GUEST-3 (Nora Vale) in at 22:30:04 and out at 22:36:37"
+   },
+   {
+    "id": "e2",
+    "text": "Wi-Fi log + DHCP table: the phone 'iPhone-4' was on the study access point AP-EAST from 22:30:09 to 22:36:44"
+   },
+   {
+    "id": "e3",
+    "text": "Smart lock: LOCKED at 22:39:02 from the lock app on 'iPhone-4'"
+   },
+   {
+    "id": "e4",
+    "text": "Device sheet: 'iPhone-4' is Liv Brandt's phone"
+   },
+   {
+    "id": "e5",
+    "text": "CVR: NV Advisory ApS – phone +45 31 62 90 14, director Sara Mikkelsen, Jægersborggade 41"
+   },
+   {
+    "id": "e6",
+    "text": "Alexander's text at 22:27 to 'NV': 'Study. Now. Bring the 417 file – all of it. Alone.'"
+   },
+   {
+    "id": "e7",
+    "text": "Sara Mikkelsen: Liv put the phone down and went down the stairs for 'five or ten minutes'"
+   },
+   {
+    "id": "e8",
+    "text": "Forensics: the blow was struck with the left hand, from behind"
+   },
+   {
+    "id": "e9",
+    "text": "Fibres: 70 % merino / 30 % acrylic – the same as Liv Brandt's grey cardigan, not Mara's cashmere wrap"
+   },
+   {
+    "id": "e10",
+    "text": "CAM-HALL 22:29 and 22:37: a grey knitted sleeve takes something from Nora's handbag and drops a card back"
+   },
+   {
+    "id": "e11",
+    "text": "Calendar: 'NV – 417 (end it)' at 22:30"
+   },
+   {
+    "id": "e12",
+    "text": "Nora's text: 'Don't do anything stupid tonight.'"
+   },
+   {
+    "id": "e13",
+    "text": "K2: Mara Voss in the study wing from 22:13 to 22:19"
+   },
+   {
+    "id": "e14",
+    "text": "Kitchen sensor M3: nobody in the kitchen between 21:46 and 22:43 (Emil lied)"
+   },
+   {
+    "id": "e15",
+    "text": "The power cut at 22:43 was a known inverter fault"
+   },
+   {
+    "id": "e16",
+    "text": "Emil Voss is left-handed"
+   },
+   {
+    "id": "e17",
+    "text": "Jens Halberg: Nora was on a video call in the conservatory from 22:26 to 22:43"
+   },
+   {
+    "id": "e18",
+    "text": "Elias Lund: Alexander phoned him at 22:22"
+   },
+   {
+    "id": "e19",
+    "text": "Sara Mikkelsen's post: she and 'little sis' Liv moved into Jægersborggade in February 2024"
+   },
+   {
+    "id": "e20",
+    "text": "Invoices 401, 409 and 417 to NV Advisory ApS, DKK 4.31 million, approved with Alexander's e-signature"
+   }
+  ],
+  "answer": {
+   "culprit": "liv-brandt",
+   "method": "m3",
+   "must": [],
+   "one_of": [
+    [
+     "e2",
+     "e7",
+     "e10"
+    ],
+    [
+     "e3",
+     "e4"
+    ],
+    [
+     "e5",
+     "e6",
+     "e19",
+     "e20"
+    ]
+   ],
+   "valid": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7",
+    "e8",
+    "e9",
+    "e10",
+    "e19",
+    "e20"
+   ]
+  }
+ },
+ "hints": {
+  "security": [
+   "The password rule is in the house manual in envelope A.",
+   "The house number is in the address. The year the house was built is in an old newspaper clipping.",
+   "Kystvejen 18, built in 1962: 181962."
+  ],
+  "phone": [
+   "Alexander wrote himself a reminder. It is in envelope B.",
+   "'Mum' is Inge Voss. The clipping gives her birthday – day and month – and the house is still number 18.",
+   "3 May → 0305, then 18: 030518."
+  ],
+  "who": [
+   "The card that went in at 22:30 belonged to Nora. Was Nora holding it? Where was she, according to things that cannot lie – sensors, Wi-Fi, a witness on a video call?",
+   "Somebody took the card from the handbag on the console. CAM-HALL saw the hand. Which hand – and what was the sleeve made of?",
+   "'NV' is not a person's initials. Follow the phone number in Alexander's 22:27 message to a company, and the company to an address."
+  ],
+  "how": [
+   "Nobody came through the window – the forensic summary says so.",
+   "The door locked at 22:39, after the killer had left. Who can lock that door without touching it?",
+   "Look at the device that locked it, then find that device in the Wi-Fi log between 22:30 and 22:36."
+  ],
+  "proof": [
+   "You need to place one person in the study wing at the time of the murder, link them to the lock, and show why they did it.",
+   "Wi-Fi log + DHCP table + device sheet put one phone in AP-EAST from 22:30 to 22:36. The lock log names the same phone at 22:39.",
+   "Motive: Alexander's 22:27 text to 'NV' → CVR (phone number, director, address) → the director's own post."
+  ]
+ },
+ "feedback": {
+  "culprit_wrong": "The evidence does not support that accusation. Everybody in this house had a reason – and most of them lied to you. Check every alibi against the things that cannot lie: sensors, Wi-Fi, cards and cameras.",
+  "method_wrong": "You have the right person – but that is not how it happened. Whose card went in at 22:30, and how was the door locked at 22:39 with nobody inside?",
+  "evidence_wrong": "Right person, right method – but a jury would not convict on that. Put them in the study wing at the time of the murder, connect them to the lock, and show the motive.",
+  "solved": "Case closed."
+ },
+ "solution": [
+  "Liv Brandt killed Alexander Voss.",
+  "Since February 2024 Liv had stolen DKK 4.31 million from Voss Ejendomme through fake consultancy invoices from NV Advisory ApS – a company registered in the name of her sister, Sara Mikkelsen, at the flat the sisters share in Jægersborggade. Liv booked the invoices and approved them with Alexander's e-signature from the office laptop. On 16 October the auditors asked who NV Advisory was. Alexander suspected Nora at first; Nora denied it, so he decided to 'check the number'.",
+  "At 22:27 Alexander texted NV's number: 'Study. Now. Bring the 417 file – all of it. Alone.' The message reached Liv's second phone. She answered '2 min.', put her sister on hold ('Alexander wants something') and went downstairs.",
+  "Liv's own staff card would have put her name in the K2 log. At 22:29 she took Nora's guest card from the handbag Nora had left on the hall console (CAM-HALL 22:29:14 – a grey knitted sleeve and a left hand) and went in at 22:30:04. Her phone came with her: iPhone-4 joined the study access point AP-EAST at 22:30:09.",
+  "Alexander confronted her. When he turned towards the safe, she struck him once from behind with the bronze sculpture – a left-handed blow to the left side of the back of the head – leaving fibres from her grey merino/acrylic cardigan on his shoulder and on the sculpture's base. She wiped the sculpture, took the 417 folder and left at 22:36:37 with Nora's card. At 22:37:02 she dropped the card back into Nora's bag and went upstairs (AP-UP 22:37:31).",
+  "At 22:39 she locked the study from the lock app on her phone, so that he would look like a man who had locked himself in and fallen. Alexander's 19:05 text ('lock the study when I go up') gave her a ready excuse. The open window was a coincidence – nothing came in through it.",
+  "Everyone else lied, but not about murder. Nora was on a secret video call with Halberg Capital (M5, AP-CONS, Jens Halberg). Mara had been in the study from 22:13 to 22:19, but Alexander was alive after that: he phoned Elias at 22:22 and texted NV at 22:27. Emil was upstairs stealing his IOU, not in the kitchen (M3, Pixel-8 on AP-UP). Viktor covered up a power cut he had been warned about three times – it came at 22:43, after the murder. Elias heard Mara's argument, not the killing.",
+  "The proof: Wi-Fi log + DHCP + device sheet (Liv's phone in the study wing from 22:30 to 22:36), the lock log (the same phone locked the door at 22:39), and the money trail from Alexander's 22:27 text to NV Advisory, Sara Mikkelsen and the flat in Jægersborggade."
+ ]
+}

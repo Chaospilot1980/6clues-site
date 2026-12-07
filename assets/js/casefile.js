@@ -58,7 +58,7 @@
     v.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openItem(b.dataset.open));
   }
   const thumbOf = it => it.img || it.poster || null;
-  const iconOf = it => ({ table: '📊', ticket: '🧾', chat: '💬', email: '✉️', video: '🎞', statement: '🗣', letter: '📨', memo: '📄', catalogue: '📖', cloakroom: '🧥', floorplan: '🗺', list: '🔬', notebook: '📓', receipt: '🧾', dossier: '🪪', post: '📱', newspaper: '📰', contract: '📜', tabloid: '🗞', guestlist: '🖊', invoice: '🧾' })[it.type] || '📄';
+  const iconOf = it => ({ table: '📊', ticket: '🧾', chat: '💬', email: '✉️', video: '🎞', statement: '🗣', letter: '📨', memo: '📄', catalogue: '📖', cloakroom: '🧥', floorplan: '🗺', plan: '🗺', photo: '📷', cctv: '📹', list: '🔬', notebook: '📓', receipt: '🧾', dossier: '🪪', post: '📱', newspaper: '📰', contract: '📜', tabloid: '🗞', guestlist: '🖊', invoice: '🧾' })[it.type] || '📄';
   function fileTile(id) {
     const it = D.items[id], t = thumbOf(it);
     return `<button class="cf-file" data-open="${id}">${t ? `<img src="${esc(t)}" alt="" loading="lazy">` : `<span class="cf-ico">${iconOf(it)}</span>`}<span>${esc(it.title)}</span></button>`;
@@ -88,13 +88,14 @@
       case 'post': return `<div class="cf-post"><div class="cf-post-h">@${esc(it.account)} · <span>${esc(it.posted)}</span></div>${it.img ? `<img src="${esc(it.img)}" alt="">` : ''}<p>${esc(it.caption)}</p><p class="small">♥ ${esc(it.likes)}</p>${it.note ? `<p class="cf-note">${esc(it.note)}</p>` : ''}${it.exif ? `<details class="cf-exif"><summary>ⓘ File info</summary>${table(['Field', 'Value'], Object.entries(it.exif))}</details>` : ''}</div>`;
       case 'table': return `${it.note ? `<p class="small">${esc(it.note)}</p>` : ''}${table(it.cols, it.rows)}`;
       case 'ticket': return `<div class="cf-ticket">${it.lines.map(([t, w, x]) => `<div><b>${esc(t)} · ${esc(w)}</b><p>${esc(x)}</p></div>`).join('')}</div>`;
-      case 'chat': return `<div class="cf-chat">${it.msgs.map(([t, w, x]) => `<div class="${w === 'Victor' ? 'me' : ''}"><p>${esc(x)}</p><span>${esc(w)} · ${esc(t)}</span></div>`).join('')}</div>`;
+      case 'chat': return `<div class="cf-chat">${it.msgs.map(([t, w, x]) => `<div class="${w === (it.me || 'Victor') ? 'me' : ''}"><p>${esc(x)}</p><span>${esc(w)} · ${esc(t)}</span></div>`).join('')}</div>`;
       case 'email': return `<div class="cf-mail"><p class="small">From: ${esc(it.from)} · ${esc(it.time)}</p><h3>${esc(it.title)}</h3><p>${nl(it.body)}</p></div>`;
       case 'statement': return `<div class="cf-stmt"><p class="small">${esc(it.who)} · recorded ${esc(it.time)}</p><p>${nl(it.text)}</p></div>`;
       case 'letter': return `<div class="cf-letter"><p class="small">From: ${esc(it.from)}<br>To: ${esc(it.to)}<br>${esc(it.date)}</p>${it.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
       case 'memo': return `<div class="cf-letter"><p class="small">${esc(it.from)} · ${esc(it.date)}</p>${it.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
       case 'catalogue': return `<div class="cf-cat"><p class="small">${esc(it.sale)}</p>${it.lots.map(l => `<div class="${l.highlight ? 'hl' : ''}">${l.highlight && it.img ? `<img src="${esc(it.img)}" alt="">` : ''}<b>Lot ${l.no}</b> · ${esc(l.artist)}<br><i>${esc(l.title)}</i><br>Estimate ${esc(l.estimate)}${l.text ? `<p>${esc(l.text)}</p>` : ''}</div>`).join('')}</div>`;
       case 'cloakroom': return `<div class="cf-hand">${table(['Ticket', 'Hook', 'Item', 'In', 'Out', 'Note'], it.rows)}${it.notes.map(n => `<p>${esc(n)}</p>`).join('')}</div>`;
+      case 'plan': return `<figure class="cf-photo"><img src="${esc(it.img)}" alt=""><figcaption>${esc(it.caption || '')}</figcaption></figure>${it.notes ? `<ul class="cf-lines">${it.notes.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}`;
       case 'floorplan': return `<div class="cf-plan">${[['Ground floor', it.ground], ['First floor', it.first], ['Basement', it.basement], ['Cameras', it.cameras]].map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`;
       case 'newspaper': return `<div class="cf-paper"><p class="cf-ph">${esc(it.paper)}</p><p class="small">${esc(it.date)} · ${esc(it.kicker)}</p><h3>${esc(it.headline)}</h3><p><i>${esc(it.sub)}</i></p>${it.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
       case 'contract': return `<div class="cf-contract"><h3>${esc(it.title)}</h3><p class="small">${esc(it.no)} · ${esc(it.date)}</p>${it.parties.map(p => `<p>${esc(p)}</p>`).join('')}${it.clauses.map(([h, t]) => `<p><b>${esc(h)}</b><br>${esc(t)}</p>`).join('')}<p class="cf-sigs">${it.sign.map(n => `<span>${esc(n)}</span>`).join('')}</p></div>`;
@@ -196,7 +197,8 @@
   }
 
   // ---------------- hints ----------------
-  const stageNames = { security: 'Getting into the security system', phone: "Unlocking Victor's phone", who: 'Who did it?', how: 'How did they get into the vault?', proof: 'Which evidence proves it?' };
+  const L = D.labels || {};
+  const stageNames = { security: L.security || 'Getting into the security system', phone: L.phone || "Unlocking Victor's phone", who: 'Who did it?', how: L.how || 'How did they get into the vault?', proof: 'Which evidence proves it?' };
   async function hints() {
     const m = document.getElementById('cfm');
     m.innerHTML = `<div class="cf-hints"><p>Each hint costs 8 points of your final score. Hints come in three steps – the last one gives the answer.</p><div id="hl">Loading…</div></div>`;
@@ -213,8 +215,8 @@
       return;
     }
     m.innerHTML = `<form class="cf-acc" id="af"><h2>Make your accusation</h2><p class="small">All three parts must be right. A wrong accusation costs 10 points.</p>
-      <h3>1 · Who killed Victor Hale?</h3><div class="cf-who">${A.culprits.map(id => `<label><input type="radio" name="culprit" value="${id}" required><img src="${esc((D.suspects.find(s => s.id === id) || {}).img)}" alt=""><span>${esc(susName(id))}</span></label>`).join('')}</div>
-      <h3>2 · How did the killer get into the vault?</h3><div class="cf-opts">${A.methods.map(o => `<label><input type="radio" name="method" value="${o.id}" required> ${esc(o.text)}</label>`).join('')}</div>
+      <h3>1 · ${esc(L.who || 'Who killed Victor Hale?')}</h3><div class="cf-who">${A.culprits.map(id => `<label><input type="radio" name="culprit" value="${id}" required><img src="${esc((D.suspects.find(s => s.id === id) || {}).img)}" alt=""><span>${esc(susName(id))}</span></label>`).join('')}</div>
+      <h3>2 · ${esc(L.method || 'How did the killer get into the vault?')}</h3><div class="cf-opts">${A.methods.map(o => `<label><input type="radio" name="method" value="${o.id}" required> ${esc(o.text)}</label>`).join('')}</div>
       <h3>3 · Choose the ${A.pick} pieces of evidence that prove it</h3><div class="cf-opts" id="ev">${A.evidence.map(o => `<label><input type="checkbox" name="ev" value="${o.id}"> ${esc(o.text)}</label>`).join('')}</div>
       <p><button class="btn btn-big">Submit the accusation</button> <span id="cnt" class="small"></span></p><p id="am" class="cf-err"></p>
       <p class="small"><button type="button" class="cf-link" id="gu">Give up and reveal the solution</button></p></form>`;

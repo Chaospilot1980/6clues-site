@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 const CASEFILES = [
     'lot-47' => [],
+    'villa-nordlys' => ['draft' => true],
 ];
 
 function cf_data(string $slug): ?array {
@@ -84,11 +85,22 @@ function cf_payload(array $d, array $state): array {
     $img = $d['img'];
     $items = [];
     // Envelope A – always available
-    $items['briefing'] = ['type' => 'letter', 'env' => 'A', 'title' => 'Briefing – DCI Ashby'] + $d['briefing'];
+    $items['briefing'] = ['type' => 'letter', 'env' => 'A', 'title' => $d['briefing']['title'] ?? 'Briefing – DCI Ashby'] + $d['briefing'];
     $items['victim'] = ['type' => 'dossier', 'env' => 'A', 'title' => 'Victim – ' . $d['victim']['name'], 'img' => $img . 'people-' . $d['victim']['id'] . '.jpg', 'p' => $d['victim'], 'victim' => true];
     foreach ($d['suspects'] as $s) $items['suspect-' . $s['id']] = ['type' => 'dossier', 'env' => 'A', 'title' => $s['name'], 'img' => $img . 'people-' . $s['id'] . '.jpg', 'p' => $s];
     $names = array_column($d['suspects'], 'name', 'id');
     foreach ($d['statements_first'] as $st) $items[$st['id']] = ['type' => 'statement', 'env' => 'A', 'title' => 'Statement – ' . ($names[$st['who']] ?? $st['who']), 'who' => $names[$st['who']] ?? $st['who'], 'time' => $st['time'], 'text' => $st['text']];
+    if (!empty($d['docs'])) {
+        // Generic Case File: envelopes A/B/C are plain lists of typed documents.
+        $mk = function (array $it, string $env) use ($img, $names) {
+            foreach (['img', 'video', 'poster'] as $k) if (!empty($it[$k])) $it[$k] = $img . $it[$k];
+            if (($it['type'] ?? '') === 'statement') { $w = $it['who']; $it['who'] = $names[$w] ?? $w; $it['title'] = $it['title'] ?? ('Statement – ' . $it['who']); }
+            return $it + ['env' => $env];
+        };
+        foreach ($d['docs']['A'] ?? [] as $it) $items[$it['id']] = $mk($it, 'A');
+        if (in_array('security', $un, true)) foreach ($d['docs']['B'] ?? [] as $it) $items[$it['id']] = $mk($it, 'B');
+        if (in_array('phone', $un, true)) foreach ($d['docs']['C'] ?? [] as $it) $items[$it['id']] = $mk($it, 'C');
+    } else {
     $items['memo'] = ['type' => 'memo', 'env' => 'A'] + $d['memo'];
     $items['catalogue'] = ['type' => 'catalogue', 'env' => 'A', 'title' => 'Auction catalogue – Nordic Masters', 'img' => $img . 'lot-47.jpg'] + $d['catalogue'];
     $items['cloakroom'] = ['type' => 'cloakroom', 'env' => 'A'] + $d['cloakroom'];
@@ -110,6 +122,7 @@ function cf_payload(array $d, array $state): array {
     if (in_array('phone', $un, true)) {
         foreach ($d['envelope_c'] as $k => $st) if ($k === 'invoice') $items['invoice'] = ['type' => 'invoice', 'env' => 'C', 'title' => 'Invoice – Atelier Brandt (found in briefcase)'] + $st; else $items[$st['id']] = ['type' => 'statement', 'env' => 'C', 'title' => 'Interview – ' . ($names[$st['who']] ?? $st['who']), 'who' => $names[$st['who']] ?? $st['who'], 'time' => $st['time'], 'text' => $st['text']];
     }
+    }
     $folders = [];
     foreach ($d['drive']['folders'] as $f) {
         $locked = !empty($f['lock']) && !in_array($f['lock'], $un, true);
@@ -130,6 +143,7 @@ function cf_payload(array $d, array $state): array {
         'folders' => $folders,
         'suspects' => array_map(fn($s) => ['id' => $s['id'], 'name' => $s['name'], 'img' => $img . 'people-' . $s['id'] . '.jpg'], $d['suspects']),
         'unlocked' => $un,
+        'labels' => $d['labels'] ?? [],
         'hintsUsed' => $state['hints'],
         'hintStages' => array_keys($d['hints']),
         'accuse' => ['culprits' => $acc['culprits'], 'methods' => $acc['methods'], 'evidence' => $acc['evidence'], 'pick' => $acc['pick']],
