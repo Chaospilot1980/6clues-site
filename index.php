@@ -85,6 +85,7 @@ $routes = [
     '#^/admin/outreach$#'                     => 'admin_outreach',
     '#^/hook/scanditech-enquiry$#'            => 'hook_scanditech_enquiry',
     '#^/admin/smtp$#'                         => 'admin_smtp',
+    '#^/admin/maildiag$#'                     => 'admin_maildiag',
     '#^/cron/smtp-test$#'                     => 'cron_smtp_test',
     '#^/event$#'                              => 'event_endpoint',
     '#^/privacy$#'                            => 'privacy',
@@ -1221,6 +1222,24 @@ function admin_newsletter(): void {
 </section>
 <?php
     page_end();
+}
+
+/* Admin-only mail delivery check: DNS auth records + one test send with the server's queue reply. */
+function admin_maildiag(): void {
+    if (!is_admin()) { not_found(); return; }
+    header('Content-Type: text/plain; charset=utf-8');
+    foreach (['6clues.com', '_dmarc.6clues.com', 'default._domainkey.6clues.com', 'simplycom._domainkey.6clues.com', 'simply._domainkey.6clues.com', 'mail._domainkey.6clues.com'] as $n) {
+        $r = @dns_get_record($n, DNS_TXT) ?: [];
+        echo $n, ': ', $r ? implode(' | ', array_map(fn($x) => $x['txt'] ?? '', $r)) : '(none)', "\n";
+    }
+    $mx = @dns_get_record('6clues.com', DNS_MX) ?: [];
+    echo 'MX: ', implode(', ', array_map(fn($x) => $x['target'], $mx)), "\n";
+    if (($_GET['send'] ?? '') === '1') {
+        $u = current_user();
+        $ok = smtp_send($u['email'], 'Six Clues delivery test ' . gmdate('H:i'), "Delivery test from 6clues.com.\r\n", [(string)cfg('contact_email'), (string)cfg('site_name')]);
+        echo 'send to ', $u['email'], ': ', $ok ? 'OK ' . ($GLOBALS['smtp_last'] ?? '') : 'FAIL ' . ($GLOBALS['smtp_error'] ?? ''), "\n";
+    }
+    exit;
 }
 
 function unsubscribe(): void {

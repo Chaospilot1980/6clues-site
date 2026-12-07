@@ -35,7 +35,7 @@ function smtp_send(string $to, string $subject, string $body, array $from, array
         foreach ($extraHeaders as $x) $h[] = $x;
         $b = preg_replace('/\r?\n/', "\r\n", $body);
         $b = preg_replace('/^\./m', '..', $b);
-        $cmd(implode("\r\n", $h) . "\r\n\r\n" . $b . "\r\n.", [250]);
+        $GLOBALS['smtp_last'] = trim($cmd(implode("\r\n", $h) . "\r\n\r\n" . $b . "\r\n.", [250]));
         @$cmd('QUIT', [221]);
         fclose($fp); return true;
     } catch (Throwable $e) { $GLOBALS['smtp_error'] = $e->getMessage(); @fclose($fp); return false; }
