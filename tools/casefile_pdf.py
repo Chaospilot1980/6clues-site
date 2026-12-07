@@ -106,6 +106,8 @@ def doc(it, env):
         P(f'<div class="inv"><div class="ivh"><div><b class="ivf">{E(it["from"])}</b><br><span class="small">{E(it["addr"])}</span></div><div class="ivt">INVOICE</div></div>'
           f'<p class="small">{E(it["no"])} · {E(it["date"])}<br>To: {E(it["to"])}</p><table class="ivtab"><tr><th>Description</th><th>Qty</th><th>Price DKK</th><th>Amount DKK</th></tr>{lines}</table>'
           f'<p class="r">Subtotal {E(it["subtotal"])}<br>{E(it["vat"])}<br><b class="ivtot">TOTAL {E(it["total"])}</b></p><p class="small">{E(it["pay"])}</p><p class="hand" style="font-size:18pt">{E(it["note"])}</p></div><p class="small c" style="margin-top:8mm">{E(it["found"])}</p>', 'p-inv')
+    elif t == 'post':
+        P(f'<div class="web"><p class="mono tiny">instagram.com/{E(it["account"])}</p><h2>@{E(it["account"])}</h2><p class="small">{E(it["posted"])}</p><p style="font-size:14pt">{E(it["caption"])}</p><p class="small">♥ {E(it.get("likes", ""))}</p></div>', 'p-web')
     else:
         raise SystemExit('no PDF renderer for type ' + t)
 

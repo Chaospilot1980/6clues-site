@@ -6,7 +6,7 @@
  "teaser": "Saturday 17 October 2026. Property investor Alexander Voss tells six dinner guests that tomorrow morning the auditors get everything. At 22:52 he is found dead in his locked study. The first investigation called it a fall. The second one had a suspect within an hour. Both were wrong.",
  "level": "Very hard",
  "players": "1–6",
- "hours": "3–4",
+ "hours": "2–3",
  "access_code": "VN-KYST-1017",
  "img": "/assets/img/casefiles/villa-nordlys/",
  "premium_of": "the-last-invitation",
@@ -208,7 +208,7 @@
    "features": [
     "Cream blouse; grey staff cardigan after dinner",
     "Small gold hoops",
-    "Usually carries two phones – her own and a basic work phone",
+    "Usually carries two phones – her own iPhone and a basic phone she calls her 'work phone'",
     "Phone: +45 31 08 55 72"
    ],
    "public": [
@@ -355,7 +355,7 @@
     "headline": "Villa Nordlys stays in the family",
     "sub": "Inge Voss, who built the house on the dunes, has died at 83",
     "body": [
-     "Inge Voss, born on 3 May 1941 in Hjørring, died last week. She commissioned Villa Nordlys from the architect Poul Kragh in 1962 – the concrete house on Kystvejen was mocked as 'the bunker' then and is protected now.",
+     "Inge Voss, born on 3 May 1941 in Hjørring, died last week. Villa Nordlys was built for her by the architect Poul Kragh in 1962 – the concrete house on Kystvejen was mocked as 'the bunker' then and is protected now.",
      "Her elder son Alexander, the property investor, inherits the house. 'Mum's birthday was the one date in the year everybody in this family remembered,' he said at the funeral. His brother Emil did not speak."
     ]
    },
@@ -551,7 +551,16 @@
     "type": "statement",
     "who": "Sara Mikkelsen (by phone)",
     "time": "20 Oct, 15:20",
-    "text": "Liv's my little sister. We were on the phone the whole evening. Well – at one point she said Alexander wanted something and she'd keep me on the line. Then it was just rustling, like the phone was in her pocket. Footsteps. A door. Quiet for a while – five minutes? Ten? Then she was back, a bit out of breath.\nNV Advisory is my company. Consultancy. Liv helped me set it up, and she keeps the company phone for me – she's better at bookings than I am. I don't discuss my clients."
+    "text": "Liv's my little sister. We were on the phone the whole evening. Well – at one point she said Alexander wanted something and she'd keep me on the line. I heard rustling and footsteps, like the phone was in her pocket – then nothing, she must have muted me. Five minutes? Ten? Then she unmuted and was back, a bit out of breath.\nNV Advisory is my company. Consultancy. Liv helped me set it up, and she keeps the company phone for me – she's better at bookings than I am. I don't discuss my clients."
+   },
+   {
+    "id": "post-sara",
+    "type": "post",
+    "title": "@sara.mikkelsen.cph – post (printed from her public profile)",
+    "account": "sara.mikkelsen.cph",
+    "posted": "3 February 2024",
+    "caption": "Moving day! Little sis and I finally have our own place in Jægersborggade 🏡🔑 @liv.brandt #nørrebro #newhome",
+    "likes": 87
    },
    {
     "id": "invoice-417",
@@ -604,7 +613,6 @@
     "title": "Open sources",
     "items": [
      "cvr",
-     "post-sara",
      "gossip"
     ]
    },
@@ -683,8 +691,13 @@
    "rows": [
     [
      "22:19:41",
-     "#0412",
+     "#0411",
      "Woman in a burgundy dress and grey wrap crosses towards the stairs."
+    ],
+    [
+     "22:20:25",
+     "#0412",
+     "Woman in a cream blouse and grey cardigan goes up the stairs."
     ],
     [
      "22:23:58",
@@ -720,6 +733,11 @@
      "22:51:48",
      "#0418",
      "Man in a grey jumper runs through the hall with a torch."
+    ],
+    [
+     "22:52:58",
+     "#0419",
+     "Woman in a grey cardigan comes down the stairs."
     ]
    ]
   },
@@ -773,14 +791,6 @@
      "'N.V. Consult' (2024) → 'NV Advisory ApS' (2025)"
     ]
    ]
-  },
-  "post-sara": {
-   "type": "post",
-   "title": "@sara.mikkelsen.cph – post",
-   "account": "sara.mikkelsen.cph",
-   "posted": "3 February 2024",
-   "caption": "Moving day! Little sis and I finally have our own place in Jægersborggade 🏡🔑 @liv.brandt #nørrebro #newhome",
-   "likes": 87
   },
   "gossip": {
    "type": "tabloid",
@@ -864,7 +874,7 @@
   "lock": {
    "type": "table",
    "title": "Study door – smart lock event log – 17/10/2026",
-   "note": "Lock users: 'admin' (shared by A. Voss and L. Brandt) and 'viktor'. Devices registered for 'admin': Alexanders-iPhone, iPhone-4.",
+   "note": "Lock users: 'admin' (shared by A. Voss and L. Brandt) and 'viktor'. Devices registered for 'admin': Alexanders-iPhone, iPhone-4. Openings from the inside (handle) are not logged.",
    "cols": [
     "Time",
     "Event",
@@ -961,6 +971,12 @@
      "22:20:15",
      "5A:07:E4:19:C3:6D",
      "AP-UP",
+     "joined"
+    ],
+    [
+     "22:20:22",
+     "0A:E3:5B:D2:41:7E",
+     "AP-HALL",
      "joined"
     ],
     [
@@ -1118,7 +1134,7 @@
     [
      "M1",
      "Hall",
-     "22:19:35–22:20:20 · 22:23:50–22:25:35 · 22:28:55–22:30:00 · 22:36:40–22:37:35 · 22:41:45–22:42:30 · 22:51:40–22:52:05"
+     "22:19:35–22:20:40 · 22:23:50–22:25:35 · 22:28:55–22:30:00 · 22:36:40–22:37:35 · 22:41:45–22:42:30 · 22:51:40–22:53:30"
     ],
     [
      "M3",
@@ -1356,49 +1372,53 @@
   "methods": [
    {
     "id": "m1",
-    "text": "The killer went in on their own guest card at 22:13, struck Alexander during an argument and left at 22:19; the study was then locked from the lock app."
+    "text": "The killer went in on their own card during a visit to the study, struck Alexander, and the door was locked from the lock app afterwards."
    },
    {
     "id": "m2",
-    "text": "The killer left the house by the conservatory's terrace door, came in through the study window during the power cut (22:43–22:50), struck Alexander and left the same way – leaving the window ajar."
+    "text": "The killer came in and went out through the study window during the power cut."
    },
    {
     "id": "m3",
-    "text": "The killer took Nora Vale's guest card from the handbag on the hall console at 22:29, went in at 22:30, struck Alexander, came out at 22:36, put the card back at 22:37 and locked the study from the lock app at 22:39."
+    "text": "The killer took someone else's card from the hall, went in, struck Alexander, put the card back – and then locked the study remotely from the lock app."
    },
    {
     "id": "m4",
-    "text": "Nora Vale went in on her own card for the 22:30 'NV' meeting, struck Alexander and left at 22:36; the study was then locked from the lock app at 22:39 to make it look like he had locked himself in."
+    "text": "The killer took someone else's card from the hall, went in, struck Alexander, put the card back – and the study locked itself later on the night schedule."
    },
    {
     "id": "m5",
-    "text": "The killer used the master card STAFF-1 during the power cut, struck Alexander in the dark and locked the door with the mechanical emergency key before 'finding' him at 22:52."
+    "text": "The killer used the master card and the mechanical emergency key, so the door looked locked from the inside."
    },
    {
     "id": "m6",
-    "text": "The killer went in behind Mara Voss at 22:13 while the door was open, hid in the study wing, struck Alexander after 22:27 and slipped out when the door was opened at 22:52."
+    "text": "The killer slipped in behind another visitor, hid in the study wing and left when the door was opened at 22:52."
+   },
+   {
+    "id": "m7",
+    "text": "The killer went in on their own card for an arranged meeting, struck Alexander, and set the lock app to lock the door after they had left."
    }
   ],
   "evidence": [
    {
     "id": "e1",
-    "text": "K2 log: GUEST-3 in at 22:30:04, out at 22:36:37"
+    "text": "K2 card log, 22:30–22:37"
    },
    {
     "id": "e2",
-    "text": "Wi-Fi roaming log: device 0A:E3:5B:D2:41:7E on AP-EAST from 22:30:09 to 22:36:44"
+    "text": "Wi-Fi roaming log, 22:28–22:38"
    },
    {
     "id": "e3",
-    "text": "Smart lock log: LOCKED at 22:39:02 from device iPhone-4"
+    "text": "Smart lock log, 22:39"
    },
    {
     "id": "e4",
-    "text": "DHCP table and device sheet: who 0A:E3:5B:D2:41:7E / iPhone-4 belongs to"
+    "text": "Router DHCP table and the device sheet in the hall"
    },
    {
     "id": "e5",
-    "text": "CVR extract: NV Advisory ApS – phone, director and address"
+    "text": "CVR extract for NV Advisory ApS"
    },
    {
     "id": "e6",
@@ -1418,7 +1438,7 @@
    },
    {
     "id": "e10",
-    "text": "CAM-HALL stills #0415 (22:29:14) and #0416 (22:37:02)"
+    "text": "CAM-HALL stills, 22:29 and 22:37"
    },
    {
     "id": "e11",
@@ -1430,7 +1450,7 @@
    },
    {
     "id": "e13",
-    "text": "K2 log: GUEST-2 in at 22:13:47, out at 22:19:33"
+    "text": "K2 card log, 22:13–22:20"
    },
    {
     "id": "e14",
@@ -1468,21 +1488,7 @@
     "e2",
     "e4"
    ],
-   "one_of": [
-    [
-     "e1",
-     "e3",
-     "e7",
-     "e9",
-     "e10"
-    ],
-    [
-     "e5",
-     "e6",
-     "e19",
-     "e20"
-    ]
-   ],
+   "one_of": [],
    "valid": [
     "e1",
     "e2",
@@ -1522,7 +1528,7 @@
   "proof": [
    "A jury needs: one person in the study wing at the time of the murder, how it was done, and why.",
    "The Wi-Fi log, read with the DHCP table and the device sheet, puts one person in AP-EAST from 22:30 to 22:36. Add one piece that shows how (card, lock or the phone call) and one that shows why (the money trail).",
-   "e2 + e4, then one of e1/e3/e7/e9/e10, then one of e5/e6/e19/e20."
+   "The Wi-Fi log and the DHCP table/device sheet are essential. Then two of: the lock log, the card log, the camera stills, the fibres, Sara's statement, or the money trail."
   ]
  },
  "feedback": {
