@@ -1,4 +1,4 @@
-/* Six Clues – ChatGPT image driver (v13).
+/* Six Clues – ChatGPT image driver (v14).
  * Runs inside a chatgpt.com tab (logged in to Dennis' ChatGPT Plus). Generates the missing
  * mystery images one at a time, crops/resizes them to the site's size, saves them as JPG
  * and downloads them as  6c__<case>__<name>.jpg  (plus a copy in IndexedDB "6c"/"img").
@@ -29,7 +29,7 @@
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const ls = (k, v) => v === undefined ? JSON.parse(localStorage.getItem(k) || 'null') : localStorage.setItem(k, JSON.stringify(v));
-  const S = window.__6c = { running: false, queue: [], failed: [], log: [], current: null, version: 13 };
+  const S = window.__6c = { running: false, queue: [], failed: [], log: [], current: null, version: 14 };
   const log = m => { const line = new Date().toISOString().slice(11, 19) + ' ' + m; S.log.push(line); if (S.log.length > 300) S.log.shift(); console.log('[6c] ' + line); };
 
   setInterval(() => { if (document.title !== BADGE) document.title = BADGE; }, 2000);
@@ -44,7 +44,7 @@
 
   const composer = () => [...document.querySelectorAll('div.ProseMirror[contenteditable="true"]')].find(e => e.offsetParent !== null) || null;
   const btn = label => $$('button[aria-label]').find(b => b.getAttribute('aria-label') === label);
-  const busy = () => !!$$('button[aria-label]').find(b => /^(Stop|Stop streaming|Stop generering|Stop med at streame)/i.test(b.getAttribute('aria-label')));
+  const busy = () => !!$$('button[aria-label]').find(b => b.offsetParent !== null && /^(Stop|Stop streaming|Stop generering|Stop med at streame)/i.test(b.getAttribute('aria-label')));
 
   async function newChat() {
     const b = btn('Ny chat') || btn('New chat');
@@ -77,7 +77,7 @@
 
   async function waitImage() {
     const t0 = Date.now(); let lastSrc = null, stable = 0;
-    while (Date.now() - t0 < 8 * 60e3) {
+    while (Date.now() - t0 < 20 * 60e3) {
       await sleep(4000);
       const txt = document.body.innerText;
       if (/grænse for billed|image generation limit|nået din grænse|reached your limit|try again (later|in)|prøv igen (senere|om)/i.test(txt.slice(-1500))) throw Object.assign(new Error('rate limit'), { limit: true });
@@ -176,5 +176,5 @@
   window.__6cStop = () => { S.running = false; return 'stopping after current image'; };
   window.__6cRequeue = () => { S.queue.push(...S.failed.map(r => (r.tries = 0, r))); S.failed = []; if (!S.running) loop(); return S.queue.length; };
   window.__6cStatus = () => ({ running: S.running, current: S.current, left: S.queue.length, failed: S.failed.map(r => r[0]), log: S.log.slice(-8) });
-  log('driver v13 loaded');
+  log('driver v14 loaded');
 })();
