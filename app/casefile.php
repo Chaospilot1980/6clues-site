@@ -185,10 +185,10 @@ function cf_landing(string $slug): void {
     echo '<p class="eyebrow">Case File · ' . e($d['case_no']) . '</p><h1>' . e($d['title']) . '</h1><p class="lead">' . e($d['teaser']) . '</p>';
     echo '<p class="cf-facts"><span>🔥 ' . e($d['level']) . '</span><span>👥 ' . e($d['players']) . ' players</span><span>⏱ ' . e($d['hours']) . ' hours</span><span>🖨 Print + online</span></p>';
     echo '<p><a class="btn btn-big" href="/case-files/' . e($slug) . '/room">' . ($u ? 'Enter the investigation room' : 'Sign in and enter the investigation room') . '</a> <a class="btn btn-ghost" href="/case-files/' . e($slug) . '/dossier">Print the dossier (PDF)</a></p>';
-    echo '</div></div><div class="cf-how"><div><h3>1 · Print the dossier</h3><p>Suspect profiles, first statements, the cloakroom log and the floor plan go in envelope A. Envelopes B and C stay sealed until the evidence drive tells you to open them.</p></div>';
+    echo '</div></div><div class="cf-how"><div><h3>1 · Print the dossier</h3><p>' . e(ucfirst($d['env_a_desc'] ?? 'suspect profiles, first statements, the cloakroom log and the floor plan')) . ' go in envelope A. Envelopes B and C stay sealed until the evidence drive tells you to open them.</p></div>';
     echo '<div><h3>2 · Open the evidence drive</h3><p>Enter the access code from your dossier. Camera footage, the security system and the victim\'s phone are waiting – but two of them are locked.</p></div>';
     echo '<div><h3>3 · Build your board</h3><p>Pin suspects and evidence to the wall, connect them with red string, rule people out. Invite your team – everyone sees the same board.</p></div>';
-    echo '<div><h3>4 · Make the accusation</h3><p>Who did it, how they got into the vault – and the four pieces of evidence that prove it. All three must be right.</p></div></div></section>';
+    echo '<div><h3>4 · Make the accusation</h3><p>Who did it, ' . e($d['how_desc'] ?? 'how they got into the vault') . ' – and the four pieces of evidence that prove it. All three must be right.</p></div></div></section>';
     page_end();
 }
 
