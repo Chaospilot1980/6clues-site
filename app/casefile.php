@@ -180,7 +180,7 @@ function cf_landing(string $slug): void {
     if (!cf_visible_case($slug) || !($d = cf_data($slug))) { not_found(); return; }
     $u = current_user();
     page_start(['title' => $d['title'] . ' – Case File ' . $d['case_no'] . ' (hard detective game)', 'path' => '/case-files/' . $slug, 'description' => $d['teaser'], 'og_image' => $d['img'] . 'cover.jpg', 'noindex' => !empty(CASEFILES[$slug]['draft'])]);
-    echo '<link rel="stylesheet" href="/assets/css/casefile.css?v=3">';
+    echo '<link rel="stylesheet" href="/assets/css/casefile.css?v=4">';
     echo '<section class="wrap cf-land"><div class="cf-hero"><img src="' . e($d['img']) . 'cover.jpg" alt="" onerror="this.remove()"><div>';
     echo '<p class="eyebrow">Case File · ' . e($d['case_no']) . '</p><h1>' . e($d['title']) . '</h1><p class="lead">' . e($d['teaser']) . '</p>';
     echo '<p class="cf-facts"><span>🔥 ' . e($d['level']) . '</span><span>👥 ' . e($d['players']) . ' players</span><span>⏱ ' . e($d['hours']) . ' hours</span><span>🖨 Print + online</span></p>';
@@ -215,7 +215,7 @@ function cf_room(string $slug): void {
     }
     $team = cf_team_of($uid, $slug);
     page_start(['title' => $d['title'] . ' – investigation room', 'path' => '/case-files/' . $slug . '/room', 'noindex' => true]);
-    echo '<link rel="stylesheet" href="/assets/css/casefile.css?v=3">';
+    echo '<link rel="stylesheet" href="/assets/css/casefile.css?v=4">';
     if (!$team) {
         echo '<section class="wrap narrow cf-gate"><p class="eyebrow">Case File · ' . e($d['case_no']) . '</p><h1>Evidence drive – access</h1><p>Enter the access code printed on the access card in envelope A.</p>';
         if ($err) echo '<p class="cf-err">' . e($err) . '</p>';
@@ -225,7 +225,7 @@ function cf_room(string $slug): void {
     }
     $state = cf_state($team);
     $boot = ['slug' => $slug, 'title' => $d['title'], 'caseNo' => $d['case_no'], 'team' => $team, 'teamNames' => cf_team_names($team), 'csrf' => csrf_token(), 'data' => cf_payload($d, $state)];
-    echo '<div id="cf-app" class="cf-app"></div><script>window.CF=' . json_encode($boot, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . ';</script><script src="/assets/js/casefile.js?v=3"></script>';
+    echo '<div id="cf-app" class="cf-app"></div><script>window.CF=' . json_encode($boot, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . ';</script><script src="/assets/js/casefile.js?v=4"></script>';
     echo '<section class="wrap narrow cf-restart"><details><summary>Start the case again</summary><form method="post">' . csrf_field() . '<input type="hidden" name="restart" value="1"><label class="check"><input type="checkbox" name="sure" value="yes" required> Yes – start a fresh investigation. Your current board, unlocked files and score are left behind, and your team will need the new invite link.</label> <button class="btn btn-ghost">Start again</button></form></details></section>';
     page_end();
 }

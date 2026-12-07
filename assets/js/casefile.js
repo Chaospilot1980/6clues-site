@@ -211,7 +211,7 @@
   function accuse() {
     const m = document.getElementById('cfm'), A = D.accuse;
     if (D.solution) {
-      m.innerHTML = `<div class="cf-sol"><h2>${D.solved ? '✅ Case closed – score ' + D.score + ' / 100' : 'The solution'}</h2>${D.solution.map(p => `<p>${esc(p)}</p>`).join('')}<p><a class="btn" href="/case-files">More case files</a></p></div>`;
+      m.innerHTML = `<div class="cf-sol"><p class="cf-seal-k">${D.solved ? 'CASE CLOSED' : 'THE SEALED ENVELOPE – OPENED'}</p><h2>${D.solved ? '✅ Solved – score ' + D.score + ' / 100' : 'The Truth'}</h2>${D.solution.map(p => `<p>${esc(p)}</p>`).join('')}<p><a class="btn" href="/case-files">More case files</a></p></div>`;
       return;
     }
     m.innerHTML = `<form class="cf-acc" id="af"><h2>Make your accusation</h2><p class="small">All three parts must be right. A wrong accusation costs 10 points.</p>
@@ -219,14 +219,14 @@
       <h3>2 · ${esc(L.method || 'How did the killer get into the vault?')}</h3><div class="cf-opts">${A.methods.map(o => `<label><input type="radio" name="method" value="${o.id}" required> ${esc(o.text)}</label>`).join('')}</div>
       <h3>3 · Choose the ${A.pick} pieces of evidence that prove it</h3><div class="cf-opts" id="ev">${A.evidence.map(o => `<label><input type="checkbox" name="ev" value="${o.id}"> ${esc(o.text)}</label>`).join('')}</div>
       <p><button class="btn btn-big">Submit the accusation</button> <span id="cnt" class="small"></span></p><p id="am" class="cf-err"></p>
-      <p class="small"><button type="button" class="cf-link" id="gu">Give up and reveal the solution</button></p></form>`;
+      </form><div class="cf-seal"><p class="cf-seal-k">SEALED ENVELOPE</p><h3>The Truth</h3><p>Open it only when your team is sure – or has given up. Once it is open, the case is closed for your team.</p><button type="button" class="btn btn-ghost" id="gu">Break the seal</button></div>`;
     const f = m.querySelector('#af'), cnt = m.querySelector('#cnt');
     const upd = () => { const n = f.querySelectorAll('[name=ev]:checked').length; cnt.textContent = n + ' of ' + A.pick + ' chosen'; };
     f.querySelectorAll('[name=ev]').forEach(x => x.onchange = upd); upd();
     f.onsubmit = async e => { e.preventDefault(); const ev = [...f.querySelectorAll('[name=ev]:checked')].map(x => x.value);
       const j = await api('accuse', { culprit: f.culprit.value, method: f.method.value, evidence: ev.join(',') });
       if (j.ok) { render(); } else { m.querySelector('#am').textContent = j.msg || j.error; if (j.attempts != null) D.attempts = j.attempts; if (j.rev) D.rev = j.rev; document.querySelector('.cf-stat').textContent = 'Wrong accusations ' + D.attempts; } };
-    m.querySelector('#gu').onclick = async e => { if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = 'Sure? Click again to reveal everything.'; return; } await api('giveup'); render(); };
+    m.querySelector('#gu').onclick = async e => { if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = 'Sure? Click again – there is no going back.'; return; } await api('giveup'); render(); };
   }
 
   // ---------------- team sync ----------------

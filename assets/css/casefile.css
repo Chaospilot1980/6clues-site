@@ -116,3 +116,7 @@
 .cf-pick button{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid #d8cfbd;background:#fbf7ee;color:#1d1a16;border-radius:6px;padding:6px;cursor:pointer;font-size:13px;line-height:1.2}
 .cf-pick button:hover{outline:2px solid #c0121b}.cf-pick button[disabled]{opacity:.45;cursor:default;outline:0}
 .cf-pick img{width:100%;aspect-ratio:1/1;object-fit:cover}.cf-pick span{font-size:34px}.cf-pick em{font-style:normal}.cf-pick small{color:#7a6a55}
+.cf-seal{margin-top:1.6rem;padding:1.2rem 1.4rem;background:#efe4cc;border:1px solid #b9a57a;border-radius:6px;position:relative;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.cf-seal::after{content:"";position:absolute;right:1.2rem;top:1rem;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d4473b,#8a1c1c);box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.cf-seal h3{margin:.1rem 0 .4rem;font-family:"Special Elite",monospace}
+.cf-seal-k{font:700 .75rem "Courier Prime",monospace;letter-spacing:.15em;color:#8a1c1c;margin:0}

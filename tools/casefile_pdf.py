@@ -184,7 +184,7 @@ else:
     <p class="r">Subtotal {E(iv["subtotal"])}<br>{E(iv["vat"])}<br><b class="ivtot">TOTAL {E(iv["total"])}</b></p><p class="small">{E(iv["pay"])}</p><p class="hand" style="font-size:18pt">{E(iv["note"])}</p><p class="small r">Page 1 of 2</p></div><p class="small c" style="margin-top:8mm">{E(iv["found"])}</p>''', 'p-inv')
 # ---- envelope labels
 lab = lambda k, t: f'<div class="label"><p class="mono red">{E(D["case_no"])} · {E(D["title"]).upper()}</p><p class="big">ENVELOPE {k}</p><p>{t}</p>{stamp("SEALED")}</div>'
-if GEN and D.get('solution'):
+if GEN and D.get('pdf_truth'):
     P('<h2>Envelope labels</h2><p class="small">Cut out and stick on four envelopes.</p>' + lab('A', 'Open first') + lab('B', 'Do NOT open until the evidence drive tells you to') + lab('C', 'Do NOT open until the evidence drive tells you to'))
     P(lab('THE TRUTH', 'Open ONLY when your team has agreed on who, how and why – or has given up.'))
     P('<div class="envtitle"><p class="mono red">SEALED ENVELOPE</p><h1>The Truth</h1><p>Have you written down who did it, how it was done and your four pieces of evidence? Then – and only then – turn the page.</p></div>', 'p-env')
