@@ -108,6 +108,18 @@ def doc(it, env):
           f'<p class="r">Subtotal {E(it["subtotal"])}<br>{E(it["vat"])}<br><b class="ivtot">TOTAL {E(it["total"])}</b></p><p class="small">{E(it["pay"])}</p><p class="hand" style="font-size:18pt">{E(it["note"])}</p></div><p class="small c" style="margin-top:8mm">{E(it["found"])}</p>', 'p-inv')
     elif t == 'post':
         P(f'<div class="web"><p class="mono tiny">instagram.com/{E(it["account"])}</p><h2>@{E(it["account"])}</h2><p class="small">{E(it["posted"])}</p><p style="font-size:14pt">{E(it["caption"])}</p><p class="small">♥ {E(it.get("likes", ""))}</p></div>', 'p-web')
+    elif t == 'browser':
+        secs = ''.join(f'<div class="brw"><div class="brwh">{E(x["device"])} · {E(x["owner"])}</div>' + ''.join(f'<p><span class="mono">{E(a)}</span> {"↗" if k == "visit" else "⌕"} {E(q)}</p>' for a, k, q in x['rows']) + '</div>' for x in it['sections'])
+        P(f'<div class="letterhead"><b>{UNIT}</b><span class="mono">{E(D["case_no"])}</span></div><h2>{ti}</h2><p class="small">{E(it.get("note", ""))}</p>{secs}', 'p-letter')
+    elif t == 'report':
+        for pg in it['pages']:
+            if pg.get('missing'):
+                P(f'<div class="rep miss"><p class="repo">{E(it["org"])}</p><h2>Page {pg["no"]} of 5 – not in the file</h2><p>{E(pg["h"])}</p><p class="small">The page numbers jump from {pg["no"] - 1} to {pg["no"] + 1}.</p></div>', 'p-letter')
+            else:
+                P(f'<div class="rep"><p class="repo">{E(it["org"])}</p><p class="small">{E(it["head"])} · {E(it["date"])}</p><h2>{pg["no"]}. {E(pg["h"])}</h2>' + ''.join(f'<p>{E(x)}</p>' for x in pg['body']) + f'<p class="small r">page {pg["no"]} of 5</p></div>' + (f'<p class="small c">{E(it["found"])}</p>' if pg is it['pages'][-1] else ''), 'p-letter')
+    elif t == 'sigs':
+        rows = ''.join(f'<div class="sg"><p class="small">{E(l)} · {E(src)}</p><p class="hand sg-{k}">{E(tx)}</p></div>' for l, src, tx, k in it['rows'])
+        P(f'<div class="letterhead"><b>NATIONAL FORENSIC CENTRE</b><span class="mono">{E(D["case_no"])}</span></div><h2>{ti}</h2><p class="mono small">{E(it["by"])}</p><p>{E(it["intro"])}</p><div class="sgs">{rows}</div><ul class="lines">' + ''.join(f'<li>{E(x)}</li>' for x in it['findings']) + '</ul>', 'p-letter')
     else:
         raise SystemExit('no PDF renderer for type ' + t)
 
@@ -217,7 +229,7 @@ h1,h2{{font-family:"Special Elite",monospace;font-weight:400}}h2{{font-size:20pt
 .p-trans .stmt p:last-child{{font-family:"Courier Prime",monospace;font-size:10.5pt}}
 .cat{{font-family:Georgia,serif}}.cathead{{font:700 22pt Inter,sans-serif;letter-spacing:.3em;text-align:center;margin:0}}.lot{{border-top:1px solid #ccc;padding:3mm 0}}.lot.hl img{{width:70%;display:block;margin:2mm auto}}.lotno{{font:700 12pt Inter,sans-serif;margin:0}}.lot p{{margin:1mm 0}}
 .hand{{font:15pt/1.25 Caveat,cursive;color:#1a2a6b}}.hand h2{{font:700 22pt Caveat,cursive}}.ct{{border-collapse:collapse;width:100%}}.ct td,.ct th{{border:1px solid #9aa;padding:.6mm 2mm;vertical-align:top}}.p-hand{{background:repeating-linear-gradient(#fff,#fff 7.8mm,#dfe6f2 8mm)}}.hand p{{margin:1.5mm 0}}
-.plan{{width:100%}}.planimg{{width:100%;border:1px solid #999;margin-bottom:4mm}}.p-table .gtab td{{height:auto;padding:1mm 2mm;font-size:9pt}}.p-table .gtab{{margin-top:3mm}}
+.brw{{border:1px solid #bbb;margin:3mm 0}}.brwh{{background:#e8e3d8;padding:1.5mm 2mm;font:600 9pt Inter,sans-serif}}.brw p{{margin:0;padding:1mm 2mm;border-top:1px solid #ddd;font:9.5pt Inter,sans-serif}}.brw span{{display:inline-block;width:28mm;color:#666}}.rep.miss{{background:repeating-linear-gradient(45deg,#eee,#eee 6px,#e2e2e2 6px,#e2e2e2 12px);padding:8mm;font-style:italic}}.repo{{font:600 9pt Inter,sans-serif;letter-spacing:.14em;border-bottom:2px solid #1d3c5a;color:#1d3c5a}}.sgs{{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:4mm 0}}.sg{{border:1px solid #bbb;padding:2mm}}.sg .hand{{font-size:22pt;margin:0;color:#1a2a6b}}.sg-s1{{transform:skewX(-14deg)}}.sg-q{{transform:skewX(12deg)}}.plan{{width:100%}}.planimg{{width:100%;border:1px solid #999;margin-bottom:4mm}}.p-table .gtab td{{height:auto;padding:1mm 2mm;font-size:9pt}}.p-table .gtab{{margin-top:3mm}}
 .acard{{display:grid;grid-template-columns:1fr 46mm;gap:5mm;width:150mm;border:2px dashed #555;padding:6mm;margin:10mm auto;background:#fff}}.acard img{{width:46mm}}.acard p{{margin:0}}.ah{{font:700 15pt Inter,sans-serif;letter-spacing:.08em}}.ab{{font:700 12pt Inter,sans-serif;margin-bottom:2mm!important}}.acode{{font:700 18pt "Courier Prime",monospace;border:2px solid #b3261e;padding:1mm 3mm;display:inline-block;margin-top:1mm!important}}
 .lines li{{margin:2mm 0}}
 .p-nb{{background:repeating-linear-gradient(#fffdf2,#fffdf2 9.6mm,#b8cbe6 10mm)}}.notebook{{font:20pt/10mm Caveat,cursive;color:#14306b;padding-top:8mm}}.notebook p{{margin:0 0 10mm}}

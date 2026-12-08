@@ -292,6 +292,19 @@
     ]
    },
    {
+    "id": "area-map",
+    "type": "plan",
+    "title": "Kystvejen – the villa and its neighbours",
+    "img": "area-map.png",
+    "caption": "Police sketch map, 18 October.",
+    "notes": [
+     "Kystvejen 22 (B. & H. Søgaard): doorbell camera, saves a clip on motion. Clips 17/10: 18:41 a grey Audi turns into no. 18 · 22:06 a fox crosses the road · 22:58 police car with blue lights into no. 18 · 23:07 ambulance. Nothing else – no person, no other car.",
+     "Kystvejen 14: summer house, closed since September. Alarm armed all night, no events.",
+     "Beach path to the villa garden: soft sand, rained on since 21:00. Checked with a torch at 23:25 – no footprints in either direction.",
+     "The garden can only be reached from the beach path or through the house."
+    ]
+   },
+   {
     "id": "device-sheet",
     "type": "table",
     "title": "Guest Wi-Fi – device sheet (hall)",
@@ -362,6 +375,21 @@
     ]
    },
    {
+    "id": "clipping-1962",
+    "type": "newspaper",
+    "title": "Kystposten – 23 June 1962",
+    "paper": "KYSTPOSTEN",
+    "date": "Saturday 23 June 1962",
+    "kicker": "BUILDING",
+    "headline": "'The bunker' on the dunes is finished",
+    "sub": "Young architect Poul Kragh has built a concrete house for the Voss family – and the storms are welcome",
+    "body": [
+     "Locals have laughed at it all spring. Now the concrete house on Kystvejen is finished, and Mrs Inge Voss has the last laugh: 'When the west wind comes, I will be the only one on this road who sleeps.'",
+     "Architect Poul Kragh, 34, has given every window in the house a steel storm latch. A window opens a hand's width – about five centimetres – and no further. 'Wind gets in, sand stays out. A child cannot fall out, and a thief cannot climb in,' Kragh says.",
+     "The house has one way into the private wing at the east end, where Mr Voss will have his study. 'A man should only have one door to his work,' says Mrs Voss. 'Then he knows who is coming.'"
+    ]
+   },
+   {
     "id": "clothes",
     "type": "list",
     "title": "Officer's note – what everyone wore",
@@ -383,6 +411,57 @@
     "title": "Dinner – 21:05",
     "img": "dinner.jpg",
     "caption": "From Mara Voss's phone, 21:05 – a few minutes after Alexander announced that the auditors' report goes out on Sunday at 09:00."
+   },
+   {
+    "id": "audit-draft",
+    "type": "report",
+    "title": "Kronborg Revision – draft report (pages found on the desk)",
+    "org": "KRONBORG REVISION · state-authorised public accountants",
+    "head": "Special review – consultancy costs, Voss Ejendomme A/S",
+    "date": "Draft 15 October 2026 · confidential",
+    "found": "Found in the study printer tray at 23:35. Printed 17/10 at 20:31 from A. Voss's account – five pages sent to the printer.",
+    "pages": [
+     {
+      "no": 1,
+      "h": "Summary",
+      "body": [
+       "During the 2026 audit we reviewed all payments for external consultancy over DKK 250,000.",
+       "Three payments to NV Advisory ApS (CVR 4218 7733), in total DKK 4,310,000 including VAT, could not be matched to a contract, a deliverable or an internal request.",
+       "We have not yet been able to confirm that the company is known to management."
+      ]
+     },
+     {
+      "no": 2,
+      "h": "The three invoices",
+      "body": [
+       "Invoice 401 · 12 March 2024 · DKK 1,125,000.",
+       "Invoice 409 · 3 June 2025 · DKK 1,345,000.",
+       "Invoice 417 · 2 October 2026 · DKK 1,840,000.",
+       "NV Advisory ApS was registered on 9 February 2024 – four weeks before the first invoice. It has no website and no other known customers. All three invoices are paid to the same account."
+      ]
+     },
+     {
+      "no": 3,
+      "missing": true,
+      "h": "Booking and approval trail"
+     },
+     {
+      "no": 4,
+      "h": "Weaknesses in the approval process",
+      "body": [
+       "Invoices can be booked and approved from the same office laptop. The e-signature of the managing director is stored on that laptop and can be used by anyone who is logged in to it.",
+       "We recommend that approval is moved to the director's own device, and that no one may both book and approve a payment."
+      ]
+     },
+     {
+      "no": 5,
+      "h": "Next steps",
+      "body": [
+       "We ask management to confirm in writing by Monday 19 October 2026 whether NV Advisory ApS is a known supplier.",
+       "If it is not, we are obliged to report the matter. The case file goes to management on Sunday 18 October at 09:00."
+      ]
+     }
+    ]
    }
   ],
   "B": [
@@ -447,6 +526,51 @@
       "Grey",
       "70 % merino wool, 30 % acrylic"
      ]
+    ]
+   },
+   {
+    "id": "sig-exam",
+    "type": "sigs",
+    "title": "Document examination – handwritten 'OK – AV' on the invoices",
+    "by": "Forensic document examiner K. Mørch, National Forensic Centre · 23 October",
+    "intro": "The paper copies of invoices 401, 409 and 417 in the office binder carry handwritten initials 'OK – AV' next to the e-signature stamp. Alexander always initialled paper copies by hand. Asked: did he write these?",
+    "rows": [
+     [
+      "Specimen 1",
+      "A. Voss – will, signed 2019",
+      "OK – AV",
+      "s1"
+     ],
+     [
+      "Specimen 2",
+      "A. Voss – notebook on the desk",
+      "OK – AV",
+      "s1"
+     ],
+     [
+      "Questioned 1",
+      "Invoice 401, paper copy",
+      "OK – AV",
+      "q"
+     ],
+     [
+      "Questioned 2",
+      "Invoice 417, paper copy",
+      "OK – AV",
+      "q"
+     ],
+     [
+      "Specimen 3",
+      "N. Vale – guest Wi-Fi device sheet",
+      "N. Vale",
+      "s2"
+     ]
+    ],
+    "findings": [
+     "Alexander's initials lean to the right and the 'V' is made in one stroke. In the questioned initials the 'V' is made in two strokes and the writing leans back.",
+     "The ink is smeared to the right of the downstrokes in all three questioned initials. This happens when the hand moves over wet ink – typical of a left-handed writer.",
+     "Conclusion: the questioned initials were very probably NOT written by Alexander Voss. They were very probably written by a left-handed person.",
+     "Nora Vale (right-handed; specimen 3): excluded. Specimens from the other left-handed people in the case have been requested but had not arrived when this report was written."
     ]
    },
    {
@@ -587,6 +711,138 @@
     "pay": "Payment within 8 days to the account on file.",
     "note": "Approved – A.V. (e-signature, 3/10 09:40)",
     "found": "Copy from the auditors' file (Kronborg Revision). Invoices 401 and 409 from the same company are in the same form."
+   },
+   {
+    "id": "search",
+    "type": "browser",
+    "title": "Search history – three phones (court order, 21 October)",
+    "note": "Recovered from the phones' browsers. Private browsing could not be recovered. Times are the phones' own clocks.",
+    "sections": [
+     {
+      "device": "iPhone-4",
+      "owner": "Liv Brandt",
+      "rows": [
+       [
+        "16 Oct 18:14",
+        "search",
+        "economic who booked an invoice audit trail"
+       ],
+       [
+        "16 Oct 18:22",
+        "visit",
+        "virk.dk – Change of director in an ApS"
+       ],
+       [
+        "16 Oct 23:51",
+        "search",
+        "how long does SØIK take before they charge someone"
+       ],
+       [
+        "17 Oct 09:03",
+        "search",
+        "løkken weather saturday"
+       ],
+       [
+        "17 Oct 21:40",
+        "search",
+        "hp printer print both sides"
+       ],
+       [
+        "17 Oct 22:41",
+        "search",
+        "lock app history does it show which phone"
+       ],
+       [
+        "17 Oct 22:44",
+        "search",
+        "mesh wifi does the router save where a phone has been"
+       ],
+       [
+        "18 Oct 00:37",
+        "search",
+        "wool fibres police how long can they find them"
+       ],
+       [
+        "18 Oct 00:52",
+        "search",
+        "one way flight billund bangkok"
+       ]
+      ]
+     },
+     {
+      "device": "Pixel-8",
+      "owner": "Emil Voss",
+      "rows": [
+       [
+        "17 Oct 19:52",
+        "search",
+        "is an IOU valid if the original is destroyed denmark"
+       ],
+       [
+        "17 Oct 22:31",
+        "search",
+        "is it theft to take back your own IOU"
+       ],
+       [
+        "17 Oct 22:39",
+        "search",
+        "burn paper without setting off smoke alarm"
+       ],
+       [
+        "18 Oct 01:10",
+        "search",
+        "criminal defence lawyer aalborg weekend"
+       ]
+      ]
+     },
+     {
+      "device": "iPhone",
+      "owner": "Nora Vale",
+      "rows": [
+       [
+        "15 Oct 22:10",
+        "search",
+        "shareholders agreement right of first refusal buyout"
+       ],
+       [
+        "17 Oct 22:21",
+        "search",
+        "jens halberg halberg capital"
+       ],
+       [
+        "17 Oct 22:25",
+        "visit",
+        "meet.halberg.dk/vale-1017"
+       ],
+       [
+        "17 Oct 23:58",
+        "search",
+        "can police use my phone location as evidence"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "audit-p3",
+    "type": "report",
+    "title": "Kronborg Revision – the missing page 3",
+    "org": "KRONBORG REVISION · state-authorised public accountants",
+    "head": "Special review – consultancy costs, Voss Ejendomme A/S",
+    "date": "Draft 15 October 2026 · page 3 of 5",
+    "found": "Sent again to the police by partner Peter Juhl on 21 October. 'Alexander had all five pages. Page 3 is the one that matters.'",
+    "pages": [
+     {
+      "no": 3,
+      "h": "Booking and approval trail",
+      "body": [
+       "All three invoices were entered in the accounting system by user 'lbr'.",
+       "Each was approved with A. Voss's e-signature within 30 minutes, from office laptop VOSS-LT-02 – logged in as 'lbr'. Alexander's own laptop, VOSS-LT-01, shows no activity at those times.",
+       "On 12 March 2024 at 09:40, when invoice 401 was approved, A. Voss was on flight SK 2865 from Aalborg to Copenhagen (boarding pass in the travel file).",
+       "We have asked management who uses the login 'lbr'."
+      ]
+     }
+    ]
    }
   ]
  },
@@ -1625,6 +1881,26 @@
    {
     "id": "e20",
     "text": "Invoices 401, 409 and 417 and the auditor's email"
+   },
+   {
+    "id": "e21",
+    "text": "Search history on Liv Brandt's phone, 16–18 October"
+   },
+   {
+    "id": "e22",
+    "text": "Kronborg Revision, page 3: booked and approved by user 'lbr'"
+   },
+   {
+    "id": "e23",
+    "text": "Document examination of the 'OK – AV' initials"
+   },
+   {
+    "id": "e24",
+    "text": "Kystposten 1962: the storm latches on the windows"
+   },
+   {
+    "id": "e25",
+    "text": "Doorbell camera at Kystvejen 22"
    }
   ],
   "answer": {
@@ -1646,7 +1922,9 @@
     "e9",
     "e10",
     "e19",
-    "e20"
+    "e20",
+    "e21",
+    "e22"
    ]
   }
  },
