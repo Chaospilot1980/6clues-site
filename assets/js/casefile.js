@@ -56,6 +56,7 @@
 <button class="btn">Submit case note</button></form><p id="lm" class="cf-err"></p><p class="small">Stuck? See 💡 Hints.</p></div>`;
       v.querySelector('#nf').onsubmit = async e => { e.preventDefault(); const j = await api('unlock', { lock: f.lock, choice: e.target.c.value, ev: e.target.ev.value });
         if (j.ok) { render(); modal(`<h2>🔓 ${esc(f.lockTitle)}</h2><p class="cf-big">${esc(j.msg)}</p>`); } else v.querySelector('#lm').textContent = j.msg || j.error; };
+      return;
     } else if (f.locked) {
       v.innerHTML = `<div class="cf-lock"><div class="cf-lock-ic">🔒</div><h2>${esc(f.lockTitle)}</h2><p>${esc(f.prompt)}</p><form id="lf"><input name="a" autocomplete="off" required> <button class="btn">Unlock</button></form><p id="lm" class="cf-err"></p><p class="small">Stuck? See 💡 Hints.</p></div>`;
       v.querySelector('#lf').onsubmit = async e => { e.preventDefault(); const j = await api('unlock', { lock: f.lock, answer: e.target.a.value });
