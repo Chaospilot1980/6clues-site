@@ -43,7 +43,7 @@ room = f'https://6clues.com/case-files/{slug}/room'
 P(f'''<h2>How to play</h2><ol class="how">
 <li><b>Print</b> this file. Put the pages for envelope A, B and C into three envelopes (or folders) and stick the labels from the last page on them.</li>
 <li><b>Open envelope A</b>. It holds {E(D.get('env_a_desc', 'the briefing, the suspect profiles, the first statements, the cloakroom log, the floor plan'))} and your access card.</li>
-<li><b>Open the evidence drive</b> at <span class="mono">6clues.com/case-files/{slug}/room</span> (or scan the QR code on the access card), sign in and enter the access code. Two folders on the drive are locked – you will have to work out the passwords from the documents.</li>
+<li><b>Open the evidence drive</b> at <span class="mono">6clues.com/case-files/{slug}/room</span> (or scan the QR code on the access card), sign in and enter the access code. Two folders on the drive are locked – {E(D.get('lock_desc', 'you will have to work out the passwords from the documents'))}.</li>
 <li><b>Only open envelopes B and C when the drive tells you to.</b> No peeking – they would spoil the case.</li>
 <li><b>Build your board</b> on the website: pin suspects and evidence, connect them with red string, rule people out. Invite your team with one link – everybody sees the same board.</li>
 <li><b>Make the accusation</b> online: who did it, {E(D.get('how_desc', 'how they got into the vault'))}, and the four pieces of evidence that prove it. All three parts must be right.</li></ol>

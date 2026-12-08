@@ -124,3 +124,4 @@
 .cf-int-q{display:flex;flex-direction:column;gap:.4rem;align-items:flex-start}.cf-int-q .btn{text-align:left}
 .cf-ev{max-width:100%;padding:.4rem;font-size:.95rem}
 .cf-tr{margin-top:1rem;border-top:1px dashed #b9a57a;padding-top:.6rem}.cf-tr-e{margin-bottom:.8rem}.cf-tr-q{margin:0;color:#6b5a3a;font-size:.9rem}.cf-tr-a{margin:.2rem 0 0;font-family:"Courier Prime",monospace}
+.cf-note{text-align:left;max-width:640px}.cf-opts{display:flex;flex-direction:column;gap:.45rem;margin:1rem 0}.cf-opts label{display:flex;gap:.5rem;align-items:flex-start;cursor:pointer}

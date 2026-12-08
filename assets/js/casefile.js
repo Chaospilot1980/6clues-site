@@ -48,7 +48,15 @@
     m.innerHTML = `<div class="cf-drive"><aside>${D.folders.map(x => `<button data-f="${x.id}" class="${x.id === f.id ? 'on' : ''}">${x.locked ? '🔒' : '📂'} ${esc(x.title)}</button>`).join('')}</aside><section id="fv"></section></div>`;
     m.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { folder = b.dataset.f; drive(); });
     const v = m.querySelector('#fv');
-    if (f.locked) {
+    if (f.locked && f.note) {
+      const evs = Object.entries(D.items).filter(([k, x]) => x.type !== 'interrogation').sort((x, y) => x[1].title.localeCompare(y[1].title));
+      v.innerHTML = `<div class="cf-lock cf-note"><div class="cf-lock-ic">🗂</div><p class="cf-seal-k">CASE NOTE – ${esc(f.lockTitle)}</p><h2>${esc(f.note.q)}</h2><p class="small">${esc(f.prompt)}</p>
+<form id="nf"><div class="cf-opts">${f.note.options.map((o, i) => `<label><input type="radio" name="c" value="${i}" required> ${esc(o)}</label>`).join('')}</div>
+<p><b>${esc(f.note.why)}</b><br><select name="ev" class="cf-ev" required><option value="">– choose a document –</option>${evs.map(([k, x]) => `<option value="${esc(k)}">${esc(x.title)}</option>`).join('')}</select></p>
+<button class="btn">Submit case note</button></form><p id="lm" class="cf-err"></p><p class="small">Stuck? See 💡 Hints.</p></div>`;
+      v.querySelector('#nf').onsubmit = async e => { e.preventDefault(); const j = await api('unlock', { lock: f.lock, choice: e.target.c.value, ev: e.target.ev.value });
+        if (j.ok) { render(); modal(`<h2>🔓 ${esc(f.lockTitle)}</h2><p class="cf-big">${esc(j.msg)}</p>`); } else v.querySelector('#lm').textContent = j.msg || j.error; };
+    } else if (f.locked) {
       v.innerHTML = `<div class="cf-lock"><div class="cf-lock-ic">🔒</div><h2>${esc(f.lockTitle)}</h2><p>${esc(f.prompt)}</p><form id="lf"><input name="a" autocomplete="off" required> <button class="btn">Unlock</button></form><p id="lm" class="cf-err"></p><p class="small">Stuck? See 💡 Hints.</p></div>`;
       v.querySelector('#lf').onsubmit = async e => { e.preventDefault(); const j = await api('unlock', { lock: f.lock, answer: e.target.a.value });
         if (j.ok) { render(); modal(`<h2>🔓 ${esc(f.lockTitle)}</h2><p class="cf-big">${esc(j.msg)}</p>`); } else v.querySelector('#lm').textContent = j.msg || j.error; };

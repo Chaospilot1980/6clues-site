@@ -127,7 +127,8 @@ function cf_payload(array $d, array $state): array {
     foreach ($d['drive']['folders'] as $f) {
         $locked = !empty($f['lock']) && !in_array($f['lock'], $un, true);
         $fo = ['id' => $f['id'], 'title' => $f['title'], 'locked' => $locked, 'items' => []];
-        if ($locked) { $fo['lock'] = $f['lock']; $fo['prompt'] = $d['locks'][$f['lock']]['prompt']; $fo['lockTitle'] = $d['locks'][$f['lock']]['title']; }
+        if ($locked) { $L = $d['locks'][$f['lock']]; $fo['lock'] = $f['lock']; $fo['prompt'] = $L['prompt']; $fo['lockTitle'] = $L['title'];
+            if (!empty($L['note'])) $fo['note'] = ['q' => $L['note']['q'], 'options' => $L['note']['options'], 'why' => $L['note']['why']]; }
         else foreach ($f['items'] as $id) {
             $it = $d['items'][$id];
             foreach (['img', 'video', 'poster'] as $k) if (!empty($it[$k])) $it[$k] = $img . $it[$k];
@@ -194,7 +195,7 @@ function cf_landing(string $slug): void {
     if (!cf_visible_case($slug) || !($d = cf_data($slug))) { not_found(); return; }
     $u = current_user();
     page_start(['title' => $d['title'] . ' – Case File ' . $d['case_no'] . ' (hard detective game)', 'path' => '/case-files/' . $slug, 'description' => $d['teaser'], 'og_image' => $d['img'] . 'cover.jpg', 'noindex' => !empty(CASEFILES[$slug]['draft'])]);
-    echo '<link rel="stylesheet" href="/assets/css/casefile.css?v=5">';
+    echo '<link rel="stylesheet" href="/assets/css/casefile.css?v=6">';
     echo '<section class="wrap cf-land"><div class="cf-hero"><img src="' . e($d['img']) . 'cover.jpg" alt="" onerror="this.remove()"><div>';
     echo '<p class="eyebrow">Case File · ' . e($d['case_no']) . '</p><h1>' . e($d['title']) . '</h1><p class="lead">' . e($d['teaser']) . '</p>';
     echo '<p class="cf-facts"><span>🔥 ' . e($d['level']) . '</span><span>👥 ' . e($d['players']) . ' players</span><span>⏱ ' . e($d['hours']) . ' hours</span><span>🖨 Print + online</span></p>';
@@ -229,7 +230,7 @@ function cf_room(string $slug): void {
     }
     $team = cf_team_of($uid, $slug);
     page_start(['title' => $d['title'] . ' – investigation room', 'path' => '/case-files/' . $slug . '/room', 'noindex' => true]);
-    echo '<link rel="stylesheet" href="/assets/css/casefile.css?v=5">';
+    echo '<link rel="stylesheet" href="/assets/css/casefile.css?v=6">';
     if (!$team) {
         echo '<section class="wrap narrow cf-gate"><p class="eyebrow">Case File · ' . e($d['case_no']) . '</p><h1>Evidence drive – access</h1><p>Enter the access code printed on the access card in envelope A.</p>';
         if ($err) echo '<p class="cf-err">' . e($err) . '</p>';
@@ -239,7 +240,7 @@ function cf_room(string $slug): void {
     }
     $state = cf_state($team);
     $boot = ['slug' => $slug, 'title' => $d['title'], 'caseNo' => $d['case_no'], 'team' => $team, 'teamNames' => cf_team_names($team), 'csrf' => csrf_token(), 'data' => cf_payload($d, $state)];
-    echo '<div id="cf-app" class="cf-app"></div><script>window.CF=' . json_encode($boot, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . ';</script><script src="/assets/js/casefile.js?v=5"></script>';
+    echo '<div id="cf-app" class="cf-app"></div><script>window.CF=' . json_encode($boot, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . ';</script><script src="/assets/js/casefile.js?v=6"></script>';
     echo '<section class="wrap narrow cf-restart"><details><summary>Start the case again</summary><form method="post">' . csrf_field() . '<input type="hidden" name="restart" value="1"><label class="check"><input type="checkbox" name="sure" value="yes" required> Yes – start a fresh investigation. Your current board, unlocked files and score are left behind, and your team will need the new invite link.</label> <button class="btn btn-ghost">Start again</button></form></details></section>';
     page_end();
 }
@@ -275,8 +276,16 @@ function cf_api(string $slug): void {
     if ($act === 'unlock') {
         $lock = (string)($_POST['lock'] ?? '');
         if (!isset($d['locks'][$lock])) $out(['error' => 'Unknown lock.'], 400);
-        $ok = in_array(cf_norm((string)($_POST['answer'] ?? '')), array_map('cf_norm', $d['locks'][$lock]['answers']), true);
-        if (!$ok) $out(['ok' => false, 'msg' => 'Access denied.']);
+        $L = $d['locks'][$lock];
+        if (!empty($L['note'])) {
+            // Case Note: the right conclusion AND a piece of evidence that supports it.
+            $ch = (int)($_POST['choice'] ?? -1); $ev = (string)($_POST['ev'] ?? '');
+            if ($ch !== (int)$L['note']['answer']) $out(['ok' => false, 'msg' => 'ERROR – that conclusion does not fit the evidence. Think again.']);
+            if (!in_array($ev, $L['note']['evidence'], true)) $out(['ok' => false, 'msg' => 'ERROR – right idea, but that evidence does not prove it. Which document shows it?']);
+        } else {
+            $ok = in_array(cf_norm((string)($_POST['answer'] ?? '')), array_map('cf_norm', $L['answers']), true);
+            if (!$ok) $out(['ok' => false, 'msg' => 'Access denied.']);
+        }
         if (!in_array($lock, $state['unlocked'], true)) { $state['unlocked'][] = $lock; cf_save($team, ['unlocked' => $state['unlocked'], 'rev' => $state['rev'] + 1]); log_event('casefile_unlock', $slug . ':' . $lock); }
         $full(['ok' => true, 'msg' => $d['locks'][$lock]['after']]);
     }

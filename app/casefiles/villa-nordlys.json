@@ -16,6 +16,7 @@
  "location": "Hjørring Police Station / Villa Nordlys",
  "env_a_desc": "the briefing, the suspect profiles, the first statements, the house manual, the floor plan and a few papers from the house",
  "how_desc": "how they got into the study and how the door was locked",
+ "lock_desc": "each one opens when your team submits a case note – the right conclusion plus the evidence that proves it",
  "labels": {
   "security": "Getting into the alarm & network panel",
   "phone": "Unlocking Alexander's phone",
@@ -34,6 +35,7 @@
    "Six people were in the house. All six had a reason. Several of them have already changed their story.",
    "Envelope A holds the profiles, the first statements, the house manual, the floor plan and a few papers from the house. The digital evidence is on the evidence drive: the hall camera, open sources – and, locked, the house systems and Alexander's phone. Your access card is in this envelope.",
    "A word of warning. The last team that looked at this case was sure it was Nora Vale within the hour. In this house, the first answer is usually the wrong one.",
+   "The card log shows Nora Vale's guest card going into the study wing at 22:30 and out again at 22:36. That is why the last team stopped looking. The house systems and Alexander's phone are locked on the drive – I release them when your case notes hold up.",
    "I need three things: who did it, how it was done – how they got in and how that door was locked – and the four pieces of evidence that will hold up in court."
   ]
  },
@@ -274,7 +276,7 @@
      "STUDY DOOR: smart lock. It opens from the inside with the handle. It locks with the mechanical key, from the lock app (users 'admin' and 'viktor'), or by the nightly schedule.",
      "WI-FI: six mesh access points (see floor plan). All phones and tablets must be signed in on the device sheet in the hall – L. Brandt keeps it.",
      "SENSORS: motion sensors M1 (hall), M3 (kitchen), M5 (conservatory), M6 (dining room). Hall camera CAM-HALL saves a still image each time it detects motion. Sensors, camera and Wi-Fi run on mains power.",
-     "ALARM & NETWORK PANEL: the admin password is the house number followed by the year the house was built. Do not write it down anywhere else."
+     "ALARM & NETWORK PANEL: card, lock, sensor and Wi-Fi logs are kept for 30 days and can be exported for the insurer or the police."
     ]
    },
    {
@@ -452,7 +454,7 @@
     "type": "notebook",
     "title": "Alexander Voss – notebook, last page (desk)",
     "lines": [
-     "Phone: Mum's day + month, then the house number. Same as always.",
+     "Phone code: Mum's birthday + the house. Same as always.",
      "417 → NV. Who IS NV? Nora swears it isn't her. Check the number.",
      "22:30 – end it. Quietly. Then the police.",
      "Elias 09:30 – new will: Sofie only. Mara will explode.",
@@ -1460,20 +1462,47 @@
  },
  "locks": {
   "security": {
-   "title": "Alarm & network panel – admin login",
-   "prompt": "Enter the admin password.",
-   "answers": [
-    "181962"
-   ],
-   "after": "Access granted. Now open ENVELOPE B."
+   "title": "House systems",
+   "prompt": "The police exported the alarm, card and Wi-Fi logs. Commissioner Krogh releases them when your first case note holds up.",
+   "answers": [],
+   "note": {
+    "q": "Nora Vale's guest card went into the study wing at 22:30. Where was Nora herself at that moment?",
+    "options": [
+     "In the study wing – she used her own card.",
+     "In the conservatory – her card was in her handbag in the hall.",
+     "Upstairs in her guest room.",
+     "In the kitchen with Emil Voss.",
+     "Outside in the garden, by the study window."
+    ],
+    "answer": 1,
+    "why": "Which piece of evidence shows it?",
+    "evidence": [
+     "cam-list",
+     "console"
+    ]
+   },
+   "after": "Case note accepted. The house systems are open – and you may open ENVELOPE B."
   },
   "phone": {
    "title": "Alexander's phone",
-   "prompt": "Enter the 6-digit passcode.",
-   "answers": [
-    "030518"
-   ],
-   "after": "Unlocked. Now open ENVELOPE C."
+   "prompt": "Alexander's phone has been unlocked by the lab. Krogh releases it when your second case note holds up.",
+   "answers": [],
+   "note": {
+    "q": "The study was locked at 22:39 – a few minutes after the killer had left. How was it locked?",
+    "options": [
+     "Alexander locked it himself from inside before he died.",
+     "The night schedule locked it automatically.",
+     "Viktor Holm locked it with the mechanical emergency key.",
+     "Someone outside the study locked it remotely with the lock app.",
+     "The killer turned the key from the garden through the open window."
+    ],
+    "answer": 3,
+    "why": "Which piece of evidence proves it?",
+    "evidence": [
+     "lock"
+    ]
+   },
+   "after": "Case note accepted. Alexander's phone is open – and you may open ENVELOPE C."
   }
  },
  "accuse": {
@@ -1623,14 +1652,14 @@
  },
  "hints": {
   "security": [
-   "The password rule is in the house manual in envelope A.",
-   "The house number is in the address. The year the house was built is in an old newspaper clipping.",
-   "Kystvejen 18, built in 1962: 181962."
+   "Nora says she left her handbag – with the card – on the hall console. Is there anything that saw the hall?",
+   "The hall camera folder has a list of every motion still. Look at 22:23:58.",
+   "She put the bag on the console and walked to the conservatory: answer 2, evidence: CAM-HALL – motion stills."
   ],
   "phone": [
-   "Alexander wrote himself a reminder. It is in envelope B.",
-   "'Mum' is Inge Voss. The clipping gives her birthday – day and month – and the house is still number 18.",
-   "3 May → 0305, then 18: 030518."
+   "The house manual lists every way the study door can be locked.",
+   "Read the smart lock event log in the house systems folder – who, and from which device?",
+   "LOCKED 22:39:02 – App, remote via bridge: answer 4, evidence: the smart lock event log."
   ],
   "who": [
    "The card that went in at 22:30 belonged to Nora. Was Nora holding it? Where was she, according to things that cannot lie – sensors, Wi-Fi, a witness on a video call?",
