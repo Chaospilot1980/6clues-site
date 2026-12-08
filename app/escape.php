@@ -56,7 +56,7 @@ const ESCAPE_ROOMS = [
         'title' => 'The Frostwick Sleigh',
         'tagline' => 'A Christmas escape room for two – even if you’re miles apart.',
         'teaser' => 'Christmas Eve in Frostwick. A snowstorm has knocked out the lights and the last sleigh can’t leave. One of you is in the post office, the other in the toy workshop – only a brass mail tube connects you. Talk, swap items and get the sleigh in the air before midnight.',
-        'minutes' => 45, 'players' => '2 (or solo)', 'rooms' => 4, 'puzzles' => 8, 'status' => 'New', 'level' => 1, 'engine' => true, 'invite' => '🎄 I\'m in the Frostwick post office – you\'re in the toy workshop across the square. We have to work together to get the sleigh in the air before midnight! Free, no sign-up, one phone each:', 'partner' => true, 'draft' => true,
+        'minutes' => 45, 'players' => '2 (or solo)', 'rooms' => 4, 'puzzles' => 8, 'status' => 'New', 'level' => 1, 'engine' => true, 'invite' => '🎄 I\'m in the Frostwick post office – you\'re in the toy workshop across the square. We have to work together to get the sleigh in the air before midnight! Free, no sign-up, one phone each:', 'partner' => true,
     ],
     'the-two-cabins' => [
         'title' => 'The Two Cabins',
