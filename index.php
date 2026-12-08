@@ -1623,7 +1623,7 @@ function gn_index(): void {
 <section class="wrap cf-promo" id="premium">
   <a class="cf-promo-card" href="/case-files/lot-47">
     <img src="/assets/img/casefiles/lot-47/cover.jpg" alt="Lot 47 – premium murder mystery case file" loading="lazy" width="480" height="300">
-    <div><p class="kicker">New · Premium Case File · Hard</p>
+    <div><p class="kicker">New · Premium Case File · Difficulty: HIGH</p>
     <h2>Lot 47 – our hardest murder mystery yet</h2>
     <p>A gala night, a locked auction-house vault and five suspects with a motive. A printable police dossier plus an online evidence room with CCTV footage, phone data and a red-string investigation board. 1–6 players, 3–4 hours.</p>
     <span class="btn">Open the case file</span></div>
