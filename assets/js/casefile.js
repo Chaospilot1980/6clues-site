@@ -58,7 +58,7 @@
     v.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openItem(b.dataset.open));
   }
   const thumbOf = it => it.img || it.poster || null;
-  const iconOf = it => ({ table: '📊', ticket: '🧾', chat: '💬', email: '✉️', video: '🎞', statement: '🗣', letter: '📨', memo: '📄', catalogue: '📖', cloakroom: '🧥', floorplan: '🗺', plan: '🗺', photo: '📷', cctv: '📹', list: '🔬', notebook: '📓', receipt: '🧾', dossier: '🪪', post: '📱', newspaper: '📰', contract: '📜', tabloid: '🗞', guestlist: '🖊', invoice: '🧾' })[it.type] || '📄';
+  const iconOf = it => ({ table: '📊', ticket: '🧾', chat: '💬', email: '✉️', video: '🎞', statement: '🗣', letter: '📨', memo: '📄', catalogue: '📖', cloakroom: '🧥', floorplan: '🗺', plan: '🗺', interrogation: '🎙', photo: '📷', cctv: '📹', list: '🔬', notebook: '📓', receipt: '🧾', dossier: '🪪', post: '📱', newspaper: '📰', contract: '📜', tabloid: '🗞', guestlist: '🖊', invoice: '🧾' })[it.type] || '📄';
   function fileTile(id) {
     const it = D.items[id], t = thumbOf(it);
     return `<button class="cf-file" data-open="${id}">${t ? `<img src="${esc(t)}" alt="" loading="lazy">` : `<span class="cf-ico">${iconOf(it)}</span>`}<span>${esc(it.title)}</span></button>`;
@@ -95,6 +95,14 @@
       case 'memo': return `<div class="cf-letter"><p class="small">${esc(it.from)} · ${esc(it.date)}</p>${it.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
       case 'catalogue': return `<div class="cf-cat"><p class="small">${esc(it.sale)}</p>${it.lots.map(l => `<div class="${l.highlight ? 'hl' : ''}">${l.highlight && it.img ? `<img src="${esc(it.img)}" alt="">` : ''}<b>Lot ${l.no}</b> · ${esc(l.artist)}<br><i>${esc(l.title)}</i><br>Estimate ${esc(l.estimate)}${l.text ? `<p>${esc(l.text)}</p>` : ''}</div>`).join('')}</div>`;
       case 'cloakroom': return `<div class="cf-hand">${table(['Ticket', 'Hook', 'Item', 'In', 'Out', 'Note'], it.rows)}${it.notes.map(n => `<p>${esc(n)}</p>`).join('')}</div>`;
+      case 'interrogation': {
+        const evs = Object.entries(D.items).filter(([k, v]) => v.type !== 'interrogation').sort((x, y) => x[1].title.localeCompare(y[1].title));
+        return `<div class="cf-int"><img class="cf-int-p" src="${esc(it.img)}" alt=""><p class="cf-int-i"><i>${esc(it.intro)}</i></p></div>
+<h3>Ask</h3><div class="cf-int-q">${it.questions.map((q, i) => `<button type="button" class="btn btn-ghost btn-small" data-q="${i}">${esc(q.q)}</button>`).join('')}</div>
+<h3>Confront with evidence</h3><p class="small">Put a piece of evidence on the table and watch the reaction. New questions and reactions appear when you open more of the case.</p>
+<p><select id="cf-ev" class="cf-ev">${evs.map(([k, v]) => `<option value="${esc(k)}">${esc(v.title)}</option>`).join('')}</select> <button type="button" class="btn btn-small" id="cf-conf">Show it</button></p>
+<div id="cf-tr" class="cf-tr"></div>`;
+      }
       case 'plan': return `<figure class="cf-photo"><img src="${esc(it.img)}" alt=""><figcaption>${esc(it.caption || '')}</figcaption></figure>${it.notes ? `<ul class="cf-lines">${it.notes.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}`;
       case 'floorplan': return `<div class="cf-plan">${[['Ground floor', it.ground], ['First floor', it.first], ['Basement', it.basement], ['Cameras', it.cameras]].map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`;
       case 'newspaper': return `<div class="cf-paper"><p class="cf-ph">${esc(it.paper)}</p><p class="small">${esc(it.date)} · ${esc(it.kicker)}</p><h3>${esc(it.headline)}</h3><p><i>${esc(it.sub)}</i></p>${it.body.map(p => `<p>${esc(p)}</p>`).join('')}</div>`;
@@ -122,6 +130,13 @@
     const z = document.querySelector('.cf-zoom');
     if (z) { const img = z.querySelector('img'); z.onclick = () => z.classList.toggle('on'); z.onmousemove = e => { if (!z.classList.contains('on')) return; const r = z.getBoundingClientRect(); img.style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`; }; }
     document.getElementById('pin').onclick = () => { pin(id); document.getElementById('pin').disabled = true; document.getElementById('pin').textContent = '📌 On the board'; };
+    if (it.type === 'interrogation') {
+      const tr = document.getElementById('cf-tr'), who = esc(D.suspects.find(x => x.id === it.who)?.name || '');
+      const add = (q, a) => { tr.insertAdjacentHTML('afterbegin', `<div class="cf-tr-e"><p class="cf-tr-q">${q}</p><p class="cf-tr-a"><b>${who}:</b> ${esc(a)}</p></div>`); };
+      document.querySelectorAll('.cf-int-q [data-q]').forEach(b => b.onclick = () => { const q = it.questions[+b.dataset.q]; add('You: ' + esc(q.q), q.a); });
+      document.getElementById('cf-conf').onclick = () => { const ev = document.getElementById('cf-ev').value; const c = it.confront.find(x => x.ev === ev);
+        add('You put <b>' + esc(D.items[ev]?.title || ev) + '</b> on the table.', c ? c.a : it.default); };
+    }
   }
   function pin(id) {
     if (B.cards.some(c => c.ref === id)) return;

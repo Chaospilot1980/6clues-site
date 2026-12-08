@@ -1663,5 +1663,301 @@
   "At 22:39 she locked the study from the lock app on her phone, so that he would look like a man who had locked himself in and fallen. Alexander's 19:05 text ('lock the study when I go up') gave her a ready excuse. The open window was a coincidence – nothing came in through it.",
   "Everyone else lied, but not about murder. Nora was on a secret video call with Halberg Capital (M5, AP-CONS, Jens Halberg). Mara had been in the study from 22:13 to 22:19, but Alexander was alive after that: he phoned Elias at 22:22 and texted NV at 22:27. Emil was upstairs stealing his IOU, not in the kitchen (M3, Pixel-8 on AP-UP). Viktor covered up a power cut he had been warned about three times – it came at 22:43, after the murder. Elias heard Mara's argument, not the killing.",
   "The proof: Wi-Fi log + DHCP + device sheet (Liv's phone in the study wing from 22:30 to 22:36), the lock log (the same phone locked the door at 22:39), and the money trail from Alexander's 22:27 text to NV Advisory, Sara Mikkelsen and the flat in Jægersborggade."
- ]
+ ],
+ "interrogations": {
+  "nora-vale": {
+   "intro": "Nora Vale sits very straight, hands folded. She has asked for water and not touched it.",
+   "default": "Nora looks at it for a long time. “I don't see what that has to do with me.”",
+   "questions": [
+    {
+     "q": "Where were you between 22:20 and 22:45?",
+     "a": "“In the conservatory. On the phone to my daughter. I told you that already.”"
+    },
+    {
+     "q": "Why did you leave your handbag in the hall?",
+     "a": "“Because I didn't want it on my lap during a phone call. It was a house full of family, not a train station.”"
+    },
+    {
+     "q": "What was the 22:30 meeting with Alexander about?",
+     "a": "“There was no meeting with me. If his calendar says ‘NV’, ask him who NV is. Oh – you can't.”"
+    },
+    {
+     "q": "Did anyone see you after 22:25?",
+     "a": "“The plants. And the rain.” She almost smiles. “No.”"
+    }
+   ],
+   "confront": [
+    {
+     "ev": "k2",
+     "a": "“My card. Not me. I was nowhere near that corridor. Anyone could have taken it out of my bag – I've said so from the start.”",
+     "need": "security"
+    },
+    {
+     "ev": "calls",
+     "a": "She is quiet. “Fine. It wasn't my daughter. It was a business call. A private one. It has nothing to do with Alexander's death.”",
+     "need": "phone"
+    },
+    {
+     "ev": "sms-nora",
+     "a": "“‘Don't do anything stupid tonight.’ I meant: don't announce the audit at dinner and destroy the company in front of his brother. He did it anyway.”",
+     "need": "phone"
+    },
+    {
+     "ev": "gossip",
+     "a": "“Rumours. Halberg talks to everybody.” She glances at the door. “Next question.”"
+    },
+    {
+     "ev": "conservatory",
+     "a": "“That's where I was. That stand is where my phone was. On video, if you must know.”"
+    },
+    {
+     "ev": "st-halberg",
+     "a": "She exhales. “So you found Jens. Then you know I never left that room. Now you also know why I lied.”",
+     "need": "phone"
+    },
+    {
+     "ev": "cam-2229",
+     "a": "“That's not my arm. I was wearing a navy blazer. Look at the sleeve.”"
+    }
+   ]
+  },
+  "mara-voss": {
+   "intro": "Mara Voss keeps her grey wrap around her shoulders, even though the room is warm.",
+   "default": "“Is this supposed to frighten me? It doesn't.”",
+   "questions": [
+    {
+     "q": "Where were you after dinner?",
+     "a": "“Upstairs, in the guest room. From about ten until the lights went out.”"
+    },
+    {
+     "q": "When did you last see Alexander?",
+     "a": "“At dinner. When he told my daughter she gets nothing unless she ‘grows up’.”"
+    },
+    {
+     "q": "Who would want to hurt him?",
+     "a": "“Who wouldn't? Ask whoever he caught with their hand in the till. He was very excited about that audit.”"
+    }
+   ],
+   "confront": [
+    {
+     "ev": "k2",
+     "a": "Her jaw tightens. “All right. I went to the study at quarter past ten. We shouted. I read the new will. He was alive and furious when I left at twenty past – and I went upstairs.”",
+     "need": "security"
+    },
+    {
+     "ev": "sms-mara",
+     "a": "“Yes, I sent that at 22:20 – from the stairs. You don't text a man you've just killed, Inspector.”",
+     "need": "phone"
+    },
+    {
+     "ev": "bag-wrap",
+     "a": "“My wrap. Cashmere. I've had it for fifteen years. Test it all you like.”"
+    },
+    {
+     "ev": "fibres",
+     "a": "“Grey wool? Half this house wears grey. Check what it's made of before you look at me.”"
+    },
+    {
+     "ev": "wineglass",
+     "a": "“My glass, my lipstick. I drink when Alexander talks about money. Is that a crime now?”"
+    },
+    {
+     "ev": "st-elias-1",
+     "a": "“Elias heard us shouting. Of course he did. That was at quarter past ten – not at half past.”"
+    }
+   ]
+  },
+  "elias-lund": {
+   "intro": "Elias Lund has his iPad on the table in front of him, face down.",
+   "default": "Elias adjusts his glasses. “I'm a lawyer. I can tell you that this proves nothing.”",
+   "questions": [
+    {
+     "q": "What was in the new will?",
+     "a": "“Everything to his daughter Sofie, in trust. Emil and Mara would have received nothing. He was going to sign on Sunday at half past nine.”"
+    },
+    {
+     "q": "When did you hear the raised voices?",
+     "a": "“Some time after I came back from the study. Ten minutes? Fifteen? A man and a woman. I didn't look at the clock.”"
+    },
+    {
+     "q": "Did Alexander seem afraid?",
+     "a": "“No. Angry. He said: ‘Tomorrow I find out who has been robbing me.’ He thought it was someone close.”"
+    }
+   ],
+   "confront": [
+    {
+     "ev": "calls",
+     "a": "“Yes, 22:22. He moved our meeting from eight to half past nine. He sounded completely normal. Tired, perhaps.”",
+     "need": "phone"
+    },
+    {
+     "ev": "k2",
+     "a": "“22:01 in, 22:09 out. Exactly as I told you. After that I never left the dining room – the sensor will tell you the same.”",
+     "need": "security"
+    },
+    {
+     "ev": "motion",
+     "a": "“Dining room, continuous movement until the power went. That was me, working. Not very exciting, I'm afraid.”",
+     "need": "security"
+    },
+    {
+     "ev": "email-audit",
+     "a": "He reads it twice. “NV Advisory. I didn't know. He never told me about this.”",
+     "need": "phone"
+    }
+   ]
+  },
+  "viktor-holm": {
+   "intro": "Viktor Holm sits on the edge of the chair as if he might have to run somewhere.",
+   "default": "“I don't know anything about that. I fix things. That's my job.”",
+   "questions": [
+    {
+     "q": "Where were you when the lights went out?",
+     "a": "“In the plant room. The battery was beeping. I'd been there since about twenty past ten.”"
+    },
+    {
+     "q": "Who has keys to the study?",
+     "a": "“The emergency key is mine – only mine. The lock can also be closed from the app. Alexander and Liv have the admin account.”"
+    },
+    {
+     "q": "What did you see on your way up at 22:51?",
+     "a": "“Nothing. It was dark. I ran straight through the hall with my torch.”"
+    }
+   ],
+   "confront": [
+    {
+     "ev": "fault",
+     "a": "He looks at the floor. “I should have fixed it. When it tripped I panicked and said ‘tampering’. Nobody tampered with anything. It just died.”",
+     "need": "security"
+    },
+    {
+     "ev": "inverter",
+     "a": "“That's my jumper on the chair. Staff jumper. It was freezing down there.”"
+    },
+    {
+     "ev": "lock",
+     "a": "“22:39, from the app – not from my account. I don't even have the app on my phone. ‘admin’ is Alexander and Liv.”",
+     "need": "security"
+    },
+    {
+     "ev": "bag-cardigan",
+     "a": "“That's Liv's. Same yarn as mine – the house buys our knitwear. She had it on all evening after dinner.”"
+    },
+    {
+     "ev": "cam-2252",
+     "a": "“That's me. Running. That's all I did that night – run.”"
+    }
+   ]
+  },
+  "emil-voss": {
+   "intro": "Emil Voss smiles too much. His knee is bouncing under the table.",
+   "default": "“Look, I loved my brother. Whatever that is, it isn't about me.”",
+   "questions": [
+    {
+     "q": "Where were you between 22:25 and 22:45?",
+     "a": "“In the kitchen, making coffee. I sat there with my phone until the lights went.”"
+    },
+    {
+     "q": "How much did you owe Alexander?",
+     "a": "“One point two million. I was going to pay it back. Christmas, I told him.”"
+    },
+    {
+     "q": "Are you left-handed?",
+     "a": "He holds up his left hand. “Since birth. Is that a crime?”"
+    }
+   ],
+   "confront": [
+    {
+     "ev": "motion",
+     "a": "The smile goes. “…Fine. I wasn't in the kitchen. But I wasn't in the study either.”",
+     "need": "security"
+    },
+    {
+     "ev": "iou",
+     "a": "“All right! I went upstairs and took it out of his bedside drawer and tore it up. That's theft, maybe. It isn't murder.”"
+    },
+    {
+     "ev": "bedside",
+     "a": "“That was me. I couldn't find it. I tried the wrong drawer first.” He rubs his face. “I was up there the whole time.”"
+    },
+    {
+     "ev": "sms-emil",
+     "a": "“He told me exactly where it was. He wanted me to know he had me.”",
+     "need": "phone"
+    },
+    {
+     "ev": "wifi",
+     "a": "He leans over the list. “Pixel-8 – that's my phone. Upstairs from twenty-five past. See? Upstairs.”",
+     "need": "security"
+    }
+   ]
+  },
+  "liv-brandt": {
+   "intro": "Liv Brandt has her notebook open and her pen ready, as if she is taking the minutes of her own interview.",
+   "default": "“I'm not sure what you want me to say about that. I'm happy to help, of course.”",
+   "questions": [
+    {
+     "q": "Where were you between 22:20 and 22:45?",
+     "a": "“In my room. On the phone with my sister Sara from 22:24 until the lights went out. I never left my room.”"
+    },
+    {
+     "q": "What does your job involve?",
+     "a": "“Alexander's diary, his travel, his invoices. And the house systems – the lock app, the Wi-Fi, the guest cards. If something needs doing, I do it.”"
+    },
+    {
+     "q": "Who do you think did this?",
+     "a": "She hesitates – just a moment. “Nora had the most to lose from the audit. But I really shouldn't speculate.”"
+    },
+    {
+     "q": "Do you have more than one phone?",
+     "a": "“A basic one for work. It's switched off most of the time.”"
+    }
+   ],
+   "confront": [
+    {
+     "ev": "lock",
+     "a": "“Yes, that was me. Alexander asked me to lock the study when he went up to bed. I heard someone on the stairs and thought it was him.”",
+     "need": "security"
+    },
+    {
+     "ev": "sms-liv",
+     "a": "“There – ‘lock the study when I go up’. He asked me himself.”",
+     "need": "phone"
+    },
+    {
+     "ev": "wifi",
+     "a": "She looks at it a little too long. “The mesh is unreliable. Phones jump between access points all the time. I set it up – I should know.”",
+     "need": "security"
+    },
+    {
+     "ev": "dhcp",
+     "a": "“Those are just addresses. Anyone can rename a phone.”",
+     "need": "security"
+    },
+    {
+     "ev": "cvr",
+     "a": "“NV Advisory is a supplier. I book what Alexander approves.” She does not look up."
+    },
+    {
+     "ev": "post-sara",
+     "a": "For the first time she stops writing. “Sara is my sister. Her business is her business.”",
+     "need": "phone"
+    },
+    {
+     "ev": "st-sara",
+     "a": "“Sara gets confused about times. I went to get a glass of water. Two minutes.”",
+     "need": "phone"
+    },
+    {
+     "ev": "bag-cardigan",
+     "a": "“My cardigan. Viktor has the same jumper – all staff do.”"
+    },
+    {
+     "ev": "sms-nv",
+     "a": "Her pen stops. “I don't know whose number that is.” Her voice is very even.",
+     "need": "phone"
+    }
+   ]
+  }
+ }
 }
