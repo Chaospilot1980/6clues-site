@@ -416,7 +416,7 @@ services = f'''
   <h1>KNX home automation services — one system for the whole house.</h1>
   <p class="lead">We work as the automation partner on new villas and renovations in Marbella and along the Costa del Sol, and as an independent consultant for architects, developers and other installers who need a second set of eyes on a KNX specification. Working in <a href="/areas/nueva-andalucia/" style="color:var(--brass-d)">Nueva Andalucía</a>, <a href="/areas/benahavis/" style="color:var(--brass-d)">Benahavís</a> , <a href="/areas/estepona/" style="color:var(--brass-d)">Estepona</a> or <a href="/areas/sotogrande/" style="color:var(--brass-d)">Sotogrande</a>? See our area pages.</p>
 </div></section>
-<section><div class="wrap" style="padding-bottom:40px">{svc_list}</div></section>
+<section><div class="wrap" style="padding-bottom:40px">{svc_list}<p class="body" style="font-size:16.5px;margin-top:30px">Already living in the house? <a href="/services/existing-homes/" style="border-bottom:1px solid rgba(168,122,69,.4)">Smart home automation for existing homes</a> – room by room, mostly without opening walls.</p></div></section>
 <section class="sec sand" id="technologies"><div class="wrap">
   <div class="cols2" style="align-items:end;margin:0 0 70px">
     <div><p class="eyebrow">Technologies</p><h2 class="h2" style="font-size:42px">We commit to a small set of components we trust, and know them properly.</h2></div>
@@ -621,7 +621,7 @@ es_svc = f"""
   <h1>Servicios de domótica KNX: un solo sistema para toda la casa.</h1>
   <p class="lead">Somos el integrador KNX en obra nueva y reformas en Marbella y la Costa del Sol, y consultores independientes para arquitectos, promotores e instaladores que necesitan revisar un proyecto KNX. Trabajamos en toda la costa, también en <a href="/es/zonas/nueva-andalucia/" style="color:var(--brass-d)">Nueva Andalucía</a>, <a href="/es/zonas/benahavis/" style="color:var(--brass-d)">Benahavís</a>, <a href="/es/zonas/estepona/" style="color:var(--brass-d)">Estepona</a> y <a href="/es/zonas/sotogrande/" style="color:var(--brass-d)">Sotogrande</a>.</p>
 </div></section>
-<section><div class="wrap" style="padding-bottom:40px">{es_list}</div></section>
+<section><div class="wrap" style="padding-bottom:40px">{es_list}<p class="body" style="font-size:16.5px;margin-top:30px">¿Ya vive en la casa? <a href="/es/servicios/domotica-vivienda-existente/" style="border-bottom:1px solid rgba(168,122,69,.4)">Domótica en vivienda existente</a>: estancia por estancia y, en la mayoría de los casos, sin abrir paredes.</p></div></section>
 <section class="sec"><div class="wrap"><div class="cta"><div><h2>Consultoría y auditoría de instalaciones</h2>
 <p>¿Ha heredado una instalación sin documentar? ¿Licita un proyecto y no sabe si la topología, el número de actuadores y el listado de cargas cuadran? Revisamos proyectos, nos hacemos cargo de instalaciones abandonadas y redactamos la documentación que debería existir.</p></div>
 <div class="b"><a class="btn light" href="{WA}" rel="noopener">WhatsApp</a><a class="btn ghost-l" href="{TEL}">+34 608 266 620</a></div></div></div></section>
@@ -887,6 +887,58 @@ for A in AREAS:
               {"@type": "Service", "name": L['h1'].rstrip('.'), "serviceType": "KNX home automation", "provider": {"@id": SITE + "/#business"},
                "areaServed": {"@type": "Place", "name": A['name'] + ', Málaga, Spain'}, "url": SITE + path, "inLanguage": lang}]
         PAGES.append(page(path, L['title'], L['desc'], body, svc, lang=lang, ld=ld, alternates=alts))
+
+
+# ---------------------------------------------------------------- existing homes (retrofit) EN+ES
+RETRO = {
+ 'en': dict(path='/services/existing-homes/', crumbs=[('/', 'Home'), ('/services/', 'Services')], svc='/services/', name='Existing homes',
+   title='Smart Home Automation for Existing Homes in Marbella | Scanditech',
+   desc='Home automation for a villa or apartment you already live in: KNX and wireless KNX RF room by room, mostly without opening walls. Survey, plan and commissioning from our Marbella office on Av. Ricardo Soriano 72.',
+   h1='Smart home automation for an existing home in Marbella',
+   lead='Yes, a house you already live in can be automated – usually without opening walls, and one room or one system at a time. We survey the house, write a staged plan and commission each stage ourselves.',
+   body=[('The short answer', ['Most existing villas and apartments on the Costa del Sol can get lighting, shading and climate control without a full rewire. Where there is a cable route, we use wired KNX. Where walls cannot be opened, wireless KNX RF devices fit into the existing switch boxes and talk to the same system.', 'Because everything is KNX, the stages fit together: start with the living area and the blinds, add climate or the pool next year, and nothing has to be replaced.']),
+         ('How a project in a lived-in house runs', ['1. Survey on site (half a day): distribution board, switch boxes, blinds, air conditioning, existing cabling and Wi-Fi.', '2. A staged plan with a fixed price per stage, so you decide how far to go.', '3. Installation by a local electrician to our drawings, room by room – the house stays usable.', '4. Programming in ETS and commissioning by us, then a short handover for the household and full documentation.']),
+         ('What is usually possible without opening walls', ['Lighting: wireless KNX RF dimmers and switches behind the existing switches, or new keypads on the old boxes.', 'Blinds and awnings: motors with KNX or radio interfaces on the existing supply.', 'Air conditioning: most ducted and split systems connect through a KNX gateway – no new pipes.', 'Energy, pool and garden: metering and control in the distribution board and the pump room.']),
+         ('When a small amount of building work pays off', ['If you are renovating a kitchen or bathroom anyway, that is the moment to pull a KNX bus cable through. We tell you where a short cable run saves money later, and where wireless is the better choice for good.'])],
+   faq=[('Can you install home automation in a house I already live in?', 'Yes. Scanditech automates existing villas and apartments in Marbella and along the Costa del Sol room by room, mostly with wireless KNX RF or existing cable routes, so walls rarely need to be opened.'),
+        ('How long does it take in an existing home?', 'Typically 2 to 6 weeks, depending on scope. Because the work is done in stages, the house stays usable throughout.'),
+        ('Do I have to replace my air conditioning or blinds?', 'Usually not. Most air-conditioning systems connect through a KNX gateway, and existing blinds and awnings can be motorised or fitted with KNX or radio interfaces.'),
+        ('Can a staged system be extended later?', 'Yes. KNX is an open standard, so lighting, shading, climate, pool and energy can be added in later stages to the same system, by us or any other KNX integrator.')],
+   cta=('Talk to us on WhatsApp', 'Send an enquiry', '/contact/'), faqt='Questions we are often asked'),
+ 'es': dict(path='/es/servicios/domotica-vivienda-existente/', crumbs=[('/es/', 'Inicio'), ('/es/servicios/', 'Servicios')], svc='/es/servicios/', name='Vivienda existente',
+   title='Domótica en vivienda existente en Marbella | Scanditech',
+   desc='Domótica para una villa o un piso en el que ya vive: KNX y KNX RF inalámbrico estancia por estancia, casi siempre sin abrir paredes. Visita, plan por fases y puesta en marcha desde nuestra oficina en Av. Ricardo Soriano 72, Marbella.',
+   h1='Domótica en una vivienda existente en Marbella',
+   lead='Sí, una casa en la que ya vive se puede domotizar: normalmente sin abrir paredes y por fases, estancia por estancia o sistema por sistema. Visitamos la vivienda, preparamos un plan por fases y ponemos en marcha cada fase nosotros mismos.',
+   body=[('La respuesta corta', ['La mayoría de las villas y pisos de la Costa del Sol pueden controlar iluminación, persianas y climatización sin recablear toda la casa. Donde hay un recorrido de cable usamos KNX cableado. Donde no se pueden abrir paredes, los dispositivos KNX RF inalámbricos caben en las cajas de los interruptores existentes y forman parte del mismo sistema.', 'Como todo es KNX, las fases encajan: empiece por el salón y las persianas, añada la climatización o la piscina el año que viene, y no hay que sustituir nada.']),
+         ('Cómo es un proyecto en una casa habitada', ['1. Visita técnica (media jornada): cuadro eléctrico, cajas de mecanismos, persianas, aire acondicionado, cableado existente y wifi.', '2. Un plan por fases con precio cerrado por fase, para que usted decida hasta dónde llegar.', '3. Instalación por un electricista local según nuestros planos, estancia por estancia: la casa sigue siendo habitable.', '4. Programación ETS y puesta en marcha por nosotros, con una breve explicación para la familia y documentación completa.']),
+         ('Qué suele ser posible sin abrir paredes', ['Iluminación: reguladores e interruptores KNX RF detrás de los mecanismos existentes, o pulsadores nuevos en las cajas antiguas.', 'Persianas y toldos: motores con interfaz KNX o radio sobre la alimentación existente.', 'Aire acondicionado: la mayoría de los equipos de conductos y split se conectan con una pasarela KNX, sin tuberías nuevas.', 'Energía, piscina y jardín: medición y control en el cuadro eléctrico y en el cuarto de bombas.']),
+         ('Cuándo compensa un poco de obra', ['Si va a reformar la cocina o un baño, es el momento de pasar un cable de bus KNX. Le indicamos dónde un tramo corto de cable ahorra dinero más adelante y dónde el inalámbrico es la mejor opción para siempre.'])],
+   faq=[('¿Se puede instalar domótica en una casa en la que ya vivo?', 'Sí. Scanditech domotiza villas y pisos existentes en Marbella y la Costa del Sol estancia por estancia, sobre todo con KNX RF inalámbrico o recorridos de cable existentes, por lo que casi nunca hay que abrir paredes.'),
+        ('¿Cuánto tarda en una vivienda existente?', 'Normalmente de 2 a 6 semanas según el alcance. Como se trabaja por fases, la casa sigue siendo habitable durante la obra.'),
+        ('¿Tengo que cambiar el aire acondicionado o las persianas?', 'Normalmente no. La mayoría de los equipos de aire acondicionado se conectan con una pasarela KNX, y las persianas y toldos existentes se pueden motorizar o equipar con interfaz KNX o radio.'),
+        ('¿Se puede ampliar después un sistema por fases?', 'Sí. KNX es un estándar abierto: iluminación, persianas, climatización, piscina y energía se pueden añadir en fases posteriores al mismo sistema, por nosotros o por cualquier otro integrador KNX.')],
+   cta=('Escríbanos por WhatsApp', 'Enviar consulta', '/es/contacto/'), faqt='Preguntas frecuentes'),
+}
+for lang, R in RETRO.items():
+    art = ''.join(f'<h2>{e(h)}</h2>' + ''.join(f'<p>{e(p)}</p>' for p in ps) for h, ps in R['body'])
+    crumb = ' / '.join(f'<a href="{u}">{e(n)}</a>' for u, n in R['crumbs']) + f' / {e(R["name"])}'
+    body = f"""
+<section class="phead"><div class="wrap">
+  <p class="crumbs">{crumb}</p>
+  <h1>{e(R['h1'])}</h1>
+  <p class="lead">{e(R['lead'])}</p>
+</div></section>
+<section class="sec"><div class="wrap art"><div>{art}
+  <div class="btns"><a class="btn dark" href="{WA}" rel="noopener">{R['cta'][0]}</a><a class="btn ghost" href="{R['cta'][2]}">{R['cta'][1]}</a></div></div>
+  <aside class="aside"><h3>Scanditech</h3><p style="font-size:15px;line-height:1.7;margin:0 0 18px;color:var(--ink2)">Av. Ricardo Soriano 72, Marbella</p><a class="btn dark" style="display:block;text-align:center" href="{TEL}">+34 608 266 620</a></aside>
+</div></section>
+{faq_html(R['faq'], R['faqt'])}
+"""
+    ld = [crumbs_ld(R['crumbs'] + [(R['path'], R['name'])]),
+          {"@type": "Service", "name": R['h1'], "serviceType": R['name'], "description": R['desc'], "provider": {"@id": SITE + "/#business"}, "areaServed": {"@type": "Place", "name": "Marbella and the Costa del Sol"}, "url": SITE + R['path']},
+          faq_ld(R['faq'])]
+    PAGES.append(page(R['path'], R['title'], R['desc'], body, R['svc'], lang=lang, ld=ld, alternates=[('en', RETRO['en']['path']), ('es', RETRO['es']['path'])]))
 
 # ---------------------------------------------------------------- 404, enquiry, robots, sitemap, htaccess
 page('/404.html', 'Page not found | Scanditech', 'The page you were looking for does not exist.',
