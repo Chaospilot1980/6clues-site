@@ -49,10 +49,10 @@
     m.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { folder = b.dataset.f; drive(); });
     const v = m.querySelector('#fv');
     if (f.locked && f.note) {
-      const evs = Object.entries(D.items).filter(([k, x]) => x.type !== 'interrogation').sort((x, y) => x[1].title.localeCompare(y[1].title));
+      const evs = Object.entries(D.items).filter(([k, x]) => x.type !== 'interrogation').sort((x, y) => String(x[1].title || x[0]).localeCompare(String(y[1].title || y[0])));
       v.innerHTML = `<div class="cf-lock cf-note"><div class="cf-lock-ic">🗂</div><p class="cf-seal-k">CASE NOTE – ${esc(f.lockTitle)}</p><h2>${esc(f.note.q)}</h2><p class="small">${esc(f.prompt)}</p>
 <form id="nf"><div class="cf-opts">${f.note.options.map((o, i) => `<label><input type="radio" name="c" value="${i}" required> ${esc(o)}</label>`).join('')}</div>
-<p><b>${esc(f.note.why)}</b><br><select name="ev" class="cf-ev" required><option value="">– choose a document –</option>${evs.map(([k, x]) => `<option value="${esc(k)}">${esc(x.title)}</option>`).join('')}</select></p>
+<p><b>${esc(f.note.why)}</b><br><select name="ev" class="cf-ev" required><option value="">– choose a document –</option>${evs.map(([k, x]) => `<option value="${esc(k)}">${esc(x.title || k)}</option>`).join('')}</select></p>
 <button class="btn">Submit case note</button></form><p id="lm" class="cf-err"></p><p class="small">Stuck? See 💡 Hints.</p></div>`;
       v.querySelector('#nf').onsubmit = async e => { e.preventDefault(); const j = await api('unlock', { lock: f.lock, choice: e.target.c.value, ev: e.target.ev.value });
         if (j.ok) { render(); modal(`<h2>🔓 ${esc(f.lockTitle)}</h2><p class="cf-big">${esc(j.msg)}</p>`); } else v.querySelector('#lm').textContent = j.msg || j.error; };
@@ -104,11 +104,11 @@
       case 'catalogue': return `<div class="cf-cat"><p class="small">${esc(it.sale)}</p>${it.lots.map(l => `<div class="${l.highlight ? 'hl' : ''}">${l.highlight && it.img ? `<img src="${esc(it.img)}" alt="">` : ''}<b>Lot ${l.no}</b> · ${esc(l.artist)}<br><i>${esc(l.title)}</i><br>Estimate ${esc(l.estimate)}${l.text ? `<p>${esc(l.text)}</p>` : ''}</div>`).join('')}</div>`;
       case 'cloakroom': return `<div class="cf-hand">${table(['Ticket', 'Hook', 'Item', 'In', 'Out', 'Note'], it.rows)}${it.notes.map(n => `<p>${esc(n)}</p>`).join('')}</div>`;
       case 'interrogation': {
-        const evs = Object.entries(D.items).filter(([k, v]) => v.type !== 'interrogation').sort((x, y) => x[1].title.localeCompare(y[1].title));
+        const evs = Object.entries(D.items).filter(([k, v]) => v.type !== 'interrogation').sort((x, y) => String(x[1].title || x[0]).localeCompare(String(y[1].title || y[0])));
         return `<div class="cf-int"><img class="cf-int-p" src="${esc(it.img)}" alt=""><p class="cf-int-i"><i>${esc(it.intro)}</i></p></div>
 <h3>Ask</h3><div class="cf-int-q">${it.questions.map((q, i) => `<button type="button" class="btn btn-ghost btn-small" data-q="${i}">${esc(q.q)}</button>`).join('')}</div>
 <h3>Confront with evidence</h3><p class="small">Put a piece of evidence on the table and watch the reaction. New questions and reactions appear when you open more of the case.</p>
-<p><select id="cf-ev" class="cf-ev">${evs.map(([k, v]) => `<option value="${esc(k)}">${esc(v.title)}</option>`).join('')}</select> <button type="button" class="btn btn-small" id="cf-conf">Show it</button></p>
+<p><select id="cf-ev" class="cf-ev">${evs.map(([k, v]) => `<option value="${esc(k)}">${esc(v.title || k)}</option>`).join('')}</select> <button type="button" class="btn btn-small" id="cf-conf">Show it</button></p>
 <div id="cf-tr" class="cf-tr"></div>`;
       }
       case 'plan': return `<figure class="cf-photo"><img src="${esc(it.img)}" alt=""><figcaption>${esc(it.caption || '')}</figcaption></figure>${it.notes ? `<ul class="cf-lines">${it.notes.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}`;

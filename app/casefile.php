@@ -240,7 +240,7 @@ function cf_room(string $slug): void {
     }
     $state = cf_state($team);
     $boot = ['slug' => $slug, 'title' => $d['title'], 'caseNo' => $d['case_no'], 'team' => $team, 'teamNames' => cf_team_names($team), 'csrf' => csrf_token(), 'data' => cf_payload($d, $state)];
-    echo '<div id="cf-app" class="cf-app"></div><script>window.CF=' . json_encode($boot, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . ';</script><script src="/assets/js/casefile.js?v=6"></script>';
+    echo '<div id="cf-app" class="cf-app"></div><script>window.CF=' . json_encode($boot, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . ';</script><script src="/assets/js/casefile.js?v=7"></script>';
     echo '<section class="wrap narrow cf-restart"><details><summary>Start the case again</summary><form method="post">' . csrf_field() . '<input type="hidden" name="restart" value="1"><label class="check"><input type="checkbox" name="sure" value="yes" required> Yes – start a fresh investigation. Your current board, unlocked files and score are left behind, and your team will need the new invite link.</label> <button class="btn btn-ghost">Start again</button></form></details></section>';
     page_end();
 }
