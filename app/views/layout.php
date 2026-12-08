@@ -11,7 +11,7 @@ function page_start(array $meta): void {
     $canon = url(lpath($path0));
     $langs = array_values(array_filter(array_keys(LANGS), fn($l) => i18n_path_ok($path0, $l)));
     $user = current_user();
-    $ga = (string)cfg('ga4_id', '');
+    $ga = (function_exists("is_admin") && is_admin()) ? "" : (string)cfg('ga4_id', '');
     ?><!doctype html>
 <html lang="<?= e(lang()) ?>">
 <head>
