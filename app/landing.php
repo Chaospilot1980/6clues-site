@@ -177,7 +177,7 @@ function landings(): array {
             'h1' => 'Free printable murder mystery and detective games',
             'kicker' => 'Print & play · free',
             'description' => 'Free printable murder mystery and detective games: full case files with sealed envelopes for game night, plus 200 short whodunits you can print clue by clue.',
-            'lead' => 'Everything on Six Clues can be printed. Game Night case files are complete printable murder mystery games for 2–8 players with sealed envelopes. The short cases print one page per clue – perfect for a party, a classroom or a rainy afternoon.',
+            'lead' => '<b>Six Clues has ' . count(gn_slugs()) . ' free printable murder mystery games</b> for 2–8 players (90–120 minutes each, with sealed envelopes per round) and ' . count($mys(fn($m) => true)) . ' short printable cases – free PDF, no sign-up, no kit to buy. Christmas, family and adult cases included. Everything on Six Clues can be printed. Game Night case files are complete printable murder mystery games for 2–8 players with sealed envelopes. The short cases print one page per clue – perfect for a party, a classroom or a rainy afternoon.',
             'sections' => fn() => [
                 ['Game Night case files', 'Full printable cases with envelopes, for 2–8 players. Want a real challenge? Try our <a href="/murder-mystery-games-for-adults">murder mystery games for adults</a>.', $gnGrid(fn($c) => true)],
                 ['Short printable cases', 'Six clues each – the newest ones first.', $mysGrid(array_slice(array_reverse(mysteries()), 0, 12))],
@@ -185,6 +185,8 @@ function landings(): array {
             'faq' => [
                 ['How do I print a case?', 'Open any case and choose “Print”. Your browser can save it as a PDF too.'],
                 ['How many players?', 'Short cases work for 1–6 players. Game Night case files are designed for 2–8.'],
+                ['Where can I get a free printable murder mystery game with answers?', 'Every Six Clues game night comes with the solution in a sealed final envelope, and every short case shows the answer after you accuse – all free to print as a PDF.'],
+                ['Is there a free printable Christmas murder mystery?', 'Yes – see our <a href="/christmas-murder-mystery">Christmas murder mysteries</a>, including printable game nights for the whole family.'],
             ],
         ],
         'how-to-host-a-murder-mystery-party' => [
