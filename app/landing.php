@@ -112,7 +112,8 @@ function landings(): array {
             'h1' => 'Free Christmas escape rooms',
             'kicker' => 'Holiday escape games · free',
             'description' => 'Play free Christmas escape rooms online: Santa’s locked workshop, a gingerbread house, a Christmas market heist and more. For kids, families and adults – no download.',
-            'lead' => 'Festive escape games for the whole family: a locked toy workshop at the North Pole, a snowy village that needs its Christmas lights, and a country house on Christmas Eve where the diamond star has been stolen from the tree. Two players on two phones? Try <a href="/escape/the-two-cabins">The Two Cabins</a> – one in each cabin, escape together.',
+            'lead' => (function () use ($esc, $isXmas) { $x = $esc(fn($r, $s) => $isXmas($r['title'] . ' ' . $r['teaser'] . ' ' . $s)); $k = count(array_filter($x, fn($r) => (int)($r['level'] ?? 1) === 1));
+                return '<b>Six Clues has ' . count($x) . ' free Christmas escape rooms</b> you play in the browser – no download and no sign-up to start. Each takes 30–60 minutes with hints built in; ' . $k . ' are gentle level 1 rooms for kids from about 7, the rest suit teens and adults. They work on a laptop, tablet, TV or classroom whiteboard. Festive escape games for the whole family: a locked toy workshop at the North Pole, a snowy village that needs its Christmas lights, and a country house on Christmas Eve where the diamond star has been stolen from the tree. New for two players on two phones: <a href="/escape/the-frostwick-sleigh">The Frostwick Sleigh</a> – one of you in the post office, the other in the toy workshop, and the sleigh only leaves if you talk to each other.'; })(),
             'sections' => fn() => [
                 ['Christmas escape rooms', 'From family-friendly to tricky.', $escGrid($esc(fn($r, $s) => $isXmas($r['title'] . ' ' . $r['teaser'] . ' ' . $s)))],
                 ['Christmas murder mysteries', 'Printable festive whodunits – see all on our <a href="/christmas-murder-mystery">Christmas murder mystery</a> page.', $mysGrid(array_slice($mys(fn($m) => $isXmas($m['title'] . ' ' . $m['teaser'])), 0, 9))],
@@ -120,7 +121,9 @@ function landings(): array {
             'faq' => [
                 ['Are the Christmas escape rooms free?', 'Yes, all of them. Play in the browser – no download.'],
                 ['Can I play a Christmas escape room with my class?', 'Yes – put a room on the whiteboard and let the class vote on every move. See our <a href="/christmas-classroom-activities">Christmas classroom activities</a>.'],
-                ['Are they suitable for kids?', 'Santa’s Locked Workshop and The Snowman’s Secret are level 1 and made for families. Christmas Eve at Holly Manor is level 2 – better for teens and adults.'],
+                ['Are they suitable for kids?', 'Santa’s Locked Workshop, The Snowman’s Secret and The Frostwick Sleigh are level 1 and made for families. Christmas Eve at Holly Manor is level 2 – better for teens and adults.'],
+                ['Is there a Christmas escape room for two players?', 'Yes. <a href="/escape/the-frostwick-sleigh">The Frostwick Sleigh</a> is played on two phones or computers – one player in each room – and works across different houses or cities too. It can also be played solo.'],
+                ['How long does a Christmas escape room take?', 'Most take 30–60 minutes. You can pause and come back later in the same browser.'],
             ],
         ],
         'murder-mystery-games-for-adults' => [
