@@ -1579,6 +1579,34 @@ function admin_growth(): void {
   <?php foreach (array_reverse($g['days']) as $d): ?><tr><td><?= e($d['day']) ?></td><td class="num"><?= $d['players'] ?></td><td class="num"><?= $d['plays'] ?></td><td class="num"><?= $d['done'] ?></td><td class="num"><?= $d['esc'] ?></td><td class="num"><?= $d['esc_done'] ?></td><td class="num"><?= $d['challenges'] ?></td><td class="num"><?= $d['signups'] ?></td></tr><?php endforeach; ?>
   </tbody></table></div>
   <p class="small muted">Goals are first test targets, not forecasts. If completion is low, improve the cases before buying traffic.</p>
+  <h2>Schools &amp; teachers</h2>
+  <?php
+    $pdo = db();
+    $cls = $pdo->query("SELECT c.code, c.name, c.age, c.created_at, u.email, u.name AS uname, u.newsletter,
+        (SELECT COUNT(*) FROM class_pupils p WHERE p.class_code = c.code) pupils,
+        (SELECT COUNT(*) FROM class_rounds r WHERE r.class_code = c.code) rounds,
+        (SELECT MAX(started_at) FROM class_rounds r WHERE r.class_code = c.code) last_round
+        FROM classes c LEFT JOIN users u ON u.id = c.user_id ORDER BY c.created_at DESC LIMIT 40")->fetchAll();
+    $free = '/(gmail|googlemail|hotmail|yahoo|outlook|icloud|live|msn|aol|pm\.me|proton|gmx|mail\.ru|yandex)\./i';
+    $sch = '/(\.edu|k12|isd|school|schools|sch\.|\.sch|ies[a-z]|academy|college|lycee|gymnas|skole|colegio|scuola|\.ac\.)/i';
+    $teach = array_values(array_filter($pdo->query("SELECT u.id, u.email, u.name, u.newsletter, u.created_at, u.source FROM users u ORDER BY u.created_at DESC LIMIT 2000")->fetchAll(),
+        fn($u) => !preg_match($free, $u['email']) && preg_match($sch, substr(strrchr($u['email'], '@') ?: '', 1))));
+  ?>
+  <p class="small muted">Classes made with the classroom tool (a teacher may be anonymous), and sign-ups whose email domain looks like a school. Newsletter = they ticked yes.</p>
+  <div class="table-wrap"><table><thead><tr><th>Class created</th><th>Class</th><th>Age</th><th class="num">Pupils</th><th class="num">Rounds</th><th>Last round</th><th>Teacher</th><th>Newsletter</th></tr></thead><tbody>
+  <?php foreach ($cls as $c): ?><tr><td><?= e(substr($c['created_at'], 0, 16)) ?></td><td><?= e($c['name']) ?></td><td><?= e((string)$c['age']) ?></td><td class="num"><?= (int)$c['pupils'] ?></td><td class="num"><?= (int)$c['rounds'] ?></td><td><?= e(substr((string)$c['last_round'], 0, 16)) ?></td><td><?= e($c['email'] ? $c['uname'] . ' <' . $c['email'] . '>' : 'anonymous') ?></td><td><?= $c['email'] ? ($c['newsletter'] ? 'yes' : 'no') : '' ?></td></tr><?php endforeach; ?>
+  <?php if (!$cls): ?><tr><td colspan="8" class="muted">No classes yet.</td></tr><?php endif; ?>
+  </tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Signed up</th><th>Name</th><th>Email</th><th>Newsletter</th><th>Came from</th></tr></thead><tbody>
+  <?php foreach ($teach as $t): ?><tr><td><?= e(substr($t['created_at'], 0, 16)) ?></td><td><?= e($t['name']) ?></td><td><?= e($t['email']) ?></td><td><?= $t['newsletter'] ? 'yes' : 'no' ?></td><td><?= e($t['source']) ?></td></tr><?php endforeach; ?>
+  <?php if (!$teach): ?><tr><td colspan="5" class="muted">None found.</td></tr><?php endif; ?>
+  </tbody></table></div>
+  <?php $ce = $pdo->query("SELECT slug, COUNT(*) n, MIN(started_at) t0, MAX(started_at) t1 FROM escape_runs WHERE started_at >= '" . gmdate('Y-m-d H:i:s', time() - 7 * 86400) . "' GROUP BY slug, substr(started_at, 1, 13) HAVING COUNT(*) >= 6 ORDER BY t0 DESC LIMIT 20")->fetchAll(); ?>
+  <h3>Escape-room bursts (6+ starts of the same room within one hour – usually a class)</h3>
+  <div class="table-wrap"><table><thead><tr><th>Room</th><th class="num">Starts</th><th>From (UTC)</th><th>To</th></tr></thead><tbody>
+  <?php foreach ($ce as $c): ?><tr><td><?= e($c['slug']) ?></td><td class="num"><?= (int)$c['n'] ?></td><td><?= e(substr($c['t0'], 0, 16)) ?></td><td><?= e(substr($c['t1'], 11, 5)) ?></td></tr><?php endforeach; ?>
+  <?php if (!$ce): ?><tr><td colspan="4" class="muted">None in the last 7 days.</td></tr><?php endif; ?>
+  </tbody></table></div>
 </section>
 <?php
     page_end();
