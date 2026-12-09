@@ -880,7 +880,8 @@ for A in AREAS:
 <div class="btns"><a class="btn dark" href="{contact_u}">{e(L['cta'])}</a><a class="btn ghost" href="{WA}" rel="noopener">WhatsApp</a></div></div></section>
 {disc_html(lang, '02')}
 <section class="sec"><div class="wrap"><div class="cap-top"><h2 class="h2 s">{'Services' if lang == 'en' else 'Servicios'}</h2><a href="{svc}">{'All services' if lang == 'en' else 'Todos los servicios'} →</a></div>{grid}
-<p class="body muted" style="margin-top:40px">{area_links(L['also'], lang)}</p></div></section>
+<p class="body muted" style="margin-top:40px">{area_links(L['also'], lang)}</p>
+<p class="body muted">{'Already living in the house? See ' if lang == 'en' else '¿Ya vive en la casa? Vea '}<a href="{'/services/existing-homes/' if lang == 'en' else '/es/servicios/domotica-vivienda-existente/'}" style="color:var(--brass-d)">{'smart home automation for existing homes' if lang == 'en' else 'domótica en vivienda existente'}</a>{' – room by room, mostly without opening walls.' if lang == 'en' else ': estancia por estancia, casi siempre sin abrir paredes.'}</p></div></section>
 {faq_html(L['faq'], 'Questions we are often asked' if lang == 'en' else 'Preguntas frecuentes')}
 """
         ld = [crumbs_ld([(home, lbl[0]), (path, A['name'])]), faq_ld(L['faq']),
