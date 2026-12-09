@@ -297,22 +297,23 @@ function growth_stats(): array {
     $shared = (int)$one("SELECT COUNT(*) FROM events WHERE type = 'challenge_shared' AND (ref IS NULL OR ref NOT LIKE 'esc-%') AND created_at >= ?", [$d7]);
     $opens = (int)$one("SELECT COUNT(*) FROM events WHERE type = 'challenge_opened' AND created_at >= ?", [$d7]);
     $viaChal = (int)$one('SELECT COUNT(*) FROM plays WHERE challenge IS NOT NULL AND started_at >= ?', [$d7]);
-    // New players whose very first play came from a challenge link
-    $firsts = $pdo->query("SELECT $pk k, MIN(id) first_id FROM plays GROUP BY $pk")->fetchAll();
-    $ids = array_column($firsts, 'first_id');
+    // New players: first activity across mysteries AND escape rooms (escape rooms are most of the traffic)
+    $first = [];   // key => [time, viaChallenge]
+    foreach ($pdo->query("SELECT $pk k, started_at t, challenge c FROM plays")->fetchAll() as $r) {
+        $t = strtotime($r['t'] . ' UTC'); if (!isset($first[$r['k']]) || $t < $first[$r['k']][0]) $first[$r['k']] = [$t, (bool)$r['c']];
+    }
+    $acts = [];    // key => list of activity times (for D7 return)
+    foreach ($pdo->query("SELECT $pk k, started_at t FROM plays UNION ALL SELECT CASE WHEN user_id > 0 THEN 'u' || user_id ELSE 'g' || guest_id END, started_at FROM escape_runs UNION ALL SELECT CASE WHEN user_id > 0 THEN 'u' || user_id ELSE 'g' || guest_id END, updated_at FROM escape_runs")->fetchAll() as $r) {
+        $t = strtotime($r['t'] . ' UTC'); $acts[$r['k']][] = $t;
+        if (!isset($first[$r['k']]) || $t < $first[$r['k']][0]) $first[$r['k']] = [$t, false];
+    }
     $newTotal = 0; $newViral = 0; $cohort = 0; $returned = 0;
-    if ($ids) {
-        $rows = $pdo->query('SELECT id, user_id, guest_id, started_at, challenge FROM plays WHERE id IN (' . implode(',', array_map('intval', $ids)) . ')')->fetchAll();
-        $c0 = time() - 14 * 86400; $c1 = time() - 7 * 86400;
-        foreach ($rows as $r) {
-            $t = strtotime($r['started_at'] . ' UTC');
-            if ($t >= time() - 7 * 86400) { $newTotal++; if ($r['challenge']) $newViral++; }
-            if ($t >= $c0 && $t < $c1) {
-                $cohort++;
-                $q = $pdo->prepare('SELECT 1 FROM plays WHERE ' . ($r['user_id'] ? 'user_id = ?' : 'guest_id = ?') . ' AND started_at >= ? LIMIT 1');
-                $q->execute([$r['user_id'] ?: $r['guest_id'], gmdate('Y-m-d H:i:s', $t + 7 * 86400)]);
-                if ($q->fetchColumn()) $returned++;
-            }
+    $c0 = time() - 14 * 86400; $c1 = time() - 7 * 86400;
+    foreach ($first as $k => [$t, $viaC]) {
+        if ($t >= $c1) { $newTotal++; if ($viaC) $newViral++; }
+        if ($t >= $c0 && $t < $c1) {
+            $cohort++;
+            foreach ($acts[$k] ?? [] as $a) if ($a >= $t + 7 * 86400) { $returned++; break; }
         }
     }
     $pct = fn($a, $b) => $b ? (int)round($a / $b * 100) : null;
@@ -325,6 +326,8 @@ function growth_stats(): array {
             'players' => $who($from, $to),
             'plays' => (int)$one('SELECT COUNT(*) FROM plays WHERE started_at BETWEEN ? AND ?', [$from, $to]),
             'done' => (int)$one('SELECT COUNT(*) FROM plays WHERE answered_at BETWEEN ? AND ?', [$from, $to]),
+            'esc' => (int)$one('SELECT COUNT(*) FROM escape_runs WHERE started_at BETWEEN ? AND ?', [$from, $to]),
+            'esc_done' => (int)$one('SELECT COUNT(*) FROM escape_runs WHERE finished_at BETWEEN ? AND ?', [$from, $to]),
             'signups' => (int)$one('SELECT COUNT(*) FROM users WHERE created_at BETWEEN ? AND ?', [$from, $to]),
             'challenges' => (int)$one('SELECT COUNT(*) FROM challenges WHERE created_at BETWEEN ? AND ?', [$from, $to]),
         ];

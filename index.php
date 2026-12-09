@@ -1562,8 +1562,8 @@ function admin_growth(): void {
   <p class="small muted">Last 7 days unless stated. Players = everyone who played a mystery, escape room or game night (guests counted once per browser). Days are UTC.</p>
   <div class="kpis">
     <?php $tile('Daily players', $g['players_today'], 'today · ' . $g['players_7'] . ' in 7 days'); ?>
-    <?php $tile('Completion rate', $g['completion'] === null ? null : $g['completion'] . '%', $g['done'] . ' of ' . $g['started'] . ' started games', '70%'); ?>
-    <?php $tile('D7 retention', $g['d7'] === null ? null : $g['d7'] . '%', 'back after 7 days · cohort ' . $g['cohort'], '20%'); ?>
+    <?php $tile('Completion rate', $g['completion'] === null ? null : $g['completion'] . '%', $g['done'] . ' of ' . $g['started'] . ' started mysteries', '70%'); ?>
+    <?php $tile('D7 retention', $g['d7'] === null ? null : $g['d7'] . '%', 'back after 7 days (mysteries or escape rooms) · cohort ' . $g['cohort'], '20%'); ?>
     <?php $tile('Challenge rate', $g['challenge_rate'] === null ? null : $g['challenge_rate'] . '%', $g['shared'] . ' shares of ' . $g['challenges'] . ' links shown (a link is made automatically on every result screen)', '15%'); ?>
     <?php $tile('Invite conversion', $g['invite_conv'] === null ? null : $g['invite_conv'] . '%', $g['via'] . ' games from ' . $g['opens'] . ' link visits', '50%'); ?>
     <?php $tile('Viral coefficient', $g['viral'], $g['new_viral'] . ' of ' . $g['new'] . ' new players came via a friend'); ?>
@@ -1575,8 +1575,8 @@ function admin_growth(): void {
   <div class="bars" role="img" aria-label="Daily players for the last 14 days">
     <?php foreach ($g['days'] as $d): ?><div class="bar"><span style="height:<?= round($d['players'] / $max * 100) ?>%"><i><?= $d['players'] ?></i></span><small><?= e(substr($d['day'], 0, 6)) ?></small></div><?php endforeach; ?>
   </div>
-  <div class="table-wrap"><table><thead><tr><th>Day</th><th class="num">Players</th><th class="num">Games started</th><th class="num">Finished</th><th class="num">Challenges</th><th class="num">Sign-ups</th></tr></thead><tbody>
-  <?php foreach (array_reverse($g['days']) as $d): ?><tr><td><?= e($d['day']) ?></td><td class="num"><?= $d['players'] ?></td><td class="num"><?= $d['plays'] ?></td><td class="num"><?= $d['done'] ?></td><td class="num"><?= $d['challenges'] ?></td><td class="num"><?= $d['signups'] ?></td></tr><?php endforeach; ?>
+  <div class="table-wrap"><table><thead><tr><th>Day</th><th class="num">Players</th><th class="num">Mysteries started</th><th class="num">Mysteries solved</th><th class="num">Escape rooms started</th><th class="num">Escapes finished</th><th class="num">Challenges</th><th class="num">Sign-ups</th></tr></thead><tbody>
+  <?php foreach (array_reverse($g['days']) as $d): ?><tr><td><?= e($d['day']) ?></td><td class="num"><?= $d['players'] ?></td><td class="num"><?= $d['plays'] ?></td><td class="num"><?= $d['done'] ?></td><td class="num"><?= $d['esc'] ?></td><td class="num"><?= $d['esc_done'] ?></td><td class="num"><?= $d['challenges'] ?></td><td class="num"><?= $d['signups'] ?></td></tr><?php endforeach; ?>
   </tbody></table></div>
   <p class="small muted">Goals are first test targets, not forecasts. If completion is low, improve the cases before buying traffic.</p>
 </section>
