@@ -1579,6 +1579,22 @@ function admin_growth(): void {
   <?php foreach (array_reverse($g['days']) as $d): ?><tr><td><?= e($d['day']) ?></td><td class="num"><?= $d['players'] ?></td><td class="num"><?= $d['plays'] ?></td><td class="num"><?= $d['done'] ?></td><td class="num"><?= $d['esc'] ?></td><td class="num"><?= $d['esc_done'] ?></td><td class="num"><?= $d['challenges'] ?></td><td class="num"><?= $d['signups'] ?></td></tr><?php endforeach; ?>
   </tbody></table></div>
   <p class="small muted">Goals are first test targets, not forecasts. If completion is low, improve the cases before buying traffic.</p>
+  <h2>How hard are the mysteries? (on-screen plays, all time)</h2>
+  <?php
+    $lvl = []; foreach (mysteries_en() as $m) $lvl[$m['slug']] = (int)($m['level'] ?? 1);
+    $agg = [];
+    foreach (db()->query("SELECT slug, clues, correct, ms FROM plays WHERE mode = 'screen' AND answered_at IS NOT NULL")->fetchAll() as $r) {
+        $L = $lvl[$r['slug']] ?? 0; $a = &$agg[$L]; $a['n'] = ($a['n'] ?? 0) + 1; $a['ok'] = ($a['ok'] ?? 0) + (int)$r['correct'];
+        $a['cl'] = ($a['cl'] ?? 0) + (int)$r['clues']; if ((int)$r['clues'] <= 2) $a['early'] = ($a['early'] ?? 0) + 1;
+        if ((int)$r['correct'] && (int)$r['clues'] <= 2) $a['earlyok'] = ($a['earlyok'] ?? 0) + 1;
+        if ($r['ms']) { $a['ms'][] = (int)$r['ms']; } unset($a);
+    }
+    ksort($agg);
+  ?>
+  <p class="small muted">The first accusation counts. "Early" = answered after 1–2 of the 6 clues. If most players are right early, the level is too easy for adults.</p>
+  <div class="table-wrap"><table><thead><tr><th>Level</th><th class="num">Answers</th><th class="num">Right first time</th><th class="num">Avg. clues used</th><th class="num">Right after 1–2 clues</th><th class="num">Median time</th></tr></thead><tbody>
+  <?php foreach ($agg as $L => $a): $ms = $a['ms'] ?? []; sort($ms); $med = $ms ? $ms[intdiv(count($ms), 2)] : 0; ?><tr><td><?= $L ?: '?' ?></td><td class="num"><?= $a['n'] ?></td><td class="num"><?= round(100 * $a['ok'] / $a['n']) ?> %</td><td class="num"><?= number_format($a['cl'] / $a['n'], 1) ?></td><td class="num"><?= ($a['early'] ?? 0) ? round(100 * ($a['earlyok'] ?? 0) / $a['early']) . ' % of ' . $a['early'] : '–' ?></td><td class="num"><?= $med ? round($med / 60000, 1) . ' min' : '–' ?></td></tr><?php endforeach; ?>
+  </tbody></table></div>
   <h2>Schools &amp; teachers</h2>
   <?php
     $pdo = db();
