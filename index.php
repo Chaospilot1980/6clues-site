@@ -1655,7 +1655,7 @@ function gn_index(): void {
     <div>
       <p class="kicker">Game Night · one evening, one table, one case</p>
       <h1>Free printable murder mystery games for game night</h1>
-      <p class="lead"><b><?= count(gn_slugs()) ?> free printable murder mystery games</b> for 2–8 players, 90–120 minutes each – no sign-up and no download needed to start. Each Game Night case is a complete cold case file – police reports, interviews, logs and lab results – plus sealed envelopes you open as the evidence builds up. Print it at home, pour the drinks and solve the murder mystery as a team. Perfect for a <a href="/how-to-host-a-murder-mystery-party">murder mystery party</a>, date night or family game night – or try our <a href="/christmas-murder-mystery">Christmas murder mysteries</a>.</p>
+      <p class="lead"><b><?= count(gn_slugs()) ?> free printable murder mystery games</b> for 2–6 players, 90–150 minutes each – no sign-up and no download needed to start. Each Game Night case is a complete cold case file – police reports, interviews, logs and lab results – plus sealed envelopes you open as the evidence builds up. Print it at home, pour the drinks and solve the murder mystery as a team. Perfect for a <a href="/how-to-host-a-murder-mystery-party">murder mystery party</a>, date night or family game night – or try our <a href="/christmas-murder-mystery">Christmas murder mysteries</a>.</p>
       <ul class="gn-facts"><li>⏱ 90–150 minutes</li><li>👥 2–6 detectives</li><li>🖨 Print at home</li><li>✉️ Sealed envelopes</li></ul>
       <p class="cta-row"><a class="btn btn-big" href="#cases">Choose a case</a></p>
     </div>
