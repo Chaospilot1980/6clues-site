@@ -345,12 +345,13 @@ function landings(): array {
             'h1' => 'New Year’s Eve murder mystery games',
             'kicker' => 'New Year’s Eve · free',
             'description' => 'Free New Year’s Eve murder mystery games and escape rooms: count down to midnight with a whodunit. Play online or print the clues for your NYE party.',
-            'lead' => 'Looking for something to do before the countdown? Solve a murder while the clock ticks towards midnight. These free mysteries and escape rooms fit a New Year’s Eve party perfectly – print the clues for the table, or put an escape room on the TV and race the clock together.',
-            'sections' => fn() => [
+            'lead' => (gn_case('the-last-countdown') ? '<b>New for New Year’s Eve: <a href="/game-night/the-last-countdown">The Last Countdown</a></b> – a free, printable murder mystery for 2–6 adults (about two hours, hard): the owner of a harbour club is found dead after the countdown, and every suspect says “I was in the midnight photo”. ' : '') . 'Looking for something to do before the countdown? Solve a murder while the clock ticks towards midnight. These free mysteries and escape rooms fit a New Year’s Eve party perfectly – print the clues for the table, or put an escape room on the TV and race the clock together.',
+            'sections' => fn() => array_values(array_filter([
+                gn_case('the-last-countdown') ? ['The New Year’s Eve game night', 'A full case file with three sealed envelopes – open one between the courses and make your accusation before midnight.', $gnGrid(fn($c) => $c['slug'] === 'the-last-countdown')] : null,
                 ['New Year mysteries', 'Midnight, fireworks and one guest with something to hide.', $mysGrid($mys(fn($m) => (bool)preg_match('/new year|midnight|countdown|fireworks|champagne|clock/i', $m['title'] . ' ' . $m['teaser'])))],
                 ['Race-the-clock escape rooms', 'Beat the timer before midnight strikes.', $escGrid($esc(fn($r, $s) => (bool)preg_match('/clock|midnight|countdown|last hour|night/i', $r['title'] . ' ' . $r['teaser'] . ' ' . $s)))],
-                ['Printable party games for the table', 'Cold case files with sealed envelopes – open one at each toast.', $gnGrid(fn($c) => true)],
-            ],
+                ['Printable party games for the table', 'Cold case files with sealed envelopes – open one at each toast.', $gnGrid(fn($c) => $c['slug'] !== 'the-last-countdown')],
+            ])),
             'faq' => [
                 ['How do I run a murder mystery on New Year’s Eve?', 'Print a case file, put the envelopes on the table and open one every half hour. Make the accusation just before midnight and reveal the culprit with the countdown.'],
                 ['Is it free?', 'Yes – all games on Six Clues are free to play online or print.'],
