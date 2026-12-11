@@ -7,6 +7,8 @@ declare(strict_types=1);
  */
 
 const POINTS = [1 => 100, 2 => 85, 3 => 70, 4 => 55, 5 => 40, 6 => 25];
+/** Level 3 (Mastermind): the accusation only opens once four clues are on the table – early guessing is not rewarded. */
+function min_clues(array $m): int { return (int)($m['level'] ?? 1) >= 3 ? 4 : 1; }
 const FREE_RESULTS = 2;
 const LAUNCH_DATE = '2026-11-15';
 

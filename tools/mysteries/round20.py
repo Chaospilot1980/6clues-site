@@ -214,7 +214,7 @@ fencing = {
        ("19:12", "19:24", "C. Duval (#14)", "J. Moss (#9)", "15–11"),
      ], mono_cols=(0, 1))},
   {"name": "Nina Ortiz", "role": "Club fencer", "label": "CLUB REGISTER",
-   "quote": "I'm so sorry – Clara asked me to fence Jo in her jacket so the bout would count for her ranking. She said she had to ring her agent. My own jacket was being repaired anyway.",
+   "quote": "My jacket was in for repair, so I mostly sat on the bench and watched the bouts. I didn't fence anyone tonight – ask anybody.",
    "evidence": ev_table("Club register", ["Fencer", "Hand", "Own jacket"], [
        ("Clara Duval", "Right", "#14"),
        ("Nina Ortiz", "Left", "#22"),
@@ -226,23 +226,26 @@ fencing = {
    "evidence": ev_table("Repair room – Tuesday", ["Time", "Item", "By"], [
        ("18:50", "Jacket #22 (N. Ortiz) – broken wire, in for repair", "P. Vance"),
        ("19:05", "Mask #3 – new bib", "P. Vance"),
+       ("19:17", "Jacket #22 – conductivity test, printout from the test box", "P. Vance"),
        ("19:35", "Jacket #22 – repaired", "P. Vance"),
      ], mono_cols=(0,))},
   {"name": "Lily Shaw", "role": "Receptionist", "label": "CORRIDOR CAMERA",
-   "quote": "The corridor camera covers the way to the changing rooms and the armoury. I didn't see anything odd at the time.",
-   "evidence": ev_photos("Corridor camera", [
-       ("CAM-3", "19:14", "C. Duval, in club tracksuit, no fencing kit, walks towards the armoury."),
-       ("CAM-3", "19:22", "C. Duval walks back towards the changing rooms."),
+   "quote": "The cameras cover the changing-room door and the corridor to the armoury. I was at reception the whole evening and didn't see anything odd at the time.",
+   "evidence": ev_photos("Club cameras", [
+       ("CAM-2", "19:09", "Changing-room door: two women go in; one carries a fencing jacket, the other has none. Reception desk staffed in the background."),
+       ("CAM-3", "19:14", "A woman in a club tracksuit, hood up, no fencing kit, walks towards the armoury."),
+       ("CAM-3", "19:22", "The same tracksuit walks back towards the changing rooms."),
      ])},
  ],
  "solution": {"killer": "Clara Duval",
    "motive": "Viktor was about to tell the national panel not to select Clara for the squad (clue 2).",
    "proof": ["Viktor died at 19:18 in the armoury (clue 1).",
-             "Clara says the scoring machine proves she was fencing Jo from 19:12 to 19:24 (clues 2, 3). But Jo noticed the fencer in Clara's jacket was left-handed (clue 3) – Clara is right-handed, Nina is left-handed (clue 4), and Nina admits she fenced in Clara's jacket because her own was being repaired (clues 4, 5).",
-             "At 19:14 the corridor camera shows Clara walking to the armoury, and at 19:22 coming back (clue 6)."],
-   "cleared": ["<b>Jo</b> and <b>Nina</b> were fencing on piste 2 from 19:12 to 19:24 (clues 3, 4).",
-               "<b>Pete</b> was repairing equipment upstairs (clue 5), and <b>Lily</b> was at reception.",
-               "<b>DS Okafor</b> only investigated."]},
+             "Clara says the scoring machine proves she was fencing Jo from 19:12 to 19:24 (clue 2). The machine only records the jacket: #14 (clue 3), which is Clara's (clue 4).",
+             "Jo says the fencer in that jacket fenced left-handed (clue 3). Clara is right-handed; the only left-handed fencer is Nina (clue 4), whose own jacket #22 was in the repair room from 18:50 to 19:35 (clue 5). At 19:09 one woman with a jacket and one without went into the changing rooms (clue 6) – Nina fenced the bout in Clara's jacket.",
+             "So Clara had no alibi. At 19:14 a woman in a tracksuit with no fencing kit walked to the armoury and came back at 19:22 (clue 6) – around Viktor's death at 19:18. Clara also had the motive (clue 2)."],
+   "cleared": ["<b>Jo</b> and <b>Nina</b> were fencing on piste 2 from 19:12 to 19:24 (clues 3 and 4). Nina lied about not fencing to hide the jacket swap, not a murder.",
+               "<b>Pete</b> has a gap in his log, but the test box printed his jacket test upstairs at 19:17 (clue 5).",
+               "<b>Lily</b> was at the reception desk (clue 6), and <b>DS Okafor</b> only investigated."]},
 }
 
 MYSTERIES = [mascot, camera, sheepdog, fencing]

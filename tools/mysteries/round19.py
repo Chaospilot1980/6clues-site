@@ -131,7 +131,7 @@ canal = {
  "intro": "On the <b>Ashby Canal</b>, retired engineer Victor Hale was found drowned in Burbage Lock after his narrowboat came through on a winter evening. " + STD,
  "clues": [
   {"name": "PC Ruth Ambler", "role": "Police", "label": "POLICE REPORT",
-   "quote": "Mr Hale had a bruise on the back of his head and was found in the lock chamber. His waterproof watch was still running, but the GPS tracker on his boat tells us exactly when it stopped moving.",
+   "quote": "Victor had a bruise on the back of his head and was found in the lock chamber. His waterproof watch was still running, but the GPS tracker on his boat tells us exactly when it stopped moving.",
    "evidence": ev_rows("Police report – Burbage Lock", [
        ("Found", "17:40, in the lock chamber"),
        ("Injury", "Blow to the back of the head before he went in"),
@@ -145,7 +145,7 @@ canal = {
        ("Boat 'Wren'", "17:05", "17:12", "150"),
      ], mono_cols=(1, 2))},
   {"name": "Pat Doyle", "role": "Lock-keeper", "label": "LOCK LOG",
-   "quote": "I log every boat through Burbage. Mr Hale's 'Heron' came in at about ten to five. I'd gone home for my tea by then – the lock's self-service after half four.",
+   "quote": "I log every boat through Burbage. The 'Heron' came in at about ten to five. I'd gone home for my tea by then – the lock's self-service after half four.",
    "evidence": ev_table("Burbage Lock – sensor log", ["Time", "Event"], [
        ("16:52", "Top gates opened – 'Heron' enters"),
        ("16:54", "Top gates closed"),
@@ -161,12 +161,12 @@ canal = {
        ("Distance", "Boatyard to Burbage Lock: 3 miles by road"),
      ])},
   {"name": "Ned Foster", "role": "Walker", "label": "TOWPATH PHOTO",
-   "quote": "I walked the towpath at about five. There was a man on the lock beam winding the paddles with a windlass – and a boat called Kestrel tied up just below the lock with its lights off.",
+   "quote": "I walked the towpath at about five. There was someone on the lock beam winding the paddles with a windlass – and a narrowboat tied up just below the lock with its lights off.",
    "evidence": ev_photos("Ned's phone", [
-       ("IMG_9012", "16:59", "Burbage Lock in the dark: a man in a yellow jacket on the bottom beam, windlass in hand. Below the lock: narrowboat 'Kestrel', unlit."),
+       ("IMG_9012", "16:59", "Burbage Lock in the dark: a figure in a yellow jacket on the bottom beam, windlass in hand. Below the lock: an unlit narrowboat, name not readable."),
      ])},
   {"name": "Gail Price", "role": "Boater on 'Wren'", "label": "WATER TANK GAUGE",
-   "quote": "When I got to the water point at five past five, the Kestrel wasn't there – and the tap was still dripping from someone before me. Colin wears a yellow jacket, doesn't he?",
+   "quote": "When I got to the water point at five past five, there was no other boat there – just the tap still dripping from someone before me. I didn't see a soul on the towpath.",
    "evidence": ev_note("KESTREL – POLICE CHECK, 18:30", [
        "Water tank capacity: 400 litres.",
        "Gauge reads: 40 % full.",
@@ -177,8 +177,8 @@ canal = {
  "solution": {"killer": "Colin Hale",
    "motive": "Colin and his father had argued about money (clue 2) – Colin stood to inherit Victor's half of the boatyard before it could be sold (clue 4).",
    "proof": ["Victor's boat stopped at 16:54 when the top gates closed, and somebody emptied the lock from the towpath at 16:58 (clues 1, 3).",
-             "Colin says he was filling his water tank from half four until after six. But the card log shows he filled for only seven minutes, 16:31–16:38 (clue 2) – 160 litres, which matches a 400-litre tank reading 40 % (clue 6). Gail found no Kestrel there at 17:05 (clue 6).",
-             "At 16:59 Ned photographed a man in a yellow jacket on the lock beam and the Kestrel tied up just below Burbage Lock (clue 5). Colin's yellow jacket was wet (clue 6)."],
+             "Colin says he was filling his water tank from half four until after six. But the card log shows he filled for only seven minutes, 16:31–16:38 (clue 2) – 160 litres, which matches a 400-litre tank reading 40 % (clue 6). Gail found no other boat there at 17:05 (clue 6).",
+             "At 16:59 Ned photographed someone in a yellow jacket on the lock beam and an unlit narrowboat just below Burbage Lock (clue 5) – the Kestrel had left the water point by then (clues 2 and 6), and Colin's yellow jacket was wet (clue 6)."],
    "cleared": ["<b>Marina</b> had a motive but was in the boatyard office three miles away from 16:20 to 19:05 (clue 4).",
                "<b>Pat</b> had gone home before Victor arrived (clue 3).",
                "<b>Ned</b> and <b>Gail</b> only passed by (clues 5, 6), and <b>PC Ambler</b> investigated."]},

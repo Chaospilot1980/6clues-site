@@ -87,6 +87,8 @@ return [
     'Who is the {who}?' => 'Qui est le {who} ?',
     'Right now a correct answer scores {p} points.' => 'Pour l’instant, une bonne réponse rapporte {p} points.',
     'Accuse!' => 'Accuser !',
+    'Mastermind case: you can accuse once four clues are open.' => 'Affaire Mastermind : vous pouvez accuser dès que quatre indices sont ouverts.',
+    'Guessing early does not work here – the first clues point at more than one suspect.' => 'Deviner tôt ne marche pas ici – les premiers indices désignent plus d’un suspect.',
     'Your first accusation is final.' => 'Votre première accusation est définitive.',
     'Bonus: based on a true story' => 'Bonus : inspiré d’une histoire vraie',
     'The real case' => 'L’affaire réelle',

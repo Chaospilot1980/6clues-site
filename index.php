@@ -320,6 +320,7 @@ function play(string $slug): void {
         elseif ($do === 'accuse' && $p && !$p['answered_at']) {
             $guess = (string)($_POST['guess'] ?? '');
             if (!in_array($guess, array_column($m['suspects'], 'name'), true)) { flash(t('Pick one of the six suspects.')); redirect('/mysteries/' . $slug . '/play#board'); }
+            if ((int)$p['clues'] < min_clues($m)) { flash(t('Mastermind case: you can accuse once four clues are open.')); redirect('/mysteries/' . $slug . '/play#board'); }
             $p = accuse($p, $m, $guess);
             $_SESSION['ga_event'] = 'game_completed';
         }
@@ -361,6 +362,7 @@ function play(string $slug): void {
         <li><?= e(t('Open the clues one at a time. Each clue is a suspect’s statement and a piece of evidence.')) ?></li>
         <li><?= t('Accuse someone whenever you’re sure. <b>The fewer clues you use, the more points you score:</b> 100 for 1 clue, then 85, 70, 55, 40 and 25 for all six.') ?></li>
         <li><?= e(t('Only your first accusation counts. A wrong one scores 0.')) ?></li>
+        <?php if (min_clues($m) > 1): ?><li><b><?= e(t('Mastermind case: you can accuse once four clues are open.')) ?></b> <?= e(t('Guessing early does not work here – the first clues point at more than one suspect.')) ?></li><?php endif; ?>
       </ul>
       <div class="mode-pick">
         <div class="mode"><h3>🕵️ <?= e(t('Solo')) ?></h3><p><?= e(t('All six clues are yours. Fewer clues, more points.')) ?></p>
@@ -400,8 +402,11 @@ function play(string $slug): void {
         <?php if ($shown < 6): ?>
           <form method="post"><?= csrf_field() ?><input type="hidden" name="do" value="clue"><button class="btn btn-ghost"><?= e(t('Open clue {n}', ['n' => $shown + 1])) ?> <small><?= e(t('(case then worth {p})', ['p' => POINTS[$shown + 1]])) ?></small></button></form>
         <?php endif; ?>
-        <a class="btn" href="#accuse"><?= e(t('I know who did it')) ?></a>
+        <?php if ($shown >= min_clues($m)): ?><a class="btn" href="#accuse"><?= e(t('I know who did it')) ?></a><?php endif; ?>
       </div>
+      <?php if ($shown < min_clues($m)): ?>
+      <p class="small muted"><?= e(t('Mastermind case: you can accuse once four clues are open.')) ?></p>
+      <?php else: ?>
       <form id="accuse" method="post" class="answer-form accuse-box">
         <?= csrf_field() ?><input type="hidden" name="do" value="accuse">
         <fieldset>
@@ -415,6 +420,7 @@ function play(string $slug): void {
         <button class="btn btn-big"><?= e(t('Accuse!')) ?></button>
         <p class="small muted"><?= e(t('Your first accusation is final.')) ?></p>
       </form>
+      <?php endif; ?>
     <?php endif; ?>
   <?php endif; ?>
 </section>

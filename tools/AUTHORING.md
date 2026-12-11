@@ -31,6 +31,7 @@ On screen the clues are opened in order, and fewer clues = more points (100/85/7
   - **No nudges**: no notes, sticky notes, captions or “NB” lines that state or hint at the conclusion (“The phone was not hers”, “He shared a toast with someone he knew”). Notes may only state neutral facts.
   - **No emphasis**: don't use `<b>` or `highlight=` – export strips them anyway. Put the decisive fact in an ordinary row among 4–6 ordinary rows, so it must be found.
   - Plausible noise: tables and logs contain several rows that don't matter.
+  - **Name balance** (checked by `export.py` for upcoming cases): the culprit must never be the suspect named most often across the six posters. Players can otherwise 'solve' the case by counting names (live data, Dec 2026: the most-named suspect was the culprit in 52 % of level-3 cases). Make at least one red herring appear at least as often – in logs, sign-in sheets, photos and other people's statements.
 - Times are written 24h (`21:43`). Every time must be consistent across all six posters, so check them all.
 - The solution's `proof` and `cleared` lists name the clue numbers that prove each point.
 - Family-friendly: no gore, no sexual content, no real people or brands. Keep "flasher" or prowler cases tame.

@@ -115,6 +115,8 @@ orchid = {
    "evidence": ev_rows("Sir Roland's catalogue, last entry", [
        ("Plant", "Ghost orchid, the only one in England"),
        ("Valued", "£80,000"),
+       ("Visitors this month", "F. Crane, twice – offered £60,000, refused"),
+       ("Collection", "Goes to Hugo in my will"),
        ("Note", "“Gerald wants to sell it to the Dutch buyer behind my back. Over my dead body.”"),
      ])},
   {"name": "Simon Ward", "role": "Butler", "label": "BUTLER'S ROUNDS",
@@ -122,7 +124,7 @@ orchid = {
    "evidence": ev_rows("Butler's notes", [
        ("22:41", "Cocoa to the glasshouse – lights on, no answer, cup left by the door"),
        ("23:45", "Glasshouse – found Sir Roland"),
-       ("Note", "Ghost orchid missing from its bench; found in a box in the boot of G. Pryce's car"),
+       ("Note", "Ghost orchid missing from its bench; found in a box in the boot of the business partner's car"),
      ])},
  ],
  "solution": {"killer": "Gerald Pryce",

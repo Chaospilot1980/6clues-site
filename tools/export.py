@@ -88,6 +88,36 @@ def tune_difficulty(m):
     return dict(m, clues=clues)
 
 
+def _upcoming(slug):
+    """Not yet public: a new case, or one scheduled for a later date in tools/schedule.json."""
+    import datetime
+    try:
+        sched = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "schedule.json")))
+    except Exception:
+        return True
+    e = sched.get(slug)
+    pub = (e or {}).get("public") if isinstance(e, dict) else e
+    return not pub or str(pub) > datetime.date.today().isoformat()
+
+
+def name_counts(m):
+    """How often each suspect is named across all six posters (statements + evidence, tags stripped)."""
+    txt = " ".join(re.sub(r"<[^>]+>", " ", c.get("evidence", "")) + " " + c.get("quote", "") for c in m["clues"])
+    out = {}
+    for c in m["clues"]:
+        words = [w for w in c["name"].split() if len(w) > 2 and w not in ("Mr", "Mrs", "Ms", "Dr")]
+        out[c["name"]] = sum(len(re.findall(r"\b" + re.escape(w) + r"\b", txt)) for w in words)
+    return out
+
+
+def name_tell(m):
+    """True if the culprit is the single most-named suspect – players can then 'solve' a case by counting names."""
+    n = name_counts(m)
+    k = m["solution"]["killer"]
+    others = sorted((v for x, v in n.items() if x != k), reverse=True)
+    return bool(others) and n.get(k, 0) > others[0]
+
+
 def validate(ms):
     errors, slugs = [], set()
     for m in ms:
@@ -116,6 +146,8 @@ def validate(ms):
             if len(c.get("quote", "")) > 300:
                 errors.append(f"{where}: clue {i+1} quote is {len(c['quote'])} chars (max 300, or it overflows the poster)")
         s = m["solution"]
+        if m["level"] >= 3 and s.get("killer") in names and _upcoming(m["slug"]) and name_tell(m):
+            errors.append(f"{where}: level 3 culprit is the most-named suspect ({name_counts(m)}) – name a red herring at least as often (see AUTHORING.md 'Name balance')")
         if s.get("killer") not in names:
             errors.append(f"{where}: solution killer '{s.get('killer')}' is not one of the six suspects")
         for k in ["motive", "proof", "cleared"]:
