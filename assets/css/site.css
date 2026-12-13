@@ -453,3 +453,4 @@ html{scroll-behavior:smooth}[id]{scroll-margin-top:80px}
 @media (max-width:700px){.cf-promo-card{grid-template-columns:1fr}.cf-promo-card>div{padding:0 1.2rem 1.2rem}}
 .result-card .next-up{text-align:left;margin-top:22px;padding-top:16px;border-top:2px dashed var(--ink)}.result-card .next-up h2{margin:0 0 4px}.result-card .next-up .grid{grid-template-columns:minmax(0,420px)}
 .next-up{margin:22px 0}.next-up .grid.gn-next{grid-template-columns:minmax(0,420px)}
+.agepick{padding-left:1.1em}.agepick li{margin:0 0 10px}
