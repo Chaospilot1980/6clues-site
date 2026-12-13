@@ -193,6 +193,7 @@ function win() {
     <p><button class="btn btn-big" id="shareEsc">Challenge a friend</button> <a class="btn btn-ghost" href="/escape/${SLUG}">See the leaderboard</a></p>
     <p class="esc-share small" id="escCh"></p>
     ${root.dataset.guest && !S.over ? `<p class="small">⏱ Want your time on the leaderboard? <a href="/login?next=/escape/${SLUG}">Sign in – it's free</a>. Your escape is kept.</p>` : ''}
+    ${(() => { try { const n = JSON.parse(root.dataset.next || 'null'); return n ? `<div class="partner-nudge"><b>🔓 Next room: <a href="/escape/${n.slug}">${n.title}</a></b> (level ${n.level}) – ${n.tagline} <a class="btn btn-small" href="/escape/${n.slug}">Play it now</a></div>` : ''; } catch (e) { return ''; } })()}
     ${PAIR ? `<p class="small">Good team! <a href="/escape">Pick your next room</a> – or crack a mystery together with half the clues each.</p>` : (SLUG !== 'the-two-cabins' ? `<div class="partner-nudge"><b>👥 Next: play with a friend.</b> In <a href="/escape/the-two-cabins">The Two Cabins</a> you are locked in one cabin and your friend in another – you only get out by talking to each other. Free, on two phones.</div>` : '')}
     <p class="small"><a href="/escape">More escape rooms</a> · <a href="/">Back to Six Clues</a></p></div>`;
   c.hidden = false;

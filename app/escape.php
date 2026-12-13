@@ -58,8 +58,8 @@ const ESCAPE_ROOMS = [
         'teaser' => 'Christmas Eve in Frostwick. A snowstorm has knocked out the lights and the last sleigh can’t leave. One of you is in the post office, the other in the toy workshop – only a brass mail tube connects you. Talk, swap items and get the sleigh in the air before midnight.',
         'minutes' => 45, 'players' => '2 (or solo)', 'rooms' => 4, 'puzzles' => 8, 'status' => 'New', 'level' => 1, 'engine' => true, 'invite' => '🎄 I\'m in the Frostwick post office – you\'re in the toy workshop across the square. We have to work together to get the sleigh in the air before midnight! Free, no sign-up, one phone each:', 'partner' => true,
     ],
-    'the-last-train' => [
-        'title' => 'The Last Train of the Year',
+    'the-new-years-eve-express' => [
+        'title' => 'The New Year’s Eve Express',
         'tagline' => 'A New Year’s Eve escape room for two – the fireworks start at midnight.',
         'teaser' => 'New Year’s Eve, 23:12. The last train to the Harbour City fireworks is stuck at Hollow Pines: the signalman has gone home and the driver has vanished. One of you is in the station, the other on the train – with only the ticket window between you.',
         'minutes' => 50, 'players' => '2 (or solo)', 'rooms' => 4, 'puzzles' => 9, 'status' => 'New', 'level' => 2, 'engine' => true, 'draft' => true, 'invite' => '🎆 I\'m in the Hollow Pines ticket office – you\'re on the last train, right outside my window. We have to get it to the fireworks before midnight! Free, no sign-up, one phone each:', 'partner' => true,
@@ -282,10 +282,24 @@ function escape_board(string $slug, int $limit = 10): array {
 function escape_clock(int $ms): string { $s = intdiv($ms, 1000); return sprintf('%d:%02d', intdiv($s, 60), $s % 60); }
 
 /** Cover picture for an escape room: its most striking scene (falls back to the first scene file). */
+/** The room to suggest after a win: same season first (Christmas / New Year), then one level up, then any other room. */
+function escape_next(string $slug): ?array {
+    $all = escape_rooms(); $cur = $all[$slug] ?? null; if (!$cur) return null;
+    $season = fn($r) => (bool)preg_match('/christmas|santa|snowman|new year|sleigh|advent|reindeer|gingerbread|holly|frostwick/i', $r['title'] . ' ' . $r['teaser']);
+    $lvl = (int)($cur['level'] ?? 1); $c = array_filter($all, fn($r, $k) => $k !== $slug && empty($r['draft']), ARRAY_FILTER_USE_BOTH);
+    $score = function ($r) use ($cur, $lvl, $season) {
+        $s = 0; if ($season($cur) && $season($r)) $s += 4; $l = (int)($r['level'] ?? 1);
+        if ($l === min(3, $lvl + 1)) $s += 3; elseif ($l === $lvl) $s += 2;
+        if (!empty($r['partner']) && !empty($cur['partner'])) $s += 1; if (($r['status'] ?? '') === 'New') $s += 1; return $s;
+    };
+    uasort($c, fn($a, $b) => $score($b) <=> $score($a));
+    $k = array_key_first($c); return $k ? ['slug' => $k, 'title' => $c[$k]['title'], 'tagline' => $c[$k]['tagline'], 'level' => (int)($c[$k]['level'] ?? 1)] : null;
+}
+
 function escape_cover(string $slug): ?string {
     $pick = ['the-clockmakers-last-hour' => 'tower', 'the-last-night-train' => 'compartment', 'the-lighthouse-at-gull-rock' => 'lamp',
              'after-hours-at-the-museum' => 'hall', 'the-alchemists-attic' => 'attic', 'the-sealed-tomb' => 'burial', 'the-polar-night' => 'hut',
-             'the-last-airship' => 'lounge', 'the-last-train' => 'dining', 'the-codebreakers-hut' => 'hut', 'the-seance' => 'parlour', 'santas-locked-workshop' => 'workshop', 'the-pirates-cove' => 'grotto', 'countdown-on-the-space-station' => 'cockpit', 'the-enchanted-library' => 'tower', 'the-dinosaur-dig' => 'pit', 'the-speakeasy-raid' => 'bar', 'the-last-dive' => 'control', 'the-inventors-laboratory' => 'workshop', 'the-sheriffs-jail' => 'office', 'christmas-eve-at-holly-manor' => 'drawing', 'the-candy-factory' => 'floor', 'the-zoo-after-dark' => 'pool', 'the-snowmans-secret' => 'square', 'the-detective-academy' => 'evidence', 'the-castaway-island' => 'beach', 'the-venetian-masquerade' => 'ballroom', 'the-berlin-safehouse' => 'flat', 'the-jaguar-temple' => 'throne', 'the-castle-under-siege' => 'tower', 'the-midnight-bank-job' => 'vault', 'the-north-pole-post-office' => 'sorting', 'the-gingerbread-house' => 'kitchen', 'the-christmas-market-heist' => 'square', 'the-misers-christmas-eve' => 'office', 'locked-in-the-mall' => 'atrium', 'the-two-cabins' => 'cabin', 'the-frostwick-sleigh' => 'postoffice'];
+             'the-last-airship' => 'lounge', 'the-new-years-eve-express' => 'dining', 'the-codebreakers-hut' => 'hut', 'the-seance' => 'parlour', 'santas-locked-workshop' => 'workshop', 'the-pirates-cove' => 'grotto', 'countdown-on-the-space-station' => 'cockpit', 'the-enchanted-library' => 'tower', 'the-dinosaur-dig' => 'pit', 'the-speakeasy-raid' => 'bar', 'the-last-dive' => 'control', 'the-inventors-laboratory' => 'workshop', 'the-sheriffs-jail' => 'office', 'christmas-eve-at-holly-manor' => 'drawing', 'the-candy-factory' => 'floor', 'the-zoo-after-dark' => 'pool', 'the-snowmans-secret' => 'square', 'the-detective-academy' => 'evidence', 'the-castaway-island' => 'beach', 'the-venetian-masquerade' => 'ballroom', 'the-berlin-safehouse' => 'flat', 'the-jaguar-temple' => 'throne', 'the-castle-under-siege' => 'tower', 'the-midnight-bank-job' => 'vault', 'the-north-pole-post-office' => 'sorting', 'the-gingerbread-house' => 'kitchen', 'the-christmas-market-heist' => 'square', 'the-misers-christmas-eve' => 'office', 'locked-in-the-mall' => 'atrium', 'the-two-cabins' => 'cabin', 'the-frostwick-sleigh' => 'postoffice'];
     $dir = dirname(__DIR__) . '/assets/img/escape/' . $slug . '/';
     $f = isset($pick[$slug]) && is_file($dir . $pick[$slug] . '.jpg') ? $pick[$slug] . '.jpg' : (basename((string)(glob($dir . '*.jpg')[0] ?? '')) ?: null);
     return $f ? '/assets/img/escape/' . $slug . '/' . $f : null;

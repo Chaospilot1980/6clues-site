@@ -1,4 +1,4 @@
-/* Six Clues escape room – The Last Train of the Year (level 2, built for TWO players). Uses escape-engine.js.
+/* Six Clues escape room – The New Year’s Eve Express (level 2, built for TWO players). Uses escape-engine.js.
  * New Year's Eve, 23:12. The last train to the city fireworks is stuck at Hollow Pines – the signalman has gone home.
  * Side A: the ticket office + the signal box. Side B: the dining car + the driver's cab.
  * The dining car stands right outside the ticket window: things are passed through the ticket hatch (shared flag `hatch` = {i, to}).
@@ -111,7 +111,7 @@ return {
     ['token', () => F().tokenin, ['No train may leave without the line token.', 'The token machine in the signal box releases it once the levers are set.', 'Take the token, carry it down to the ticket window, pass it across and put it in the token slot in the cab.']],
     ['depart', () => SF().won, ['The screen asks where you are going.', 'Look at the departure board in the ticket office.', 'HARBOUR (city).'], 'B'],
   ],
-  intro: ['Hollow Pines Station · New Year’s Eve · 23:12', 'The Last Train of the Year',
+  intro: ['Hollow Pines Station · New Year’s Eve · 23:12', 'The New Year’s Eve Express',
     solo ? `<p>The last train to the Harbour City fireworks should have left at 23:40 – but the signalman has gone home with the flu and the driver is nowhere to be seen. The dining car is parked right outside the station’s ticket window.</p><p>Playing alone, you can walk along the platform between the station and the train. Get the train to the city before midnight!</p>`
       : `<p>The last train to the Harbour City fireworks should have left at 23:40 – but the signalman has gone home with the flu and the driver is nowhere to be seen. ${E.side === 'A' ? 'You are in the <b>station ticket office</b>.' : 'You are in the train’s <b>dining car</b>.'} ${E.mate} is ${E.side === 'A' ? 'in the dining car, parked right outside your ticket window' : 'in the ticket office, right outside your window'}. You can pass small things across on the brass ticket tray.</p><p><b>You can’t see what your partner sees.</b> Talk to each other – on a call, across the table, or from two different cities. Get the train to the city before midnight!</p>`,
     solo ? 'The ticket office. Snow falls past the window; the dining car glows on the platform.' : (E.side === 'A' ? 'The ticket office. The dining car glows outside your window. Say hello to your partner!' : 'The dining car. Party hats on every table – and nobody to drive the train. Say hello to your partner!')],
