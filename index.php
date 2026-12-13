@@ -535,8 +535,32 @@ function game_result(array $m, array $p): void {
     <?php else: ?><a class="btn" href="/login?next=<?= e(urlencode(lpath('/answer/' . $slug))) ?>"><?= e(t('Sign in to save your points')) ?></a><?php endif; ?>
     <?php if (is_en()): ?><a class="btn btn-ghost" href="/rankings">Rankings</a><?php endif; ?>
   </p>
+  <?php if ($nx = next_after($m, (bool)(int)$p['correct'], $u)): ?>
+  <div class="next-up">
+    <h2><?= e(t('Your next case')) ?></h2>
+    <p><?= e((int)$p['correct'] && $nx['level'] > (int)$m['level'] ? t('Ready for something harder? This one is level {n}.', ['n' => (int)$nx['level']]) : t('Try another case at the same level.')) ?></p>
+    <div class="grid"><?= mystery_card($nx) ?></div>
+  </div>
+  <?php endif; ?>
 </div>
 <?php
+}
+
+/** One case to play next, right on the result screen: one level up after a win, same level after a miss; same season first; skip cases already played. */
+function next_after(array $m, bool $ok, ?array $u): ?array {
+    $lvl = (int)$m['level']; $target = $ok ? min(3, $lvl + 1) : $lvl;
+    $prog = $u ? user_progress((int)$u['id']) : [];
+    $xmas = fn($x) => (bool)preg_match('/christmas|santa|advent|snow|winter|new year|reindeer/i', $x['title'] . ' ' . $x['teaser']);
+    $seasonal = (int)gmdate('n') === 12 || (int)gmdate('n') === 1;
+    $c = [];
+    foreach (mysteries() as $x) {
+        if ($x['slug'] === $m['slug'] || isset($prog[$x['slug']])) continue;
+        $sc = 10 - 4 * abs((int)$x['level'] - $target) + ($seasonal && $xmas($x) ? 3 : 0) + (strcmp((string)($x['public'] ?? ''), gmdate('Y-m-d', time() - 21 * 86400)) > 0 ? 1 : 0);
+        $c[] = [$sc, crc32($m['slug'] . $x['slug']), $x];
+    }
+    usort($c, fn($a, $b) => $b[0] <=> $a[0] ?: $a[1] <=> $b[1]);
+    foreach (array_slice($c, 0, 8) as $r) if (!$u && my_play($r[2]['slug'])) continue; else return mystery($r[2]['slug']) ?: null;
+    return null;
 }
 
 function challenge_page(string $code): void {
@@ -1636,6 +1660,18 @@ function admin_growth(): void {
 
 // ===================== GAME NIGHT =====================
 
+/** The game night to suggest after this one: not yet played by this user, same season first, one level up after a good score. */
+function gn_next(array $c, ?array $u): ?array {
+    $season = fn($x) => (bool)preg_match('/christmas|new year|winter|snow|countdown|santa|advent/i', ($x['title'] ?? '') . ' ' . ($x['tagline'] ?? ''));
+    $best = null; $bs = -99;
+    foreach (gn_slugs() as $sl) {
+        if ($sl === $c['slug'] || ($u && gn_session((int)$u['id'], $sl))) continue;
+        $x = gn_case($sl); if (!$x) continue;
+        $sc = 6 - 2 * abs((int)$x['level'] - min(3, (int)$c['level'] + 1)) + ($season($c) && $season($x) ? 4 : 0) + (int)$x['no'] / 100;
+        if ($sc > $bs) { $bs = $sc; $best = $x; }
+    }
+    return $best;
+}
 function gn_card(array $c, ?array $u): string {
     $s = $u ? gn_session((int)$u['id'], $c['slug']) : null;
     $mine = $s && $s['score'] !== null ? '<span class="badge badge-done">Your table: ' . (int)$s['score'] . '/20</span>' : ($s ? '<span class="badge">In progress</span>' : '');
@@ -2014,7 +2050,8 @@ function gn_play(string $slug): void {
         <div class="share-links"><a class="btn btn-ghost btn-small" target="_blank" rel="noopener" data-share-ch="whatsapp" href="https://wa.me/?text=<?= rawurlencode('Game Night mystery: ' . $c['title'] . ' ' . url('/game-night/' . $slug)) ?>">WhatsApp</a><button class="btn btn-ghost btn-small" data-copy>Copy link</button></div>
         <p class="small muted" data-copied hidden>Link copied!</p>
       </div>
-      <p><a href="/game-night">Try another Game Night case →</a></p>
+      <?php if ($nx = gn_next($c, $u)): ?><div class="next-up"><h2>Your next case</h2><p><?= $s['score'] !== null && (int)$s['score'] >= 14 && (int)$nx['level'] > (int)$c['level'] ? 'Your table did well – ready for a harder one?' : 'Another evening, another case file.' ?></p><div class="grid gn-next"><?= gn_card($nx, $u) ?></div></div><?php endif; ?>
+      <p><a href="/game-night">All Game Night cases →</a></p>
       <form method="post" class="gn-restart" onsubmit="return confirm('Start a new game with another table? Your result stays in the hall of fame.');"><?= csrf_field() ?><input type="hidden" name="do" value="restart"><button class="linkbtn">Start a new game for another table</button></form>
     <?php endif; ?>
   <?php endif; ?>

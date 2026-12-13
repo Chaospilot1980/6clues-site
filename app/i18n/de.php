@@ -87,6 +87,8 @@ return [
     'Who is the {who}?' => 'Wer ist der {who}?',
     'Right now a correct answer scores {p} points.' => 'Eine richtige Antwort bringt gerade {p} Punkte.',
     'Accuse!' => 'Beschuldigen!',
+    'Ready for something harder? This one is level {n}.' => 'Bereit für etwas Schwereres? Dieser Fall ist Level {n}.',
+    'Try another case at the same level.' => 'Probier einen anderen Fall auf demselben Level.',
     'Mastermind case: you can accuse once four clues are open.' => 'Mastermind-Fall: Du kannst erst jemanden beschuldigen, wenn vier Hinweise offen sind.',
     'Guessing early does not work here – the first clues point at more than one suspect.' => 'Frühes Raten funktioniert hier nicht – die ersten Hinweise deuten auf mehr als einen Verdächtigen.',
     'Your first accusation is final.' => 'Deine erste Anschuldigung ist endgültig.',

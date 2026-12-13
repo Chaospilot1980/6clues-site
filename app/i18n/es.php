@@ -87,6 +87,8 @@ return [
     'Who is the {who}?' => '¿Quién es el {who}?',
     'Right now a correct answer scores {p} points.' => 'Ahora mismo, una respuesta correcta vale {p} puntos.',
     'Accuse!' => '¡Acusar!',
+    'Ready for something harder? This one is level {n}.' => '¿Listo para algo más difícil? Este es de nivel {n}.',
+    'Try another case at the same level.' => 'Prueba otro caso del mismo nivel.',
     'Mastermind case: you can accuse once four clues are open.' => 'Caso Mastermind: puedes acusar cuando tengas cuatro pistas abiertas.',
     'Guessing early does not work here – the first clues point at more than one suspect.' => 'Aquí no sirve adivinar pronto: las primeras pistas apuntan a más de un sospechoso.',
     'Your first accusation is final.' => 'Tu primera acusación es definitiva.',
