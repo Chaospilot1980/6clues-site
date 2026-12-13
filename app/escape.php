@@ -62,7 +62,7 @@ const ESCAPE_ROOMS = [
         'title' => 'The New Year’s Eve Express',
         'tagline' => 'A New Year’s Eve escape room for two – the fireworks start at midnight.',
         'teaser' => 'New Year’s Eve, 23:12. The last train to the Harbour City fireworks is stuck at Hollow Pines: the signalman has gone home and the driver has vanished. One of you is in the station, the other on the train – with only the ticket window between you.',
-        'minutes' => 50, 'players' => '2 (or solo)', 'rooms' => 4, 'puzzles' => 9, 'status' => 'New', 'level' => 2, 'engine' => true, 'draft' => true, 'invite' => '🎆 I\'m in the Hollow Pines ticket office – you\'re on the last train, right outside my window. We have to get it to the fireworks before midnight! Free, no sign-up, one phone each:', 'partner' => true,
+        'minutes' => 50, 'players' => '2 (or solo)', 'rooms' => 4, 'puzzles' => 9, 'status' => 'New', 'level' => 2, 'engine' => true, 'invite' => '🎆 I\'m in the Hollow Pines ticket office – you\'re on the last train, right outside my window. We have to get it to the fireworks before midnight! Free, no sign-up, one phone each:', 'partner' => true,
     ],
     'the-two-cabins' => [
         'title' => 'The Two Cabins',
