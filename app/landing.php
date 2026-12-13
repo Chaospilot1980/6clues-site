@@ -363,6 +363,7 @@ function landings(): array {
                 ['How do I run a murder mystery on New Year’s Eve?', 'Print a case file, put the envelopes on the table and open one every half hour. Make the accusation just before midnight and reveal the culprit with the countdown.'],
                 ['Is it free?', 'Yes – all games on Six Clues are free to play online or print.'],
                 ['Does it work for a big party?', 'Yes. Split guests into teams of 3–5, give each team a copy of the evidence and see who names the culprit first.'],
+                ['Is there a New Year’s Eve game for just two people?', 'Yes. <a href="/escape/the-new-years-eve-express">The New Year’s Eve Express</a> is a free online escape room for two players on two phones – one in the station, one on the last train of the year. It takes about 50 minutes, needs no download or sign-up and also works when you are in different cities.'],
             ],
         ],
     ];
