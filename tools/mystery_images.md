@@ -149,5 +149,166 @@ Setting: At Brookfield Primary's Snowflake Disco, the whole school was waiting f
 ### `the-snowflake-disco-blackout/pete-rowe.jpg`
 > Portrait of Pete Rowe, Caretaker, a character in the detective mystery “The Snowflake Disco Blackout”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
 
+## The Pantomime Gunge Prank (daily case 2027-01-25)
+
+Setting: On the last night of the Little Wickham Players' pantomime, Jack and the Beanstalk, a bucket of green gunge hung above the stage, ready to soak the Giant in the finale.
+
+### `the-pantomime-gunge-prank/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The Pantomime Gunge Prank” (prank): On the last night of the Little Wickham Players' pantomime, Jack and the Beanstalk, a bucket of green gunge hung above the stage, ready to soak the Giant in the finale. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-pantomime-gunge-prank/gordon-mace.jpg`
+> Portrait of Gordon Mace, The Giant, a character in the detective mystery “The Pantomime Gunge Prank”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-pantomime-gunge-prank/kath-bloom.jpg`
+> Portrait of Kath Bloom, Stage manager, a character in the detective mystery “The Pantomime Gunge Prank”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-pantomime-gunge-prank/raj-mehta.jpg`
+> Portrait of Raj Mehta, Lighting operator, a character in the detective mystery “The Pantomime Gunge Prank”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-pantomime-gunge-prank/shona-reid.jpg`
+> Portrait of Shona Reid, Daisy the Cow (front legs), a character in the detective mystery “The Pantomime Gunge Prank”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-pantomime-gunge-prank/tom-fenn.jpg`
+> Portrait of Tom Fenn, Daisy the Cow (back legs), a character in the detective mystery “The Pantomime Gunge Prank”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-pantomime-gunge-prank/wendy-frost.jpg`
+> Portrait of Wendy Frost, Costumes and make-up, a character in the detective mystery “The Pantomime Gunge Prank”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-pantomime-gunge-prank/photo-img-501.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_501” at 20:12, from “Photos by Shona's mum, from the front row” in the detective mystery “The Pantomime Gunge Prank”: Daisy the Cow dances with Dame Trott. Red trainers at the front, pink wellies at the back. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-pantomime-gunge-prank/photo-img-503.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_503” at 20:14, from “Photos by Shona's mum, from the front row” in the detective mystery “The Pantomime Gunge Prank”: SPLAT! Green gunge pours onto Dame Trott. Daisy keeps dancing. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-pantomime-gunge-prank/photo-img-507.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_507” at 20:20, from “Photos by Shona's mum, from the front row” in the detective mystery “The Pantomime Gunge Prank”: Daisy the Cow takes a bow. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## The Alpine Gold Medal (daily case 2027-01-26)
+
+Setting: In the ski village of Steinberg, the lobby of the Hotel Edelweiss is home to a famous gold medal: the 1976 downhill gold won by the hotel's founder, Anni Kessler.
+
+### `the-alpine-gold-medal/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The Alpine Gold Medal” (theft): In the ski village of Steinberg, the lobby of the Hotel Edelweiss is home to a famous gold medal: the 1976 downhill gold won by the hotel's founder, Anni Kessler. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-alpine-gold-medal/felix-kessler.jpg`
+> Portrait of Felix Kessler, Anni's grandson, a character in the detective mystery “The Alpine Gold Medal”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-alpine-gold-medal/greta-huber.jpg`
+> Portrait of Greta Huber, Lift pass office, a character in the detective mystery “The Alpine Gold Medal”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-alpine-gold-medal/jonas-brandt.jpg`
+> Portrait of Jonas Brandt, Ski instructor, a character in the detective mystery “The Alpine Gold Medal”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-alpine-gold-medal/marco-ricci.jpg`
+> Portrait of Marco Ricci, Receptionist, a character in the detective mystery “The Alpine Gold Medal”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-alpine-gold-medal/otto-vogel.jpg`
+> Portrait of Otto Vogel, Medal collector, hotel guest, a character in the detective mystery “The Alpine Gold Medal”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-alpine-gold-medal/sepp-gruber.jpg`
+> Portrait of Sepp Gruber, Lift attendant, a character in the detective mystery “The Alpine Gold Medal”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-alpine-gold-medal/photo-img-701.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_701” at 10:55, from “Jonas's phone – photos, Saturday” in the detective mystery “The Alpine Gold Medal”: Ski class on the nursery slope: 'Well done, snowflakes!' The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-alpine-gold-medal/photo-img-702.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_702” at 11:31, from “Jonas's phone – photos, Saturday” in the detective mystery “The Alpine Gold Medal”: Selfie at the summit cross, 2,100 m. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-alpine-gold-medal/photo-img-703.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_703” at 11:48, from “Jonas's phone – photos, Saturday” in the detective mystery “The Alpine Gold Medal”: Hot chocolate at the summit café. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## The Rabbit Called Snowball (daily case 2027-01-27)
+
+Setting: At the Fernley Village Hall Winter Fair, the star of the Little Acorns playgroup is Snowball, a pure-white rabbit with one floppy ear.
+
+### `the-rabbit-called-snowball/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The Rabbit Called Snowball” (petnapping): At the Fernley Village Hall Winter Fair, the star of the Little Acorns playgroup is Snowball, a pure-white rabbit with one floppy ear. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-rabbit-called-snowball/gary-duffy.jpg`
+> Portrait of Gary Duffy, Tombola stall, a character in the detective mystery “The Rabbit Called Snowball”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-rabbit-called-snowball/grace-oduya.jpg`
+> Portrait of Grace Oduya, Fair organiser, a character in the detective mystery “The Rabbit Called Snowball”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-rabbit-called-snowball/joy-kemp.jpg`
+> Portrait of Joy Kemp, Cake stall, a character in the detective mystery “The Rabbit Called Snowball”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-rabbit-called-snowball/len-hart.jpg`
+> Portrait of Len Hart, Caretaker, a character in the detective mystery “The Rabbit Called Snowball”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-rabbit-called-snowball/marvin-gale.jpg`
+> Portrait of Marvin Gale, The Great Marvello, magician, a character in the detective mystery “The Rabbit Called Snowball”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-rabbit-called-snowball/nadia-patel.jpg`
+> Portrait of Nadia Patel, Playgroup leader, a character in the detective mystery “The Rabbit Called Snowball”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-rabbit-called-snowball/photo-img-201.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_201” at 13:20, from “Magic show photos – Fernley Village Hall” in the detective mystery “The Rabbit Called Snowball”: Mrs Patel, from the front row, checks that the hat is empty. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-rabbit-called-snowball/photo-img-206.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_206” at 13:30, from “Magic show photos – Fernley Village Hall” in the detective mystery “The Rabbit Called Snowball”: Ta-da! Pearl the rabbit pops out – white, with black tips on both ears. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-rabbit-called-snowball/photo-img-211.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_211” at 13:58, from “Magic show photos – Fernley Village Hall” in the detective mystery “The Rabbit Called Snowball”: The Great Marvello takes a bow. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## The Snow Day Plot (daily case 2027-01-28)
+
+Setting: On Sunday afternoon the whole village of Little Frostley came to the school field for the Snow Sledging Party.
+
+### `the-snow-day-plot/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The Snow Day Plot” (sabotage): On Sunday afternoon the whole village of Little Frostley came to the school field for the Snow Sledging Party. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-snow-day-plot/bella-stone.jpg`
+> Portrait of Bella Stone, Owner of Bella's Café (sledge hire), a character in the detective mystery “The Snow Day Plot”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-snow-day-plot/colin-finch.jpg`
+> Portrait of Colin Finch, Year 6 teacher, a character in the detective mystery “The Snow Day Plot”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-snow-day-plot/joan-pratt.jpg`
+> Portrait of Joan Pratt, Lollipop lady, a character in the detective mystery “The Snow Day Plot”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-snow-day-plot/kev-lunn.jpg`
+> Portrait of Kev Lunn, Parent, a character in the detective mystery “The Snow Day Plot”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-snow-day-plot/ruth-okafor.jpg`
+> Portrait of Ruth Okafor, Head teacher, a character in the detective mystery “The Snow Day Plot”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-snow-day-plot/ted-gritt.jpg`
+> Portrait of Ted Gritt, Gritter driver, a character in the detective mystery “The Snow Day Plot”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-snow-day-plot/photo-img-301.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_301” at 14:50, from “Photos for the school newsletter – Sunday” in the detective mystery “The Snow Day Plot”: Mr Finch and Mrs Pratt open the hot chocolate stall in the hall. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-snow-day-plot/photo-img-305.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_305” at 15:12, from “Photos for the school newsletter – Sunday” in the detective mystery “The Snow Day Plot”: A long queue. Mr Finch pours, Mrs Pratt adds marshmallows. Out of the window: Bella's sledge stand, empty, with a 'Back in 10 mins' sign. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-snow-day-plot/photo-img-309.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_309” at 15:40, from “Photos for the school newsletter – Sunday” in the detective mystery “The Snow Day Plot”: Mr Finch hands out the last cup. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## Murder on the Frost Run (daily case 2027-01-29)
+
+Setting: Only in the hardest winters do the fens freeze thick enough for the Fen Skating Club's Frost Run: 60 km on the ice, from Marshby Mill and back again.
+
+### `murder-on-the-frost-run/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “Murder on the Frost Run” (murder): Only in the hardest winters do the fens freeze thick enough for the Fen Skating Club's Frost Run: 60 km on the ice, from Marshby Mill and back again. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `murder-on-the-frost-run/bert-coles.jpg`
+> Portrait of Bert Coles, Support-van driver, a character in the detective mystery “Murder on the Frost Run”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-on-the-frost-run/helen-ashby.jpg`
+> Portrait of Helen Ashby, Club doctor, a character in the detective mystery “Murder on the Frost Run”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-on-the-frost-run/martha-quill.jpg`
+> Portrait of Martha Quill, Club treasurer, a character in the detective mystery “Murder on the Frost Run”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-on-the-frost-run/owen-pike.jpg`
+> Portrait of Owen Pike, Victor's business partner, a character in the detective mystery “Murder on the Frost Run”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-on-the-frost-run/simon-hale.jpg`
+> Portrait of Simon Hale, Club captain, a character in the detective mystery “Murder on the Frost Run”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `murder-on-the-frost-run/sophie-lunt.jpg`
+> Portrait of Sophie Lunt, Club skater, a character in the detective mystery “Murder on the Frost Run”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
 ---
-Status: 1843 of 1880 images delivered (one cover and six portraits per case, plus evidence photos).
+Status: 1843 of 1927 images delivered (one cover and six portraits per case, plus evidence photos).

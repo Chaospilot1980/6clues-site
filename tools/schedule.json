@@ -926,5 +926,25 @@
  "the-snowflake-disco-blackout": {
   "daily": "2027-01-24",
   "public": "2027-01-24"
+ },
+ "the-pantomime-gunge-prank": {
+  "daily": "2027-01-25",
+  "public": "2027-01-25"
+ },
+ "the-alpine-gold-medal": {
+  "daily": "2027-01-26",
+  "public": "2027-01-26"
+ },
+ "the-rabbit-called-snowball": {
+  "daily": "2027-01-27",
+  "public": "2027-01-27"
+ },
+ "the-snow-day-plot": {
+  "daily": "2027-01-28",
+  "public": "2027-01-28"
+ },
+ "murder-on-the-frost-run": {
+  "daily": "2027-01-29",
+  "public": "2027-01-29"
  }
 }
