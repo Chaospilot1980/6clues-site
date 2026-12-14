@@ -36,6 +36,7 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 - 13 Dec traffic: no real drop (Sat 12 Dec 80 sessions vs 55 week before; AI +79 %); Wed/Thu spikes were classes. Schools close ~18 Dec → families/adults.
 - 13 Dec Scanditech: 26889d7 (3 EN home FAQs) pushed, NOT deployed yet. AI check "smart home Marbella" still TODO.
 - 14 Dec 6clues (daily run, no Chrome): /free-escape-rooms-for-kids got a "which room first" pick list by age/interest + FAQ for two kids. Monday full AI check (all 5 queries) NOT done – no browser.
+- 14 Dec Scanditech (daily run): no Chrome; shell cannot reach scanditech.es (proxy blocks it) → 26889d7 still NOT deployed. No new change (quality over volume; one undeployed change is waiting).
 
 ## Open
 - Scanditech: deploy 26889d7 + IndexNow /; AI check "smart home Marbella".
