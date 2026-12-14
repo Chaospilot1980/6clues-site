@@ -1,0 +1,46 @@
+# 6clues + Scanditech – working notes (kept in the repo)
+
+The old notes file /home/claude/6clues_pipeline.md was lost when the cloud environment was replaced on 14 Dec 2026.
+This file is the replacement, rebuilt from session context. Keep it in git. Never put secrets here (deploy keys live only in the scheduled prompts).
+
+## Hard rules (Dennis)
+- Never email a 6clues or Scanditech partner/contact except from the correct domain (@6clues.com / @scanditech.es). Never use the Gmail connector for business mail.
+- Every 6clues change in all languages (en/es/de/fr); `php tools/i18n.php check` enforces it. Escape rooms and game nights are English-only.
+- Never type passwords, never read/expose SMTP password, never commit secrets.
+- Outreach: relevant non-competitors only, never the same person twice, max 2 per week.
+- Downloads need Dennis's OK. Never enter payment details.
+- Stop heavy work near 90 % weekly usage (resets the night to Friday).
+- Scanditech: no SEO on /xcover/; GBP category must not be "Elektriker"; never claim official KNX partner status (the KNX licence is Dennis's private one).
+- Never use Dennis's own ChatGPT tabs/chats; never delete his ChatGPT drafts.
+- No mass mails; teachers did not opt in → no teacher mails. Newsletter only after Dennis says yes (draft app/nl_draft.txt). Villa Nordlys stays draft until Dennis approves.
+
+## Direction (Dennis 10–13 Dec)
+- Long-term traffic growth: more of what works (escape rooms, game nights, seasonal pages, AI answers) – not only schools; adults matter.
+- Difficulty must be real: level 1 kids, level 2 a step up, level 3 genuinely hard (mysteries, escape rooms, game nights).
+
+## Technical
+- Deploy 6clues: from a 6clues.com page `fetch('/cron/deploy?force=1')` (if "0 files", wait 20 s and redo). Cron also deploys at :07.
+- IndexNow: navigate a tab to `https://api.indexnow.org/indexnow?url=<URL>&key=<key>` (POST fetch is CORS-blocked). 6clues key = the .txt file in the repo root.
+- Local dev: `php -S 127.0.0.1:8098 index.php` from the repo root.
+- Mystery data: tools/mysteries/roundN.py → `python3 tools/export.py` → app/mysteries.php. Translations app/i18n/{es,de,fr}/mysteries/<slug>.json (segment map + i18n_hash).
+- Level 3: `min_clues()` = 4; export validator rejects upcoming L3 cases where the culprit is the most-named suspect.
+- Game nights: app/gamenight/<slug>.php + .solution.php; hidden until assets/img/gn/<slug>/cover.jpg exists.
+- Escape rooms: app/escape.php (ESCAPE_ROOMS) + assets/js/escape-<slug>.js; art 1600x900 in assets/img/escape/<slug>/; `photo` hotspot boxes must be calibrated to the art; keep hotspots clear of exit/walk buttons at the bottom-left (y > 750).
+- Images: ChatGPT page-level runner (localStorage.__gnrun, window.__one / window.__chain, rows in localStorage.__gnrows); sizes P 1024², E 1024x768, C 1600x1200, X 1600x900. Downloads land in Dennis's Downloads folder → device_stage_files.
+- Scanditech: source sites/scanditech/ (build.py, es_data.py → public/; `python3 build.py`). Deploy needs a browser (deploy.php on scanditech.es).
+- Unattended scheduled runs often have no Chrome (extension not connected / approval unanswered) → do code work + push, log, tell Dennis.
+
+## Log
+- 13 Dec: The New Year's Eve Express (2-player NYE escape room, level 2) LIVE. "Your next case" on all result screens (escape_next, next_after, gn_next). Christmas escape landing: "which room for which age" list. NYE landing FAQ for two players.
+- 13 Dec AI check "free christmas escape room for kids online": Bing → 6clues #1. Google → not top 10; AI Overview cites Escape The Crate + The Suburban Mom (short, specific: minutes, age, families). Google snippet of /christmas-escape-room stale. Re-check ~20 Dec.
+- 13 Dec traffic: no real drop (Sat 12 Dec 80 sessions vs 55 week before; AI +79 %); Wed/Thu spikes were classes. Schools close ~18 Dec → families/adults.
+- 13 Dec Scanditech: 26889d7 (3 EN home FAQs) pushed, NOT deployed yet. AI check "smart home Marbella" still TODO.
+- 14 Dec 6clues (daily run, no Chrome): /free-escape-rooms-for-kids got a "which room first" pick list by age/interest + FAQ for two kids. Monday full AI check (all 5 queries) NOT done – no browser.
+
+## Open
+- Scanditech: deploy 26889d7 + IndexNow /; AI check "smart home Marbella".
+- Full Monday AI check (Google AIO, Gemini, Bing Copilot, ChatGPT) for: best free online murder mystery games, free escape rooms online, free detective games, christmas escape room for kids, online mystery games.
+- Harden older public L3 cases with the name tell (~50), most-played first.
+- New mystery photos: auction-house/photo-cam-2, fencing-club/photo-cam-2.
+- Laptop restart fix: Dennis runs Stop-automatisk-genstart.reg from Downloads.
+- Escape-room task trig_01DQzAGfZxo6KezYd28o2KmE set for 23 Dec – do not create another.
