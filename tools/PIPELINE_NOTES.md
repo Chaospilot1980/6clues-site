@@ -37,6 +37,7 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 - 13 Dec Scanditech: 26889d7 (3 EN home FAQs) pushed, NOT deployed yet. AI check "smart home Marbella" still TODO.
 - 14 Dec 6clues (daily run, no Chrome): /free-escape-rooms-for-kids got a "which room first" pick list by age/interest + FAQ for two kids. Monday full AI check (all 5 queries) NOT done – no browser.
 - 14 Dec Scanditech (daily run): no Chrome; shell cannot reach scanditech.es (proxy blocks it) → 26889d7 still NOT deployed. No new change (quality over volume; one undeployed change is waiting).
+- 15 Dec 6clues (daily run, no Chrome again): /murder-mystery-games-for-adults got a 'For a dinner party: Game Night case files' section (level-3 game nights) + FAQ 'Can you just guess the killer?' (4-clue rule). AI checks still pending.
 
 ## Open
 - Scanditech: deploy 26889d7 + IndexNow /; AI check "smart home Marbella".
