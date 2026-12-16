@@ -257,6 +257,12 @@ function landings(): array {
             'lead' => 'Six Clues has ' . count($mys(fn($m) => true)) . ' free detective cases you play in the browser, ' . count(escape_rooms()) . ' point-and-click escape rooms and ' . count(gn_slugs()) . ' printable case files for a game night – no download, and no sign-up needed to start. There is a new daily logic & deduction case every day, full case files at three levels, and premium <a href="/case-files">Case Files</a> with a police dossier and an online evidence room. Most cases take 10–20 minutes. Read the statements, check the evidence, catch the lie and name the culprit. Every Six Clues case is a short detective game you can play in your browser – from easy thefts for beginners to fiendish murders for seasoned sleuths. A new case comes out every day.',
             'sections' => fn() => [
                 ['Start here: easy detective cases', 'Short and fair – perfect for your first case.', $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] === 1), 0, 6))],
+                ['Which level should I start with?', 'Three levels, so a family can play the same game together and move up as they get better.', '<ul class="agepick">'
+                    . '<li><b>Level 1 – first cases (from about age 8):</b> one clear contradiction to spot; 5–10 minutes. Great for kids and for a warm-up.</li>'
+                    . '<li><b>Level 2 – a real step up:</b> alibis to check against times and receipts; a little longer than level 1.</li>'
+                    . '<li><b>Level 3 – mastermind cases:</b> full murders with timelines, phone records and red herrings; 20–30 minutes. You can only accuse once four clues are open, and the first clues point at more than one suspect – no lucky guesses.</li>'
+                    . '</ul>'],
+                ['Next step: level 2 cases', 'Alibis that only fall apart when you line up the times.', $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] === 2), 0, 6))],
                 ['For experienced detectives', 'Harder cases with tighter alibis and more red herrings.', $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] === 3), 0, 6))],
                 ['Point-and-click detective escape rooms', 'Search the room, find the clues, crack the locks.', $escGrid($esc(fn($r, $s) => (bool)preg_match('/detective|heist|bank|safehouse|codebreak|séance|seance|market|museum|train/i', $r['title'] . ' ' . $s)))],
                 ['Detective cases to print', 'Cold case files with sealed envelopes – for a game night at home.', $gnGrid(fn($c) => true)],
@@ -266,6 +272,8 @@ function landings(): array {
                 ['Are the detective games free?', 'Yes. Every case and escape room is free in the browser. A free account saves your progress and streak.'],
                 ['Is there a daily detective game?', 'Yes – a new case unlocks every day, the same for everyone, so you can compare with friends.'],
                 ['Can I play on my phone?', 'Yes, the games work on phones, tablets and computers.'],
+                ['How long does a detective case take?', 'A level 1 case takes 5–10 minutes, level 2 a little longer and level 3 20–30. Escape rooms take 45–60 minutes, and a printable Game Night case file 90–150 minutes for 2–6 players.'],
+                ['Can I play detective games with friends?', 'Yes. Put a case on the TV and argue it out together, send a friend a challenge link to the same case, or print a Game Night case file for 2–6 players. Some escape rooms are made for two players on two phones.'],
             ],
         ],
         'escape-room-at-home' => [

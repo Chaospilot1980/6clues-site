@@ -39,6 +39,7 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 - 14 Dec Scanditech (daily run): no Chrome; shell cannot reach scanditech.es (proxy blocks it) → 26889d7 still NOT deployed. No new change (quality over volume; one undeployed change is waiting).
 - 15 Dec 6clues (daily run, no Chrome again): /murder-mystery-games-for-adults got a 'For a dinner party: Game Night case files' section (level-3 game nights) + FAQ 'Can you just guess the killer?' (4-clue rule). AI checks still pending.
 - 15 Dec Scanditech: no Chrome again → nothing deployed, no new change (26889d7 still waiting).
+- 16 Dec 6clues (no Chrome): /detective-games-online got 'Which level should I start with?' (L1/L2/L3 incl. 4-clue rule), a level-2 grid and 2 FAQs (case length, playing with friends).
 
 ## Open
 - Scanditech: deploy 26889d7 + IndexNow /; AI check "smart home Marbella".
