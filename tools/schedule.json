@@ -946,5 +946,25 @@
  "murder-on-the-frost-run": {
   "daily": "2027-01-29",
   "public": "2027-01-29"
+ },
+ "death-at-the-ice-fishing-derby": {
+  "daily": "2027-01-30",
+  "public": "2027-01-30"
+ },
+ "the-candlemas-candlesticks": {
+  "daily": "2027-01-31",
+  "public": "2027-01-31"
+ },
+ "the-heart-cake-bite": {
+  "daily": "2027-02-01",
+  "public": "2027-02-01"
+ },
+ "the-snow-in-the-ski-boots": {
+  "daily": "2027-02-02",
+  "public": "2027-02-02"
+ },
+ "the-class-hamster-swap": {
+  "daily": "2027-02-03",
+  "public": "2027-02-03"
  }
 }
