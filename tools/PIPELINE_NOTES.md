@@ -41,6 +41,7 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 - 15 Dec Scanditech: no Chrome again → nothing deployed, no new change (26889d7 still waiting).
 - 16 Dec 6clues (no Chrome): /detective-games-online got 'Which level should I start with?' (L1/L2/L3 incl. 4-clue rule), a level-2 grid and 2 FAQs (case length, playing with friends).
 - 16 Dec Scanditech: no Chrome → nothing deployed, no new change.
+- 17 Dec 6clues (no Chrome): /escape-room-at-home – answer-first lead with live room count (38), 45–60 min (fixed old '20–40' and hardcoded '35'), all 3 two-player rooms, FAQ on playing from different houses.
 
 ## Open
 - Scanditech: deploy 26889d7 + IndexNow /; AI check "smart home Marbella".
