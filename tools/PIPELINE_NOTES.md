@@ -43,6 +43,7 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 - 16 Dec Scanditech: no Chrome → nothing deployed, no new change.
 - 17 Dec 6clues (no Chrome): /escape-room-at-home – answer-first lead with live room count (38), 45–60 min (fixed old '20–40' and hardcoded '35'), all 3 two-player rooms, FAQ on playing from different houses.
 - 17 Dec Scanditech: no Chrome → nothing deployed, no new change.
+- 18 Dec 6clues (no Chrome): /christmas-murder-mystery (christmas_page() in index.php) got 2 FAQs built from live data: Christmas Game Night case files with players/minutes, and New Year's Eve (The Last Countdown + NYE Express). FAQPage JSON-LD verified.
 
 ## Open
 - Scanditech: deploy 26889d7 + IndexNow /; AI check "smart home Marbella".
