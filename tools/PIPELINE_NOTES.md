@@ -45,6 +45,7 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 - 17 Dec Scanditech: no Chrome → nothing deployed, no new change.
 - 18 Dec 6clues (no Chrome): /christmas-murder-mystery (christmas_page() in index.php) got 2 FAQs built from live data: Christmas Game Night case files with players/minutes, and New Year's Eve (The Last Countdown + NYE Express). FAQPage JSON-LD verified.
 - 18 Dec Scanditech: no Chrome → nothing deployed, no new change.
+- 19 Dec 6clues (no Chrome): /new-years-eve-murder-mystery – 'Plan the evening' timeline for The Last Countdown (21:30 start folder → B → C → accuse before 23:50) + FAQ 'What time should we start?'. Facts from the case file (2–6 p, 120–150 min, 8 start docs).
 
 ## Open
 - Scanditech: deploy 26889d7 + IndexNow /; AI check "smart home Marbella".
