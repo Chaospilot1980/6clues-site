@@ -50,9 +50,10 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 - 20 Dec (Dennis online, asked to prepare New Year's Eve for right after Christmas): Growth 7 days 909 players (peaks 211/195 Wed–Thu, schools), GSC 288 clicks mostly brand. Built: escape room The Midnight Balloons (family L1, 3 rooms, live), round51 = 3 NYE mysteries (the-missing-midnight-bell L1, the-harbour-fireworks-key L2, death-at-the-hogmanay-ball L3) with es/de/fr (tools/tr_round51.py, tools/i18n_segs.php), public 26 Dec (schedule.json entries, no daily), all 33 images. NYE landing: 'For the whole family' section + kids FAQ. Scanditech 26889d7 deployed + IndexNow.
 - Local dev: php -S 127.0.0.1:8098 /tmp/router.php (router serves static files, else index.php).
 - 20 Dec Scanditech daily: 26889d7 was already deployed + IndexNow this morning (07:40). No new change; Chrome tab approvals went unanswered during the scheduled runs, so no GSC/AI check today.
+- 20 Dec midday (Dennis approving): 6clues all live (39 escape rooms; NYE images 200), IndexNow midnight-balloons + NYE landing. Google 'free new year's eve escape room for kids': weak competition (Pinterest #1, Twinkl, Suburban Mom 2020, teachingideas 2020, itch 'The Midnight Lock' new) – Pinterest pins for NYE would help. Scanditech: 'smart home Marbella' Google pos 52 (110 impr/28d, 0 clicks), no AI Overview; competitors smarthomemarbella.es (exact domain), marbellasmarthomes.com, artecon.es/smart-home, marbelladomotica.es/smart-home. Built /smart-home-marbella/ + /es/casa-inteligente-marbella/ (54f8b7c), deployed, IndexNow, GSC indexing requested.
 
 ## Open
-- Scanditech: AI check "smart home Marbella" (26889d7 is live since 20 Dec).
+- Scanditech: next AI check rotation 'KNX installer Marbella'; watch /smart-home-marbella/ ranking.
 - Full Monday AI check (Google AIO, Gemini, Bing Copilot, ChatGPT) for: best free online murder mystery games, free escape rooms online, free detective games, christmas escape room for kids, online mystery games.
 - Harden older public L3 cases with the name tell (~50), most-played first.
 - New mystery photos: auction-house/photo-cam-2, fencing-club/photo-cam-2.
