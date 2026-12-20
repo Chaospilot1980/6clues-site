@@ -50,6 +50,7 @@ function landings(): array {
                     . '<li><b>Ages 5–7, with a grown-up reading along:</b> <a href="/escape/the-zoo-after-dark">The Zoo After Dark</a> (animals), <a href="/escape/the-candy-factory">The Candy Factory</a> (sweets) or <a href="/escape/the-snowmans-secret">The Snowman’s Secret</a> (winter) – the gentlest rooms.</li>'
                     . '<li><b>Ages 7–10 who love adventure:</b> <a href="/escape/the-pirates-cove">The Pirate’s Cove</a>, <a href="/escape/the-dinosaur-dig">The Dinosaur Dig</a>, <a href="/escape/countdown-on-the-space-station">Countdown on the Space Station</a> or <a href="/escape/the-castaway-island">The Castaway Island</a>.</li>'
                     . '<li><b>Kids who love books and puzzles:</b> <a href="/escape/the-enchanted-library">The Enchanted Library</a> and <a href="/escape/the-detective-academy">The Detective Academy</a> – a first taste of detective work.</li>'
+                    . '<li><b>For New Year’s Eve:</b> <a href="/escape/the-midnight-balloons">The Midnight Balloons</a> – start the village hall’s countdown clock before midnight. Gentle and short, for the whole family.</li>'
                     . '<li><b>Two kids, two tablets:</b> <a href="/escape/the-two-cabins">The Two Cabins</a> and <a href="/escape/the-frostwick-sleigh">The Frostwick Sleigh</a> – one child in each room; they only get out by talking to each other.</li>'
                     . '<li><b>Ages 10–12 ready for a step up:</b> <a href="/escape/the-clockmakers-last-hour">The Clockmaker’s Last Hour</a> – the room teachers use most with their classes – then try the level 2 rooms on the <a href="/escape">escape rooms</a> page.</li>'
                     . '</ul>'],
@@ -380,6 +381,7 @@ function landings(): array {
                     . '<li><b>Around 23:15 – envelope C.</b> The last evidence narrows the suspects down.</li>'
                     . '<li><b>Before 23:50 – the accusation.</b> Everyone names the killer, the alibi trick, the giveaway clue and the motive – then open the solution and count down to midnight.</li>'
                     . '</ul>'] : null,
+                isset(ESCAPE_ROOMS['the-midnight-balloons']) && empty(ESCAPE_ROOMS['the-midnight-balloons']['draft']) ? ['For the whole family', 'Kids can play too: a gentle New Year’s Eve escape room, and short level 1 cases from about age 8.', $escGrid($esc(fn($r, $s) => $s === 'the-midnight-balloons')) . $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] === 1 && (bool)preg_match('/new year|midnight|countdown|fireworks/i', $m['title'] . ' ' . $m['teaser'])), 0, 3))] : null,
                 ['New Year mysteries', 'Midnight, fireworks and one guest with something to hide.', $mysGrid($mys(fn($m) => (bool)preg_match('/new year|midnight|countdown|fireworks|champagne|clock/i', $m['title'] . ' ' . $m['teaser'])))],
                 ['Race-the-clock escape rooms', 'Beat the timer before midnight strikes.', $escGrid($esc(fn($r, $s) => (bool)preg_match('/clock|midnight|countdown|last hour|night/i', $r['title'] . ' ' . $r['teaser'] . ' ' . $s)))],
                 ['Printable party games for the table', 'Cold case files with sealed envelopes – open one at each toast.', $gnGrid(fn($c) => $c['slug'] !== 'the-last-countdown')],
@@ -389,6 +391,7 @@ function landings(): array {
                 ['Is it free?', 'Yes – all games on Six Clues are free to play online or print.'],
                 ['What time should we start a New Year’s Eve murder mystery?', 'For The Last Countdown, start around 21:30: the case takes 2–2½ hours for 2–6 players, so you can accuse the killer just before midnight. A short online case from the list below takes 5–30 minutes and fits in anywhere.'],
                 ['Does it work for a big party?', 'Yes. Split guests into teams of 3–5, give each team a copy of the evidence and see who names the culprit first.'],
+                ['Is there a New Year’s Eve game for kids?', 'Yes. <a href="/escape/the-midnight-balloons">The Midnight Balloons</a> is a gentle, free escape room for families (level 1, 1–4 players, about 45 minutes): the countdown clock in the village hall has stopped, and you have to start it before midnight. Nothing to print and no sign-up.'],
                 ['Is there a New Year’s Eve game for just two people?', 'Yes. <a href="/escape/the-new-years-eve-express">The New Year’s Eve Express</a> is a free online escape room for two players on two phones – one in the station, one on the last train of the year. It takes about 50 minutes, needs no download or sign-up and also works when you are in different cities.'],
             ],
         ],
