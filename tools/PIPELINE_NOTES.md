@@ -47,6 +47,8 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 - 18 Dec Scanditech: no Chrome → nothing deployed, no new change.
 - 19 Dec 6clues (no Chrome): /new-years-eve-murder-mystery – 'Plan the evening' timeline for The Last Countdown (21:30 start folder → B → C → accuse before 23:50) + FAQ 'What time should we start?'. Facts from the case file (2–6 p, 120–150 min, 8 start docs).
 - 19 Dec Scanditech: no Chrome → nothing deployed, no new change.
+- 20 Dec (Dennis online, asked to prepare New Year's Eve for right after Christmas): Growth 7 days 909 players (peaks 211/195 Wed–Thu, schools), GSC 288 clicks mostly brand. Built: escape room The Midnight Balloons (family L1, 3 rooms, live), round51 = 3 NYE mysteries (the-missing-midnight-bell L1, the-harbour-fireworks-key L2, death-at-the-hogmanay-ball L3) with es/de/fr (tools/tr_round51.py, tools/i18n_segs.php), public 26 Dec (schedule.json entries, no daily), all 33 images. NYE landing: 'For the whole family' section + kids FAQ. Scanditech 26889d7 deployed + IndexNow.
+- Local dev: php -S 127.0.0.1:8098 /tmp/router.php (router serves static files, else index.php).
 
 ## Open
 - Scanditech: deploy 26889d7 + IndexNow /; AI check "smart home Marbella".
