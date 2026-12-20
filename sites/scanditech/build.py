@@ -419,7 +419,7 @@ services = f'''
   <h1>KNX home automation services — one system for the whole house.</h1>
   <p class="lead">We work as the automation partner on new villas and renovations in Marbella and along the Costa del Sol, and as an independent consultant for architects, developers and other installers who need a second set of eyes on a KNX specification. Working in <a href="/areas/nueva-andalucia/" style="color:var(--brass-d)">Nueva Andalucía</a>, <a href="/areas/benahavis/" style="color:var(--brass-d)">Benahavís</a> , <a href="/areas/estepona/" style="color:var(--brass-d)">Estepona</a> or <a href="/areas/sotogrande/" style="color:var(--brass-d)">Sotogrande</a>? See our area pages.</p>
 </div></section>
-<section><div class="wrap" style="padding-bottom:40px">{svc_list}<p class="body" style="font-size:16.5px;margin-top:30px">Already living in the house? <a href="/services/existing-homes/" style="border-bottom:1px solid rgba(168,122,69,.4)">Smart home automation for existing homes</a> – room by room, mostly without opening walls.</p></div></section>
+<section><div class="wrap" style="padding-bottom:40px">{svc_list}<p class="body" style="font-size:16.5px;margin-top:30px">Already living in the house? <a href="/services/existing-homes/" style="border-bottom:1px solid rgba(168,122,69,.4)">Smart home automation for existing homes</a> – room by room, mostly without opening walls. New to it all? Start with <a href="/smart-home-marbella/" style="border-bottom:1px solid rgba(168,122,69,.4)">what a smart home in Marbella includes</a>.</p></div></section>
 <section class="sec sand" id="technologies"><div class="wrap">
   <div class="cols2" style="align-items:end;margin:0 0 70px">
     <div><p class="eyebrow">Technologies</p><h2 class="h2" style="font-size:42px">We commit to a small set of components we trust, and know them properly.</h2></div>
@@ -624,7 +624,7 @@ es_svc = f"""
   <h1>Servicios de domótica KNX: un solo sistema para toda la casa.</h1>
   <p class="lead">Somos el integrador KNX en obra nueva y reformas en Marbella y la Costa del Sol, y consultores independientes para arquitectos, promotores e instaladores que necesitan revisar un proyecto KNX. Trabajamos en toda la costa, también en <a href="/es/zonas/nueva-andalucia/" style="color:var(--brass-d)">Nueva Andalucía</a>, <a href="/es/zonas/benahavis/" style="color:var(--brass-d)">Benahavís</a>, <a href="/es/zonas/estepona/" style="color:var(--brass-d)">Estepona</a> y <a href="/es/zonas/sotogrande/" style="color:var(--brass-d)">Sotogrande</a>.</p>
 </div></section>
-<section><div class="wrap" style="padding-bottom:40px">{es_list}<p class="body" style="font-size:16.5px;margin-top:30px">¿Ya vive en la casa? <a href="/es/servicios/domotica-vivienda-existente/" style="border-bottom:1px solid rgba(168,122,69,.4)">Domótica en vivienda existente</a>: estancia por estancia y, en la mayoría de los casos, sin abrir paredes.</p></div></section>
+<section><div class="wrap" style="padding-bottom:40px">{es_list}<p class="body" style="font-size:16.5px;margin-top:30px">¿Ya vive en la casa? <a href="/es/servicios/domotica-vivienda-existente/" style="border-bottom:1px solid rgba(168,122,69,.4)">Domótica en vivienda existente</a>: estancia por estancia y, en la mayoría de los casos, sin abrir paredes. ¿Empieza de cero? Vea <a href="/es/casa-inteligente-marbella/" style="border-bottom:1px solid rgba(168,122,69,.4)">qué incluye una casa inteligente en Marbella</a>.</p></div></section>
 <section class="sec"><div class="wrap"><div class="cta"><div><h2>Consultoría y auditoría de instalaciones</h2>
 <p>¿Ha heredado una instalación sin documentar? ¿Licita un proyecto y no sabe si la topología, el número de actuadores y el listado de cargas cuadran? Revisamos proyectos, nos hacemos cargo de instalaciones abandonadas y redactamos la documentación que debería existir.</p></div>
 <div class="b"><a class="btn light" href="{WA}" rel="noopener">WhatsApp</a><a class="btn ghost-l" href="{TEL}">+34 608 266 620</a></div></div></div></section>
@@ -944,6 +944,62 @@ for lang, R in RETRO.items():
           faq_ld(R['faq'])]
     PAGES.append(page(R['path'], R['title'], R['desc'], body, R['svc'], lang=lang, ld=ld, alternates=[('en', RETRO['en']['path']), ('es', RETRO['es']['path'])]))
 
+# ---------------------------------------------------------------- smart home Marbella (EN+ES) – answer-first page for "smart home Marbella" / "casa inteligente Marbella"
+SMART = {
+ 'en': dict(path='/smart-home-marbella/', crumbs=[('/', 'Home')], svc='/services/', name='Smart home Marbella',
+   title='Smart Home in Marbella – What It Includes and How It Works | Scanditech',
+   desc='A smart home in Marbella: lighting, climate, blinds, security, pool and energy in one KNX system that runs locally in the villa. Design, ETS programming and commissioning from Scanditech, Av. Ricardo Soriano 72, Marbella.',
+   h1='Smart home in Marbella',
+   lead='A smart home in Marbella, done properly, is one system for the whole villa: lighting, climate, blinds and awnings, security, pool and energy – on elegant keypads, in an app and on a schedule. Scanditech designs it on the KNX standard, programs it in ETS and commissions it on site from our office on Av. Ricardo Soriano 72.',
+   body=[('What a smart home in Marbella usually includes', ['Lighting and scenes for every room and the garden.', 'Climate room by room, including ducted air conditioning and underfloor heating.', 'Motorised blinds, shutters and awnings that react to sun and wind.', 'Security, video intercom and access control.', 'Pool, irrigation and outdoor lighting.', 'Energy monitoring and secure remote access – only with the owner’s permission.']),
+         ('Why we build on KNX', ['KNX is an open, wired standard used in homes and commercial buildings for decades. The system runs locally in the villa, so it keeps working without the internet and without a cloud subscription.', 'Because the standard is open, devices from many manufacturers work together, and any qualified KNX integrator can maintain or extend the system later – you are never tied to one supplier.']),
+         ('New build or existing villa', ['In a new build or a full renovation we join at the design stage, plan the KNX bus with the architect and electrician, and program the system once the installation is finished.', 'In a villa you already live in, most of it is possible with wireless KNX RF and existing cable routes, room by room – see smart home automation for existing homes.']),
+         ('How a project runs', ['1. A meeting at the villa or our Marbella office to agree what you want the house to do.', '2. A design and a fixed price, system by system.', '3. Installation by the electrician to our drawings, then ETS programming and commissioning by us.', '4. Handover with full documentation, and support afterwards.']),
+         ('Where we work', ['Marbella, Nueva Andalucía, the Golden Mile, Benahavís, Estepona, San Pedro de Alcántara, Sotogrande, Mijas, Fuengirola and Málaga. We work in English, Spanish, Danish and Swedish, and we never publish client names, addresses or photos of homes.'])],
+   faq=[('What does a smart home in Marbella include?', 'Usually lighting and scenes, room-by-room climate, motorised blinds and awnings, security and video intercom, pool control and secure remote access – all in one KNX system with keypads and an app.'),
+        ('Does a smart home need the internet to work?', 'Not with KNX. The system runs locally in the house; the internet is only used for remote access, and only if the owner allows it.'),
+        ('Can my existing villa become a smart home?', 'Yes. In existing homes we combine wired KNX where walls can be opened with wireless KNX RF, so most of the work is done room by room without opening walls.'),
+        ('Who installs smart homes in Marbella?', 'Scanditech, a KNX engineering practice on Av. Ricardo Soriano 72 in Marbella, designs, programs and commissions smart-home systems for villas and developments along the Costa del Sol.')],
+   cta=('Talk to us on WhatsApp', 'Send an enquiry', '/contact/'), faqt='Questions we are often asked',
+   also='See also: <a href="/services/existing-homes/">smart home automation for existing homes</a> · <a href="/services/">all services</a> · <a href="/areas/">areas we serve</a>'),
+ 'es': dict(path='/es/casa-inteligente-marbella/', crumbs=[('/es/', 'Inicio')], svc='/es/servicios/', name='Casa inteligente en Marbella',
+   title='Casa inteligente en Marbella: qué incluye y cómo funciona | Scanditech',
+   desc='Una casa inteligente en Marbella: iluminación, clima, persianas, seguridad, piscina y energía en un solo sistema KNX que funciona en local en la villa. Diseño, programación ETS y puesta en marcha desde Scanditech, Av. Ricardo Soriano 72, Marbella.',
+   h1='Casa inteligente en Marbella',
+   lead='Una casa inteligente en Marbella, bien hecha, es un solo sistema para toda la villa: iluminación, climatización, persianas y toldos, seguridad, piscina y energía, en pulsadores elegantes, en una app y con horarios. Scanditech la diseña con el estándar KNX, la programa en ETS y la pone en marcha in situ desde nuestra oficina en Av. Ricardo Soriano 72.',
+   body=[('Qué incluye normalmente una casa inteligente en Marbella', ['Iluminación y escenas en cada estancia y en el jardín.', 'Climatización estancia por estancia, incluido el aire acondicionado por conductos y el suelo radiante.', 'Persianas, contraventanas y toldos motorizados que reaccionan al sol y al viento.', 'Seguridad, videoportero y control de accesos.', 'Piscina, riego e iluminación exterior.', 'Medición de energía y acceso remoto seguro, solo con el permiso del propietario.']),
+         ('Por qué trabajamos con KNX', ['KNX es un estándar abierto y cableado que se usa desde hace décadas en viviendas y edificios. El sistema funciona en local en la villa, así que sigue funcionando sin internet y sin suscripciones en la nube.', 'Al ser un estándar abierto, los equipos de muchos fabricantes funcionan juntos y cualquier integrador KNX cualificado puede mantener o ampliar el sistema más adelante: nunca depende de un solo proveedor.']),
+         ('Obra nueva o villa existente', ['En obra nueva o reforma integral entramos en la fase de diseño, planificamos el bus KNX con el arquitecto y el electricista, y programamos el sistema cuando la instalación está terminada.', 'En una villa en la que ya vive, casi todo es posible con KNX RF inalámbrico y los recorridos de cable existentes, estancia por estancia: vea domótica en vivienda existente.']),
+         ('Cómo es un proyecto', ['1. Una reunión en la villa o en nuestra oficina de Marbella para acordar qué quiere que haga la casa.', '2. Un diseño y un precio cerrado, sistema por sistema.', '3. Instalación por el electricista según nuestros planos, y después programación ETS y puesta en marcha por nosotros.', '4. Entrega con documentación completa y soporte posterior.']),
+         ('Dónde trabajamos', ['Marbella, Nueva Andalucía, la Milla de Oro, Benahavís, Estepona, San Pedro de Alcántara, Sotogrande, Mijas, Fuengirola y Málaga. Trabajamos en inglés, español, danés y sueco, y nunca publicamos nombres de clientes, direcciones ni fotos de viviendas.'])],
+   faq=[('¿Qué incluye una casa inteligente en Marbella?', 'Normalmente iluminación y escenas, climatización por estancias, persianas y toldos motorizados, seguridad y videoportero, control de la piscina y acceso remoto seguro, todo en un solo sistema KNX con pulsadores y app.'),
+        ('¿Una casa inteligente necesita internet para funcionar?', 'Con KNX no. El sistema funciona en local en la casa; internet solo se usa para el acceso remoto, y solo si el propietario lo permite.'),
+        ('¿Mi villa actual puede convertirse en una casa inteligente?', 'Sí. En viviendas existentes combinamos KNX cableado donde se pueden abrir paredes con KNX RF inalámbrico, así que casi todo se hace estancia por estancia sin abrir paredes.'),
+        ('¿Quién instala casas inteligentes en Marbella?', 'Scanditech, una ingeniería KNX en Av. Ricardo Soriano 72 de Marbella, diseña, programa y pone en marcha sistemas de casa inteligente para villas y promociones en la Costa del Sol.')],
+   cta=('Escríbanos por WhatsApp', 'Enviar consulta', '/es/contacto/'), faqt='Preguntas frecuentes',
+   also='Vea también: <a href="/es/servicios/domotica-vivienda-existente/">domótica en vivienda existente</a> · <a href="/es/servicios/">todos los servicios</a> · <a href="/es/zonas/">zonas</a>'),
+}
+for lang, R in SMART.items():
+    art = ''.join(f'<h2>{e(h)}</h2>' + (('<ul>' + ''.join(f'<li>{e(p)}</li>' for p in ps) + '</ul>') if len(ps) > 3 else ''.join(f'<p>{e(p)}</p>' for p in ps)) for h, ps in R['body'])
+    crumb = ' / '.join(f'<a href="{u}">{e(n)}</a>' for u, n in R['crumbs']) + f' / {e(R["name"])}'
+    body = f"""
+<section class="phead"><div class="wrap">
+  <p class="crumbs">{crumb}</p>
+  <h1>{e(R['h1'])}</h1>
+  <p class="lead">{e(R['lead'])}</p>
+</div></section>
+<section class="sec"><div class="wrap art"><div>{art}
+  <p class="body muted">{R['also']}</p>
+  <div class="btns"><a class="btn dark" href="{WA}" rel="noopener">{R['cta'][0]}</a><a class="btn ghost" href="{R['cta'][2]}">{R['cta'][1]}</a></div></div>
+  <aside class="aside"><h3>Scanditech</h3><p style="font-size:15px;line-height:1.7;margin:0 0 18px;color:var(--ink2)">Av. Ricardo Soriano 72, Marbella</p><a class="btn dark" style="display:block;text-align:center" href="{TEL}">+34 608 266 620</a></aside>
+</div></section>
+{faq_html(R['faq'], R['faqt'])}
+"""
+    ld = [crumbs_ld(R['crumbs'] + [(R['path'], R['name'])]),
+          {"@type": "Service", "name": R['h1'], "serviceType": "Smart home automation (KNX)", "description": R['desc'], "provider": {"@id": SITE + "/#business"}, "areaServed": {"@type": "Place", "name": "Marbella and the Costa del Sol"}, "url": SITE + R['path'], "inLanguage": lang},
+          faq_ld(R['faq'])]
+    PAGES.append(page(R['path'], R['title'], R['desc'], body, R['svc'], lang=lang, ld=ld, alternates=[('en', SMART['en']['path']), ('es', SMART['es']['path'])]))
+
 # ---------------------------------------------------------------- 404, enquiry, robots, sitemap, htaccess
 page('/404.html', 'Page not found | Scanditech', 'The page you were looking for does not exist.',
      '<section class="phead"><div class="wrap"><p class="eyebrow">404</p><h1>This page does not exist.</h1><p class="lead">It may have moved. Start from the <a href="/" style="color:var(--brass)">home page</a> or look at our <a href="/services/" style="color:var(--brass)">services</a>.</p></div></section>')
@@ -958,6 +1014,7 @@ Marbella, Nueva Andalucía, the Golden Mile, Benahavís (La Zagaleta, El Madroñ
 ## Key pages
 - [Home (EN)]({SITE}/): KNX smart home automation in Marbella
 - [Inicio (ES)]({SITE}/es/): domótica KNX en Marbella, integrador KNX
+- [Smart home in Marbella (EN)]({SITE}/smart-home-marbella/) · [Casa inteligente en Marbella (ES)]({SITE}/es/casa-inteligente-marbella/)
 - [Services]({SITE}/services/)
 """ + ''.join(f"- [{s['title']}]({SITE}/services/{s['slug']}/): {s['short']}\n" for s in SERVICES) + ''.join(f"- [{A['name']} (EN)]({SITE}/areas/{A['slug']}/) · [{A['name']} (ES)]({SITE}/es/zonas/{A['slug']}/)\n" for A in AREAS) + f"""- [About]({SITE}/about/)
 - [Contact]({SITE}/contact/): WhatsApp +45 20 90 30 50, phone +34 608 266 620, dnh@scanditech.es

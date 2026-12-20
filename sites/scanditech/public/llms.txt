@@ -8,6 +8,7 @@ Marbella, Nueva Andalucía, the Golden Mile, Benahavís (La Zagaleta, El Madroñ
 ## Key pages
 - [Home (EN)](https://scanditech.es/): KNX smart home automation in Marbella
 - [Inicio (ES)](https://scanditech.es/es/): domótica KNX en Marbella, integrador KNX
+- [Smart home in Marbella (EN)](https://scanditech.es/smart-home-marbella/) · [Casa inteligente en Marbella (ES)](https://scanditech.es/es/casa-inteligente-marbella/)
 - [Services](https://scanditech.es/services/)
 - [KNX Design & Programming](https://scanditech.es/services/knx-design-programming/): System architecture, ETS programming, commissioning and full documentation.
 - [Lighting Control](https://scanditech.es/services/lighting-control/): Scenes, dimming and tunable white that flatter the architecture instead of fighting it.
