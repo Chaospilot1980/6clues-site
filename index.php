@@ -88,6 +88,7 @@ $routes = [
     '#^/hook/scanditech-enquiry$#'            => 'hook_scanditech_enquiry',
     '#^/admin/smtp$#'                         => 'admin_smtp',
     '#^/admin/maildiag$#'                     => 'admin_maildiag',
+    '#^/admin/bounces$#'                      => 'admin_bounces',
     '#^/cron/smtp-test$#'                     => 'cron_smtp_test',
     '#^/event$#'                              => 'event_endpoint',
     '#^/privacy$#'                            => 'privacy',
@@ -1347,6 +1348,40 @@ function admin_maildiag(): void {
         $ok = smtp_send($u['email'], 'Six Clues delivery test ' . gmdate('H:i'), "Delivery test from 6clues.com.\r\n", [($_GET['from'] ?? '') === 'mail' ? 'mail@6clues.com' : (string)cfg('contact_email'), (string)cfg('site_name')]);
         echo 'from ', ($_GET['from'] ?? '') === 'mail' ? 'mail@' : 'contact', ' send to ', $u['email'], ': ', $ok ? 'OK ' . ($GLOBALS['smtp_last'] ?? '') : 'FAIL ' . ($GLOBALS['smtp_error'] ?? ''), "\n";
     }
+    exit;
+}
+
+/* Admin-only: read recent delivery reports (bounces) from the site's own mailbox over IMAP, to see why mail is not delivered. */
+function admin_bounces(): void {
+    if (!is_admin()) { not_found(); return; }
+    header('Content-Type: text/plain; charset=utf-8');
+    $c = smtp_conf(); if (!$c) { echo "no mail config\n"; exit; }
+    $host = $c['imap_host'] ?? 'imap.simply.com';
+    $fp = @stream_socket_client("ssl://$host:993", $no, $err, 20);
+    if (!$fp) { echo "imap connect failed: $err\n"; exit; }
+    stream_set_timeout($fp, 20);
+    $n = 0;
+    $cmd = function (string $c) use ($fp, &$n): string { $tag = 'A' . (++$n); fwrite($fp, "$tag $c\r\n"); $out = '';
+        while (($l = fgets($fp)) !== false) { $out .= $l; if (str_starts_with($l, "$tag ")) break; } return $out; };
+    fgets($fp);
+    $q = fn($s) => '"' . addcslashes($s, "\"\\") . '"';
+    $r = $cmd('LOGIN ' . $q($c['user']) . ' ' . $q($c['pass']));
+    if (!preg_match('/^A1 OK/m', $r)) { echo "imap login failed\n"; exit; }
+    $cmd('SELECT INBOX');
+    $since = gmdate('d-M-Y', time() - 86400 * (int)($_GET['days'] ?? 3));
+    $r = $cmd('SEARCH SINCE ' . $since . ' OR OR FROM "MAILER-DAEMON" FROM "postmaster" SUBJECT "Undeliver"');
+    preg_match('/^\* SEARCH([\d ]*)/m', $r, $m);
+    $ids = array_slice(array_filter(explode(' ', trim($m[1] ?? ''))), -8);
+    echo count($ids), " delivery reports since $since\n\n";
+    foreach (array_reverse($ids) as $id) {
+        $h = $cmd("FETCH $id (BODY.PEEK[HEADER.FIELDS (DATE SUBJECT FROM)])");
+        $b = $cmd("FETCH $id (BODY.PEEK[TEXT]<0.2500>)");
+        echo "==== #$id\n", trim(preg_replace('/^\*.*\r?\n|^A\d+ OK.*$/m', '', $h)), "\n";
+        $b = preg_replace('/^\*.*\r?\n|^A\d+ OK.*$/m', '', $b);
+        foreach (preg_split('/\r?\n/', $b) as $l) if (preg_match('/(status|diagnostic|action|final-recipient|remote-mta|said|reject|blocked|spf|dkim|dmarc|550|554|553|421|451)/i', $l)) echo '  ', trim($l), "\n";
+        echo "\n";
+    }
+    $cmd('LOGOUT'); fclose($fp);
     exit;
 }
 
