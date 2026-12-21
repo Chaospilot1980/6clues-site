@@ -1335,9 +1335,9 @@ function admin_maildiag(): void {
         // Newsletter variants: a = exact newsletter path, b = same body without list headers, c = short body with list headers
         [$subj, $body] = default_newsletter();
         $last = db()->query('SELECT subject, body FROM newsletters ORDER BY id DESC LIMIT 1')->fetch();
-        $u = current_user(); $v = (string)$_GET['nl'];
+        $u = current_user(); $v = (string)$_GET['nl']; if ($t = filter_var((string)($_GET['to'] ?? ''), FILTER_VALIDATE_EMAIL)) $u['email'] = $t;
         $from = [(string)cfg('contact_email'), (string)cfg('site_name')];
-        $b = (string)($_POST['body'] ?? '') ?: (string)@file_get_contents(__DIR__ . '/app/nl_draft.txt');
+        $b = (string)($_POST['body'] ?? '') ?: $body;
         if ($v === 'a') $ok = send_newsletter_mail($u, 'Variant A ' . gmdate('H:i'), $b);
         elseif ($v === 'b') $ok = smtp_send($u['email'], 'Variant B ' . gmdate('H:i'), str_replace('{name}', 'Dennis', $b), $from);
         else $ok = send_newsletter_mail($u, 'Variant C ' . gmdate('H:i'), "Short test with list headers.\r\n");
