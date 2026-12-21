@@ -1847,6 +1847,9 @@ function gn_landing(string $slug): void {
   <ul><?php foreach ($c['mission'] as $m) echo '<li>' . e($m) . '</li>'; ?></ul>
   <h2>The people in the case</h2>
   <ul class="gn-people"><?php foreach ($c['suspects'] as $p) echo '<li>' . gn_portrait($slug, $p) . '<div><b>' . e($p['name']) . '</b><span>' . e($p['role']) . '</span></div></li>'; ?></ul>
+  <?php foreach (CASEFILES as $cfs => $_cf) { $cfd = cf_visible_case($cfs) ? cf_data($cfs) : null; if ($cfd && ($cfd['premium_of'] ?? '') === $slug): ?>
+  <p class="flash">🔒 <b>Want it much harder?</b> <a href="/case-files/<?= e($cfs) ?>"><?= e($cfd['title']) ?></a> is the Case File version of this story: a printed dossier, a digital evidence room and interrogations – <?= e($cfd['level']) ?>.</p>
+  <?php endif; } ?>
   <h2>How Game Night works</h2>
   <ol class="step-list">
     <li><b>Print the case file</b> (<?= count($c['docs']) ?> documents) and sort it into the START folder and <?= $env ?> sealed envelopes. The first page tells you how.</li>

@@ -12,7 +12,7 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 - Stop heavy work near 90 % weekly usage (resets the night to Friday).
 - Scanditech: no SEO on /xcover/; GBP category must not be "Elektriker"; never claim official KNX partner status (the KNX licence is Dennis's private one).
 - Never use Dennis's own ChatGPT tabs/chats; never delete his ChatGPT drafts.
-- No mass mails; teachers did not opt in → no teacher mails. Newsletter only after Dennis says yes (draft app/nl_draft.txt). Villa Nordlys stays draft until Dennis approves.
+- No mass mails; teachers did not opt in → no teacher mails. Newsletter only after Dennis says yes (draft app/nl_draft.txt). Villa Nordlys approved by Dennis 21 Dec – live.
 
 ## Direction (Dennis 10–13 Dec)
 - Long-term traffic growth: more of what works (escape rooms, game nights, seasonal pages, AI answers) – not only schools; adults matter.
