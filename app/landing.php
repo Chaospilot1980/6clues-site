@@ -402,6 +402,7 @@ function landings(): array {
 }
 
 function landing_page(string $slug): void {
+    if (!is_en() && landing_i18n_page($slug)) return;
     $L = landings()[$slug] ?? null;
     if (!$L) { not_found(); return; }
     page_start(['title' => $L['title'], 'path' => '/' . $slug, 'description' => $L['description']]);

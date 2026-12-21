@@ -51,6 +51,7 @@ function i18n_path_ok(string $path, string $lang): bool {
     static $c = [];
     $k = $lang . $path;
     if (isset($c[$k])) return $c[$k];
+    if (function_exists('landing_i18n_ok') && landing_i18n_ok($path, $lang)) return $c[$k] = true;
     $fn = null;
     foreach ($GLOBALS['routes'] ?? [] as $re => $f) if (preg_match($re, $path)) { $fn = $f; break; }
     $ok = $fn !== null && in_array($fn, I18N_ROUTES, true);

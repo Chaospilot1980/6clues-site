@@ -6,6 +6,7 @@ require __DIR__ . '/app/gamenight.php';
 require __DIR__ . '/app/escape.php';
 require __DIR__ . '/app/partner.php';
 require __DIR__ . '/app/landing.php';
+require __DIR__ . '/app/landing_i18n.php';
 require __DIR__ . '/app/casefile.php';
 require __DIR__ . '/app/classroom.php';
 require __DIR__ . '/app/i18n.php';
@@ -239,6 +240,7 @@ function home(): void {
   [t('Are there more cases in this language soon?'), t('Yes – we are translating our cases one by one. All {n} cases are already available in English.', ['n' => count(mysteries_en())])],
 ], t('Questions & answers')) ?>
 <?php endif; ?>
+<?= landing_i18n_season_links() ?>
 <section class="wrap newsletter-box">
   <h2><?= e(t('A new case every day')) ?></h2>
   <p><?= e(t('Sign in once with Google or your email to save your progress. Tick the box when you submit an answer, and we’ll email you about new mysteries now and then.')) ?></p>
@@ -1081,6 +1083,7 @@ function privacy(): void {
 }
 
 function christmas_page(): void {
+    if (!is_en() && landing_i18n_page('christmas-murder-mystery')) return;
     $u = current_user();
     $prog = $u ? user_progress((int)$u['id']) : [];
     $re = '/christmas|santa|snow|winter|festive|frost|mince|carol/i';
@@ -1208,7 +1211,7 @@ function sitemap(): void {
     foreach (ESCAPE_ROOMS as $s => $r) if (empty($r['draft'])) $urls[] = '/escape/' . $s;
     foreach (mysteries() as $m) { $urls[] = '/mysteries/' . $m['slug']; $urls[] = '/mysteries/' . $m['slug'] . '/play'; }
     // Translated pages: only those that exist (complete, up-to-date translations)
-    foreach (array_keys(LANGS) as $l) if ($l !== 'en') foreach (['/', '/mysteries', ...array_map(fn($m) => '/mysteries/' . $m['slug'], mysteries_en()), ...array_map(fn($m) => '/mysteries/' . $m['slug'] . '/play', mysteries_en())] as $p)
+    foreach (array_keys(LANGS) as $l) if ($l !== 'en') foreach (['/', '/mysteries', ...array_map(fn($m) => '/mysteries/' . $m['slug'], mysteries_en()), ...array_map(fn($m) => '/mysteries/' . $m['slug'] . '/play', mysteries_en()), ...array_map(fn($s) => '/' . $s, array_keys(landing_i18n()))] as $p)
         if (i18n_path_ok($p, $l)) $urls[] = '/' . $l . ($p === '/' ? '' : $p);
     foreach ($urls as $u) echo '  <url><loc>' . e(url($u)) . '</loc></url>' . "\n";
     echo '</urlset>';
