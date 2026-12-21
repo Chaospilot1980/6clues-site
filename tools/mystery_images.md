@@ -471,5 +471,184 @@ Setting: Over the winter holidays, Pudding, the Class 3 hamster at Elm Lane Scho
 ### `the-class-hamster-swap/photo-img-0102.jpg`  (evidence photo, 1024 × 768 px, 4:3)
 > Candid snapshot as taken with that camera – “IMG_0102” at 2 Jan, from “Pudding's holiday diary” in the detective mystery “The Class Hamster Swap”: The Dunns: Pudding on Ella's pillow. White patch on her right ear. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
 
+## The Salty Hot Chocolate (daily case 2027-02-04)
+
+Setting: It's Sledge Day on snowy Beacon Hill.
+
+### `the-salty-hot-chocolate/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The Salty Hot Chocolate” (sabotage): It's Sledge Day on snowy Beacon Hill. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-salty-hot-chocolate/anita-hughes.jpg`
+> Portrait of Anita Hughes, Year 5 teacher, a character in the detective mystery “The Salty Hot Chocolate”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-salty-hot-chocolate/bill-ogden.jpg`
+> Portrait of Bill Ogden, Volunteer gritter, a character in the detective mystery “The Salty Hot Chocolate”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-salty-hot-chocolate/dev-patel.jpg`
+> Portrait of Dev Patel, Race photographer, aged 12, a character in the detective mystery “The Salty Hot Chocolate”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-salty-hot-chocolate/frank-dell.jpg`
+> Portrait of Frank Dell, Chip van owner, a character in the detective mystery “The Salty Hot Chocolate”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-salty-hot-chocolate/lewis-crane.jpg`
+> Portrait of Lewis Crane, Year 6 pupil, aged 11, a character in the detective mystery “The Salty Hot Chocolate”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-salty-hot-chocolate/poppy-lane.jpg`
+> Portrait of Poppy Lane, Racer, aged 9, a character in the detective mystery “The Salty Hot Chocolate”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-salty-hot-chocolate/photo-img-101.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_101” at 10:31, from “Dev's photos – Sledge Day” in the detective mystery “The Salty Hot Chocolate”: Finish line: Mrs Hughes hands Poppy her gold medal. Bill grits the steps behind them. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-salty-hot-chocolate/photo-img-108.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_108” at 10:38, from “Dev's photos – Sledge Day” in the detective mystery “The Salty Hot Chocolate”: Still at the finish line: Mrs Hughes and Bill stack the hay bales. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-salty-hot-chocolate/photo-img-115.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_115” at 10:44, from “Dev's photos – Sledge Day” in the detective mystery “The Salty Hot Chocolate”: Behind the stall: footprints on top of the fresh snow, and two thin straight lines, like sledge runners, right up to the back flap. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## The Florist's Valentine Cash (daily case 2027-02-05)
+
+Setting: Valentine's Day at Bell & Bloom, the busiest florist in Kingsbridge.
+
+### `the-florists-valentine-cash/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The Florist's Valentine Cash” (theft): Valentine's Day at Bell & Bloom, the busiest florist in Kingsbridge. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-florists-valentine-cash/danny-fox.jpg`
+> Portrait of Danny Fox, Delivery driver, a character in the detective mystery “The Florist's Valentine Cash”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-florists-valentine-cash/gemma-shaw.jpg`
+> Portrait of Gemma Shaw, Shop assistant, a character in the detective mystery “The Florist's Valentine Cash”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-florists-valentine-cash/kit-moore.jpg`
+> Portrait of Kit Moore, Saturday helper, aged 17, a character in the detective mystery “The Florist's Valentine Cash”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-florists-valentine-cash/oliver-hart.jpg`
+> Portrait of Oliver Hart, Florist, a character in the detective mystery “The Florist's Valentine Cash”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-florists-valentine-cash/rosa-bell.jpg`
+> Portrait of Rosa Bell, Owner, a character in the detective mystery “The Florist's Valentine Cash”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-florists-valentine-cash/vince-thorn.jpg`
+> Portrait of Vince Thorn, Café owner across the road, a character in the detective mystery “The Florist's Valentine Cash”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-florists-valentine-cash/photo-cam-1.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Grainy black-and-white security-camera still with a wide-angle lens – “CAM_1” at 12:34, from “Shop-floor camera – printed by Gemma” in the detective mystery “The Florist's Valentine Cash”: Oliver at the counter, wrapping two dozen red roses. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-florists-valentine-cash/photo-cam-2.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Grainy black-and-white security-camera still with a wide-angle lens – “CAM_2” at 13:10, from “Shop-floor camera – printed by Gemma” in the detective mystery “The Florist's Valentine Cash”: Danny drives the delivery van away from the shop door. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-florists-valentine-cash/photo-cam-3.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Grainy black-and-white security-camera still with a wide-angle lens – “CAM_3” at 13:17, from “Shop-floor camera – printed by Gemma” in the detective mystery “The Florist's Valentine Cash”: Rosa and Kit carry the big wedding arch out of the shop. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## The Salt Mine Crown (daily case 2027-02-06)
+
+Setting: A winter candlelight concert 150 metres underground in the Marbury Deep salt mine.
+
+### `the-salt-mine-crown/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The Salt Mine Crown” (theft): A winter candlelight concert 150 metres underground in the Marbury Deep salt mine. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-salt-mine-crown/ana-ruiz.jpg`
+> Portrait of Ana Ruiz, Mine guide, a character in the detective mystery “The Salt Mine Crown”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-salt-mine-crown/dominic-pryor.jpg`
+> Portrait of Dominic Pryor, Collector, a character in the detective mystery “The Salt Mine Crown”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-salt-mine-crown/ewan-black.jpg`
+> Portrait of Ewan Black, Sound engineer, a character in the detective mystery “The Salt Mine Crown”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-salt-mine-crown/leah-morton.jpg`
+> Portrait of Leah Morton, Curator, a character in the detective mystery “The Salt Mine Crown”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-salt-mine-crown/pat-hollis.jpg`
+> Portrait of Pat Hollis, Security guard, a character in the detective mystery “The Salt Mine Crown”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-salt-mine-crown/rosalind-vane.jpg`
+> Portrait of Rosalind Vane, Soprano, a character in the detective mystery “The Salt Mine Crown”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-salt-mine-crown/photo-img-402.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_402” at 21:03, from “Photographer's pictures – Great Chamber, interval” in the detective mystery “The Salt Mine Crown”: Rosalind Vane laughs at the bar with a large brandy. Ewan Black coils cables at the mixing desk. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-salt-mine-crown/photo-img-409.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_409” at 21:08, from “Photographer's pictures – Great Chamber, interval” in the detective mystery “The Salt Mine Crown”: The string quartet tunes up on stage. Guests queue for hot drinks. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-salt-mine-crown/photo-img-415.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_415” at 21:13, from “Photographer's pictures – Great Chamber, interval” in the detective mystery “The Salt Mine Crown”: Rosalind Vane warms up by the piano. Ewan Black tests her microphone at the mixing desk. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## The Runaway Lion Head (daily case 2027-02-07)
+
+Setting: It's the Lunar New Year festival at Elm Street Primary – the Year of the Goat!
+
+### `the-runaway-lion-head/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The Runaway Lion Head” (disappearance): It's the Lunar New Year festival at Elm Street Primary – the Year of the Goat! Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-runaway-lion-head/lily-wong.jpg`
+> Portrait of Lily Wong, Class 2 pupil, aged 7, a character in the detective mystery “The Runaway Lion Head”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-runaway-lion-head/max-fowler.jpg`
+> Portrait of Max Fowler, Class 4 pupil, aged 9, a character in the detective mystery “The Runaway Lion Head”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-runaway-lion-head/mei-lin.jpg`
+> Portrait of Mei Lin, Dumpling cook, a character in the detective mystery “The Runaway Lion Head”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-runaway-lion-head/priya-shah.jpg`
+> Portrait of Priya Shah, Class 4 teacher, a character in the detective mystery “The Runaway Lion Head”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-runaway-lion-head/tom-baker.jpg`
+> Portrait of Tom Baker, Drummer, aged 15, a character in the detective mystery “The Runaway Lion Head”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-runaway-lion-head/wei-chen.jpg`
+> Portrait of Wei Chen, Lion dance team leader, a character in the detective mystery “The Runaway Lion Head”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-runaway-lion-head/photo-vid-1.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “VID_1” at 13:36, from “Stills from Tom's practice video – school hall” in the detective mystery “The Runaway Lion Head”: Tom and Mr Chen practising the drum and cymbals. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-runaway-lion-head/photo-vid-2.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “VID_2” at 13:44, from “Stills from Tom's practice video – school hall” in the detective mystery “The Runaway Lion Head”: Through the hall window: the lion head is crossing the playground on two little legs – in green wellies with dinosaur spikes! The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-runaway-lion-head/photo-vid-3.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “VID_3” at 13:49, from “Stills from Tom's practice video – school hall” in the detective mystery “The Runaway Lion Head”: Still drumming. Mr Chen: 'Right, time to fetch the lion!' The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-runaway-lion-head/photo-img-20.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_20” at 13:35, from “Lantern table, Class 4 – photos by Ms Shah” in the detective mystery “The Runaway Lion Head”: Max starts a paper goat lantern. Green dinosaur wellies under the table! The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-runaway-lion-head/photo-img-23.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_23” at 13:42, from “Lantern table, Class 4 – photos by Ms Shah” in the detective mystery “The Runaway Lion Head”: Max's chair is empty – and his goat lantern has gone too. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-runaway-lion-head/photo-img-26.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_26” at 13:52, from “Lantern table, Class 4 – photos by Ms Shah” in the detective mystery “The Runaway Lion Head”: Max is back, out of breath, with muddy wellies and no lantern. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## The Lovebird Breakout (daily case 2027-02-08)
+
+Setting: It's Valentine's Day at Willowbrook Garden Centre, and the café is packed for the Sweetheart Breakfast.
+
+### `the-lovebird-breakout/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The Lovebird Breakout” (mischief): It's Valentine's Day at Willowbrook Garden Centre, and the café is packed for the Sweetheart Breakfast. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-lovebird-breakout/bev-archer.jpg`
+> Portrait of Bev Archer, Café manager, a character in the detective mystery “The Lovebird Breakout”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-lovebird-breakout/gary-holt.jpg`
+> Portrait of Gary Holt, Garden centre owner, a character in the detective mystery “The Lovebird Breakout”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-lovebird-breakout/hannah-price.jpg`
+> Portrait of Hannah Price, Card corner helper, a character in the detective mystery “The Lovebird Breakout”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-lovebird-breakout/ivy-moss.jpg`
+> Portrait of Ivy Moss, Regular customer, aged 72, a character in the detective mystery “The Lovebird Breakout”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-lovebird-breakout/kyle-brent.jpg`
+> Portrait of Kyle Brent, Waiter, aged 16, a character in the detective mystery “The Lovebird Breakout”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-lovebird-breakout/nina-park.jpg`
+> Portrait of Nina Park, Customer, aged 10, a character in the detective mystery “The Lovebird Breakout”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-lovebird-breakout/photo-img-1.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_1” at 09:35, from “Card corner – photos by Arlo's dad” in the detective mystery “The Lovebird Breakout”: Nina draws two birds in purple crayon. Arlo cuts out a heart. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-lovebird-breakout/photo-img-2.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_2” at 09:44, from “Card corner – photos by Arlo's dad” in the detective mystery “The Lovebird Breakout”: Hannah helps Arlo glue his giant heart. Nina's seat is empty – her purple crayon is lying on the table. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-lovebird-breakout/photo-img-3.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_3” at 09:52, from “Card corner – photos by Arlo's dad” in the detective mystery “The Lovebird Breakout”: Nina is back, red in the face, and starts a new card. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
 ---
-Status: 1876 of 2007 images delivered (one cover and six portraits per case, plus evidence photos).
+Status: 1876 of 2060 images delivered (one cover and six portraits per case, plus evidence photos).
