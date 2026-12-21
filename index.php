@@ -29,7 +29,7 @@ $routes = [
     '#^/daily$#'                              => 'daily_redirect',
     '#^/game-night$#'                         => 'gn_index',
     '#^/christmas-murder-mystery$#'           => 'christmas_page',
-    '#^/(free-escape-rooms-for-kids|classroom-escape-room|christmas-escape-room|murder-mystery-for-kids|whodunit-puzzles-for-adults|printable-murder-mystery-games|how-to-host-a-murder-mystery-party|black-friday-murder-mystery|detective-games-online|escape-room-at-home|new-years-eve-murder-mystery|christmas-murder-mystery-for-kids|murder-mystery-games-for-adults|murder-mystery-dinner-party|office-murder-mystery-party|murder-mystery-for-teens|true-crime-mystery-games|christmas-classroom-activities)$#' => 'landing_page',
+    '#^/(free-escape-rooms-for-kids|new-year-classroom-activities|classroom-escape-room|christmas-escape-room|murder-mystery-for-kids|whodunit-puzzles-for-adults|printable-murder-mystery-games|how-to-host-a-murder-mystery-party|black-friday-murder-mystery|detective-games-online|escape-room-at-home|new-years-eve-murder-mystery|christmas-murder-mystery-for-kids|murder-mystery-games-for-adults|murder-mystery-dinner-party|office-murder-mystery-party|murder-mystery-for-teens|true-crime-mystery-games|christmas-classroom-activities)$#' => 'landing_page',
     '#^/seasonal$#' => 'seasonal_page',
     '#^/escape$#'                             => 'escape_index',
     '#^/escape/([a-z0-9\-]+)$#'               => 'escape_landing',
@@ -46,6 +46,7 @@ $routes = [
     '#^/class/([A-Za-z0-9]{6})/cards$#'       => 'class_cards',
     '#^/class/([A-Za-z0-9]{6})/lesson$#'      => 'class_lesson',
     '#^/c/([A-Za-z0-9]{6})$#'                 => 'challenge_page',
+    '#^/c/([A-Za-z0-9]{6})/card\.jpg$#'       => 'challenge_card',
     '#^/mysteries/([a-z0-9\-]+)/partner$#'    => 'partner_start',
     '#^/p/([A-Za-z0-9]{6})$#'                 => 'partner_page',
     '#^/p/([A-Za-z0-9]{6})/state$#'           => 'partner_state',
@@ -509,7 +510,8 @@ function game_result(array $m, array $p): void {
     $link = url(lpath('/c/' . $code));
     $isDaily = ($m['daily'] ?? '') !== '' && ($m['daily'] ?? '') === cph_date((string)$p['answered_at']);
     $text = ($isDaily ? t('Six Clues daily #{n}', ['n' => daily_no($m['daily'])]) . ' 🕵️ ' : 'Six Clues 🕵️ ') . $m['title'] . "\n" . emoji_row($p)
-        . ((int)$p['correct'] ? ' · ' . t('{p} pts', ['p' => (int)$p['points']]) : '') . "\n" . ((int)$p['correct'] ? t('Can you crack it with fewer clues?') : t('I got it wrong – can you crack it?'));
+        . ((int)$p['correct'] ? ' · ' . t('{p} pts', ['p' => (int)$p['points']]) : '') . "\n" . ((int)$p['correct'] ? t('Can you crack it with fewer clues?') : t('I got it wrong – can you crack it?'))
+        . "\n" . t('Free · no sign-up · about {n} minutes on your phone', ['n' => (int)$m['level'] === 1 ? 5 : ((int)$m['level'] === 2 ? 10 : 15)]);
     $c0 = challenge($code);
     ?>
   <div class="share-box" data-share data-url="<?= e($link) ?>" data-text="<?= e($text) ?>" data-mystery="<?= e($slug) ?>">
@@ -616,7 +618,7 @@ function challenge_page(string $code): void {
         log_event('challenge_opened', $c['code']);
     }
     page_start(['title' => t('{name} challenges you: {title}', ['name' => $name, 'title' => $m['title']]), 'path' => '/c/' . $c['code'], 'noindex' => true,
-        'og_image' => mystery_cover_url($m['slug']) ? '/assets/img/m/' . $m['slug'] . '/cover.jpg' : null,
+        'og_image' => mystery_cover_url($m['slug']) ? (function_exists('imagettftext') ? lpath('/c/' . $c['code'] . '/card.jpg') : '/assets/img/m/' . $m['slug'] . '/cover.jpg') : null,
         'description' => $name . ' ' . $score . '. ' . t('Six clues, one culprit – can you beat that? Free to play.')]);
     ?>
 <section class="wrap narrow case challenge-page">
@@ -648,6 +650,29 @@ function challenge_page(string $code): void {
 </section>
 <?php
     page_end();
+}
+
+/** 1200x630 share card for a challenge link: the case cover with the challenger's score on top (for WhatsApp/Facebook previews). */
+function challenge_card(string $code): void {
+    $c = challenge($code); $m = $c ? (mystery($c['slug']) ?? null) : null;
+    $cover = $m ? dirname(__FILE__) . '/assets/img/m/' . $m['slug'] . '/cover.jpg' : '';
+    if (!$m || !is_file($cover) || !function_exists('imagettftext')) { not_found(); return; }
+    $W = 1200; $H = 630; $im = imagecreatetruecolor($W, $H); $src = imagecreatefromjpeg($cover);
+    $sw = imagesx($src); $sh = imagesy($src); $sc = max($W / $sw, $H / $sh); $cw = (int)($W / $sc); $ch = (int)($H / $sc);
+    imagecopyresampled($im, $src, 0, 0, (int)(($sw - $cw) / 2), (int)(($sh - $ch) / 2), $W, $H, $cw, $ch);
+    for ($y = 200; $y < $H; $y++) { $a = max(0, 127 - (int)(($y - 200) / 260 * 127)); imageline($im, 0, $y, $W, $y, imagecolorallocatealpha($im, 18, 14, 12, $a)); }
+    $F1 = __DIR__ . '/app/fonts/inter-latin-700-normal.ttf'; $F2 = __DIR__ . '/app/fonts/special-elite-latin-400-normal.ttf';
+    $cream = imagecolorallocate($im, 243, 238, 228); $red = imagecolorallocate($im, 232, 90, 80);
+    $name = challenger_name($c); $cp = challenger_play($c);
+    $line1 = $cp && $cp['answered_at'] && (int)$cp['correct'] ? $name . ' ' . t('cracked it with {n} of 6 clues', ['n' => (int)$cp['clues']]) : t('{name} challenges you: {title}', ['name' => $name, 'title' => '']);
+    $line1 = rtrim($line1, ' :');
+    $fit = function (string $txt, string $font, int $size, int $maxw) { while ($size > 18) { $b = imagettfbbox($size, 0, $font, $txt); if ($b[2] - $b[0] <= $maxw) break; $size -= 2; } return $size; };
+    $title = mb_strtoupper($m['title']);
+    imagettftext($im, $fit($line1, $F1, 34, 1080), 0, 60, 420, $red, $F1, $line1);
+    imagettftext($im, $fit($title, $F2, 64, 1080), 0, 60, 505, $cream, $F2, $title);
+    imagettftext($im, 28, 0, 60, 580, $cream, $F1, t('Can you do it with fewer clues?') . '  ·  6clues.com');
+    header('Content-Type: image/jpeg'); header('Cache-Control: public, max-age=3600');
+    imagejpeg($im, null, 82); imagedestroy($im); imagedestroy($src);
 }
 
 function challenge_name(string $code): void {

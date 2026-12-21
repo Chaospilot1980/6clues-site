@@ -15,7 +15,7 @@ const LANGS = ['en' => 'English', 'es' => 'Español', 'de' => 'Deutsch', 'fr' =>
 const LANG_LOCALE = ['en' => 'en', 'es' => 'es', 'de' => 'de', 'fr' => 'fr'];
 const LANG_OG = ['en' => 'en_GB', 'es' => 'es_ES', 'de' => 'de_DE', 'fr' => 'fr_FR'];
 /** Route handlers that are fully translated (everything they print goes through t() or translated content). */
-const I18N_ROUTES = ['home', 'library', 'show', 'play', 'answer', 'daily_redirect', 'challenge_page', 'login', 'auth_email', 'auth_verify'];
+const I18N_ROUTES = ['home', 'library', 'show', 'play', 'answer', 'daily_redirect', 'challenge_page', 'challenge_card', 'login', 'auth_email', 'auth_verify'];
 
 $GLOBALS['LANG'] = 'en';
 function lang(): string { return $GLOBALS['LANG']; }

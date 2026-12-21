@@ -162,6 +162,7 @@ function classroom_home(): void {
   <h1>Detective games for the classroom</h1>
   <p class="lead">Everything for teachers in one place: a live mystery the whole class solves at once, escape rooms for the whiteboard, case files for group work over a double lesson, printable cases and true stories for history. Logic, close reading and arguing with evidence – disguised as a crime to solve.</p>
   <?php if ((int)date('n') === 12): ?><p class="cls-pinbox">🎄 <b>Last lessons before Christmas?</b> See our <a href="/christmas-classroom-activities">Christmas classroom activities</a> – festive escape rooms for the board and a Christmas mystery for the whole class.</p><?php endif; ?>
+  <?php if ((int)date('n') === 1 || ((int)date('n') === 12 && (int)date('j') >= 20)): ?><p class="cls-pinbox">❄️ <b>First lessons back after the holidays?</b> See our <a href="/new-year-classroom-activities">New Year and January classroom activities</a> – winter escape rooms for the board and a class mystery with a live leaderboard.</p><?php endif; ?>
   <nav class="cls-chips" aria-label="For teachers">
     <a href="#live">🏫 Whole-class mystery <small>live · leaderboard</small></a>
     <a href="#escape">🔐 Escape rooms <small>on the board</small></a>

@@ -110,10 +110,29 @@ function landings(): array {
                 ['A Christmas case for group work', 'A full case file for groups of 3–6 – witness statements, documents and evidence. Print it or play it on one screen per group; split it over two lessons if you like.', $gnGrid(fn($c) => $isXmas(($c['title'] ?? '') . ' ' . ($c['teaser'] ?? '')) && (int)($c['level'] ?? 1) <= 2 && stripos($c['title'] ?? '', 'secret santa') === false)],
             ],
             'faq' => [
+                ['What about the first lessons after the holidays?', 'See our <a href="/new-year-classroom-activities">New Year and January classroom activities</a> – winter escape rooms and a class mystery for the first week back.'],
                 ['What can I do with my class in the last lesson before Christmas?', 'Run a Christmas escape room on the whiteboard (30–60 minutes) or a whole-class Christmas mystery where pupils solve the case on their own devices and the winner gets a printable certificate. Both are free on Six Clues.'],
                 ['Do pupils need accounts or email addresses?', 'No. For the class mystery pupils type a class code and their first name and get a 4-digit PIN. Escape rooms can be played from the teacher’s computer.'],
                 ['Which ages are the Christmas activities for?', 'From about 7. The level 1 escape rooms and the mysteries without murders suit ages 7–11; level 2 rooms suit ages 11 and up.'],
                 ['Can I print the Christmas mysteries?', 'Yes. Every mystery prints as six clue posters you can hang around the classroom.'],
+            ],
+        ],
+        'new-year-classroom-activities' => [
+            'title' => 'New Year & January Classroom Activities – Free Escape Rooms and Mystery Games',
+            'h1' => 'New Year and January activities for the classroom',
+            'kicker' => 'First week back · free',
+            'description' => 'Free activities for the first lessons after the holidays: winter and New Year escape rooms for the whiteboard, a whole-class mystery with a live leaderboard and certificates, and printable detective cases. No sign-up for pupils.',
+            'lead' => '<b>Back after the holidays?</b> Start the new term with a puzzle the whole class talks about: a winter escape room on the whiteboard, or a class mystery where every pupil solves the case on their own device and must back it up with evidence – with a live leaderboard and a winner’s certificate. Everything is free, needs no pupil accounts and works on a classroom computer, tablets and Chromebooks.',
+            'sections' => fn() => [
+                ['A class mystery for the first lesson back', 'Pick a case, show the join code and let every pupil solve it on their own device. You get a live leaderboard, printable certificates and a lesson sheet. Pupils only need a first name – no email. A good way to get reading, reasoning and talking going again after the break.', '<p><a class="btn btn-big" href="/classroom#create">Start a class game – free</a></p>' . $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] <= 2 && stripos($m['crime'], 'murder') === false && preg_match('/new year|winter|snow|frost|ice|firework/i', $m['title'] . ' ' . $m['teaser'])), 0, 6))],
+                ['Winter and New Year escape rooms for the whiteboard', 'One pupil drives the mouse, the class votes on every move. 45–60 minutes with hints built in. Level 1 rooms suit ages 7–11; level 2 rooms suit ages 11 and up.', $escGrid($esc(fn($r, $s) => preg_match('/new year|winter|snow|polar|frost|midnight balloons/i', $r['title'] . ' ' . $r['teaser'] . ' ' . $s) && !preg_match('/christmas|santa|sleigh|gingerbread/i', $r['title'] . ' ' . $r['teaser'] . ' ' . $s)))],
+                ['Detective cases for group work', 'Short cases for pairs or groups of 3–4: six clues, one culprit, 10–30 minutes. Print the six clue posters and hang them around the room, or play on one screen per group.', $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] === 2 && stripos($m['crime'], 'murder') === false), 0, 6))],
+            ],
+            'faq' => [
+                ['What can I do with my class in the first lesson after the holidays?', 'Run a winter escape room on the whiteboard (45–60 minutes) or a whole-class mystery where every pupil solves the case on their own device and the winner gets a printable certificate. Both are free on Six Clues and need no pupil accounts.'],
+                ['Do pupils need accounts or email addresses?', 'No. For the class mystery pupils type a class code and their first name and get a 4-digit PIN. Escape rooms can be played from the teacher’s computer.'],
+                ['Which ages are these activities for?', 'From about 7. Level 1 escape rooms and the mysteries without murders suit ages 7–11; level 2 rooms and cases suit ages 11 and up.'],
+                ['Can I print the mysteries?', 'Yes. Every mystery prints as six clue posters you can hang around the classroom, with a code to scan for the answer.'],
             ],
         ],
         'christmas-escape-room' => [
