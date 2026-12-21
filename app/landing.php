@@ -323,7 +323,7 @@ function landings(): array {
             'h1' => 'Free true crime games – murder mysteries based on real cases',
             'kicker' => 'Based on a true story · free',
             'description' => 'Free true crime mystery games based on real historical cases: solve the whodunit, then guess which real crime inspired it and see how the story was changed. Play online or print.',
-            'lead' => 'Every case here is built on a real crime from history – a poisoning, a phone call to a chess club, a gold robbery on a moving train, the theft of the most famous painting in the world. Names, places and years are changed, but the tricks are real. Solve the mystery first, then answer the bonus question: which real case was it? Afterwards you see side by side how real life became the game, with sources to read more.',
+            'lead' => '<b>In short:</b> Six Clues has ' . count($mys(fn($m) => !empty($m['true_story']))) . ' free true crime games – whodunits based on real crimes from the early 1900s, at three difficulty levels, each taking 5–30 minutes in the browser or on paper. Every case here is built on a real crime from history – a poisoning, a phone call to a chess club, a gold robbery on a moving train, the theft of the most famous painting in the world. Names, places and years are changed, but the tricks are real. Solve the mystery first, then answer the bonus question: which real case was it? Afterwards you see side by side how real life became the game, with sources to read more.',
             'sections' => fn() => [
                 ['Mysteries based on a true story', 'Solve the case, then guess the real crime behind it. All cases are historic – at least 80 years old – and family-friendly, with no gore.', $mysGrid($mys(fn($m) => !empty($m['true_story'])))],
                 ['More classic whodunits', 'Fictional cases with the same kind of evidence – alibis, timetables and small lies. See all <a href="/mysteries">free murder mystery games</a> or the <a href="/murder-mystery-games-for-adults">hard cases for adults</a>.', $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] >= 2 && empty($m['true_story'])), 0, 8))],
@@ -333,6 +333,8 @@ function landings(): array {
                 ['Why only old cases?', 'We only use cases that are at least 80 years old, where everyone involved died long ago, and we leave out crimes against children and sexual violence. The fun is in the detective work, not in the crime.'],
                 ['Do I need to know the real case to solve it?', 'No. Each mystery is a complete puzzle on its own, and the real case is only revealed after you have solved it – as a bonus question with six options.'],
                 ['Is it free?', 'Yes – every true crime mystery on Six Clues is free to play online or print, with no download or sign-up needed to play.'],
+                ['How does a true crime game work?', 'You open six clues – witness statements and evidence such as telegrams, timetables and receipts – and name the culprit. The fewer clues you need, the higher you score. Then a bonus question asks which of six real cases inspired the story, and you see what was real and what was changed.'],
+                ['How long does it take?', 'A level 1 case takes about 5–10 minutes, a level 3 case up to half an hour. You can play alone, or put the case on a TV and solve it together.'],
             ],
         ],
         'murder-mystery-for-teens' => [
