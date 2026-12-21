@@ -62,7 +62,7 @@ const ESCAPE_ROOMS = [
         'title' => 'A Table for Two',
         'tagline' => 'A Valentine’s escape room for two – the proposal is at nine.',
         'teaser' => 'Valentine’s Day, 20:40. Leo wants to propose to Mia on the roof of Café Amour at nine – but he’s stuck in traffic, the ring is locked in the florist’s workshop next door and the roof is locked. One of you is in the florist’s, the other in the café, with only a serving hatch between you.',
-        'minutes' => 45, 'players' => '2 (or solo)', 'rooms' => 4, 'puzzles' => 8, 'status' => 'New', 'draft' => true, 'level' => 2, 'engine' => true, 'invite' => '💐 I\'m in the florist\'s on Rosemary Lane – you\'re in the café next door. We have to set up Leo\'s proposal before nine! Free, no sign-up, one phone each:', 'partner' => true,
+        'minutes' => 45, 'players' => '2 (or solo)', 'rooms' => 4, 'puzzles' => 8, 'status' => 'New', 'level' => 2, 'engine' => true, 'invite' => '💐 I\'m in the florist\'s on Rosemary Lane – you\'re in the café next door. We have to set up Leo\'s proposal before nine! Free, no sign-up, one phone each:', 'partner' => true,
     ],
     'the-new-years-eve-express' => [
         'title' => 'The New Year’s Eve Express',
