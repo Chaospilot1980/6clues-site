@@ -312,10 +312,68 @@ function unsub_url(int $uid): string { return url('/unsubscribe?u=' . $uid . '&t
 function send_newsletter_mail(array $user, string $subject, string $body): bool {
     $site = (string)cfg('site_name');
     $from = (string)cfg('contact_email');
-    $text = str_replace('{name}', $user['name'] ?: 'detective', $body);
+    $src = str_replace('{name}', first_name((string)($user['name'] ?? '')) ?: 'detective', $body);
     $unsub = unsub_url((int)$user['id']);
-    $text .= "\r\n\r\n--\r\nYou get this email because you asked to hear about new mysteries on $site.\r\nUnsubscribe with one click: $unsub\r\n";
-    return smtp_send($user['email'], $subject, $text, [$from, $site], ["Reply-To: $from", "List-Unsubscribe: <$unsub>", "List-Unsubscribe-Post: List-Unsubscribe=One-Click"]);
+    $text = nl_plain($src) . "\r\n\r\n--\r\nYou get this email because you asked to hear about new mysteries on $site.\r\nUnsubscribe with one click: $unsub\r\n";
+    $html = nl_has_markup($body) ? nl_html($src, $subject, $unsub) : null;
+    return smtp_send($user['email'], $subject, $text, [$from, $site], ["Reply-To: $from", "List-Unsubscribe: <$unsub>", "List-Unsubscribe-Post: List-Unsubscribe=One-Click"], $html);
+}
+
+/* Newsletter markup (all optional; plain text still works):
+ *   [img /path/or/url.jpg]        a full-width picture (own paragraph)
+ *   [Button label](https://...)   a red button when on its own line, a link inside a sentence
+ *   ALL CAPS FIRST LINE           a heading for that paragraph
+ *   [box] ... [/box]              a highlighted box (own paragraphs) */
+function nl_has_markup(string $b): bool { return (bool)preg_match('/\[img |\]\(https?:|\[box\]/', $b); }
+function nl_abs(string $u): string { return preg_match('#^https?://#', $u) ? $u : 'https://6clues.com' . (str_starts_with($u, '/') ? '' : '/') . $u; }
+function nl_plain(string $b): string {
+    $b = preg_replace('/^\[img [^\]]+\]\s*$/m', '', $b);
+    $b = preg_replace('/^\[\/?box\]\s*$/m', '', $b);
+    $b = preg_replace('/\[([^\]]+)\]\((https?:[^)\s]+)\)/', '$1: $2', $b);
+    return trim(preg_replace("/\n{3,}/", "\n\n", $b));
+}
+function nl_inline(string $t): string {
+    $t = e($t);
+    $t = preg_replace('/\[([^\]]+)\]\((https?:[^)\s]+)\)/', '<a href="$2" style="color:#b3261e;font-weight:bold">$1</a>', $t);
+    $t = preg_replace('#(?<!["=>])(https?://[^\s<]+)#', '<a href="$1" style="color:#b3261e">$1</a>', $t);
+    return nl2br($t);
+}
+function nl_html(string $body, string $subject, string $unsub): string {
+    $font = "font-family:Georgia,'Times New Roman',serif";
+    $sans = "font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif";
+    $out = ''; $inBox = false;
+    foreach (preg_split("/\n\s*\n/", trim(str_replace("\r\n", "\n", $body))) as $p) {
+        $p = trim($p);
+        if ($p === '[box]') { $inBox = true; $out .= '<tr><td style="padding:8px 28px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fbf3e4;border:2px dashed #b3261e;border-radius:10px"><tr><td style="padding:18px 20px;' . $sans . ';font-size:16px;line-height:1.55;color:#2b2420">'; continue; }
+        if ($p === '[/box]') { $inBox = false; $out .= '</td></tr></table></td></tr>'; continue; }
+        $cell = fn($html) => $inBox ? $html : '<tr><td style="padding:8px 28px;' . $sans . ';font-size:16px;line-height:1.6;color:#2b2420">' . $html . '</td></tr>';
+        if (preg_match('/^\[img ([^\]]+)\]$/', $p, $m)) {
+            $img = '<img src="' . e(nl_abs(trim($m[1]))) . '" width="544" alt="" style="display:block;width:100%;max-width:544px;height:auto;border-radius:10px;border:0">';
+            $out .= $inBox ? '<p style="margin:0 0 12px">' . $img . '</p>' : '<tr><td style="padding:10px 28px">' . $img . '</td></tr>';
+            continue;
+        }
+        $lines = explode("\n", $p); $html = '';
+        if (preg_match('/^[^a-z]{3,80}$/u', $lines[0]) && preg_match('/[A-Z]{3}/', $lines[0])) {
+            $html .= '<h2 style="margin:14px 0 6px;' . $font . ';font-size:21px;color:#b3261e;letter-spacing:.5px">' . e(array_shift($lines)) . '</h2>';
+        }
+        $buf = [];
+        foreach ($lines as $l) {
+            if (preg_match('/^\[([^\]]+)\]\((https?:[^)\s]+)\)$/', trim($l), $m)) {
+                if ($buf) { $html .= '<p style="margin:0 0 10px">' . nl_inline(implode("\n", $buf)) . '</p>'; $buf = []; }
+                $html .= '<p style="margin:6px 0 12px"><a href="' . e($m[2]) . '" style="display:inline-block;background:#b3261e;color:#ffffff;text-decoration:none;font-weight:bold;padding:11px 20px;border-radius:999px;' . $sans . ';font-size:15px">' . e($m[1]) . '</a></p>';
+            } else { $buf[] = $l; }
+        }
+        if ($buf) $html .= '<p style="margin:0 0 10px">' . nl_inline(implode("\n", $buf)) . '</p>';
+        $out .= $cell($html);
+    }
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . e($subject) . '</title></head>'
+        . '<body style="margin:0;padding:0;background:#1d3b2a">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#1d3b2a"><tr><td align="center" style="padding:24px 10px">'
+        . '<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#fffaf2;border-radius:14px;overflow:hidden">'
+        . '<tr><td style="background:#b3261e;padding:18px 28px;' . $font . ';color:#ffffff;font-size:24px;font-weight:bold;letter-spacing:1px">❄ SIX CLUES <span style="font-size:14px;font-weight:normal;letter-spacing:0;opacity:.9">· free mysteries</span></td></tr>'
+        . $out
+        . '<tr><td style="padding:22px 28px 26px;' . $sans . ';font-size:12px;line-height:1.5;color:#7a6e64;border-top:1px solid #eadfcd">You get this email because you asked to hear about new mysteries on Six Clues. <a href="' . e($unsub) . '" style="color:#7a6e64">Unsubscribe with one click</a>.</td></tr>'
+        . '</table></td></tr></table></body></html>';
 }
 
 /** Approved reviews with first name, newest first. */

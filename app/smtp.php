@@ -10,7 +10,7 @@ function smtp_conf(): ?array {
 }
 
 /** Send one plain-text mail. $from = [email, name]. Returns true on success; last error in $GLOBALS['smtp_error']. */
-function smtp_send(string $to, string $subject, string $body, array $from, array $extraHeaders = []): bool {
+function smtp_send(string $to, string $subject, string $body, array $from, array $extraHeaders = [], ?string $html = null): bool {
     $c = smtp_conf();
     if (!$c) { $GLOBALS['smtp_error'] = 'SMTP not configured'; return false; }
     $host = $c['host'] ?? 'websmtp.simply.com'; $port = (int)($c['port'] ?? 587);
@@ -34,6 +34,14 @@ function smtp_send(string $to, string $subject, string $body, array $from, array
               'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: 8bit'];
         foreach ($extraHeaders as $x) $h[] = $x;
         $b = preg_replace('/\r?\n/', "\r\n", $body);
+        if ($html !== null) { // multipart/alternative: plain text first, then the HTML version
+            $bd = 'b6c' . bin2hex(random_bytes(8));
+            $h = array_values(array_filter($h, fn($x) => !str_starts_with($x, 'Content-Type:') && !str_starts_with($x, 'Content-Transfer-Encoding:')));
+            $h[] = 'Content-Type: multipart/alternative; boundary="' . $bd . '"';
+            $b = "--$bd\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n" . $b
+               . "\r\n--$bd\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . rtrim(chunk_split(base64_encode($html), 76, "\r\n"))
+               . "\r\n--$bd--";
+        }
         $b = preg_replace('/^\./m', '..', $b);
         $GLOBALS['smtp_last'] = trim($cmd(implode("\r\n", $h) . "\r\n\r\n" . $b . "\r\n.", [250]));
         @$cmd('QUIT', [221]);
