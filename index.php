@@ -1369,7 +1369,10 @@ function admin_bounces(): void {
     if (!preg_match('/^A1 OK/m', $r)) { echo "imap login failed\n"; exit; }
     $cmd('SELECT INBOX');
     $since = gmdate('d-M-Y', time() - 86400 * (int)($_GET['days'] ?? 3));
-    $r = $cmd('SEARCH SINCE ' . $since . ' OR OR FROM "MAILER-DAEMON" FROM "postmaster" SUBJECT "Undeliver"');
+    $r = $cmd('SEARCH SINCE ' . $since . (($_GET['all'] ?? '') === '1' ? '' : ' OR OR FROM "MAILER-DAEMON" FROM "postmaster" SUBJECT "Undeliver"'));
+    if (($_GET['all'] ?? '') === '1') { preg_match('/^\* SEARCH([\d ]*)/m', $r, $mm); $all = array_slice(array_filter(explode(' ', trim($mm[1] ?? ''))), -25);
+        foreach (array_reverse($all) as $id) { $h = $cmd("FETCH $id (BODY.PEEK[HEADER.FIELDS (DATE SUBJECT FROM)])"); echo "#$id ", trim(preg_replace('/\s+/', ' ', preg_replace('/^\*.*\r?\n|^A\d+ OK.*$/m', '', $h))), "\n"; }
+        $st = $cmd('STATUS INBOX (MESSAGES UNSEEN)'); echo "\n", trim($st), "\n"; $cmd('LOGOUT'); fclose($fp); exit; }
     preg_match('/^\* SEARCH([\d ]*)/m', $r, $m);
     $ids = array_slice(array_filter(explode(' ', trim($m[1] ?? ''))), -8);
     echo count($ids), " delivery reports since $since\n\n";
