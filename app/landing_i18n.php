@@ -72,6 +72,70 @@ function landing_i18n(): array {
             ],
         ],
     ],
+    'easter-murder-mystery' => [
+        're' => '/easter|egg hunt|simnel|hot cross|good friday|chocolate works/i',
+        'esc' => fn($r, $s) => (int)($r['level'] ?? 1) === 1,
+        'es' => [
+            'title' => 'Juegos de misterio para Semana Santa y Pascua – gratis',
+            'h1' => 'Juegos de misterio para Pascua',
+            'kicker' => 'Semana Santa · en familia · gratis',
+            'description' => 'Juegos de misterio y detectives gratis para Semana Santa: un pastel robado, la caja de un mercado de Pascua y un crimen en una fábrica de chocolate. Para niños y adultos, online o para imprimir.',
+            'lead' => '<b>Una búsqueda de huevos de Pascua con sorpresa</b>: un pastel premiado que desaparece de la mesa del jurado, la caja solidaria de un mercado de Pascua y un crimen en la noche de más trabajo de una vieja fábrica de chocolate. Estos misterios gratis duran de 5 a 30 minutos y se juegan en el móvil o impresos. Idea: esconde una pista dentro de cada huevo.',
+            'h_mys' => 'Misterios de Pascua en español',
+            'i_mys' => 'Huevos, pasteles y chocolate – y alguien que esconde algo.',
+            'h_en' => 'Escape rooms para las vacaciones (en inglés)',
+            'i_en' => 'Ponedlo en la tele y jugad contra el reloj. De momento solo en inglés.',
+            'h_lib' => 'Todos los misterios',
+            'lib' => 'Ver todos los misterios gratis',
+            'faq_h' => 'Preguntas frecuentes',
+            'faq' => [
+                ['¿Cómo convierto un misterio en una búsqueda de huevos de Pascua?', 'Imprime el caso, recorta las seis pistas, mete cada una en un huevo de plástico y escóndelos. Los niños encuentran los huevos, leen las pistas y descubren quién lo hizo.'],
+                ['¿Son aptos para niños?', 'Sí. Los casos de nivel 1 no tienen ningún asesinato y valen para niños a partir de unos 8 años. El nivel 2 es para niños mayores y adultos, y el nivel 3 es muy difícil.'],
+                ['¿Es gratis?', 'Sí. Todos los misterios son gratis, online o impresos, sin registro.'],
+                ['¿Cuánto dura?', 'Un caso de nivel 1 dura unos 10 minutos y uno de nivel 3 hasta media hora. Como búsqueda de huevos, calcula 20–30 minutos.'],
+            ],
+        ],
+        'de' => [
+            'title' => 'Krimispiele zu Ostern – kostenlose Detektivrätsel für die Familie',
+            'h1' => 'Krimispiele für Ostern',
+            'kicker' => 'Ostern · für die ganze Familie · kostenlos',
+            'description' => 'Kostenlose Krimispiele und Detektivrätsel zu Ostern: ein gestohlener Osterkuchen, die verschwundene Kasse vom Ostermarkt und ein Mord in einer Schokoladenfabrik. Für Kinder und Erwachsene, online oder zum Ausdrucken.',
+            'lead' => '<b>Eiersuche mit Krimi-Twist</b>: ein preisgekrönter Kuchen, der vom Jurytisch verschwindet, die Spendenkasse vom Ostermarkt und ein Mord in der arbeitsreichsten Nacht einer alten Schokoladenfabrik. Diese kostenlosen Osterkrimis dauern 5 bis 30 Minuten und laufen auf dem Handy oder ausgedruckt. Tipp: Versteckt in jedem Osterei einen Hinweis.',
+            'h_mys' => 'Osterkrimis auf Deutsch',
+            'i_mys' => 'Eier, Kuchen und Schokolade – und jemand, der etwas verbirgt.',
+            'h_en' => 'Escape Rooms für die Osterferien (auf Englisch)',
+            'i_en' => 'Auf den Fernseher stellen und gemeinsam gegen die Uhr spielen. Bisher nur auf Englisch.',
+            'h_lib' => 'Alle Krimifälle',
+            'lib' => 'Alle kostenlosen Krimifälle ansehen',
+            'faq_h' => 'Häufige Fragen',
+            'faq' => [
+                ['Wie mache ich aus einem Krimi eine Ostereiersuche?', 'Druckt den Fall aus, schneidet die sechs Hinweise aus, steckt jeden in ein Plastik-Osterei und versteckt die Eier. Die Kinder finden die Eier, lesen die Hinweise und lösen den Fall.'],
+                ['Sind die Osterkrimis für Kinder geeignet?', 'Ja. Fälle der Stufe 1 haben gar keinen Mord und passen für Kinder ab etwa 8 Jahren. Stufe 2 ist für ältere Kinder und Erwachsene, Stufe 3 ist richtig schwer.'],
+                ['Ist es kostenlos?', 'Ja. Alle Krimifälle sind kostenlos, online oder ausgedruckt, ohne Anmeldung.'],
+                ['Wie lange dauert es?', 'Ein Fall der Stufe 1 dauert etwa 10 Minuten, einer der Stufe 3 bis zu einer halben Stunde. Als Eiersuche rechnet mit 20–30 Minuten.'],
+            ],
+        ],
+        'fr' => [
+            'title' => 'Jeux d’enquête pour Pâques – gratuits, pour toute la famille',
+            'h1' => 'Jeux d’enquête pour Pâques',
+            'kicker' => 'Pâques · en famille · gratuit',
+            'description' => 'Jeux d’enquête gratuits pour Pâques : un gâteau volé, la caisse d’un marché de Pâques et un meurtre dans une chocolaterie. Des énigmes policières pour enfants et adultes, en ligne ou à imprimer pour une chasse aux œufs.',
+            'lead' => '<b>Une chasse aux œufs pas comme les autres</b> : un gâteau primé qui disparaît de la table du jury, la caisse solidaire d’un marché de Pâques et un meurtre pendant la nuit la plus chargée d’une vieille chocolaterie. Ces enquêtes gratuites durent 5 à 30 minutes et se jouent sur téléphone ou imprimées. Astuce : cachez un indice dans chaque œuf.',
+            'h_mys' => 'Enquêtes de Pâques en français',
+            'i_mys' => 'Œufs, gâteaux et chocolat – et quelqu’un qui cache quelque chose.',
+            'h_en' => 'Escape games pour les vacances de Pâques (en anglais)',
+            'i_en' => 'Mettez-le sur la télé et jouez contre la montre. Pour l’instant en anglais uniquement.',
+            'h_lib' => 'Toutes les enquêtes',
+            'lib' => 'Voir toutes les enquêtes gratuites',
+            'faq_h' => 'Questions fréquentes',
+            'faq' => [
+                ['Comment transformer une enquête en chasse aux œufs ?', 'Imprimez l’affaire, découpez les six indices, glissez-en un dans chaque œuf en plastique et cachez les œufs. Les enfants trouvent les œufs, lisent les indices et trouvent le coupable.'],
+                ['Est-ce adapté aux enfants ?', 'Oui. Les affaires de niveau 1 n’ont aucun meurtre et conviennent aux enfants dès 8 ans environ. Le niveau 2 est pour les plus grands et les adultes, le niveau 3 est vraiment difficile.'],
+                ['C’est gratuit ?', 'Oui. Toutes les enquêtes sont gratuites, en ligne ou imprimées, sans inscription.'],
+                ['Combien de temps ça dure ?', 'Une affaire de niveau 1 dure environ 10 minutes, une de niveau 3 jusqu’à une demi-heure. En chasse aux œufs, comptez 20 à 30 minutes.'],
+            ],
+        ],
+    ],
     'valentines-murder-mystery' => [
         're' => '/valentine|wedding|love letter|lovebird|florist|engagement|proposal|bride|groom/i',
         'esc' => fn($r, $s) => !empty($r['partner']),
@@ -557,7 +621,7 @@ function landing_i18n_page(string $slug): bool {
 /** Links to the translated seasonal pages that are in season now (for the home page in es/de/fr). */
 function landing_i18n_season_links(): string {
     if (is_en()) return '';
-    $map = ['new-years-eve-murder-mystery' => 'new-year', 'christmas-murder-mystery' => 'christmas', 'valentines-murder-mystery' => 'valentine', 'halloween-murder-mystery' => 'halloween', 'summer-mystery-games' => 'summer'];
+    $map = ['new-years-eve-murder-mystery' => 'new-year', 'christmas-murder-mystery' => 'christmas', 'valentines-murder-mystery' => 'valentine', 'easter-murder-mystery' => 'easter', 'halloween-murder-mystery' => 'halloween', 'summer-mystery-games' => 'summer'];
     $S = seasons(); $out = [];
     foreach ($map as $slug => $key) {
         $T = landing_i18n()[$slug][lang()] ?? null; if (!$T || !isset($S[$key])) continue;
