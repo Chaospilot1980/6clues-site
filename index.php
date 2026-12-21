@@ -1343,6 +1343,8 @@ function admin_maildiag(): void {
         else $ok = send_newsletter_mail($u, 'Variant C ' . gmdate('H:i'), "Short test with list headers.\r\n");
         echo 'variant ', $v, ': ', $ok ? 'OK ' . ($GLOBALS['smtp_last'] ?? '') : 'FAIL ' . ($GLOBALS['smtp_error'] ?? ''), ' bodylen ', strlen($b), "\n";
     }
+    if (($_GET['me'] ?? '') === '1') { $u = current_user(); echo 'me: newsletter=', (int)($u['newsletter'] ?? -1), ' id=', (int)$u['id'], "\n";
+        echo 'subscribers: ', db()->query('SELECT COUNT(*) FROM users WHERE newsletter = 1')->fetchColumn(), ', of which gmail: ', db()->query("SELECT COUNT(*) FROM users WHERE newsletter = 1 AND email LIKE '%@gmail.com'")->fetchColumn(), "\n"; }
     if (($_GET['send'] ?? '') === '1') {
         $u = current_user(); $to = filter_var((string)($_GET['to'] ?? ''), FILTER_VALIDATE_EMAIL) ?: $u['email']; $u['email'] = $to;
         $ok = smtp_send($u['email'], 'Six Clues delivery test ' . gmdate('H:i'), "Hi,\r\n\r\nThis is a delivery test from 6clues.com – free detective mysteries.\r\n\r\nThe Six Clues team\r\nhttps://6clues.com\r\n", [($_GET['from'] ?? '') === 'mail' ? 'mail@6clues.com' : (string)cfg('contact_email'), (string)cfg('site_name')]);
