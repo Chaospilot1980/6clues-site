@@ -1344,8 +1344,8 @@ function admin_maildiag(): void {
         echo 'variant ', $v, ': ', $ok ? 'OK ' . ($GLOBALS['smtp_last'] ?? '') : 'FAIL ' . ($GLOBALS['smtp_error'] ?? ''), ' bodylen ', strlen($b), "\n";
     }
     if (($_GET['send'] ?? '') === '1') {
-        $u = current_user();
-        $ok = smtp_send($u['email'], 'Six Clues delivery test ' . gmdate('H:i'), "Delivery test from 6clues.com.\r\n", [($_GET['from'] ?? '') === 'mail' ? 'mail@6clues.com' : (string)cfg('contact_email'), (string)cfg('site_name')]);
+        $u = current_user(); $to = filter_var((string)($_GET['to'] ?? ''), FILTER_VALIDATE_EMAIL) ?: $u['email']; $u['email'] = $to;
+        $ok = smtp_send($u['email'], 'Six Clues delivery test ' . gmdate('H:i'), "Hi,\r\n\r\nThis is a delivery test from 6clues.com – free detective mysteries.\r\n\r\nThe Six Clues team\r\nhttps://6clues.com\r\n", [($_GET['from'] ?? '') === 'mail' ? 'mail@6clues.com' : (string)cfg('contact_email'), (string)cfg('site_name')]);
         echo 'from ', ($_GET['from'] ?? '') === 'mail' ? 'mail@' : 'contact', ' send to ', $u['email'], ': ', $ok ? 'OK ' . ($GLOBALS['smtp_last'] ?? '') : 'FAIL ' . ($GLOBALS['smtp_error'] ?? ''), "\n";
     }
     exit;
