@@ -197,16 +197,19 @@ function landings(): array {
             'title' => 'Free Printable Murder Mystery & Detective Games (PDF-Ready)',
             'h1' => 'Free printable murder mystery and detective games',
             'kicker' => 'Print & play · free',
-            'description' => 'Free printable murder mystery and detective games: full case files with sealed envelopes for game night, plus 200 short whodunits you can print clue by clue.',
-            'lead' => '<b>Six Clues has ' . count(gn_slugs()) . ' free printable murder mystery games</b> for 2–8 players (90–120 minutes each, with sealed envelopes per round) and ' . count($mys(fn($m) => true)) . ' short printable cases – free PDF, no sign-up, no kit to buy. Christmas, family and adult cases included. Everything on Six Clues can be printed. Game Night case files are complete printable murder mystery games for 2–8 players with sealed envelopes. The short cases print one page per clue – perfect for a party, a classroom or a rainy afternoon.',
+            'description' => 'Free printable murder mystery and detective games: ' . count(gn_slugs()) . ' full case files with sealed envelopes for game night, plus ' . count($mys(fn($m) => true)) . ' short whodunits you can print clue by clue.',
+            'lead' => '<b>Six Clues has ' . count(gn_slugs()) . ' free printable murder mystery games</b> for 2–8 players (about 1–2½ hours each, with sealed envelopes per round) and ' . count($mys(fn($m) => true)) . ' short printable cases – free PDF, no sign-up, no kit to buy. Christmas, family and adult cases included. Everything on Six Clues can be printed. Game Night case files are complete printable murder mystery games for 2–8 players with sealed envelopes. The short cases print one page per clue – perfect for a party, a classroom or a rainy afternoon.',
             'sections' => fn() => [
                 ['Game Night case files', 'Full printable cases with envelopes, for 2–8 players. Want a real challenge? Try our <a href="/murder-mystery-games-for-adults">murder mystery games for adults</a>.', $gnGrid(fn($c) => true)],
+                gn_case('the-last-countdown') ? ['Printable New Year’s Eve murder mystery', '<a href="/game-night/the-last-countdown">The Last Countdown</a> is a hard case file for 2–6 adults that ends just before midnight – print it or deal the evidence out on your phones. More in <a href="/new-years-eve-murder-mystery">New Year’s Eve murder mysteries</a>.', $gnGrid(fn($c) => $c['slug'] === 'the-last-countdown')] : null,
                 ['Short printable cases', 'Six clues each – the newest ones first.', $mysGrid(array_slice(array_reverse(mysteries()), 0, 12))],
             ],
             'faq' => [
                 ['How do I print a case?', 'Open any case and choose “Print”. Your browser can save it as a PDF too.'],
                 ['How many players?', 'Short cases work for 1–6 players. Game Night case files are designed for 2–8.'],
                 ['Where can I get a free printable murder mystery game with answers?', 'Every Six Clues game night comes with the solution in a sealed final envelope, and every short case shows the answer after you accuse – all free to print as a PDF.'],
+                ['Is there a free printable New Year’s Eve murder mystery?', 'Yes – <a href="/game-night/the-last-countdown">The Last Countdown</a> is a free printable New Year’s Eve murder mystery for 2–6 adults, timed so the solution is revealed just before midnight.'],
+                ['How long does a printable murder mystery game take?', 'A Game Night case file takes about 1 to 2½ hours, depending on the case and the group. A short six-clue case takes 5–30 minutes.'],
                 ['Is there a free printable Christmas murder mystery?', 'Yes – see our <a href="/christmas-murder-mystery">Christmas murder mysteries</a>, including printable game nights for the whole family.'],
             ],
         ],
@@ -403,7 +406,7 @@ function landing_page(string $slug): void {
     if (!$L) { not_found(); return; }
     page_start(['title' => $L['title'], 'path' => '/' . $slug, 'description' => $L['description']]);
     echo '<section class="gn-hero"><div class="wrap"><p class="kicker">' . e($L['kicker']) . '</p><h1>' . e($L['h1']) . '</h1><p class="lead">' . $L['lead'] . '</p></div></section>';
-    foreach (($L['sections'])() as [$h, $intro, $html]) {
+    foreach (array_filter(($L['sections'])()) as [$h, $intro, $html]) {
         if ($html === '') continue;
         echo '<section class="wrap"><h2>' . e($h) . '</h2><p>' . $intro . '</p>' . $html . '</section>';
     }

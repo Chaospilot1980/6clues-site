@@ -130,13 +130,15 @@ function migrate(PDO $pdo): void {
 function now(): string { return gmdate('Y-m-d H:i:s'); }
 
 // ---------- mysteries ----------
+/** Every case incl. upcoming ones (loaded once per request). Only for internal use, never list these publicly. */
+function mysteries_raw(): array { static $r = null; return $r ??= require __DIR__ . '/mysteries.php'; }
 /** All public cases in English (the source language). */
 function mysteries_en(): array {
     static $all = null;
     if ($all === null) {
         $t = today();
         // A case goes public on its own day (as the daily case). Admins can preview upcoming cases.
-        $all = array_values(array_filter(require __DIR__ . '/mysteries.php', fn($m) => ($m['public'] ?? '') <= $t || is_admin_session()));
+        $all = array_values(array_filter(mysteries_raw(), fn($m) => ($m['public'] ?? '') <= $t || is_admin_session()));
     }
     return $all;
 }

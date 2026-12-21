@@ -92,6 +92,7 @@ $routes = [
     '#^/sitemap\.xml$#'                       => 'sitemap',
     '#^/robots\.txt$#'                        => 'robots',
     '#^/llms\.txt$#'                          => 'llms_txt',
+    '#^/daily\.ics$#'                         => 'daily_ics',
 ];
 foreach ($routes as $re => $fn) {
     if (preg_match($re, $path, $mm)) { i18n_route_guard($fn, $path); $fn(...array_slice($mm, 1)); exit; }
@@ -241,7 +242,7 @@ function home(): void {
 <section class="wrap newsletter-box">
   <h2><?= e(t('A new case every day')) ?></h2>
   <p><?= e(t('Sign in once with Google or your email to save your progress. Tick the box when you submit an answer, and we’ll email you about new mysteries now and then.')) ?></p>
-  <?php if (!$u): ?><p><a class="btn" href="/login?next=/me"><?= e(t('Sign in')) ?></a></p><?php endif; ?>
+  <p><?php if (!$u): ?><a class="btn" href="/login?next=/me"><?= e(t('Sign in')) ?></a> <?php endif; ?><a class="btn btn-ghost" href="/daily.ics<?= is_en() ? '' : '?lang=' . e(lang()) ?>" data-ev="calendar_reminder">📅 <?= e(t('Add a daily reminder')) ?></a></p>
 </section>
 <?php
     page_end();
@@ -535,6 +536,7 @@ function game_result(array $m, array $p): void {
     <?php else: ?><a class="btn" href="/login?next=<?= e(urlencode(lpath('/answer/' . $slug))) ?>"><?= e(t('Sign in to save your points')) ?></a><?php endif; ?>
     <?php if (is_en()): ?><a class="btn btn-ghost" href="/rankings">Rankings</a><?php endif; ?>
   </p>
+  <?php comeback_block($m); ?>
   <?php if ($nx = next_after($m, (bool)(int)$p['correct'], $u)): ?>
   <div class="next-up">
     <h2><?= e(t('Your next case')) ?></h2>
@@ -544,6 +546,36 @@ function game_result(array $m, array $p): void {
   <?php endif; ?>
 </div>
 <?php
+}
+
+/** "Come back tomorrow": tomorrow's daily case (English) and a daily calendar reminder – a reason to return without any email. */
+function comeback_block(array $m): void {
+    $tm = null;
+    if (is_en()) { $tom = (new DateTime(today()))->modify('+1 day')->format('Y-m-d'); foreach (mysteries_raw() as $x) if (($x['daily'] ?? '') === $tom) { $tm = $x; break; } }
+    $ics = '/daily.ics' . (is_en() ? '' : '?lang=' . lang());
+    echo '<div class="comeback">';
+    echo '<h2>' . e(t('Tomorrow’s daily case')) . '</h2>';
+    if ($tm && $tm['slug'] !== $m['slug']) echo '<p><b>' . e($tm['title']) . '</b> – ' . e($tm['teaser']) . '</p>';
+    echo '<p class="small">' . e(t('A new free case every day. Get a daily reminder in your calendar – no email needed.')) . '</p>';
+    echo '<p><a class="btn btn-ghost btn-small" href="' . e($ics) . '" data-ev="calendar_reminder">📅 ' . e(t('Add a daily reminder')) . '</a></p>';
+    echo '</div>';
+}
+
+/** A daily repeating calendar event (floating 18:00 local time) that links to the daily case. */
+function daily_ics(): void {
+    $lang = in_array($_GET['lang'] ?? '', ['es', 'de', 'fr'], true) ? $_GET['lang'] : 'en';
+    $link = 'https://6clues.com/' . ($lang === 'en' ? '' : $lang . '/');
+    $title = ['en' => 'Today’s Six Clues mystery', 'es' => 'El misterio de hoy en Six Clues', 'de' => 'Das heutige Six-Clues-Rätsel', 'fr' => 'Le mystère du jour sur Six Clues'][$lang];
+    $desc = ['en' => 'A new free whodunit is waiting – six clues, one culprit.', 'es' => 'Te espera un nuevo misterio gratis: seis pistas, un culpable.', 'de' => 'Ein neuer kostenloser Krimi wartet – sechs Hinweise, ein Täter.', 'fr' => 'Une nouvelle enquête gratuite vous attend – six indices, un coupable.'][$lang];
+    $start = (new DateTime('tomorrow'))->format('Ymd') . 'T180000';
+    $end = (new DateTime('tomorrow'))->format('Ymd') . 'T181500';
+    $esc = fn($x) => str_replace([',', ';', "\n"], ['\\,', '\\;', '\\n'], $x);
+    header('Content-Type: text/calendar; charset=utf-8');
+    header('Content-Disposition: attachment; filename="six-clues-daily.ics"');
+    echo "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Six Clues//Daily mystery//EN\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\n"
+       . "BEGIN:VEVENT\r\nUID:daily-" . $lang . "@6clues.com\r\nDTSTAMP:" . gmdate('Ymd\THis\Z') . "\r\nDTSTART:$start\r\nDTEND:$end\r\nRRULE:FREQ=DAILY\r\n"
+       . "SUMMARY:" . $esc($title) . " 🕵️\r\nDESCRIPTION:" . $esc($desc . ' ' . $link) . "\r\nURL:$link\r\nTRANSP:TRANSPARENT\r\n"
+       . "BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:" . $esc($title) . "\r\nTRIGGER:PT0M\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
 }
 
 /** One case to play next, right on the result screen: one level up after a win, same level after a miss; same season first; skip cases already played. */
