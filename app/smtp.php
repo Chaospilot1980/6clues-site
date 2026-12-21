@@ -30,7 +30,7 @@ function smtp_send(string $to, string $subject, string $body, array $from, array
         $cmd('RCPT TO:<' . $to . '>', [250, 251]);
         $cmd('DATA', [354]);
         $h = ['Date: ' . date('r'), 'From: ' . mb_encode_mimeheader($from[1], 'UTF-8') . ' <' . $from[0] . '>', 'To: <' . $to . '>',
-              'Subject: ' . mb_encode_mimeheader($subject, 'UTF-8'), 'Message-ID: <' . bin2hex(random_bytes(12)) . '@6clues.com>',
+              'Subject: ' . mb_encode_mimeheader($subject, 'UTF-8'), 'Message-ID: <' . gmdate('YmdHis') . '.' . bin2hex(random_bytes(4)) . '.six-clues@6clues.com>',
               'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: 8bit'];
         foreach ($extraHeaders as $x) $h[] = $x;
         $b = preg_replace('/\r?\n/', "\r\n", $body);
