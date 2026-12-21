@@ -114,7 +114,7 @@ function page_end(): void {
 </div>
 <?php endif; ?>
 <?php if ($ev): ?><span hidden data-ga-event="<?= e($ev) ?>"></span><?php endif; ?>
-<script src="/assets/js/app.js?v=7" defer></script>
+<script src="/assets/js/app.js?v=8" defer></script>
 </body>
 </html>
 <?php

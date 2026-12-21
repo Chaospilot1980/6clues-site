@@ -65,6 +65,10 @@
   }
   function flushEvents() { queue.forEach(function (e) { gtag('event', e[0], e[1] || {}); }); queue = []; }
 
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest && ev.target.closest('[data-ev]');
+    if (el) track(el.getAttribute('data-ev'), { page_path: location.pathname });
+  });
   document.querySelectorAll('[data-ga-event]').forEach(function (el) {
     track(el.getAttribute('data-ga-event'), { page_path: location.pathname });
   });
