@@ -72,6 +72,198 @@ function landing_i18n(): array {
             ],
         ],
     ],
+    'detective-games-online' => [
+        'filter' => fn($m) => true,
+        'esc' => fn($r, $s) => (int)($r['level'] ?? 1) >= 2,
+        'es' => [
+            'title' => 'Juegos de detectives online gratis – misterios para resolver',
+            'h1' => 'Juegos de detectives y misterio online gratis',
+            'kicker' => 'Juegos de detectives · gratis',
+            'description' => 'Juegos de detectives online gratis en español: casos de misterio con seis pistas, un caso nuevo cada día y tres niveles de dificultad. Sin descargas y sin registro.',
+            'lead' => '<b>Six Clues tiene más de 200 casos de misterio gratis en español</b>: lee seis pistas, descubre quién miente y señala al culpable. Un caso nuevo cada día, tres niveles (fácil, medio y realmente difícil) y entre 5 y 30 minutos por caso. Se juega en el navegador del móvil, la tableta o el ordenador, sin descargas ni registro.',
+            'h_mys' => 'Los casos más nuevos',
+            'i_mys' => 'Empieza por el nivel 1 si es tu primera vez; el nivel 3 es para detectives con experiencia.',
+            'h_en' => 'Escape rooms online (en inglés)',
+            'i_en' => 'Nuestros escape rooms online de momento solo están en inglés.',
+            'h_lib' => 'Todos los casos',
+            'lib' => 'Ver todos los misterios gratis',
+            'faq_h' => 'Preguntas frecuentes',
+            'faq' => [
+                ['¿Los juegos de detectives son gratis?', 'Sí. Todos los casos de Six Clues son gratis, sin descargas y sin registro. Solo necesitas una cuenta si quieres guardar tus puntos y tu racha.'],
+                ['¿Cómo funciona un caso?', 'Cada caso tiene seis pistas: declaraciones de testigos y pruebas. Abres tan pocas pistas como puedas, comparas lo que dicen con las pruebas y señalas al culpable. Cuantas menos pistas uses, más puntos ganas.'],
+                ['¿Qué nivel elijo?', 'El nivel 1 es para principiantes y niños desde unos 8 años, el nivel 2 es un paso más y el nivel 3 es realmente difícil: solo puedes acusar cuando hayas abierto cuatro pistas.'],
+                ['¿Hay un caso nuevo cada día?', 'Sí. Cada día se publica un nuevo misterio, y todos los casos anteriores siguen disponibles en la biblioteca.'],
+            ],
+        ],
+        'de' => [
+            'title' => 'Detektivspiele online kostenlos – Krimirätsel zum Lösen',
+            'h1' => 'Kostenlose Detektivspiele und Krimirätsel online',
+            'kicker' => 'Detektivspiele · kostenlos',
+            'description' => 'Kostenlose Detektivspiele online auf Deutsch: Krimifälle mit sechs Hinweisen, jeden Tag ein neuer Fall und drei Schwierigkeitsstufen. Kein Download, keine Anmeldung.',
+            'lead' => '<b>Six Clues hat über 200 kostenlose Krimifälle auf Deutsch</b>: Lies sechs Hinweise, finde heraus, wer lügt, und überführe den Täter. Jeden Tag ein neuer Fall, drei Stufen (leicht, mittel und richtig schwer) und 5 bis 30 Minuten pro Fall. Im Browser auf Handy, Tablet oder Computer – ohne Download und ohne Anmeldung.',
+            'h_mys' => 'Die neuesten Fälle',
+            'i_mys' => 'Starte mit Stufe 1, wenn du neu bist – Stufe 3 ist für erfahrene Detektive.',
+            'h_en' => 'Online-Escape-Rooms (auf Englisch)',
+            'i_en' => 'Unsere Online-Escape-Rooms gibt es bisher nur auf Englisch.',
+            'h_lib' => 'Alle Fälle',
+            'lib' => 'Alle kostenlosen Krimifälle ansehen',
+            'faq_h' => 'Häufige Fragen',
+            'faq' => [
+                ['Sind die Detektivspiele kostenlos?', 'Ja. Alle Fälle auf Six Clues sind kostenlos, ohne Download und ohne Anmeldung. Ein Konto brauchst du nur, wenn du Punkte und Serie speichern willst.'],
+                ['Wie funktioniert ein Fall?', 'Jeder Fall hat sechs Hinweise: Zeugenaussagen und Beweise. Du öffnest so wenige Hinweise wie möglich, vergleichst die Aussagen mit den Beweisen und nennst den Täter. Je weniger Hinweise, desto mehr Punkte.'],
+                ['Welche Stufe soll ich wählen?', 'Stufe 1 ist für Einsteiger und Kinder ab etwa 8 Jahren, Stufe 2 ein Schritt weiter, und Stufe 3 ist richtig schwer: Du kannst erst anklagen, wenn vier Hinweise offen sind.'],
+                ['Gibt es jeden Tag einen neuen Fall?', 'Ja. Jeden Tag erscheint ein neuer Krimi, und alle älteren Fälle bleiben in der Bibliothek spielbar.'],
+            ],
+        ],
+        'fr' => [
+            'title' => 'Jeux de détective en ligne gratuits – enquêtes à résoudre',
+            'h1' => 'Jeux de détective et d’enquête gratuits en ligne',
+            'kicker' => 'Jeux de détective · gratuit',
+            'description' => 'Jeux de détective en ligne gratuits en français : des enquêtes à six indices, une nouvelle affaire chaque jour et trois niveaux de difficulté. Sans téléchargement ni inscription.',
+            'lead' => '<b>Six Clues propose plus de 200 enquêtes gratuites en français</b> : lisez six indices, trouvez qui ment et désignez le coupable. Une nouvelle affaire chaque jour, trois niveaux (facile, moyen et vraiment difficile) et 5 à 30 minutes par affaire. Dans le navigateur du téléphone, de la tablette ou de l’ordinateur, sans téléchargement ni inscription.',
+            'h_mys' => 'Les affaires les plus récentes',
+            'i_mys' => 'Commencez par le niveau 1 si vous débutez ; le niveau 3 est pour les détectives aguerris.',
+            'h_en' => 'Escape games en ligne (en anglais)',
+            'i_en' => 'Nos escape games en ligne n’existent pour l’instant qu’en anglais.',
+            'h_lib' => 'Toutes les affaires',
+            'lib' => 'Voir toutes les enquêtes gratuites',
+            'faq_h' => 'Questions fréquentes',
+            'faq' => [
+                ['Les jeux de détective sont-ils gratuits ?', 'Oui. Toutes les affaires de Six Clues sont gratuites, sans téléchargement ni inscription. Un compte n’est utile que pour garder vos points et votre série.'],
+                ['Comment fonctionne une affaire ?', 'Chaque affaire a six indices : des témoignages et des preuves. Vous ouvrez le moins d’indices possible, comparez les déclarations aux preuves et désignez le coupable. Moins d’indices, plus de points.'],
+                ['Quel niveau choisir ?', 'Le niveau 1 convient aux débutants et aux enfants dès 8 ans environ, le niveau 2 est un cran au-dessus et le niveau 3 est vraiment difficile : on ne peut accuser qu’après avoir ouvert quatre indices.'],
+                ['Y a-t-il une nouvelle affaire chaque jour ?', 'Oui. Une nouvelle enquête paraît chaque jour, et toutes les anciennes restent disponibles dans la bibliothèque.'],
+            ],
+        ],
+    ],
+    'murder-mystery-for-kids' => [
+        'filter' => fn($m) => (int)$m['level'] === 1 && stripos($m['crime'], 'murder') === false,
+        'esc' => fn($r, $s) => (int)($r['level'] ?? 1) === 1,
+        'es' => [
+            'title' => 'Misterios para niños gratis – juegos de detectives para imprimir',
+            'h1' => 'Juegos de misterio y detectives para niños',
+            'kicker' => 'Para niños · gratis',
+            'description' => 'Juegos de detectives para niños gratis: misterios sin asesinatos, con seis pistas, para jugar online o imprimir. Para niños desde unos 8 años, en casa o en clase.',
+            'lead' => '<b>Misterios gratis para niños en español</b>: robos, travesuras y objetos desaparecidos, nunca asesinatos. Cada caso tiene seis pistas y se resuelve en 5 a 10 minutos. Para niños desde unos 8 años, solos o con un adulto que lea en voz alta. Online o para imprimir, sin registro.',
+            'h_mys' => 'Casos de nivel 1 para niños',
+            'i_mys' => 'Sin asesinatos: robos, bromas y misterios del día a día.',
+            'h_en' => 'Escape rooms para niños (en inglés)',
+            'i_en' => 'Nuestros escape rooms de nivel 1 son suaves y tienen pistas, pero de momento solo están en inglés.',
+            'h_lib' => 'Todos los casos',
+            'lib' => 'Ver todos los misterios gratis',
+            'faq_h' => 'Preguntas frecuentes',
+            'faq' => [
+                ['¿Para qué edad son los misterios para niños?', 'Los casos de nivel 1 funcionan desde unos 8 años; los más pequeños los disfrutan con un adulto que lea en voz alta.'],
+                ['¿Hay asesinatos en los casos para niños?', 'No. Los casos para niños tratan de robos, travesuras y objetos desaparecidos.'],
+                ['¿Se pueden imprimir?', 'Sí. Cada caso se imprime como seis carteles de pistas, ideales para esconder por la casa o el aula.'],
+                ['¿Sirven para clase?', 'Sí. Proyecta el caso en la pizarra digital o reparte las pistas por grupos. Los alumnos no necesitan cuenta.'],
+            ],
+        ],
+        'de' => [
+            'title' => 'Krimirätsel für Kinder kostenlos – Detektivspiele zum Ausdrucken',
+            'h1' => 'Detektivspiele und Krimirätsel für Kinder',
+            'kicker' => 'Für Kinder · kostenlos',
+            'description' => 'Kostenlose Detektivspiele für Kinder: Krimirätsel ohne Mord, mit sechs Hinweisen, online oder zum Ausdrucken. Für Kinder ab etwa 8 Jahren – zu Hause oder in der Schule.',
+            'lead' => '<b>Kostenlose Krimirätsel für Kinder auf Deutsch</b>: Diebstähle, Streiche und verschwundene Sachen – nie Mord. Jeder Fall hat sechs Hinweise und dauert 5 bis 10 Minuten. Für Kinder ab etwa 8 Jahren, allein oder mit einem Erwachsenen, der vorliest. Online oder zum Ausdrucken, ohne Anmeldung.',
+            'h_mys' => 'Fälle der Stufe 1 für Kinder',
+            'i_mys' => 'Ohne Mord: Diebstähle, Streiche und Alltagsrätsel.',
+            'h_en' => 'Escape Rooms für Kinder (auf Englisch)',
+            'i_en' => 'Unsere Escape Rooms der Stufe 1 sind sanft und haben eingebaute Tipps, gibt es aber bisher nur auf Englisch.',
+            'h_lib' => 'Alle Fälle',
+            'lib' => 'Alle kostenlosen Krimifälle ansehen',
+            'faq_h' => 'Häufige Fragen',
+            'faq' => [
+                ['Ab welchem Alter sind die Krimirätsel für Kinder?', 'Fälle der Stufe 1 funktionieren ab etwa 8 Jahren; Jüngere spielen am besten mit einem Erwachsenen, der vorliest.'],
+                ['Gibt es in den Kinderfällen Morde?', 'Nein. Die Kinderfälle drehen sich um Diebstähle, Streiche und verschwundene Sachen.'],
+                ['Kann man die Rätsel ausdrucken?', 'Ja. Jeder Fall lässt sich als sechs Hinweis-Plakate ausdrucken – ideal zum Verstecken im Haus oder im Klassenzimmer.'],
+                ['Eignen sie sich für den Unterricht?', 'Ja. Den Fall auf das Smartboard bringen oder die Hinweise an Gruppen verteilen. Die Kinder brauchen kein Konto.'],
+            ],
+        ],
+        'fr' => [
+            'title' => 'Enquêtes pour enfants gratuites – jeux de détective à imprimer',
+            'h1' => 'Jeux d’enquête et de détective pour enfants',
+            'kicker' => 'Pour les enfants · gratuit',
+            'description' => 'Jeux de détective gratuits pour enfants : des enquêtes sans meurtre, à six indices, à jouer en ligne ou à imprimer. Dès 8 ans environ, à la maison ou en classe.',
+            'lead' => '<b>Des enquêtes gratuites pour enfants en français</b> : vols, farces et objets disparus – jamais de meurtre. Chaque affaire a six indices et se résout en 5 à 10 minutes. Dès 8 ans environ, seul ou avec un adulte qui lit à voix haute. En ligne ou à imprimer, sans inscription.',
+            'h_mys' => 'Affaires de niveau 1 pour enfants',
+            'i_mys' => 'Sans meurtre : vols, farces et mystères du quotidien.',
+            'h_en' => 'Escape games pour enfants (en anglais)',
+            'i_en' => 'Nos escape games de niveau 1 sont doux et ont des indices intégrés, mais n’existent pour l’instant qu’en anglais.',
+            'h_lib' => 'Toutes les affaires',
+            'lib' => 'Voir toutes les enquêtes gratuites',
+            'faq_h' => 'Questions fréquentes',
+            'faq' => [
+                ['À partir de quel âge ?', 'Les affaires de niveau 1 conviennent dès 8 ans environ ; les plus jeunes y jouent avec un adulte qui lit à voix haute.'],
+                ['Y a-t-il des meurtres dans les enquêtes pour enfants ?', 'Non. Les affaires pour enfants parlent de vols, de farces et d’objets disparus.'],
+                ['Peut-on les imprimer ?', 'Oui. Chaque affaire s’imprime en six affiches d’indices, parfaites à cacher dans la maison ou la classe.'],
+                ['Peut-on les utiliser en classe ?', 'Oui. Affichez l’affaire au tableau numérique ou distribuez les indices par groupes. Les élèves n’ont pas besoin de compte.'],
+            ],
+        ],
+    ],
+    'murder-mystery-games-for-adults' => [
+        'filter' => fn($m) => (int)$m['level'] === 3,
+        'gn' => fn($c) => (int)($c['level'] ?? 1) >= 3,
+        'es' => [
+            'title' => 'Juegos de misterio para adultos gratis – asesinatos difíciles de resolver',
+            'h1' => 'Juegos de misterio y asesinato para adultos',
+            'kicker' => 'Para adultos · difícil · gratis',
+            'description' => 'Juegos de misterio para adultos gratis: casos de asesinato difíciles con coartadas, cronologías y pistas falsas. Solo puedes acusar tras abrir cuatro pistas. Online o para imprimir.',
+            'lead' => '<b>Casos de asesinato difíciles y gratis en español</b>: coartadas que se desmontan, cronologías que no cuadran y pistas falsas. En el nivel 3 solo puedes acusar cuando hayas abierto cuatro de las seis pistas, y las primeras apuntan a más de un sospechoso: adivinar no funciona. Entre 20 y 30 minutos por caso, online o impreso.',
+            'h_mys' => 'Casos de nivel 3 en español',
+            'i_mys' => 'Los más nuevos primero.',
+            'h_en' => 'Partidas de misterio para una noche con amigos (en inglés)',
+            'i_en' => 'Expedientes completos para 2–6 jugadores y 1–2½ horas. De momento solo en inglés.',
+            'h_lib' => 'Todos los casos',
+            'lib' => 'Ver todos los misterios gratis',
+            'faq_h' => 'Preguntas frecuentes',
+            'faq' => [
+                ['¿Hay juegos de misterio difíciles para adultos gratis?', 'Sí. Los casos de nivel 3 de Six Clues son asesinatos con coartadas, cronologías y pistas falsas, gratis y en español, online o para imprimir.'],
+                ['¿Se puede adivinar al culpable?', 'No en el nivel 3. Solo puedes acusar cuando hayas abierto cuatro pistas, y las primeras apuntan a más de un sospechoso.'],
+                ['¿Cuánto dura un caso?', 'Un caso de nivel 3 lleva entre 20 y 30 minutos. Las partidas completas para grupos duran de 1 a 2½ horas.'],
+                ['¿Sirve para una cena con amigos?', 'Sí. Proyectad el caso en la tele o imprimid las pistas y discutidlo juntos; al final cada uno vota al culpable.'],
+            ],
+        ],
+        'de' => [
+            'title' => 'Krimispiele für Erwachsene kostenlos – schwere Mordfälle zum Lösen',
+            'h1' => 'Krimispiele und Mordfälle für Erwachsene',
+            'kicker' => 'Für Erwachsene · schwer · kostenlos',
+            'description' => 'Kostenlose Krimispiele für Erwachsene: schwere Mordfälle mit Alibis, Zeitleisten und falschen Fährten. Anklagen erst nach vier Hinweisen. Online oder zum Ausdrucken.',
+            'lead' => '<b>Kostenlose, schwere Mordfälle auf Deutsch</b>: Alibis, die bröckeln, Zeitleisten, die nicht passen, und falsche Fährten. In Stufe 3 kannst du erst anklagen, wenn vier der sechs Hinweise offen sind – und die ersten deuten auf mehr als einen Verdächtigen. Raten funktioniert nicht. 20 bis 30 Minuten pro Fall, online oder ausgedruckt.',
+            'h_mys' => 'Fälle der Stufe 3 auf Deutsch',
+            'i_mys' => 'Die neuesten zuerst.',
+            'h_en' => 'Krimidinner-Fälle für den Spieleabend (auf Englisch)',
+            'i_en' => 'Komplette Fallakten für 2–6 Spieler und 1–2½ Stunden. Bisher nur auf Englisch.',
+            'h_lib' => 'Alle Fälle',
+            'lib' => 'Alle kostenlosen Krimifälle ansehen',
+            'faq_h' => 'Häufige Fragen',
+            'faq' => [
+                ['Gibt es kostenlose schwere Krimispiele für Erwachsene?', 'Ja. Die Fälle der Stufe 3 auf Six Clues sind Mordfälle mit Alibis, Zeitleisten und falschen Fährten – kostenlos, auf Deutsch, online oder zum Ausdrucken.'],
+                ['Kann man den Täter erraten?', 'Nicht in Stufe 3. Du kannst erst anklagen, wenn vier Hinweise offen sind, und die ersten deuten auf mehr als einen Verdächtigen.'],
+                ['Wie lange dauert ein Fall?', 'Ein Fall der Stufe 3 dauert 20 bis 30 Minuten. Die kompletten Krimidinner-Fälle für Gruppen dauern 1 bis 2½ Stunden.'],
+                ['Eignet sich das für einen Abend mit Freunden?', 'Ja. Bringt den Fall auf den Fernseher oder druckt die Hinweise aus und diskutiert gemeinsam – am Ende stimmt jeder über den Täter ab.'],
+            ],
+        ],
+        'fr' => [
+            'title' => 'Jeux d’enquête pour adultes gratuits – meurtres difficiles à résoudre',
+            'h1' => 'Jeux d’enquête et murder mysteries pour adultes',
+            'kicker' => 'Pour adultes · difficile · gratuit',
+            'description' => 'Jeux d’enquête gratuits pour adultes : des affaires de meurtre difficiles, avec alibis, chronologies et fausses pistes. On n’accuse qu’après quatre indices. En ligne ou à imprimer.',
+            'lead' => '<b>Des affaires de meurtre difficiles et gratuites en français</b> : des alibis qui s’effritent, des chronologies qui ne collent pas et des fausses pistes. Au niveau 3, on ne peut accuser qu’après avoir ouvert quatre des six indices – et les premiers désignent plus d’un suspect. Deviner ne marche pas. 20 à 30 minutes par affaire, en ligne ou imprimée.',
+            'h_mys' => 'Affaires de niveau 3 en français',
+            'i_mys' => 'Les plus récentes d’abord.',
+            'h_en' => 'Murder parties pour une soirée entre amis (en anglais)',
+            'i_en' => 'Des dossiers complets pour 2 à 6 joueurs et 1 à 2 h 30. Pour l’instant en anglais seulement.',
+            'h_lib' => 'Toutes les affaires',
+            'lib' => 'Voir toutes les enquêtes gratuites',
+            'faq_h' => 'Questions fréquentes',
+            'faq' => [
+                ['Existe-t-il des jeux d’enquête difficiles et gratuits pour adultes ?', 'Oui. Les affaires de niveau 3 de Six Clues sont des meurtres avec alibis, chronologies et fausses pistes – gratuites, en français, en ligne ou à imprimer.'],
+                ['Peut-on deviner le coupable ?', 'Pas au niveau 3. On ne peut accuser qu’après avoir ouvert quatre indices, et les premiers désignent plus d’un suspect.'],
+                ['Combien de temps dure une affaire ?', 'Une affaire de niveau 3 dure 20 à 30 minutes. Les murder parties complètes pour groupes durent de 1 à 2 h 30.'],
+                ['Est-ce adapté à une soirée entre amis ?', 'Oui. Affichez l’affaire sur la télé ou imprimez les indices et discutez ensemble ; à la fin, chacun vote pour le coupable.'],
+            ],
+        ],
+    ],
     'christmas-murder-mystery' => [
         're' => CHRISTMAS_RE,
         'es' => [
@@ -146,12 +338,14 @@ function landing_i18n_ok(string $path, string $lang): bool {
 function landing_i18n_page(string $slug): bool {
     $all = landing_i18n()[$slug] ?? null; $T = $all[lang()] ?? null;
     if (!$T) return false;
-    $re = $all['re'];
+    $re = $all['re'] ?? null;
+    $fm = $all['filter'] ?? fn($m) => (bool)preg_match($re, $m['title'] . ' ' . $m['teaser']);
+    $fe = $all['esc'] ?? ($re ? fn($r, $s) => (bool)preg_match($re, $r['title'] . ' ' . $r['teaser'] . ' ' . $s) : fn() => false);
+    $fg = $all['gn'] ?? ($re ? fn($c) => (bool)preg_match($re, $c['title'] . ' ' . $c['teaser']) : fn() => false);
     $en = []; foreach (mysteries_en() as $m) $en[$m['slug']] = $m;
-    $mys = array_values(array_filter(mysteries(), fn($m) => isset($en[$m['slug']]) && preg_match($re, $en[$m['slug']]['title'] . ' ' . $en[$m['slug']]['teaser'])));
-    $mys = array_reverse($mys);
-    $esc = array_filter(escape_rooms(), fn($r, $s) => empty($r['draft']) && preg_match($re, $r['title'] . ' ' . $r['teaser'] . ' ' . $s), ARRAY_FILTER_USE_BOTH);
-    $gns = array_values(array_filter(array_map('gn_case', gn_slugs()), fn($c) => $c && preg_match($re, $c['title'] . ' ' . $c['teaser'])));
+    $mys = array_reverse(array_values(array_filter(mysteries(), fn($m) => isset($en[$m['slug']]) && $fm($en[$m['slug']]))));
+    $esc = array_filter(escape_rooms(), fn($r, $s) => empty($r['draft']) && $fe($r, $s), ARRAY_FILTER_USE_BOTH);
+    $gns = array_values(array_filter(array_map('gn_case', gn_slugs()), fn($c) => $c && $fg($c)));
     page_start(['title' => $T['title'], 'path' => '/' . $slug, 'description' => $T['description']]);
     echo '<section class="gn-hero"><div class="wrap"><p class="kicker">' . e($T['kicker']) . '</p><h1>' . e($T['h1']) . '</h1><p class="lead">' . $T['lead'] . '</p></div></section>';
     if ($mys) echo '<section class="wrap"><h2>' . e($T['h_mys']) . '</h2><p>' . e($T['i_mys']) . '</p><div class="grid">' . implode('', array_map('mystery_card', array_slice($mys, 0, 12))) . '</div></section>';
@@ -175,6 +369,9 @@ function landing_i18n_season_links(): string {
     foreach ($map as $slug => $key) {
         $T = landing_i18n()[$slug][lang()] ?? null; if (!$T || !isset($S[$key])) continue;
         if (season_distance($S[$key][1], $S[$key][2]) <= 14) $out[] = '<a class="btn btn-ghost" href="/' . $slug . '">' . e($T['h1']) . '</a>';
+    }
+    foreach (['detective-games-online', 'murder-mystery-for-kids', 'murder-mystery-games-for-adults'] as $slug) {
+        $T = landing_i18n()[$slug][lang()] ?? null; if ($T) $out[] = '<a class="btn btn-ghost" href="/' . $slug . '">' . e($T['h1']) . '</a>';
     }
     return $out ? '<section class="wrap seasonal-links"><p>' . implode(' ', $out) . '</p></section>' : '';
 }
