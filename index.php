@@ -1261,6 +1261,8 @@ function robots(): void {
 }
 
 function default_newsletter(): array {
+    $next = __DIR__ . '/app/nl_next.txt'; // a prepared draft (first line = subject) is shown first in /admin/newsletter
+    if (is_file($next)) { [$subj, $rest] = explode("\n", (string)file_get_contents($next), 2) + [1 => '']; return [trim($subj), ltrim($rest)]; }
     $all = mysteries();
     $new = array_slice($all, -6);
     $lines = [];
