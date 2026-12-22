@@ -93,6 +93,7 @@ function migrate(PDO $pdo): void {
         recipients INT NOT NULL DEFAULT 0,
         sent_at DATETIME NOT NULL
     )$engine");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS nl_queue (id $id, newsletter_id INT NOT NULL, user_id INT NOT NULL, status INT NOT NULL DEFAULT 0, tries INT NOT NULL DEFAULT 0, info VARCHAR(255) NULL, sent_at DATETIME NULL)$engine");
     $pdo->exec("CREATE TABLE IF NOT EXISTS reviews (
         user_id INT NOT NULL,
         slug VARCHAR(100) NOT NULL,
@@ -309,14 +310,53 @@ function app_secret(): string {
 function unsub_token(int $uid): string { return substr(hash_hmac('sha256', 'unsub:' . $uid, app_secret()), 0, 32); }
 function unsub_url(int $uid): string { return url('/unsubscribe?u=' . $uid . '&t=' . unsub_token($uid)); }
 
-function send_newsletter_mail(array $user, string $subject, string $body): bool {
+function send_newsletter_mail(array $user, string $subject, string $body, ?string $campaign = null): bool {
     $site = (string)cfg('site_name');
     $from = (string)cfg('contact_email');
     $src = str_replace('{name}', first_name((string)($user['name'] ?? '')) ?: 'detective', $body);
+    $src = nl_utm($src, $campaign ?? gmdate('Ymd'));
     $unsub = unsub_url((int)$user['id']);
     $text = nl_plain($src) . "\r\n\r\n--\r\nYou get this email because you asked to hear about new mysteries on $site.\r\nUnsubscribe with one click: $unsub\r\n";
     $html = nl_has_markup($body) ? nl_html($src, $subject, $unsub) : null;
     return smtp_send($user['email'], $subject, $text, [$from, $site], ["Reply-To: $from", "List-Unsubscribe: <$unsub>", "List-Unsubscribe-Post: List-Unsubscribe=One-Click"], $html);
+}
+
+/** Adds utm tags to links to 6clues.com so clicks from a newsletter show up in Google Analytics. */
+function nl_utm(string $b, string $campaign): string {
+    return preg_replace_callback('#https://6clues\.com(/[^\s)\]<>"]*)?#', function ($m) use ($campaign) {
+        $u = $m[0]; if (str_contains($u, 'utm_') || preg_match('#\.(ics|jpe?g|png|pdf)$#', $u)) return $u;
+        return $u . (str_contains($u, '?') ? '&' : '?') . 'utm_source=newsletter&utm_medium=email&utm_campaign=' . rawurlencode($campaign);
+    }, $b);
+}
+
+/** Newsletter queue: mails go out in small batches (cron + admin button) so big lists are not throttled as bulk. */
+function nl_queue_newsletter(string $subject, string $body): int {
+    $pdo = db();
+    $pdo->prepare('INSERT INTO newsletters (subject, body, recipients, sent_at) VALUES (?,?,?,?)')->execute([$subject, $body, 0, now()]);
+    $nid = (int)$pdo->lastInsertId();
+    $ins = $pdo->prepare('INSERT INTO nl_queue (newsletter_id, user_id) VALUES (?,?)');
+    $n = 0;
+    foreach ($pdo->query('SELECT id FROM users WHERE newsletter = 1 ORDER BY id')->fetchAll() as $u) { $ins->execute([$nid, (int)$u['id']]); $n++; }
+    return $n;
+}
+function nl_process(int $max = 30): string {
+    $pdo = db();
+    $rows = $pdo->query('SELECT q.id qid, q.newsletter_id, q.tries, u.* FROM nl_queue q JOIN users u ON u.id = q.user_id WHERE q.status = 0 ORDER BY q.id LIMIT ' . max(1, $max))->fetchAll();
+    if (!$rows) return 'queue empty';
+    @set_time_limit(0);
+    $nls = []; $ok = 0; $fail = 0;
+    $upd = $pdo->prepare('UPDATE nl_queue SET status = ?, tries = ?, info = ?, sent_at = ? WHERE id = ?');
+    foreach ($rows as $r) {
+        $nl = $nls[$r['newsletter_id']] ??= $pdo->query('SELECT * FROM newsletters WHERE id = ' . (int)$r['newsletter_id'])->fetch();
+        if (!$nl || !(int)$r['newsletter']) { $upd->execute([3, (int)$r['tries'], 'skipped', now(), $r['qid']]); continue; }
+        $sent = send_newsletter_mail($r, (string)$nl['subject'], (string)$nl['body'], substr((string)$nl['sent_at'], 0, 10));
+        $tries = (int)$r['tries'] + 1;
+        $info = substr($sent ? (string)($GLOBALS['smtp_last'] ?? 'ok') : (string)($GLOBALS['smtp_error'] ?? 'error'), 0, 250);
+        $upd->execute([$sent ? 1 : ($tries >= 3 ? 2 : 0), $tries, $info, now(), $r['qid']]);
+        if ($sent) { $ok++; $pdo->prepare('UPDATE newsletters SET recipients = recipients + 1 WHERE id = ?')->execute([$r['newsletter_id']]); } else $fail++;
+        sleep(2);
+    }
+    return "sent $ok, failed $fail";
 }
 
 /* Newsletter markup (all optional; plain text still works):

@@ -1287,19 +1287,17 @@ function admin_newsletter(): void {
             $ok = send_newsletter_mail(current_user(), '[TEST] ' . $subject, $body);
             $msg = $ok ? 'Test sent to ' . current_user()['email'] . '.' : 'Could not send the test email.';
         } elseif (($_POST['action'] ?? '') === 'send' && ($_POST['confirm'] ?? '') === 'yes') {
-            @set_time_limit(0);
-            $n = 0;
-            foreach ($pdo->query('SELECT * FROM users WHERE newsletter = 1')->fetchAll() as $u) {
-                if (send_newsletter_mail($u, $subject, $body)) $n++;
-                usleep(150000);
-            }
-            $pdo->prepare('INSERT INTO newsletters (subject, body, recipients, sent_at) VALUES (?,?,?,?)')->execute([$subject, $body, $n, now()]);
-            $msg = "Newsletter sent to $n subscribers.";
+            $n = nl_queue_newsletter($subject, $body);
+            $first = nl_process(25);
+            $msg = "Queued for $n subscribers. First batch: $first. The rest goes out automatically, about 40 per hour.";
+        } elseif (($_POST['action'] ?? '') === 'batch') {
+            $msg = 'Batch: ' . nl_process(40) . '.';
         } else { $msg = 'Tick the confirmation box to send to everyone.'; }
         $body = str_replace("\r\n", "\n", $body);
     }
     $subs = (int)$pdo->query('SELECT COUNT(*) FROM users WHERE newsletter = 1')->fetchColumn();
     $past = $pdo->query('SELECT subject, recipients, sent_at FROM newsletters ORDER BY id DESC LIMIT 10')->fetchAll();
+    $queue = $pdo->query('SELECT status, COUNT(*) n FROM nl_queue GROUP BY status')->fetchAll(PDO::FETCH_KEY_PAIR);
     page_start(['title' => 'Newsletter', 'noindex' => true, 'path' => '/admin/newsletter']);
     ?>
 <section class="wrap narrow case">
@@ -1312,9 +1310,11 @@ function admin_newsletter(): void {
     <label>Subject <input name="subject" value="<?= e($subject) ?>" required></label>
     <label>Text <textarea name="body" rows="18" style="font:15px/1.5 var(--sans);padding:10px;border:1.5px solid var(--ink)"><?= e($body) ?></textarea></label>
     <p><button class="btn btn-ghost" name="action" value="test">Send test to me</button></p>
-    <label class="check"><input type="checkbox" name="confirm" value="yes"> Yes, send this to all <?= $subs ?> subscribers now</label>
+    <label class="check"><input type="checkbox" name="confirm" value="yes"> Yes, send this to all <?= $subs ?> subscribers (in batches of about 40 per hour)</label>
     <p><button class="btn" name="action" value="send">Send newsletter</button></p>
   </form>
+  <?php if ($queue): ?><p><b>Queue:</b> <?= (int)($queue[0] ?? 0) ?> waiting · <?= (int)($queue[1] ?? 0) ?> sent · <?= (int)($queue[2] ?? 0) ?> failed</p>
+  <?php if (($queue[0] ?? 0) > 0): ?><form method="post"><?= csrf_field() ?><input type="hidden" name="subject" value="x"><input type="hidden" name="body" value="x"><button class="btn btn-ghost" name="action" value="batch">Send next batch now</button></form><?php endif; endif; ?>
   <?php if ($past): ?><h2>Sent</h2><ul><?php foreach ($past as $p) echo '<li>' . e($p['sent_at']) . ' UTC – ' . e($p['subject']) . ' (' . (int)$p['recipients'] . ')</li>'; ?></ul><?php endif; ?>
 </section>
 <?php
@@ -1410,6 +1410,7 @@ function unsubscribe(): void {
 function cron_deploy(): void {
     header('Content-Type: text/plain; charset=utf-8');
     @set_time_limit(300);
+    if ((int)db()->query('SELECT COUNT(*) FROM nl_queue WHERE status = 0')->fetchColumn() > 0) echo 'newsletter queue: ', nl_process(40), "\n";
     $t0 = time();
     $repo = (string)cfg('deploy_repo', 'Chaospilot1980/6clues-site');
     $data = dirname(__DIR__) . '/data';
