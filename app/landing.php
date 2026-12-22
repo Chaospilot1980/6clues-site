@@ -237,7 +237,7 @@ function landings(): array {
             'h1' => 'How to host a murder mystery party',
             'kicker' => 'Party guide · free printable games',
             'description' => 'How to host a murder mystery party at home in 6 easy steps: pick a case, print it, set the scene and solve it together. Includes free printable murder mystery games.',
-            'lead' => 'You don’t need actors, costumes or a big budget. All you need is a printer, a table, a few friends and a good case. Here is how to host a murder mystery party in an evening – with free printable games to start from.',
+            'lead' => '<b>In short:</b> pick a printable case file, print it and seal the envelopes the day before, set the scene, read the briefing aloud, open the envelopes as the evidence builds up, and make the accusation together. Six Clues has ' . count(gn_slugs()) . ' free printable case files for 2–8 players that take 1½–2½ hours. You don’t need actors, costumes or a big budget – just a printer, a table, a few friends and a good case.',
             'sections' => fn() => [
                 ['The 6 steps', 'From invitation to “It was the butler!”', '<ol class="howto">'
                     . '<li><b>Pick a case for your group.</b> Easy cases suit families and first-timers; hard cases suit puzzle lovers. Game Night case files work for 2–8 players.</li>'
@@ -255,6 +255,8 @@ function landings(): array {
                 ['How long does a murder mystery party take?', 'Plan 1½–2½ hours for a Game Night case file, including food and the big reveal.'],
                 ['Do guests have to dress up or act?', 'No. With our case files everyone plays the detectives together – no scripts or roles to learn. Dressing up is a fun extra, not a must.'],
                 ['Can I host one for kids?', 'Yes – choose an easy case, or one of the level 1 mysteries for kids: thefts and pranks, nothing scary.'],
+                ['How much does it cost?', 'Nothing. Every Game Night case file on Six Clues is free to print, with no sign-up needed to start – you only pay for paper and ink.'],
+                ['Is there a murder mystery for New Year’s Eve or Christmas?', 'Yes. The Last Countdown is a printable New Year’s Eve case that ends just before midnight, and The Secret Santa is set at an office Christmas party. See also our <a href="/new-years-eve-murder-mystery">New Year’s Eve murder mysteries</a>.'],
             ],
         ],
         'black-friday-murder-mystery' => [
