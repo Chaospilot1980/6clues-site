@@ -98,7 +98,9 @@ SERVICES = [
          ('Presence simulation and leak protection', [
            "When the house is empty, lighting and blinds can follow a realistic daily pattern. Water leak sensors close the main valve automatically — one of the most valuable functions in a house that stands empty for weeks."]),
        ],
-       faq=[('Can you connect my existing alarm?', 'Most professional alarm panels can be integrated via KNX interfaces or Home Assistant. We assess this on site.')]),
+       faq=[('Can you connect my existing alarm?', 'Most professional alarm panels can be integrated via KNX interfaces or Home Assistant. We assess this on site.'),
+            ('Can I open the gate for staff while I am abroad?', 'Yes. Video door stations and gate control reach your phone wherever you are, so you can see who is at the gate and let in the gardener, the pool service or a delivery.'),
+            ('What happens if a pipe leaks while the house is empty?', 'Water leak sensors close the main valve automatically and you get a notification – one of the most valuable functions in a house that stands empty for weeks.')]),
   dict(slug='energy-monitoring', title='Energy Monitoring', h1='Energy monitoring, solar and EV charging control',
        meta='Circuit-level energy metering, solar PV and battery integration, and load management for villas on the Costa del Sol, with clear reporting for remote owners.',
        short='Circuit-level metering, PV and battery visibility, and load management.',
