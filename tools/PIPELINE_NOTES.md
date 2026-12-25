@@ -92,3 +92,10 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 - Open: deeper Game Night difficulty (red herrings / fewer direct statements) not yet done.
 - Evening: new premium Case File "The Night Crossing" (premium_of overboard-at-midnight) live. Builder tools/casefiles/build_the_night_crossing.py (has integrity checks), deck plan tools/casefiles/deckplan_the_night_crossing.py, 24 ChatGPT images (chats deleted), media via casefile_media.py, 50-page PDF (needs pip qrcode). Play-tested on live as admin via API (locks, wrong/right accusations), progress reset afterwards.
 - Newsletter nl2 fully sent (354/354, 0 failed).
+
+## 25 Dec evening – difficulty v2 (Dennis: "big games must be hard: red herrings, shopping lists, interviews… something you enjoy puzzling over")
+- Villa Nordlys v2 LIVE (tools/casefiles/expand_villa_nordlys.py, idempotent): +10 docs, pick 5, two proof groups. PDF rebuilt (60 p).
+- Night Crossing v2 READY but HELD: builder v2 done (+15 docs, Instagram photo clue 'insta-stag.jpg' = bar at 01:17 with corner booth/table 14 EMPTY and a phone on its table, stag party in foreground). Needs that image (ChatGPT, Chrome was offline) → rebuild JSON (python3 tools/casefiles/build_the_night_crossing.py), casefile_media, PDF, commit, deploy.
+- Dennis's Philippine case kit photos are in his ChatGPT (he gave explicit OK to look at them) – study them for document variety/style when Chrome is online.
+- Game nights hardening pattern (done: overboard-at-midnight, the-silent-stradivarius): remove 'note' lines that state conclusions; names → IDs needing a cross-reference; neutral gate questions/choices; vaguer hints; +3–4 red-herring docs (A07, B07, B08, C07); update solution evidence/conclusions/others.
+- TODO next (2 per run): false-signal, the-last-countdown, the-empty-frame, the-blue-folder, the-secret-santa, the-christmas-market-cash-box, then the L3 files in the other format (the-last-broadcast, the-last-invitation, the-other-name, under-the-floorboards, zero-point).
