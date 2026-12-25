@@ -1347,6 +1347,10 @@ function admin_maildiag(): void {
     }
     if (($_GET['me'] ?? '') === '1') { $u = current_user(); echo 'me: newsletter=', (int)($u['newsletter'] ?? -1), ' id=', (int)$u['id'], "\n";
         echo 'subscribers: ', db()->query('SELECT COUNT(*) FROM users WHERE newsletter = 1')->fetchColumn(), ', of which gmail: ', db()->query("SELECT COUNT(*) FROM users WHERE newsletter = 1 AND email LIKE '%@gmail.com'")->fetchColumn(), "\n"; }
+    if (($_GET['q'] ?? '') === '1') { $me = (int)current_user()['id'];
+        foreach (db()->query('SELECT q.id, q.newsletter_id, q.user_id, q.status, q.tries, q.info, q.sent_at, u.email FROM nl_queue q JOIN users u ON u.id = q.user_id WHERE q.status <> 0 OR q.user_id = ' . $me . ' ORDER BY q.id DESC LIMIT 40')->fetchAll() as $r) {
+            $e = (int)$r['user_id'] === $me ? $r['email'] : preg_replace('/^(.).*@/', '$1***@', (string)$r['email']);
+            echo $r['id'], ' nl', $r['newsletter_id'], ' u', $r['user_id'], ' ', $e, ' st=', $r['status'], ' tries=', $r['tries'], ' ', $r['sent_at'], ' | ', $r['info'], "\n"; } }
     if (($_GET['send'] ?? '') === '1') {
         $u = current_user(); $to = filter_var((string)($_GET['to'] ?? ''), FILTER_VALIDATE_EMAIL) ?: $u['email']; $u['email'] = $to;
         $ok = smtp_send($u['email'], 'Six Clues delivery test ' . gmdate('H:i'), "Hi,\r\n\r\nThis is a delivery test from 6clues.com – free detective mysteries.\r\n\r\nThe Six Clues team\r\nhttps://6clues.com\r\n", [($_GET['from'] ?? '') === 'mail' ? 'mail@6clues.com' : (string)cfg('contact_email'), (string)cfg('site_name')]);
