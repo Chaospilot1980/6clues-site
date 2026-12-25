@@ -43,9 +43,9 @@ return [
   ['id' => 'jonas-eide', 'name' => 'Jonas Eide', 'role' => 'Stage manager'],
  ],
  'packets' => [
-  'START' => ['label' => 'Start folder', 'docs' => ['A01', 'A02', 'A03', 'A04', 'A05', 'A06']],
-  'B' => ['label' => 'Envelope B', 'when' => 'you can say when the violin was swapped', 'docs' => ['B01', 'B02', 'B03', 'B04', 'B05', 'B06']],
-  'C' => ['label' => 'Envelope C', 'when' => 'you can say how the thief got to the violin', 'docs' => ['C01', 'C02', 'C03', 'C04', 'C05', 'C06']],
+  'START' => ['label' => 'Start folder', 'docs' => ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07']],
+  'B' => ['label' => 'Envelope B', 'when' => 'you can say when the violin was swapped', 'docs' => ['B01', 'B02', 'B03', 'B04', 'B05', 'B06', 'B07', 'B08']],
+  'C' => ['label' => 'Envelope C', 'when' => 'you can say how the thief got to the violin', 'docs' => ['C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07']],
  ],
  'docs' => [
   'A01' => ['kind' => 'report', 'title' => 'Incident note', 'meta' => 'Halvorsen Hall · Friday', 'body' => '
@@ -65,11 +65,11 @@ return [
   'A06' => ['kind' => 'list', 'title' => 'Who was in the building', 'meta' => 'Backstage list', 'body' => '
     ' . gn_t([['Ana Petrov', 'Soloist', 'Dressing room 4'], ['Oskar Dahl', 'Agent', 'Artist pass'], ['Clara Voss', 'Curator', 'Seat 1-12, stalls'], ['Felix Brandt', 'Violin maker (guest)', 'Seat 14-3, stalls'], ['Mei Lin', 'Orchestra leader', 'Dressing room 5'], ['Jonas Eide', 'Stage manager', 'Master key']], ['Name', 'Role', 'Room / access']) . ''],
   'B01' => ['kind' => 'log', 'title' => 'Dressing room door log', 'meta' => 'Corridor B, electronic locks', 'body' => '
-    ' . gn_t([['20:06', 'Room 4', 'Artist pass 1'], ['20:07', 'Room 5', 'Orchestra pass 17'], ['20:11', 'Room 4', 'Artist pass 2'], ['20:14', 'Room 4', 'Artist pass 2 (exit)'], ['20:22', 'Room 4', 'Artist pass 1']], ['Time', 'Door', 'Opened by']) . '
-    <p class="note">Master key: not used all evening.</p>'],
+    ' . gn_t([['20:06', 'Room 4', 'Artist pass 1'], ['20:07', 'Room 5', 'Orchestra pass 17'], ['20:11', 'Room 4', 'Artist pass 2'], ['20:14', 'Room 4', 'Artist pass 2 (exit)'], ['20:22', 'Room 4', 'Artist pass 1'], ['20:23', 'Room 5', 'Orchestra pass 17']], ['Time', 'Door', 'Opened by']) . '
+    <p class="note">The master key works on every door – and is logged like any pass.</p>'],
   'B02' => ['kind' => 'list', 'title' => 'Pass register', 'meta' => 'Stage door', 'body' => '
     ' . gn_t([['Artist pass 1', 'A. Petrov', '17:45'], ['Artist pass 2', 'O. Dahl', '17:50'], ['Orchestra pass 17', 'M. Lin', '18:10']], ['Pass', 'Signed out by', 'Time']) . '
-    <p class="note">Passes are personal. None was reported lost.</p>'],
+    <p class="note">Passes are personal.</p>'],
   'B03' => ['kind' => 'report', 'title' => 'Radio interview', 'meta' => 'Live stream, green room', 'body' => '
     <p>Ana Petrov on air with the presenter from 20:08 to 20:21, on camera throughout.</p>
     <p class="note">The green room is on the floor above corridor B.</p>'],
@@ -77,7 +77,7 @@ return [
     <p>Three-digit combination. Known to: the soloist and her agent (“in case Ana forgets it on tour”). The foundation keeps a sealed copy in Oslo.</p>'],
   'B05' => ['kind' => 'interview', 'title' => 'The orchestra leader', 'meta' => 'Mei Lin', 'body' => '
     <p>“Yes, I was in corridor B at the interval – my own room is number 5, I went to change a string. Ana and I don’t get on; everyone knows that. I never went near room 4.”</p>
-    <p class="note">Her pass opened room 5 only (B01).</p>'],
+'],
   'B06' => ['kind' => 'interview', 'title' => 'The stage manager', 'meta' => 'Jonas Eide', 'body' => '
     <p>“The interval is my busiest twenty minutes – resetting the stage for the Bruch. I was on stage with the crew the whole time. My master key never left my belt.”</p>'],
   'C01' => ['kind' => 'interview', 'title' => 'The agent’s statement', 'meta' => 'Oskar Dahl', 'body' => '
@@ -86,14 +86,22 @@ return [
     ' . gn_t([['20:06', 'Gin and tonic', 'Card – O. Dahl'], ['20:10', 'Glass of red, water', 'Card – F. Brandt'], ['20:12', 'Coffee', 'Card – C. Voss'], ['20:19', 'Champagne', 'Card – O. Dahl']], ['Time', 'Order', 'Paid']) . ''],
   'C03' => ['kind' => 'interview', 'title' => 'The violin maker', 'meta' => 'Felix Brandt', 'body' => '
     <p>“Borrow Oskar’s pass? Never. I spent the whole interval at the bar talking to Clara. And yes – a month ago Oskar paid me to make an exact copy of the Aurora ‘for insurance photographs’. He brought the original to my workshop for two days so I could measure it.”</p>
-    <p class="note">Clara Voss confirms Felix was beside her at the bar from 20:08 to 20:24.</p>'],
+'],
   'C04' => ['kind' => 'receipt', 'title' => 'Workshop order', 'meta' => 'Brandt Violins', 'body' => '
-    <dl class="rows"><dt>Customer</dt><dd>O. Dahl</dd><dt>Order</dt><dd>Exact copy of the “Aurora”, all marks reproduced</dd><dt>Price</dt><dd>€38,000</dd><dt>Collected</dt><dd>Thursday, by the customer</dd></dl>'],
+    <dl class="rows"><dt>Customer</dt><dd>“Lindqvist Foundation – per agent”</dd><dt>Order</dt><dd>Exact copy of the “Aurora”, all marks reproduced, for insurance photographs</dd><dt>Price</dt><dd>€38,000, paid in cash</dd><dt>Collected</dt><dd>Thursday 16:40 – signed “O.D.”</dd></dl>'],
   'C05' => ['kind' => 'letter', 'title' => 'Letter in Oskar’s hotel room', 'meta' => 'Sent from Geneva', 'body' => '
     <p class="handwriting">Dear Mr Dahl – my client’s offer stands: €1.5 million for the instrument we discussed, no questions and no paperwork. He understands your… difficulties with the bank. Delivery by Sunday.</p>'],
   'C06' => ['kind' => 'audit', 'title' => 'Insurance file', 'meta' => 'Lindqvist Foundation', 'body' => '
     <p>The Aurora’s insured value was raised from €3.2m to €4m in October – the routine five-yearly valuation, requested by the insurer, not by the curator.</p>
     <p class="note">The foundation itself receives nothing from a theft: the policy pays only to recover or replace the instrument.</p>'],
+  'A07' => ['kind' => 'messages', 'title' => 'Mei Lin’s post', 'meta' => 'Public profile, Friday 17:12', 'body' => '
+    <div class="chat"><p class="msg out"><span>17:12 · @meilin.violin</span>Twelve years leading this orchestra and they give the Aurora to a 24-year-old with 2 million followers. Tonight I play second fiddle. Literally. 🎻</p></div>'],
+  'B07' => ['kind' => 'log', 'title' => 'Stage crew sheet', 'meta' => 'Interval reset', 'body' => '
+    ' . gn_t([['20:05', 'J. Eide + 4 crew', 'Stage: chairs, risers'], ['20:12', 'J. Eide', 'Fetched spare music stand – store room, corridor B'], ['20:15', 'J. Eide', 'Back on stage'], ['20:24', 'J. Eide', 'Stage clear – bell']], ['Time', 'Who', 'Note']) . ''],
+  'B08' => ['kind' => 'audit', 'title' => 'Credit report', 'meta' => 'Felix Brandt (from the police file)', 'body' => '
+    <p>Brandt Violins: overdraft €61,000, two late tax payments in 2026. Workshop rent three months behind.</p>'],
+  'C07' => ['kind' => 'interview', 'title' => 'The curator', 'meta' => 'Clara Voss', 'body' => '
+    <p>“Felix was with me at the bar for most of the interval – we argued about varnish, as we always do. He went to the gents once, two minutes perhaps, at about a quarter past. Oskar? He came and went. He kept looking at his phone.”</p>'],
  ],
  'checkpoints' => [
   'A' => ['title' => 'The swap', 'prompt' => 'When was the real Aurora swapped for the copy?',
@@ -101,11 +109,11 @@ return [
                      'ok' => 'The chip is there at 20:03 and gone at 20:41 – the swap happened during the interval, in dressing room 4. Open envelope B.'],
           'hints' => ['The real violin has a mark the copy does not.', 'A02 and A04 describe the chip; A03 shows when it disappears.']],
   'B' => ['title' => 'The way in', 'prompt' => 'How did the thief get into room 4 and the case?',
-          'gate' => ['q' => 'How did the thief get to the violin?', 'choices' => ['With the master key', 'With artist pass 2 and the case combination', 'Through room 5'], 'answer' => 1,
+          'gate' => ['q' => 'How did the thief get to the violin?', 'choices' => ['With the master key', 'With the agent’s pass and the case combination', 'With the soloist’s pass while she was on stage', 'Through room 5'], 'answer' => 1,
                      'ok' => 'Room 4 was opened at 20:11 by artist pass 2 – while Ana was on air upstairs. Only she and her agent know the combination. Open envelope C.'],
-          'hints' => ['Look at who opened room 4 while Ana was busy.', 'B01 names the pass, B02 who signed it out, B03 where Ana was, B04 who knows the code.']],
+          'hints' => ['Look at who opened room 4 while Ana was busy.', 'Match the door log with the pass register, Ana’s whereabouts and the people who know the code.']],
   'final' => ['title' => 'The accusation', 'prompt' => 'Who stole the Aurora, and why?',
-          'hints' => ['Does the pass holder’s story survive the bar till?', 'C01 against C02 and C03; C04 and C05 explain the copy and the reason.']],
+          'hints' => ['Does the pass holder’s story survive the bar till?', 'Check every alibi against the bar till minute by minute – and remember the door log’s exact times.']],
  ],
  'accuse' => [
   'culprit_q' => 'Who stole the Aurora?',
