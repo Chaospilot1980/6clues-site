@@ -43,14 +43,14 @@ return [
   ['id' => 'karl-nyberg', 'name' => 'Karl Nyberg', 'role' => 'Deckhand'],
  ],
  'packets' => [
-  'START' => ['label' => 'Start folder', 'docs' => ['A01', 'A02', 'A03', 'A04', 'A05', 'A06']],
-  'B' => ['label' => 'Envelope B', 'when' => 'you can say where and when Henrik went overboard', 'docs' => ['B01', 'B02', 'B03', 'B04', 'B05', 'B06']],
-  'C' => ['label' => 'Envelope C', 'when' => 'you can say who went out on deck with him', 'docs' => ['C01', 'C02', 'C03', 'C04', 'C05', 'C06']],
+  'START' => ['label' => 'Start folder', 'docs' => ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07']],
+  'B' => ['label' => 'Envelope B', 'when' => 'you can say where and when Henrik went overboard', 'docs' => ['B01', 'B02', 'B03', 'B04', 'B05', 'B06', 'B07', 'B08']],
+  'C' => ['label' => 'Envelope C', 'when' => 'you can say who went out on deck with him', 'docs' => ['C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07']],
  ],
  'docs' => [
   'A01' => ['kind' => 'report', 'title' => 'Captain’s report', 'meta' => 'MS Nordlys · night crossing', 'body' => '
     <dl class="rows"><dt>05:30</dt><dd>Deckhand finds a man’s brown brogue by the rail, deck 7 aft</dd><dt>07:10</dt><dd>H. Sand misses breakfast; cabin 7112 empty, bed unslept</dd><dt>07:25</dt><dd>Ship turns back; search with coastguard</dd></dl>
-    <p class="note">No man-overboard alarm was raised during the night.</p>'],
+    <p class="note">No man-overboard alarm was raised during the night. Also picked up by the rail at 05:30: a navy plastic coat button, four holes.</p>'],
   'A02' => ['kind' => 'messages', 'title' => 'Henrik’s last messages', 'meta' => 'Recovered from his cloud backup', 'body' => '
     <div class="chat"><p class="msg out"><span>00:58 · Henrik → Lea</span>Going up to the back deck to sort out the money thing. Won’t be long. Don’t wait up.</p><p class="msg in"><span>01:02 · Lea</span>Ok. Be nice 😘 I’m still at the bar.</p></div>
     <p class="note">The phone’s last connection: 01:13, aft deck Wi-Fi point.</p>'],
@@ -60,25 +60,26 @@ return [
     <p>01:17 – deck empty.</p>
     {{IMG}}'],
   'A04' => ['kind' => 'list', 'title' => 'Henrik’s party', 'meta' => 'Booking, deck 7 and 8', 'body' => '
-    ' . gn_t([['Henrik Sand', '7112', 'Cream linen jacket at dinner'], ['Lea Horn', '7112', 'Girlfriend'], ['Ingrid Sand', '8020', 'Half-sister'], ['Paul Meyer', '7140', 'Business partner']], ['Name', 'Cabin', 'Note']) . ''],
+    ' . gn_t([['Henrik Sand', '7112', '7112-1', 'Cream linen jacket at dinner'], ['Lea Horn', '7112', '7112-2', 'Girlfriend'], ['Ingrid Sand', '8020', '8020-1', 'Half-sister'], ['Paul Meyer', '7140', '7140-1', 'Business partner']], ['Name', 'Cabin', 'Card', 'Note']) . ''],
   'A05' => ['kind' => 'report', 'title' => 'Dinner notes', 'meta' => 'Head waiter, Bistro Nord', 'body' => '
     <p>Table 9, 20:00–22:15. Henrik and Lea argued loudly about “that woman in Hamburg”; Lea left the table in tears for ten minutes. Henrik and Paul spoke quietly about “the October payment”. Ingrid left early, at 21:30, saying she was seasick.</p>'],
   'A06' => ['kind' => 'calendar', 'title' => 'Ship’s night routine', 'meta' => 'Passenger information', 'body' => '
     <dl class="rows"><dt>00:30</dt><dd>Casino closes</dd><dt>01:30</dt><dd>Nightclub bar closes</dd><dt>All night</dt><dd>Reception (deck 6) staffed by the purser</dd></dl>
     <p class="note">Outer deck doors open from inside with any cabin card; every swipe is logged.</p>'],
   'B01' => ['kind' => 'log', 'title' => 'Deck 7 aft door log', 'meta' => 'Card readers', 'body' => '
-    ' . gn_t([['23:12', 'Crew 31', 'K. Nyberg'], ['01:09', 'Cabin 7112', 'Card 1 (H. Sand)'], ['01:11', 'Cabin 7140', 'P. Meyer'], ['01:16', 'Cabin 7140', 'P. Meyer (back inside)'], ['05:28', 'Crew 31', 'K. Nyberg']], ['Time', 'Card', 'Holder']) . ''],
+    ' . gn_t([['23:12', 'CREW-31'], ['00:41', '8021-1'], ['01:09', '7112-1'], ['01:11', '7140-1'], ['01:16', '7140-1'], ['01:25', 'MASTER-2'], ['05:28', 'CREW-31']], ['Time', 'Card']) . '
+    <p class="note">The reader logs a card every time it is used – going out or coming back in.</p>'],
   'B02' => ['kind' => 'log', 'title' => 'Cabin door log', 'meta' => 'Decks 7 and 8', 'body' => '
     ' . gn_t([['23:40', '8020', 'In'], ['00:50', '7140', 'Out'], ['00:55', '7112', 'Out'], ['01:19', '7140', 'In'], ['01:41', '7112', 'In'], ['07:30', '8020', 'Out']], ['Time', 'Cabin', 'Door']) . '
-    <p class="note">Cabin 8020 was not opened between 23:40 and 07:30.</p>'],
+'],
   'B03' => ['kind' => 'receipt', 'title' => 'Nightclub bar till', 'meta' => 'Deck 9', 'body' => '
     ' . gn_t([['00:44', 'Mojito', 'Cabin 7112 – L. Horn'], ['01:05', 'Mojito', 'Cabin 7112 – L. Horn'], ['01:20', 'Water', 'Cabin 7112 – L. Horn'], ['01:28', 'Last orders', '–']], ['Time', 'Order', 'Charged to']) . '
-    <p class="note">Bartender Svea Lund: “She sat at the bar from half twelve until we closed. Talked my ear off about her boyfriend.”</p>'],
+    <p class="note">Bartender Svea Lund: “The blonde in red? Most of the night, I think. It was busy – I couldn’t swear to every minute.”</p>'],
   'B04' => ['kind' => 'log', 'title' => 'Reception log', 'meta' => 'Deck 6, purser on duty', 'body' => '
     <dl class="rows"><dt>00:45</dt><dd>Complaint, cabin 5022, noise – T. Berg</dd><dt>01:05</dt><dd>Lost-key request, cabin 6110 – T. Berg</dd><dt>01:20</dt><dd>Seasickness tablets, cabin 8021 – T. Berg</dd></dl>
-    <p class="note">The purser holds a master card. It was not swiped anywhere on deck 7 that night.</p>'],
+'],
   'B05' => ['kind' => 'interview', 'title' => 'The deckhand', 'meta' => 'Karl Nyberg', 'body' => '
-    <p>“I did my rounds at eleven and again at half five – that’s when I found the shoe. In between I was on the car deck, checking lashings. Nobody told me anything about a man in the water.”</p>
+    <p>“I did my rounds at eleven and again at half five – that’s when I found the shoe. Deck was clean otherwise – not a butt, nothing, just the shoe and a button. In between I was on the car deck, checking lashings.”</p>
     <p class="note">Car deck log: K. Nyberg, 23:30–05:15.</p>'],
   'B06' => ['kind' => 'interview', 'title' => 'The half-sister', 'meta' => 'Ingrid Sand', 'body' => '
     <p>“Yes, I inherit the shares if Henrik dies – Father’s will. That doesn’t make me a murderer. I was sick as a dog all night and never left my cabin.”</p>'],
@@ -86,7 +87,7 @@ return [
     <p>“I went out for a cigarette at about ten past one. Henrik was at the rail with a woman in a dark hooded coat – I assumed it was Lea and left them to it. I was back inside within a few minutes. When I left him he was alive.”</p>'],
   'C02' => ['kind' => 'report', 'title' => 'Search of cabin 7140', 'meta' => 'Ship’s security', 'body' => '
     <p>In the wardrobe: a navy hooded coat, still damp, with salt spray on the shoulders. One button torn off.</p>
-    <p class="note">Found on deck 7 aft, by the rail: a navy coat button.</p>'],
+'],
   'C03' => ['kind' => 'audit', 'title' => 'Loan agreement', 'meta' => 'Sand Shipping / Meyer Logistics', 'body' => '
     <p>Henrik Sand lent Paul Meyer’s company €2,000,000. Repayment due 1 October. Unpaid.</p>
     <p class="note">Email, Henrik to Paul, 10 Nov: “Pay by Friday or my lawyers file on Monday. I won’t carry you any longer.”</p>'],
@@ -96,7 +97,16 @@ return [
     <p>“We had a row at dinner, I admit it. But I was at the bar until it closed – ask Svea. I don’t even own a dark coat; I was wearing a red dress.”</p>'],
   'C06' => ['kind' => 'note', 'title' => 'Smokers’ corner', 'meta' => 'Ship’s rules', 'body' => '
     <p>Smoking is permitted only on deck 9, port side. Deck 7 aft is non-smoking and has no ashtrays.</p>
-    <p class="note">No cigarette ends were found on deck 7 aft in the morning.</p>'],
+'],
+  'A07' => ['kind' => 'messages', 'title' => 'Lea’s public post', 'meta' => 'Printed from her profile', 'body' => '
+    <div class="chat"><p class="msg out"><span>23:58 · @lea.horn</span>Some men think money fixes everything. 🍸🍸 Not tonight. #ferrylife</p></div><p class="note">27 likes. One comment from @ingrid.sand: “Told you so.”</p>'],
+  'B07' => ['kind' => 'log', 'title' => 'Master cards', 'meta' => 'Ship’s security office', 'body' => '
+    ' . gn_t([['MASTER-1', 'Purser (T. Berg)', 'Kept at reception desk'], ['MASTER-2', 'Second officer (A. Eriksen)', 'Night rounds 01:00–02:00']], ['Card', 'Held by', 'Note']) . '
+    <p>Eriksen’s round sheet: “01:25 deck 7 aft – door banging in the wind, secured. Deck empty.”</p>'],
+  'B08' => ['kind' => 'receipt', 'title' => 'Ship’s shop', 'meta' => 'Deck 6 · 12 November', 'body' => '
+    ' . gn_t([['18:20', '“Nordlys Storm” hooded coat, navy', 'Cabin 8020'], ['19:40', '“Nordlys Storm” hooded coat, navy', 'Cabin 7140'], ['19:52', 'Red lipstick', 'Cabin 7112'], ['21:31', 'Seasickness bands', 'Cabin 8020']], ['Time', 'Item', 'Charged to']) . ''],
+  'C07' => ['kind' => 'audit', 'title' => 'Life policy', 'meta' => 'Found in Lea’s handbag', 'body' => '
+    <p>Private life insurance on Henrik Sand, taken out in June: €50,000 to Lea Horn.</p><p class="note">Lea: “Henrik took it out himself, for both of us. Mine pays him the same.”</p>'],
  ],
  'checkpoints' => [
   'A' => ['title' => 'The last minutes', 'prompt' => 'Where and when did Henrik go over the side?',
@@ -104,11 +114,11 @@ return [
                      'ok' => 'His phone went quiet at 01:13 on the aft deck, and at 01:16 only one figure walked away from the rail. Open envelope B.'],
           'hints' => ['Follow his messages and the camera.', 'A02 sends him to the back deck; A03 shows two figures at 01:14 and one at 01:16.']],
   'B' => ['title' => 'The other figure', 'prompt' => 'Who went out onto deck 7 aft with Henrik?',
-          'gate' => ['q' => 'Whose card opened the deck door after Henrik’s?', 'choices' => ['Lea Horn’s', 'Paul Meyer’s', 'The purser’s master card'], 'answer' => 1,
+          'gate' => ['q' => 'Who went out onto deck 7 aft after Henrik?', 'choices' => ['Lea Horn', 'Ingrid Sand', 'Paul Meyer', 'The purser'], 'answer' => 2,
                      'ok' => 'Paul’s card opened the aft door at 01:11 and came back in at 01:16 – the same minute the dark figure walked away. Open envelope C.'],
-          'hints' => ['The aft door logs every card.', 'B01 lists the swipes; B02, B03 and B04 tell you where everyone else was.']],
+          'hints' => ['The aft door logs every card.', 'B01 only gives card numbers – A04 and B07 say whose they are. B02, B03 and B04 tell you where everyone else was.']],
   'final' => ['title' => 'The accusation', 'prompt' => 'Who killed Henrik Sand, and why?',
-          'hints' => ['Test Paul’s story about a woman in a dark coat.', 'C01 against C02, C05 and C06; C03 and C04 give the reason.']],
+          'hints' => ['Test Paul’s story about a woman in a dark coat.', 'Put C01 next to the shop till, the scene report, the deckhand and the ship’s rules. Then follow the money.']],
  ],
  'accuse' => [
   'culprit_q' => 'Who killed Henrik Sand?',
