@@ -30,7 +30,7 @@ const door = (x, y, w, h, open, t) => `<rect x="${x}" y="${y}" width="${w}" heig
 const exit = (t, x = 40, y = 830) => `<text x="${x}" y="${y}" class="lbl big">${t}</text>`;
 const paper = (x, y, w, h, lines = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#e9dcb8" stroke="#4a3a2a" stroke-width="6"/>${Array.from({ length: lines }, (_, i) => `<line x1="${x + 18}" y1="${y + 34 + i * (h - 50) / lines}" x2="${x + w - 18}" y2="${y + 34 + i * (h - 50) / lines}" stroke="#8a7a5a" stroke-width="3"/>`).join('')}`;
 
-function modal(html, onReady) { if (LEVEL >= 2) html = String(html).replace(/<\/?(?:b|u|strong)(?:\s[^>]*)?>/gi, ''); $('mbody').innerHTML = html; $('modal').hidden = false; onReady && onReady($('mbody')); }
+function modal(html, onReady) { $('mbody').innerHTML = html; if (LEVEL >= 2) $('mbody').querySelectorAll('b:not([id]):not([class]),u:not([id]):not([class]),strong:not([id]):not([class])').forEach(el => { if (!el.closest('button,label,h2,.dials,.order')) el.replaceWith(...el.childNodes); }); $('modal').hidden = false; onReady && onReady($('mbody')); }
 function closeModal() { $('modal').hidden = true; render(); }
 const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
 /* number lock: digits wheels; check(code) returns true when solved */
