@@ -62,7 +62,7 @@ const ESCAPE_ROOMS = [
         'title' => 'The Snowbound Lodge',
         'tagline' => 'Snowed in at Granny’s mountain lodge – call the snowplough before dark.',
         'teaser' => 'Granny Ingrid has gone to the village for milk, and now the snow is too deep for her to get back. The phone line is down and it gets dark at five. One of you is downstairs, the other upstairs, with only Granny’s little food lift between you. Find the old radio and call the snowplough!',
-        'minutes' => 30, 'players' => '2 (or solo)', 'rooms' => 4, 'puzzles' => 6, 'status' => 'New', 'draft' => true, 'level' => 1, 'engine' => true, 'invite' => '❄️ We’re snowed in at Granny’s lodge! I’m downstairs, you’re upstairs – let’s call the snowplough before dark. Free, no sign-up, one phone each:', 'partner' => true,
+        'minutes' => 30, 'players' => '2 (or solo)', 'rooms' => 4, 'puzzles' => 6, 'status' => 'New', 'level' => 1, 'engine' => true, 'invite' => '❄️ We’re snowed in at Granny’s lodge! I’m downstairs, you’re upstairs – let’s call the snowplough before dark. Free, no sign-up, one phone each:', 'partner' => true,
     ],
     'a-table-for-two' => [
         'title' => 'A Table for Two',
