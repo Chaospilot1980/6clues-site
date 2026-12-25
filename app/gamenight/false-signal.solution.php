@@ -8,7 +8,7 @@ return [
  'evidence' => ['A04', 'B01', 'B02', 'B03', 'B04', 'B05', 'C01', 'C02', 'C03', 'C05', 'C06'],
  'summary' => [
   'The person who put the fake QR code on air is <b>Ida Kragh</b>, the broadcast producer. At 19:36 she opened a remote session to STUDIO-02 from her own tablet, <b>PROD-TAB7</b>. At 19:41 she cloned the approved graphic V4 into V5 and changed only the QR target to the fake page, and at 19:48 she approved it. Auto-play then sent V5 out at its scheduled time, 20:12.',
-  'Ida says the tablet lay on the table in the production room while she was at the stage. But between 19:35 and 19:52 nobody swiped into that room – and at 19:51 her task was ticked off <b>from PROD-TAB7</b>, a minute before she swiped back in. She had the tablet with her. Her unsent note at 19:44 states the plan: show the fake page live, expose Mikkel, remove V5 straight after.',
+  'Ida says the tablet lay on the table in the production room while she was at the stage. But between 19:35 and 19:52 nobody swiped into that room – and at 19:51 her task was ticked off <b>from PROD-TAB7</b>, a minute before she swiped back in. She had the tablet with her. Her unsent note at 19:44 states the plan: screenshot at 20:12, pull it by 20:30, then make Mikkel explain the page.',
   'The fake page and its account belong to <b>Mikkel Roed</b>: Event Services Ltd was registered six weeks earlier with him as the only representative. That makes him responsible for a prepared fraud attempt – but he never touched the broadcast. Ida chose a reckless way to expose him, and real donors were sent to the fake page.',
  ],
  'conclusions' => [
@@ -37,7 +37,7 @@ return [
  'others' => [
   '<b>Mikkel</b> set up the fake page and its account (C03) – a serious matter – but he had no card swipe, no device on the production network and no part in sending V5 live.',
   '<b>Theo</b> has no STUDIO-02 access and only entered the tech room at 20:04, after the session had ended (B05, B06). The shared ‘graphics-service’ name is not evidence against him.',
-  '<b>Sofie, Malik and Eva</b> have no access to the graphics system; Eva’s volunteer account was closed in March (B02).',
+  '<b>Sofie, Malik and Eva</b> have no access to the graphics system; Eva’s volunteer account was closed in March (B02), and her angry post (C07) and Mikkel’s phone on the guest Wi-Fi (B07) are on a network that cannot reach production (B03). Theo’s threat in the crew chat (A07) was just steam.',
  ],
  'fairness' => 'The account name ‘graphics-service’ proves nothing on its own. The case rests on the remote session from PROD-TAB7, the tablet’s registration, the complete door log, the task ticked off from the tablet while Ida was outside, and her own note.',
 ];

@@ -44,9 +44,9 @@ return [
   ['id' => 'eva-falk', 'name' => 'Eva Falk', 'role' => 'Former volunteer with an old grudge against the foundation'],
  ],
  'packets' => [
-  'START' => ['label' => 'Start folder', 'docs' => ['A01', 'A02', 'A03', 'A04', 'A05', 'A06']],
-  'B' => ['label' => 'Envelope B', 'when' => 'you can say what was actually changed in the broadcast', 'docs' => ['B01', 'B02', 'B03', 'B04', 'B05', 'B06']],
-  'C' => ['label' => 'Envelope C', 'when' => 'you can name the device that created the fake graphic', 'docs' => ['C01', 'C02', 'C03', 'C04', 'C05', 'C06']],
+  'START' => ['label' => 'Start folder', 'docs' => ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07']],
+  'B' => ['label' => 'Envelope B', 'when' => 'you can say what was actually changed in the broadcast', 'docs' => ['B01', 'B02', 'B03', 'B04', 'B05', 'B06', 'B07']],
+  'C' => ['label' => 'Envelope C', 'when' => 'you can name the device that created the fake graphic', 'docs' => ['C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07']],
  ],
  'docs' => [
   'A01' => ['kind' => 'report', 'title' => 'Incident report', 'meta' => 'Aurora Foundation · Friday 24 April 2026',
@@ -109,8 +109,15 @@ return [
     <p class="note">Mikkel did not reply.</p>'],
   'C06' => ['kind' => 'lab', 'title' => 'Forensic note on the tablet', 'meta' => 'PROD-TAB7, examined 25 April', 'body' => '
     <p>On PROD-TAB7 there is an unsent note, created at 19:44:</p>
-    <p class="handwriting">Show the fake page live and get Mikkel exposed. Take a screenshot. Remove V5 straight after.</p>
+    <p class="handwriting">20:12 → screenshot. Pull it by 20:30 latest. Then let M. explain whose page that is.</p>
     <p class="note">No logs show that another user took over the tablet.</p>'],
+  'A07' => ['kind' => 'messages', 'title' => 'Theo’s message to the crew chat', 'meta' => 'Crew group, 17:48', 'body' => '
+    <div class="chat"><p class="msg in"><span>17:48 · Theo</span>Third gig this month without overtime. If the foundation wants a stream, they can pay for one. One click and they are off air 😤</p><p class="msg out"><span>17:50 · Malik</span>Calm down mate</p></div>'],
+  'B07' => ['kind' => 'log', 'title' => 'Guest Wi-Fi log', 'meta' => '“Aurora-Guest” network, 19:30–20:00', 'body' => '
+    ' . gn_t([['19:33', 'Mikkel-iPhone', 'connected'], ['19:40', 'EVA-PIXEL', 'connected'], ['19:46', 'Sofie-MacBook', 'connected'], ['19:58', 'Mikkel-iPhone', 'disconnected']], ['Time', 'Device', 'Event']) . '
+    <p class="note">The guest network is separate from the production network.</p>'],
+  'C07' => ['kind' => 'messages', 'title' => 'Eva Falk’s public post', 'meta' => 'Printed 25 April', 'body' => '
+    <div class="chat"><p class="msg out"><span>23 April · @eva.falk</span>Two years of free work for @aurorafoundation and they close my account by email. Hope tomorrow’s big show goes REALLY well. 🙃</p></div>'],
  ],
  'checkpoints' => [
   'A' => ['title' => 'Hack or update?', 'prompt' => 'Was the broadcast hacked – or was something changed through the normal system?',
@@ -118,11 +125,11 @@ return [
                      'ok' => 'The graphic switched from V4 to V5 – the cameras and the foundation’s own systems were never touched. Open envelope B.'],
           'hints' => ['Decide whether the TV picture or the foundation’s payment system was actually changed.', 'Compare A01, A03 and A04: the video ran on, the overlay version changed.']],
   'B' => ['title' => 'Account and machine', 'prompt' => 'Which account – and which machine – changed the graphic?',
-          'gate' => ['q' => 'Which device started the change to V5?', 'choices' => ['Ida’s tablet PROD-TAB7, through a remote session on STUDIO-02', 'Theo’s laptop in the tech room', 'The foundation’s own server'], 'answer' => 0,
-                     'ok' => 'Auto-play only played what had been approved. The edit was made in the remote session from PROD-TAB7. Open envelope C.'],
+          'gate' => ['q' => 'Which device started the change to V5?', 'choices' => ['A registered tablet, through a remote session on STUDIO-02', 'Someone sitting at STUDIO-02 itself', 'Theo’s laptop in the tech room', 'The auto-play system on its own'], 'answer' => 0,
+                     'ok' => 'Auto-play only played what had been approved, and nobody was at STUDIO-02 in person. The edit came through the one remote session. Open envelope C.'],
           'hints' => ['Tell the difference between an account name and the machine that actually sent the update.', 'See B01 and B03. Auto-play is only the player – who was connected to STUDIO-02 at 19:41?']],
   'final' => ['title' => 'The accusation', 'prompt' => 'Who put the fake QR code on air, who owns the fake page – and why?',
-          'hints' => ['Combine door cards, the remote session and the notes – one log is not enough. Where was the tablet at 19:51?', 'C03 explains the account; C01 and C06 explain the live change.']],
+          'hints' => ['Combine door cards, the remote session and the notes – one log is not enough. Where was the tablet at 19:51?', 'Who controls the money – and who could physically have had the tablet at 19:51? Read the times, not the stories.']],
  ],
  'accuse' => [
   'culprit_q' => 'Who put the fake QR code on air?',
