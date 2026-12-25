@@ -18,8 +18,8 @@ return [
  'cast' => true,
  'cover' => ['file' => 'the-last-countdown/cover.jpg', 'prompt' => 'Cinematic illustration of a New Year’s Eve party on the roof terrace of an old harbour club at night, fireworks bursting over a dark harbour, champagne glasses and gold balloons in the foreground, a heavy cellar door standing ajar in shadow on one side with a faint light below, elegant guests as blurred silhouettes, deep navy and gold palette, glamorous but ominous, no faces, no text, 4:3'],
  'intro' => [
-  'Thursday 31 December, New Year’s Eve at <b>The Harbour Club</b> in Kingsmouth, a private members’ club with a roof terrace over the harbour. Forty guests, a DJ, champagne – and a professional firework show booked for midnight.',
-  'At 00:20 the sommelier goes down to the wine cellar for the reserve magnums and finds the club’s owner, <b>Julian Marsh</b> (61), dead on the floor, struck with a magnum bottle. Six people close to Julian had a reason to be angry with him tonight. All six say the same thing: <i>“At midnight I was on the terrace – I’m in the midnight photo.”</i>',
+  'Thursday 31 December, New Year’s Eve at The Harbour Club in Kingsmouth, a private members’ club with a roof terrace over the harbour. Forty guests, a DJ, champagne – and a professional firework show booked for midnight.',
+  'At 00:20 the sommelier goes down to the wine cellar for the reserve magnums and finds the club’s owner, Julian Marsh (61), dead on the floor, struck with a magnum bottle. Six people close to Julian had a reason to be angry with him tonight. All six say the same thing: <i>“At midnight I was on the terrace – I’m in the midnight photo.”</i>',
  ],
  'mission' => [
   'Find out who killed Julian Marsh.',
@@ -50,8 +50,8 @@ return [
  ],
  'docs' => [
   'A01' => ['kind' => 'report', 'title' => 'The first police report', 'meta' => 'Kingsmouth Police · 1 January, 01:10', 'body' => '
-    <p>At <b>00:20</b> sommelier <b>Rosa Linden</b> finds club owner <b>Julian Marsh</b> (61) on the floor of the wine cellar, between racks B and C. She calls 999 at 00:21.</p>
-    <dl class="rows"><dt>Cause of death</dt><dd>One heavy blow to the back of the head. A magnum of champagne from rack C lies next to him, cracked but not broken.</dd><dt>Police doctor</dt><dd>Death between <b>23:50 and 00:10</b>. It cannot be narrowed down further from the body.</dd><dt>On the body</dt><dd>Phone, wallet, smartwatch (still on his wrist), reading glasses</dd><dt>Cellar</dt><dd>One door only, at the bottom of the back stairs. Keypad entry; the door opens from inside with a button.</dd></dl>
+    <p>At 00:20 sommelier Rosa Linden finds club owner Julian Marsh (61) on the floor of the wine cellar, between racks B and C. She calls 999 at 00:21.</p>
+    <dl class="rows"><dt>Cause of death</dt><dd>One heavy blow to the back of the head. A magnum of champagne from rack C lies next to him, cracked but not broken.</dd><dt>Police doctor</dt><dd>Death between 23:50 and 00:10. It cannot be narrowed down further from the body.</dd><dt>On the body</dt><dd>Phone, wallet, smartwatch (still on his wrist), reading glasses</dd><dt>Cellar</dt><dd>One door only, at the bottom of the back stairs. Keypad entry; the door opens from inside with a button.</dd></dl>
     <p class="note">The party was on the roof terrace and in the bar on the first floor. The back stairs to the cellar start in the staff corridor behind the kitchen.</p>'],
   'A02' => ['kind' => 'list', 'title' => 'Who was in the house', 'meta' => 'Guest list and staff rota · New Year’s Eve', 'body' => '
     ' . gn_t([['Julian Marsh', 'Owner', 'Host'], ['Celia Marsh', 'Julian’s wife', 'Guest'], ['Felix Marsh', 'Julian’s son', 'Guest'], ['Oliver Pike', 'Co-owner (40 %)', 'Guest'], ['Hannah Price', 'Club manager', 'Staff – runs the evening'], ['Rosa Linden', 'Sommelier', 'Staff – champagne service'], ['Marco Rossi', 'Head chef', 'Staff – kitchen all evening'], ['Danny Cole', 'DJ', 'Hired for the night'], ['34 members and partners', '', 'Guests']], ['Name', 'Who', 'Tonight']) . '
@@ -81,17 +81,17 @@ return [
     <p class="msg in"><span>Kingsmouth Fireworks → Hannah · 00:00</span>Show is live. Happy New Year from the barge!</p></div>
     <p class="note">The time stamps are set by the phone network, not by the phone owners.</p>'],
   'B01' => ['kind' => 'log', 'title' => 'Firing log', 'meta' => 'Kingsmouth Fireworks · barge in the harbour', 'body' => '
-    ' . gn_t([['23:30', 'Barge in position, system armed'], ['23:52', 'Radio from the club (manager): “Can you go on the DJ’s countdown?” – refused, we fire on GPS time'], ['<b>00:00:00</b>', 'First shell (GPS-timed)'], ['00:08:00', 'Finale, show ends']], ['Time (GPS)', 'Event']) . '
+    ' . gn_t([['23:30', 'Barge in position, system armed'], ['23:52', 'Radio from the club (manager): “Can you go on the DJ’s countdown?” – refused, we fire on GPS time'], ['00:00:00', 'First shell (GPS-timed)'], ['00:08:00', 'Finale, show ends']], ['Time (GPS)', 'Event']) . '
     <p class="note">The firing system is locked to GPS time. It cannot start early or late.</p>'],
   'B02' => ['kind' => 'photo', 'title' => 'The firework video', 'meta' => 'Shot from the DJ booth · 00:00–00:08 · stills and notes by DC Ward', 'img' => ['file' => 'the-last-countdown/firework-video.jpg', 'caption' => 'Still at 00:03 – the terrace during the fireworks', 'prompt' => 'Video still of a roof terrace at night lit by bursting fireworks over a harbour, party guests seen from behind and in silhouette watching the sky, one woman in a long silver sequin dress at the railing, a waiter in a black waistcoat and long apron pouring champagne, slightly motion-blurred, documentary phone video look, no text'], 'body' => '
     ' . gn_t([['Long silver sequin dress', 'At the railing, 00:00–00:08'], ['Black dinner jacket, green velvet bow tie', 'Near the bar door, 00:00–00:08'], ['Silver sequin jacket, headphones', 'At the decks, 00:00–00:08'], ['Black waistcoat, white shirt, long black apron', 'Pouring champagne, 00:00–00:05; leaves towards the bar at 00:05'], ['Navy velvet dinner jacket', 'Not in the video until 00:06, then comes out onto the terrace'], ['Gold brocade waistcoat', 'Not in the video'], ['Red silk dress, black headset', 'Not in the video']], ['Clothes', 'Seen']) . '
     {{IMG}}
     <p class="note">The video shows the whole terrace in one slow pan every 30 seconds. Nobody can be on the terrace and stay out of it.</p>'],
   'B03' => ['kind' => 'log', 'title' => 'Cellar door keypad', 'meta' => 'Door controller · clock synchronised with the internet', 'body' => '
-    ' . gn_t([['21:10', '1231', 'Staff code', 'Door opened'], ['23:55', '0101', 'Personal code J. MARSH', 'Door opened'], ['23:57', '0808', '—', '<b>Code refused</b>'], ['23:58', '1231', 'Staff code', 'Door opened'], ['00:06', '—', 'Exit button (inside)', 'Door opened'], ['00:20', '1231', 'Staff code', 'Door opened']], ['Time', 'Code', 'Type', 'Event']) . '
+    ' . gn_t([['21:10', '1231', 'Staff code', 'Door opened'], ['23:55', '0101', 'Personal code J. MARSH', 'Door opened'], ['23:57', '0808', '—', 'Code refused'], ['23:58', '1231', 'Staff code', 'Door opened'], ['00:06', '—', 'Exit button (inside)', 'Door opened'], ['00:20', '1231', 'Staff code', 'Door opened']], ['Time', 'Code', 'Type', 'Event']) . '
     <p class="note">The staff code does not say which member of staff typed it. The keypad does not log anyone leaving unless the exit button is pressed.</p>'],
   'B04' => ['kind' => 'lab', 'title' => 'Julian’s smartwatch', 'meta' => 'Heart-rate export · watch clock synchronised with his phone', 'body' => '
-    ' . gn_t([['23:53', '84'], ['23:55', '112 (stairs)'], ['23:58', '96'], ['00:01', '138'], ['<b>00:02</b>', 'Signal lost – no pulse'], ['00:02–00:20', 'No reading']], ['Time', 'Heart rate (bpm)']) . '
+    ' . gn_t([['23:53', '84'], ['23:55', '112 (stairs)'], ['23:58', '96'], ['00:01', '138'], ['00:02', 'Signal lost – no pulse'], ['00:02–00:20', 'No reading']], ['Time', 'Heart rate (bpm)']) . '
     <p class="note">The forensic technician: “A sudden spike followed by nothing. This is the moment of the blow.”</p>'],
   'B05' => ['kind' => 'photo', 'title' => 'Lobby camera', 'meta' => 'Front desk, ground floor · camera clock correct', 'body' => '
     ' . gn_t([['23:56', 'Navy velvet dinner jacket comes down the main stairs, phone to his ear'], ['23:57–00:05', 'Same man at the front desk on the phone, back to the camera, pacing'], ['00:05', 'Goes back up the main stairs']], ['Time', 'What the camera shows']) . '
@@ -103,7 +103,7 @@ return [
     <p>“When the fireworks started I was pouring champagne on the terrace. At about five past I ran down to the bar for more bottles – we went through them faster than Hannah planned.”</p>
     <p>“At twenty past I went down to the cellar for the reserve magnums. The door was shut. I typed the staff code and found him. I screamed for Marco.”</p>'],
   'B08' => ['kind' => 'audit', 'title' => 'Staff memo: new cellar code', 'meta' => 'Notice in the staff room · 1 December · signed H. Price', 'body' => '
-    <p>From today the cellar staff code is <b>1231</b>. The old code 0808 no longer works.</p>
+    <p>From today the cellar staff code is 1231. The old code 0808 no longer works.</p>
     ' . gn_t([['Hannah Price', 'Manager'], ['Rosa Linden', 'Sommelier'], ['Marco Rossi', 'Head chef']], ['Staff with the code', 'Role']) . '
     <p class="note">Julian has his own personal code. The code was changed after “a few bottles went missing” – the memo does not say which.</p>'],
   'C01' => ['kind' => 'photo', 'title' => 'Kitchen camera', 'meta' => 'Kitchen pass · camera clock correct', 'body' => '
@@ -125,13 +125,13 @@ return [
     <p class="msg in"><span>Hannah → Julian · 23:42</span>Of course. See you down there.</p></div>
     <p class="note">The stock book was not found in the cellar, the office or the bar.</p>'],
   'C06' => ['kind' => 'lab', 'title' => 'Forensic report: the cellar', 'meta' => 'Scene examination · 1 January', 'body' => '
-    <dl class="rows"><dt>Magnum (the weapon)</dt><dd>Wiped. No usable prints.</dd><dt>Rack C, at shoulder height</dt><dd>Three fibres of <b>red silk</b> caught on a splinter</dd><dt>Floor</dt><dd>Fine grey dust from the old brick floor – it clings to fabric and shoes</dd><dt>Under rack B</dt><dd>An empty space where a heavy book or ledger has stood; the dust around it is undisturbed</dd></dl>
+    <dl class="rows"><dt>Magnum (the weapon)</dt><dd>Wiped. No usable prints.</dd><dt>Rack C, at shoulder height</dt><dd>Three fibres of red silk caught on a splinter</dd><dt>Floor</dt><dd>Fine grey dust from the old brick floor – it clings to fabric and shoes</dd><dt>Under rack B</dt><dd>An empty space where a heavy book or ledger has stood; the dust around it is undisturbed</dd></dl>
     <p class="note">None of the staff uniforms or the other guests’ clothes contain red silk.</p>'],
   'C07' => ['kind' => 'interview', 'title' => 'Interview: Felix Marsh (second interview)', 'meta' => 'Julian’s son · 2 January', 'body' => '
     <p>“All right – it was me at the cellar door at 23:57. I worked here for six summers and I still had the old code in my head. Dad promised me a bottle of the ’82 Lafite for my thirtieth, then cut me off after our row. I wanted to take it myself.”</p>
     <p>“The code didn’t work, so I went straight back up for the fireworks. I never got in. Check the video.”</p>'],
   'C08' => ['kind' => 'letter', 'title' => 'From the solicitor', 'meta' => 'Hargreaves & Lowe · 2 January', 'body' => '
-    <p>Mr Marsh changed his will on 20 November. The club shares go to his wife, <b>Celia Marsh</b>; his son Felix receives nothing. Mr Pike’s 40 % share is not affected, but under the partnership agreement he may now buy Mr Marsh’s share from the estate at a fixed price.</p>
+    <p>Mr Marsh changed his will on 20 November. The club shares go to his wife, Celia Marsh; his son Felix receives nothing. Mr Pike’s 40 % share is not affected, but under the partnership agreement he may now buy Mr Marsh’s share from the estate at a fixed price.</p>
     <p class="note">Mrs Marsh says she did not know about the new will. Mr Pike says he did.</p>'],
  ],
  'checkpoints' => [

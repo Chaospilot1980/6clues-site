@@ -17,7 +17,7 @@ return [
  'cast' => true,
  'cover' => ['file' => 'the-burnt-showstopper/cover.jpg', 'prompt' => 'Cinematic illustration of a TV baking contest set under bright studio lights, a row of pastel kitchen benches, one oven door open with dark smoke curling out and a collapsed blackened cake on the rack, TV cameras in silhouette, playful noir mood, warm pastel and smoky grey palette, no people, no text, 4:3'],
  'intro' => [
-  'It is the live final of <b>“Britain Bakes”</b>. Three bakers, one hour, ten million viewers. At 14:40 favourite Kofi Mensah opens oven 3 – and pulls out a charred, collapsed showstopper. The studio gasps. The clip goes round the world.',
+  'It is the live final of “Britain Bakes”. Three bakers, one hour, ten million viewers. At 14:40 favourite Kofi Mensah opens oven 3 – and pulls out a charred, collapsed showstopper. The studio gasps. The clip goes round the world.',
   'The channel says the oven must have been faulty. Kofi swears he set it to 160 °C. The channel’s lawyer has asked you, quietly, to find out what really happened before the press does.',
  ],
  'mission' => [
@@ -49,17 +49,17 @@ return [
  ],
  'docs' => [
   'A01' => ['kind' => 'report', 'title' => 'Incident note', 'meta' => 'Studio 2 · Saturday, live final', 'body' => '
-    <dl class="rows"><dt>14:00</dt><dd>Live final starts – showstopper round, 60 minutes</dd><dt>14:03</dt><dd>Kofi puts his cake in oven 3</dd><dt>14:40</dt><dd>Kofi opens oven 3 – cake <b>burnt and collapsed</b>, smoke on air</dd></dl>
+    <dl class="rows"><dt>14:00</dt><dd>Live final starts – showstopper round, 60 minutes</dd><dt>14:03</dt><dd>Kofi puts his cake in oven 3</dd><dt>14:40</dt><dd>Kofi opens oven 3 – cake burnt and collapsed, smoke on air</dd></dl>
     <p class="note">Kofi says he set oven 3 to 160 °C and never touched it again.</p>'],
   'A02' => ['kind' => 'log', 'title' => 'Oven 3 temperature record', 'meta' => 'Built-in data logger', 'body' => '
-    ' . gn_t([['14:03', '160 °C', '160 °C'], ['14:10', '160 °C', '161 °C'], ['14:12', '<b>250 °C</b>', '163 °C'], ['14:25', '250 °C', '246 °C'], ['14:40', '250 °C', '251 °C']], ['Time', 'Set to', 'Inside']) . ''],
+    ' . gn_t([['14:03', '160 °C', '160 °C'], ['14:10', '160 °C', '161 °C'], ['14:12', '250 °C', '163 °C'], ['14:25', '250 °C', '246 °C'], ['14:40', '250 °C', '251 °C']], ['Time', 'Set to', 'Inside']) . ''],
   'A03' => ['kind' => 'photo', 'title' => 'Floor camera stills', 'meta' => 'Camera 4, wide shot', 'img' => ['file' => 'the-burnt-showstopper/floor.jpg', 'caption' => 'Camera 4 at 14:10', 'prompt' => 'Wide shot of a bright TV baking studio with three pastel workbenches and wall ovens, a contestant reaching up to a shared ingredients shelf near the third oven, TV camera framing, playful documentary style, no readable text, 4:3'], 'body' => '
-    <p><b>14:10</b> – Gemma at the shared ingredients shelf beside oven 3.</p>
-    <p><b>14:15</b> – All three bakers at their own benches.</p>
-    <p><b>14:30</b> – Ollie and Kofi in a heated discussion over a piping bag.</p>
+    <p>14:10 – Gemma at the shared ingredients shelf beside oven 3.</p>
+    <p>14:15 – All three bakers at their own benches.</p>
+    <p>14:30 – Ollie and Kofi in a heated discussion over a piping bag.</p>
     {{IMG}}'],
   'A04' => ['kind' => 'lab', 'title' => 'Oven inspection', 'meta' => 'Manufacturer’s engineer, Sunday', 'body' => '
-    <p>Oven 3 was taken apart and tested for six hours. Thermostat, element, fan and dial: <b>no fault of any kind</b>.</p>
+    <p>Oven 3 was taken apart and tested for six hours. Thermostat, element, fan and dial: no fault of any kind.</p>
     <p class="note">The oven heated to exactly the temperature it was set to.</p>'],
   'A05' => ['kind' => 'note', 'title' => 'Kofi’s recipe card', 'meta' => 'From his bench', 'body' => '
     <p class="handwriting">Mango &amp; lime tower. Oven 160 °C, fan off, 50 min. DO NOT open door before 40 min!</p>'],
@@ -67,7 +67,7 @@ return [
     <dl class="rows"><dt>13:55</dt><dd>Judges and bakers on the floor</dd><dt>14:00</dt><dd>Live: showstopper round</dd><dt>14:00–14:25</dt><dd>Technician’s break (ovens are not touched during the round)</dd><dt>15:00</dt><dd>Judging and winner</dd></dl>
     <p class="note">The producer runs the show from the gallery (control room) above the studio.</p>'],
   'B01' => ['kind' => 'log', 'title' => 'Oven control log', 'meta' => 'Studio oven network', 'body' => '
-    ' . gn_t([['14:03', 'Oven 1', 'Dial on oven'], ['14:03', 'Oven 3', 'Dial on oven – 160 °C'], ['14:12', 'Oven 3', 'Studio app, device <b>TECH-2</b> – 250 °C'], ['14:41', 'Oven 3', 'Dial on oven – OFF']], ['Time', 'Oven', 'Changed by']) . '
+    ' . gn_t([['14:03', 'Oven 1', 'Dial on oven'], ['14:03', 'Oven 3', 'Dial on oven – 160 °C'], ['14:12', 'Oven 3', 'Studio app, device TECH-2 – 250 °C'], ['14:41', 'Oven 3', 'Dial on oven – OFF']], ['Time', 'Oven', 'Changed by']) . '
     <p class="note">The studio ovens can be set from their own dial or from the technicians’ tablets.</p>'],
   'B02' => ['kind' => 'list', 'title' => 'Equipment register', 'meta' => 'Technical department', 'body' => '
     ' . gn_t([['TECH-1', 'Tablet', 'Locked in the tech store'], ['TECH-2', 'Tablet', 'Dev Iyer – left charging on the gallery desk during his break'], ['CAM-4', 'Camera', 'Studio floor']], ['Device', 'Type', 'Where, Saturday 14:00–14:25']) . ''],
@@ -86,7 +86,7 @@ return [
   'C01' => ['kind' => 'messages', 'title' => 'Producer’s messages', 'meta' => 'Neil Harte’s phone, Friday', 'body' => '
     <div class="chat"><p class="msg in"><span>Fri 18:20 · Channel boss</span>Final needs big numbers or the series is gone, Neil.</p><p class="msg out"><span>Fri 18:24 · Neil</span>Leave it with me. Tears and smoke – a proper disaster moment. Live TV gold.</p></div>'],
   'C02' => ['kind' => 'audit', 'title' => 'Series renewal memo', 'meta' => 'Channel controller', 'body' => '
-    <p>“Britain Bakes” will be renewed only if the final reaches <b>8 million viewers</b>. The producer’s contract runs out with the series.</p>
+    <p>“Britain Bakes” will be renewed only if the final reaches 8 million viewers. The producer’s contract runs out with the series.</p>
     <p class="note">Overnight figures: 10.4 million – after the “burnt showstopper” clip went viral at 14:41.</p>'],
   'C03' => ['kind' => 'interview', 'title' => 'The judge', 'meta' => 'Marjorie Bell', 'body' => '
     <p>“I have a cookery book coming out, and yes, Kofi once called my scones ‘dry’ on air. But I sat at the judges’ table in full view of three cameras for the whole round.”</p>'],
@@ -94,7 +94,7 @@ return [
     <p>“Kofi and I argued over a piping bag at half past two – heat of the moment. I was at my own bench the whole hour, you can see me in every shot.”</p>
     <p class="note">Camera 2 follows Ollie’s bench continuously from 14:00 to 14:40.</p>'],
   'C05' => ['kind' => 'report', 'title' => 'Studio app audit', 'meta' => 'IT department', 'body' => '
-    <p>Command at 14:12 on TECH-2: the tablet’s PIN is <b>written on a label on its back</b> (“so the technicians can share it”). The tablet was on the gallery Wi-Fi throughout.</p>
+    <p>Command at 14:12 on TECH-2: the tablet’s PIN is written on a label on its back (“so the technicians can share it”). The tablet was on the gallery Wi-Fi throughout.</p>
     <p class="note">The gallery Wi-Fi only reaches the control room itself.</p>'],
   'C06' => ['kind' => 'interview', 'title' => 'The producer’s statement', 'meta' => 'Neil Harte', 'body' => '
     <p>“A terrible accident. I was down on the studio floor with Saskia for the whole first half of the round, watching the bakers. I didn’t even know the ovens could be changed from a tablet.”</p>'],

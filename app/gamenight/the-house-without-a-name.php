@@ -17,7 +17,7 @@ return [
  'cast' => true,
  'cover' => ['file' => 'the-house-without-a-name/cover.jpg', 'prompt' => 'Cinematic illustration of a quiet white house by a windswept North Jutland coast at dusk, a single postcard sticking out of a red letterbox at the gate, dune grass bending in the wind, cold blue and warm window-light palette, tense but calm mood, no people, no readable text, 4:3'],
  'intro' => [
-  'The Elgaard family lives quietly in a house near a small coastal town in North Jutland. In February 2026 an unsigned postcard arrives. The picture shows the house they lived in eight years ago, in another city, under other names. On the back: <b>“WE KNOW YOUR REAL NAMES. FRIDAY.”</b>',
+  'The Elgaard family lives quietly in a house near a small coastal town in North Jutland. In February 2026 an unsigned postcard arrives. The picture shows the house they lived in eight years ago, in another city, under other names. On the back: “WE KNOW YOUR REAL NAMES. FRIDAY.”',
   'The family lives under a protected address scheme. They may not contact their old circle, and their teenage daughter doesn’t know the whole story. Hidden in a folder of seemingly ordinary documents is the explanation of how the family was found – and who is behind it.',
  ],
  'mission' => [
@@ -50,9 +50,9 @@ return [
  'docs' => [
   'S01' => ['kind' => 'photo', 'title' => 'The postcard', 'meta' => 'Received 10 February', 'img' => ['file' => 'the-house-without-a-name/postcard.jpg', 'caption' => 'Front of the postcard: the family’s former home', 'prompt' => 'Picture postcard printed photo of an ordinary red-brick Danish terraced townhouse on a quiet city street in summer, slightly faded colours, white postcard border, a tiny faint blue printed number on the top edge, nostalgic and slightly unsettling, no readable text'], 'body' => '
     {{IMG}}
-    <dl class="rows"><dt>Front</dt><dd>The house in Odense where the family lived eight years ago</dd><dt>Back</dt><dd>“WE KNOW YOUR REAL NAMES. FRIDAY.”</dd><dt>Postmark</dt><dd>Aalborg, 9 February</dd><dt>Top edge</dt><dd>An almost invisible blue control number: <b>614</b></dd></dl>'],
+    <dl class="rows"><dt>Front</dt><dd>The house in Odense where the family lived eight years ago</dd><dt>Back</dt><dd>“WE KNOW YOUR REAL NAMES. FRIDAY.”</dd><dt>Postmark</dt><dd>Aalborg, 9 February</dd><dt>Top edge</dt><dd>An almost invisible blue control number: 614</dd></dl>'],
   'S02' => ['kind' => 'report', 'title' => 'The family’s new papers', 'meta' => 'Summary', 'body' => '
-    <p>The names Maja, Thomas and Freja Elgaard were set up in 2018 as part of a <b>protected address scheme</b>. They are fully legal registrations in the new names.</p>
+    <p>The names Maja, Thomas and Freja Elgaard were set up in 2018 as part of a protected address scheme. They are fully legal registrations in the new names.</p>
     <p class="note">Case numbers and old identities are not available to local authorities.</p>'],
   'S03' => ['kind' => 'note', 'title' => 'Freja’s diary', 'meta' => 'Extract', 'body' => '
     <p class="handwriting">I’ve been looking for my first school, but Dad says I mustn’t. I know we lived in Odense. On 7 Feb I got a message from a profile I didn’t know: “Can you remember what you were called before?” I didn’t answer.</p>'],
@@ -65,36 +65,36 @@ return [
     ' . gn_t([['7 Feb', 'Freja receives a message from an anonymous account'], ['9 Feb', 'The card is postmarked in Aalborg'], ['10 Feb', 'Thomas phones Niels Vang, who answers: “Don’t overreact.”']], ['Date', 'Event']) . '
     <p class="note">Thomas thinks Niels sounded unusually calm.</p>'],
   'S07' => ['kind' => 'messages', 'title' => 'Message from Niels Vang', 'meta' => '10 February', 'body' => '
-    <p>Niels says he <b>no longer has access</b> to the family’s location. He was their contact person from 2018 to 2022 and now works privately as an emergency-preparedness consultant.</p>
+    <p>Niels says he no longer has access to the family’s location. He was their contact person from 2018 to 2022 and now works privately as an emergency-preparedness consultant.</p>
     <p class="note">He suggests meeting Thomas alone.</p>'],
   'B01' => ['kind' => 'log', 'title' => 'Log of protected lookups', 'meta' => 'Protection system audit', 'body' => '
-    ' . gn_t([['6 Feb, 14:11', 'Historic case file opened · service account <b>KV-14</b> · field ‘new address’ displayed · terminal <b>NV-04</b> · reason: ‘archive check’']], ['Time', 'Event']) . ''],
+    ' . gn_t([['6 Feb, 14:11', 'Historic case file opened · service account KV-14 · field ‘new address’ displayed · terminal NV-04 · reason: ‘archive check’']], ['Time', 'Event']) . ''],
   'B02' => ['kind' => 'report', 'title' => 'Service account access', 'meta' => 'Account KV-14', 'body' => '
-    <p>KV-14 was created for three former contact persons. Niels Vang kept access to a transition system as an external consultant <b>until 28 February</b>.</p>
+    <p>KV-14 was created for three former contact persons. Niels Vang kept access to a transition system as an external consultant until 28 February.</p>
     <p class="note">The two other users were closed in December.</p>'],
   'B03' => ['kind' => 'report', 'title' => 'Terminal NV-04', 'meta' => 'Device register', 'body' => '
-    <p>NV-04 is a managed laptop belonging to Niels Vang’s firm, <b>NV Beredskab ApS</b>. It was logged on to the firm’s network on 6 February from 13:58 to 14:25.</p>
+    <p>NV-04 is a managed laptop belonging to Niels Vang’s firm, NV Beredskab ApS. It was logged on to the firm’s network on 6 February from 13:58 to 14:25.</p>
     <p class="note">No other employee had a company account on the machine.</p>'],
   'B04' => ['kind' => 'audit', 'title' => 'Postcard printer’s order slip', 'meta' => 'Online print service', 'body' => '
-    <dl class="rows"><dt>Order</dt><dd><b>614</b> – one postcard</dd><dt>Image uploaded</dt><dd>8 February, 18:32</dd><dt>Deliver to</dt><dd>The Elgaards’ postal address</dd><dt>Paid by</dt><dd><b>NV Beredskab ApS</b></dd><dt>Dispatched</dt><dd>To the Aalborg sorting centre, 9 February</dd></dl>'],
+    <dl class="rows"><dt>Order</dt><dd>614 – one postcard</dd><dt>Image uploaded</dt><dd>8 February, 18:32</dd><dt>Deliver to</dt><dd>The Elgaards’ postal address</dd><dt>Paid by</dt><dd>NV Beredskab ApS</dd><dt>Dispatched</dt><dd>To the Aalborg sorting centre, 9 February</dd></dl>'],
   'B05' => ['kind' => 'report', 'title' => 'Old case names', 'meta' => 'Background', 'body' => '
-    <p>The historic protection case was known internally as <b>LANTERN</b>. The family were witnesses against <b>Jorgen Sahl</b> in a financial fraud case that ended in 2019.</p>
+    <p>The historic protection case was known internally as LANTERN. The family were witnesses against Jorgen Sahl in a financial fraud case that ended in 2019.</p>
     <p class="note">No court records contain the family’s new address.</p>'],
   'B06' => ['kind' => 'messages', 'title' => 'Message to Freja', 'meta' => 'Anonymous account', 'body' => '
     <div class="chat"><p class="msg in"><span>7 Feb · unknown account → Freja</span>What were you called before, F?</p></div>
-    <p>The account was created on 5 February. The contact email used to register it belongs to the <b>NV Beredskab</b> domain.</p>
+    <p>The account was created on 5 February. The contact email used to register it belongs to the NV Beredskab domain.</p>
     <p class="note">That is a technical link to the firm – not proof of which person typed the message.</p>'],
   'B07' => ['kind' => 'report', 'title' => 'Camilla’s research list', 'meta' => 'Her notes', 'body' => '
-    <p>Camilla found the family through a public property sale – but not their former names. Her photo of the carport is dated <b>11 February</b>, two days after the postcard was postmarked.</p>
+    <p>Camilla found the family through a public property sale – but not their former names. Her photo of the carport is dated 11 February, two days after the postcard was postmarked.</p>
     <p class="note">Her photo shows the family’s current carport. The postcard shows their old house in Odense, which she never researched.</p>'],
   'C01' => ['kind' => 'messages', 'title' => 'Niels Vang’s price offer', 'meta' => 'Document from NV-04', 'body' => '
     <p class="quote">“Extended private security package after suspicious incidents: 145,000 kr. to start. A quick decision is recommended.”</p>
-    <p class="note">The file was created on <b>8 February at 18:50</b> – the day before the card was postmarked – and sent to Thomas on 10 February, after his phone call.</p>'],
+    <p class="note">The file was created on 8 February at 18:50 – the day before the card was postmarked – and sent to Thomas on 10 February, after his phone call.</p>'],
   'C02' => ['kind' => 'audit', 'title' => 'Niels Vang’s finances', 'meta' => 'NV Beredskab ApS', 'body' => '
-    <p>The firm has two large overdue supplier invoices. On 1 February Niels applied for credit with the note <b>“expected large private client”</b>.</p>
+    <p>The firm has two large overdue supplier invoices. On 1 February Niels applied for credit with the note “expected large private client”.</p>
     <p class="note">The credit was refused.</p>'],
   'C03' => ['kind' => 'report', 'title' => 'Jorgen Sahl’s whereabouts', 'meta' => 'Supervision notes', 'body' => '
-    <p>Jorgen still has reason to be angry with the family. But official supervision notes show he was <b>abroad from 5 to 12 February</b>.</p>
+    <p>Jorgen still has reason to be angry with the family. But official supervision notes show he was abroad from 5 to 12 February.</p>
     <p class="note">He could have used a go-between, but there is no documented link between him and the postcard order.</p>'],
   'C04' => ['kind' => 'note', 'title' => 'Draft email on NV-04', 'meta' => '6 February, 14:18 · recovered from the firm’s sync', 'body' => '
     <p class="quote">“If they think Sahl has found them, Thomas will pay for the protection. Nobody needs to be physically threatened.”</p>'],
@@ -102,7 +102,7 @@ return [
     <p>A credit note cancels a draft invoice for 145,000 kr., because Thomas will not buy the package.</p>
     <p class="note">After this, the anonymous account never writes again.</p>'],
   'C06' => ['kind' => 'report', 'title' => 'Letter from the central protection unit', 'meta' => 'Official reply', 'body' => '
-    <p>The central authority confirms an <b>unauthorised lookup</b>. Niels Vang is suspended from system access, and the family’s location is being reviewed.</p>
+    <p>The central authority confirms an unauthorised lookup. Niels Vang is suspended from system access, and the family’s location is being reviewed.</p>
     <p class="note">The need for protection is assessed by the authority. The family should not try to track anyone down themselves.</p>'],
   'C07' => ['kind' => 'note', 'title' => 'Thomas’s closing note', 'meta' => 'Written afterwards', 'body' => '
     <p class="handwriting">We thought our past had caught up with us. It made us vulnerable – but it was someone we had trusted who used our fear. We will tell Freja the truth in our own time.</p>'],

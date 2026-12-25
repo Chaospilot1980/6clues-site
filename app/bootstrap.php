@@ -150,9 +150,16 @@ function mysteries(): array {
     if (!isset($by[$l])) {
         $all = mysteries_en();
         if ($l !== 'en') { $ok = i18n_mystery_slugs($l); $all = array_values(array_filter(array_map(fn($m) => isset($ok[$m['slug']]) ? i18n_mystery($m) : null, $all))); }
-        $by[$l] = $all;
+        $by[$l] = array_map('mystery_unbold', $all);
     }
     return $by[$l];
+}
+/** Above level 1 no clue may be highlighted: bold/strong inside the evidence and posters gave the answer away (Dennis, 25 Dec). Applied after translation so i18n hashes stay valid. */
+function mystery_unbold(array $m): array {
+    if ((int)($m['level'] ?? 1) < 2) return $m;
+    $strip = fn($h) => is_string($h) ? preg_replace('#</?(?:b|strong)(?:\s[^>]*)?>#i', '', $h) : $h;
+    foreach ($m['clues'] as &$c) { foreach (['evidence', 'poster'] as $k) if (isset($c[$k])) $c[$k] = is_array($c[$k]) ? array_map($strip, $c[$k]) : $strip($c[$k]); }
+    return $m;
 }
 function mystery(string $slug): ?array {
     foreach (mysteries() as $m) if ($m['slug'] === $slug) return $m;

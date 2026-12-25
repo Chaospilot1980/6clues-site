@@ -17,7 +17,7 @@ return [
  'cast' => true,
  'cover' => ['file' => 'the-glass-wall/cover.jpg', 'prompt' => 'Cinematic illustration of a delicate abstract glass sculpture glowing inside a museum display case during an evening reception, blurred guests with champagne glasses in the background, a single blue glass thread running through the sculpture, teal and gold palette, elegant mystery mood, no faces, no text, 4:3'],
  'intro' => [
-  'At 20:17, during the opening of a special exhibition at an art museum in Aarhus, the curators discover that a rare glass sculpture in display case M4 is a <b>copy</b>.',
+  'At 20:17, during the opening of a special exhibition at an art museum in Aarhus, the curators discover that a rare glass sculpture in display case M4 is a copy.',
   'The alarm never went off, and the case was never opened during the reception. Somewhere between a safety check in the afternoon and the party in the evening, the original vanished.',
  ],
  'mission' => [
@@ -49,56 +49,56 @@ return [
  ],
  'docs' => [
   'A01' => ['kind' => 'report', 'title' => 'The report', 'meta' => 'Police note · opening night', 'body' => '
-    <p>At 20:17 curator Lena Holm notices that the sculpture <b>‘The Glass Wall’</b> in display case M4 has a <b>matt scratch</b> on its base. The original has a <b>blue glass thread</b> in exactly that position.</p>
+    <p>At 20:17 curator Lena Holm notices that the sculpture ‘The Glass Wall’ in display case M4 has a matt scratch on its base. The original has a blue glass thread in exactly that position.</p>
     <dl class="rows"><dt>Lock on M4</dt><dd>Intact</dd><dt>Alarm</dt><dd>No alarm registered after 18:00</dd><dt>Opening began</dt><dd>19:30</dd></dl>
     <p class="note">The case was not opened during the reception. When was the copy put in?</p>'],
   'A02' => ['kind' => 'list', 'title' => 'The object card', 'meta' => 'Collection register', 'body' => '
-    <dl class="rows"><dt>Original</dt><dd>Registered mass <b>1,840 g</b>. A blue glass thread on the underside and a small maker’s mark <b>G17</b>.</dd>
-    <dt>Approved copy</dt><dd>Mass <b>1,005 g</b>. A matt scratch on the base. Normally used for transport tests.</dd></dl>
+    <dl class="rows"><dt>Original</dt><dd>Registered mass 1,840 g. A blue glass thread on the underside and a small maker’s mark G17.</dd>
+    <dt>Approved copy</dt><dd>Mass 1,005 g. A matt scratch on the base. Normally used for transport tests.</dd></dl>
     <p class="note">From a distance the two are almost impossible to tell apart.</p>'],
   'A03' => ['kind' => 'log', 'title' => 'Display case access log', 'meta' => 'Case M4 · electronic lock', 'body' => '
     ' . gn_t([['16:12', 'M4 opened', 'LENA-04'], ['16:28', 'M4 locked', 'LENA-04'], ['18:07', 'Self-test passed', 'SYSTEM'], ['16:28–20:17', 'No further openings', '—']], ['Time', 'Action', 'Card']) . '
     <p class="note">The case was opened exactly once that day: by Lena, between 16:12 and 16:28.</p>'],
   'A04' => ['kind' => 'report', 'title' => 'Security control room summary', 'meta' => 'Statement from Bo Vester', 'body' => '
     <p>Bo: “From 18:00 every alarm loop was active. If anyone had opened the case, we would know.”</p>
-    <p>He also states that transport box <b>T12</b> was moved from the workshop to the exhibition hall between 15:35 and 16:05.</p>'],
+    <p>He also states that transport box T12 was moved from the workshop to the exhibition hall between 15:35 and 16:05.</p>'],
   'A05' => ['kind' => 'photo', 'title' => 'The photographer’s contact sheet', 'meta' => 'Jonas Friis · six frames', 'img' => ['file' => 'the-glass-wall/contact-sheet.jpg', 'caption' => 'Frame 4, 16:24 – the base of the sculpture in case M4', 'prompt' => 'Close-up product photograph of the base of an abstract glass sculpture standing in a museum display case, a clearly visible matt scratch on the clear glass base and no coloured thread, soft gallery lighting, shallow depth of field, documentary style, no text'], 'body' => '
-    <p>Jonas took six pictures at <b>16:24</b>, after the object had been placed in the case. In frame 4 the matt scratch is clearly visible – but <b>not</b> the blue glass thread.</p>
+    <p>Jonas took six pictures at 16:24, after the object had been placed in the case. In frame 4 the matt scratch is clearly visible – but not the blue glass thread.</p>
     {{IMG}}
     <p class="note">The photo times are confirmed by the file order on the camera’s memory card.</p>'],
   'A06' => ['kind' => 'interview', 'title' => 'Interviews: Lena and Jonas', 'meta' => 'Opening night, 21:00', 'body' => '
-    <p><b>Lena:</b> “I opened the case at 16:12 because the workshop had reported the object ready. I took it out of T12 and put it in. I couldn’t tell the original from the copy at a distance.”</p>
-    <p><b>Jonas:</b> “I photographed it straight away, just before it was locked. The scratch was already there.”</p>'],
+    <p>Lena: “I opened the case at 16:12 because the workshop had reported the object ready. I took it out of T12 and put it in. I couldn’t tell the original from the copy at a distance.”</p>
+    <p>Jonas: “I photographed it straight away, just before it was locked. The scratch was already there.”</p>'],
   'B01' => ['kind' => 'log', 'title' => 'Shipping journal, box T12', 'meta' => 'Weighed on calibrated scales', 'body' => '
     ' . gn_t([['09:05', '7,440 g', 'Box with the original'], ['15:46', '6,605 g', 'Box returned from the workshop'], ['17:08', '5,600 g', 'Empty box to depot D2']], ['Time', 'Registered mass', 'Note']) . ''],
   'B02' => ['kind' => 'audit', 'title' => 'Box tare and contents', 'meta' => 'Transport department', 'body' => '
-    <dl class="rows"><dt>Empty T12</dt><dd><b>5,600 g</b></dd><dt>Other parts</dt><dd>None – nothing else travels in the box</dd></dl>
+    <dl class="rows"><dt>Empty T12</dt><dd>5,600 g</dd><dt>Other parts</dt><dd>None – nothing else travels in the box</dd></dl>
     <p>At the morning check the original lay in T12. The scales were calibrated the same morning.</p>
     <p class="note">Subtract the box. What was inside it at 09:05 – and at 15:46?</p>'],
   'B03' => ['kind' => 'report', 'title' => 'Keys and access roles', 'meta' => 'Key register, box T12', 'body' => '
-    <p>T12 has two keys. They were issued to conservator <b>Sara Munk</b> and transport manager <b>Emil Rahbek</b>.</p>
-    <p>Emil handed in his key at 11:10 in a <b>sealed key bag</b>. The seal was broken at 17:20 by Bo.</p>
-    <p>Sara’s key was not handed in until <b>18:25</b>.</p>'],
+    <p>T12 has two keys. They were issued to conservator Sara Munk and transport manager Emil Rahbek.</p>
+    <p>Emil handed in his key at 11:10 in a sealed key bag. The seal was broken at 17:20 by Bo.</p>
+    <p>Sara’s key was not handed in until 18:25.</p>'],
   'B04' => ['kind' => 'log', 'title' => 'Workshop log', 'meta' => 'Conservation workshop · door register', 'body' => '
     ' . gn_t([['13:54', 'Sara receives T12 from the transport team. Emil delivers it to the door but is not let in.'], ['15:33', 'Sara hands the closed box to an internal porter.']], ['Time', 'Event']) . '
     <p class="note">Nobody else was registered inside the workshop between 13:54 and 15:33.</p>'],
   'B05' => ['kind' => 'report', 'title' => 'Workshop condition report', 'meta' => 'Signed 15:21', 'img' => ['file' => 'the-glass-wall/condition-photo.jpg', 'caption' => 'Photo attached to the condition report', 'prompt' => 'Close-up photograph of the underside of a clear glass sculpture with a fine cobalt-blue glass thread running through it, on a white conservation table under a ring light, clinical museum-lab style, no text'], 'body' => '
     <p class="quote">“Original checked. Blue thread G17 verified. No change in mass.” – S. Munk</p>
     {{IMG}}
-    <p class="note">The attached photo shows the underside of an object – but the image file was created the <b>week before</b>.</p>'],
+    <p class="note">The attached photo shows the underside of an object – but the image file was created the week before.</p>'],
   'B06' => ['kind' => 'messages', 'title' => 'Nadia’s messages', 'meta' => 'Handed over by Lena', 'body' => '
     <div class="chat"><p class="msg in"><span>14:40 · Nadia Beck → Lena</span>I’d gladly pay for a private viewing.</p>
     <p class="msg out"><span>15:02 · Lena → Nadia Beck</span>There’s no access outside the museum’s policy.</p></div>
-    <p class="note">Nadia’s phone is first registered on the museum’s guest Wi-Fi in reception at <b>19:22</b>.</p>'],
+    <p class="note">Nadia’s phone is first registered on the museum’s guest Wi-Fi in reception at 19:22.</p>'],
   'C01' => ['kind' => 'report', 'title' => 'Service trolley receipt', 'meta' => 'Internal porter', 'body' => '
-    <p>At 15:39 a service trolley carried <b>two closed boxes</b> from the workshop to the goods lift. The porter wrote:</p>
+    <p>At 15:39 a service trolley carried two closed boxes from the workshop to the goods lift. The porter wrote:</p>
     <p class="handwriting">S. Munk: one box to display case, one marked RETURN FILTER to service dept.</p>
     <p class="note">Only T12 was registered in advance in the transport plan.</p>'],
   'C02' => ['kind' => 'log', 'title' => 'Service department log', 'meta' => 'Service shelf 3', 'body' => '
     ' . gn_t([['16:02', 'Box ‘RETURN FILTER’ received on service shelf 3. Not opened.'], ['18:31', 'Moved to depot D2 after an email from Sara.']], ['Time', 'Event']) . '
     <p class="quote">Sara’s email: “Must not be opened before Monday because of a dust sample.”</p>'],
   'C03' => ['kind' => 'audit', 'title' => 'Inventory list: RETURN FILTER', 'meta' => 'Black service box', 'body' => '
-    <dl class="rows"><dt>Space inside</dt><dd>Room for an object of 30 × 18 × 12 cm</dd><dt>Registered total</dt><dd><b>2,790 g</b></dd><dt>Empty box + filter</dt><dd>950 g</dd></dl>
+    <dl class="rows"><dt>Space inside</dt><dd>Room for an object of 30 × 18 × 12 cm</dd><dt>Registered total</dt><dd>2,790 g</dd><dt>Empty box + filter</dt><dd>950 g</dd></dl>
     <p class="note">What weighs the difference?</p>'],
   'C04' => ['kind' => 'messages', 'title' => 'Email to a private address', 'meta' => 'Unsent draft in Sara’s work email', 'body' => '
     <p class="quote">“I can get it out of the museum flow without breaking the alarm. We won’t talk price yet. Once the control copy is in place, I have a few days.”</p>
@@ -106,7 +106,7 @@ return [
   'C05' => ['kind' => 'interview', 'title' => 'Interview: Emil Rahbek', 'meta' => 'Transport manager', 'body' => '
     <p>“I only moved the box Sara gave me. I was never inside the workshop, and my key was sealed in its bag all afternoon. I thought RETURN FILTER was rubbish from building the exhibition.”</p>'],
   'C06' => ['kind' => 'report', 'title' => 'Final checkpoint', 'meta' => 'Monday, 08:10 · filmed by the police', 'body' => '
-    <p>The police open RETURN FILTER on camera. The sculpture with the blue glass thread and the mark <b>G17</b> lies inside the dust filter.</p>
+    <p>The police open RETURN FILTER on camera. The sculpture with the blue glass thread and the mark G17 lies inside the dust filter.</p>
     <p class="note">There is no sign that the box was opened after Sara’s email.</p>'],
  ],
  'checkpoints' => [

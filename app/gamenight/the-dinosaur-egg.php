@@ -17,8 +17,8 @@ return [
  'cast' => true,
  'cover' => ['file' => 'the-dinosaur-egg/cover.jpg', 'prompt' => 'Cinematic illustration of a small town natural history museum at night, a big dinosaur skeleton silhouetted against tall windows, rows of empty sleeping bags on the floor, and an empty glass display case with a spotlight on a velvet nest where an egg should be, playful mystery mood, moonlit blue and warm torchlight palette, no people, no text, 4:3'],
  'intro' => [
-  'Friday night is <b>Sleepover Night</b> at the Thornbury Town Museum: forty children and their grown-ups in sleeping bags under the T. rex, with torch trails and midnight snacks.',
-  'In the morning the curator unlocks the Dinosaur Hall and stops dead. The glass case is closed and locked – but the museum’s <b>fossil dinosaur egg</b> is gone. She has asked you to find it before the families go home.',
+  'Friday night is Sleepover Night at the Thornbury Town Museum: forty children and their grown-ups in sleeping bags under the T. rex, with torch trails and midnight snacks.',
+  'In the morning the curator unlocks the Dinosaur Hall and stops dead. The glass case is closed and locked – but the museum’s fossil dinosaur egg is gone. She has asked you to find it before the families go home.',
  ],
  'mission' => [
   'Work out when the egg was taken.',
@@ -52,20 +52,20 @@ return [
     <dl class="rows"><dt>22:00</dt><dd>Lights out. Egg in its case – Grace shows it to the children by torchlight.</dd><dt>06:30</dt><dd>Curator finds the case locked and empty.</dd></dl>
     <p class="note">The glass is unbroken. The case can only be opened with its key.</p>'],
   'A02' => ['kind' => 'log', 'title' => 'Display case sensor', 'meta' => 'Case 1, Dinosaur Hall', 'body' => '
-    ' . gn_t([['21:58', 'Lid closed', 'Normal'], ['<b>02:14</b>', '<b>Lid opened</b>', 'Alarm switched off for sleepover'], ['02:16', 'Lid closed', 'Normal']], ['Time', 'Event', 'Note']) . '
+    ' . gn_t([['21:58', 'Lid closed', 'Normal'], ['02:14', 'Lid opened', 'Alarm switched off for sleepover'], ['02:16', 'Lid closed', 'Normal']], ['Time', 'Event', 'Note']) . '
     <p class="note">The case alarm was switched off for the night so torches would not set it off.</p>'],
   'A03' => ['kind' => 'photo', 'title' => 'The empty case', 'meta' => 'Curator’s photo, 06:35', 'img' => ['file' => 'the-dinosaur-egg/case.jpg', 'caption' => 'Case 1 in the morning', 'prompt' => 'Photo of a museum glass display case in morning light, an empty velvet nest where a fossil egg should be, a small information card beside it, a dinosaur skeleton leg in the background, documentary style, no readable text, 4:3'], 'body' => '
-    <p>The velvet nest is empty. Beside the case: a few <b>crumbs of gift-shop fudge</b>.</p>
+    <p>The velvet nest is empty. Beside the case: a few crumbs of gift-shop fudge.</p>
     {{IMG}}'],
   'A04' => ['kind' => 'list', 'title' => 'Sleepover plan', 'meta' => 'Who slept where', 'body' => '
     ' . gn_t([['Ocean Gallery', 'Children, parents, Grace, Pam'], ['Dinosaur Hall', 'Nobody – too cold'], ['Front desk', 'Dan (night guard)'], ['Staff room', 'Zac (helper)']], ['Room', 'Sleeping there']) . ''],
   'A05' => ['kind' => 'note', 'title' => 'About the egg', 'meta' => 'Museum label', 'body' => '
-    <p>Fossil egg of a duck-billed dinosaur, 70 million years old. Found in 1961 by the late <b>Arthur Hill</b>, who sold it to the museum for £50.</p>
+    <p>Fossil egg of a duck-billed dinosaur, 70 million years old. Found in 1961 by the late Arthur Hill, who sold it to the museum for £50.</p>
     <p class="note">Insured value today: £12,000.</p>'],
   'A06' => ['kind' => 'calendar', 'title' => 'Night programme', 'meta' => 'Sleepover timetable', 'body' => '
     <dl class="rows"><dt>20:00</dt><dd>Torch trail with Grace and Zac</dd><dt>21:30</dt><dd>Midnight feast (early!) – fudge from the gift shop</dd><dt>22:00</dt><dd>Lights out</dd><dt>02:00</dt><dd>Grace’s headcount</dd><dt>07:00</dt><dd>Breakfast</dd></dl>'],
   'B01' => ['kind' => 'log', 'title' => 'Key box log', 'meta' => 'Staff corridor, coded key box', 'body' => '
-    ' . gn_t([['18:05', 'Code 1 (curator)', 'Case keys checked'], ['02:11', '<b>Code 4</b>', 'Key “Case 1” taken'], ['02:19', 'Code 4', 'Key “Case 1” returned']], ['Time', 'Code', 'Action']) . ''],
+    ' . gn_t([['18:05', 'Code 1 (curator)', 'Case keys checked'], ['02:11', 'Code 4', 'Key “Case 1” taken'], ['02:19', 'Code 4', 'Key “Case 1” returned']], ['Time', 'Code', 'Action']) . ''],
   'B02' => ['kind' => 'list', 'title' => 'Key box codes', 'meta' => 'Curator’s list', 'body' => '
     ' . gn_t([['Code 1', 'Dr Ivy Lane, curator'], ['Code 2', 'Night guards'], ['Code 3', 'Cleaners'], ['Code 4', 'Volunteer guides']], ['Code', 'Used by']) . '
     <p class="note">Only one volunteer guide was in the building on Friday night.</p>'],
@@ -73,7 +73,7 @@ return [
     ' . gn_t([['01:50', 'Front desk'], ['02:05', 'Roof door, top floor'], ['02:12', 'Boiler room, basement'], ['02:25', 'Front desk']], ['Time', 'Checkpoint']) . '
     <p class="note">Dan’s round goes top floor → basement → front desk, and never passes the Dinosaur Hall.</p>'],
   'B04' => ['kind' => 'report', 'title' => 'Grace’s headcount', 'meta' => 'Ocean Gallery, 02:00', 'body' => '
-    <p>All children asleep. Grown-ups: Tom Wells snoring (loudly!). Pam Hill’s sleeping bag – number 12 – <b>empty</b>. “Probably gone to the loo,” I wrote, and went back to bed.</p>'],
+    <p>All children asleep. Grown-ups: Tom Wells snoring (loudly!). Pam Hill’s sleeping bag – number 12 – empty. “Probably gone to the loo,” I wrote, and went back to bed.</p>'],
   'B05' => ['kind' => 'interview', 'title' => 'The dad', 'meta' => 'Tom Wells', 'body' => '
     <p>“I got up once in the night – about half past two – to find my daughter’s teddy. I walked past the Dinosaur Hall with my torch. The case looked closed. Spooky place at night!”</p>'],
   'B06' => ['kind' => 'interview', 'title' => 'The student helper', 'meta' => 'Zac Ahmed', 'body' => '
@@ -84,7 +84,7 @@ return [
   'C02' => ['kind' => 'messages', 'title' => 'Messages on Pam’s phone', 'meta' => 'Thursday', 'body' => '
     <div class="chat"><p class="msg in"><span>Thu 19:02 · Collector</span>Mrs Hill, my offer for your father’s egg stands: £8,000, cash, no questions.</p><p class="msg out"><span>Thu 19:10 · Pam</span>Dad was cheated – £50! It should be ours. Leave it with me. Saturday.</p></div>'],
   'C03' => ['kind' => 'report', 'title' => 'Search of the bags', 'meta' => 'Police, Saturday 08:00', 'body' => '
-    <p>In Pam Hill’s overnight bag, wrapped in a museum gift-shop T-shirt: a round <b>fossil egg</b>. A half-eaten bag of gift-shop fudge in the side pocket.</p>'],
+    <p>In Pam Hill’s overnight bag, wrapped in a museum gift-shop T-shirt: a round fossil egg. A half-eaten bag of gift-shop fudge in the side pocket.</p>'],
   'C04' => ['kind' => 'interview', 'title' => 'The sleepover leader', 'meta' => 'Grace Okafor', 'body' => '
     <p>“Everyone had fudge – it was the midnight feast. I did the headcount at two and went straight back to sleep; I was shattered. I don’t even know the key box code.”</p>'],
   'C05' => ['kind' => 'interview', 'title' => 'The curator', 'meta' => 'Dr Ivy Lane', 'body' => '

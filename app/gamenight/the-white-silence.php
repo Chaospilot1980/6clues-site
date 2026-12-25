@@ -19,7 +19,7 @@ return [
    "file" => 'the-white-silence/cover.jpg',
    "prompt" => 'Abandoned Arctic research camp in Northeast Greenland after a storm, half-buried tents, empty dog sled lines, pale blue light, vast white silence, one red supply crate, no people, no text, 4:3',
   ],
-  "intro" => ['On 14 March a recovery helicopter lands at a remote research camp in Northeast Greenland. The camp is intact – food, sleeping bags, tents – but <b>fourteen sled dogs</b> are dead, two fuel drums are missing, and there is no one there.', 'The team says it was evacuated after a sudden poisoning and a storm. But the cargo papers have been changed, the flight times don’t match, and someone is lying about a sack of dog food.', 'Who engineered the emergency, what were they trying to get out of the camp – and where did the team go?'],
+  "intro" => ['On 14 March a recovery helicopter lands at a remote research camp in Northeast Greenland. The camp is intact – food, sleeping bags, tents – but fourteen sled dogs are dead, two fuel drums are missing, and there is no one there.', 'The team says it was evacuated after a sudden poisoning and a storm. But the cargo papers have been changed, the flight times don’t match, and someone is lying about a sack of dog food.', 'Who engineered the emergency, what were they trying to get out of the camp – and where did the team go?'],
   "mission" => ['Find out what killed the dogs.', 'Work out who staged the emergency, and why.', 'Explain what really left the camp on the plane.', 'Back up your accusation with at least three document numbers.'],
   "questions" => ['What did all fourteen dogs eat?', 'Who replaced the sack – and who signed for it?', 'Could a plane really land at 09:00?', 'What was in the two “survival sample” crates?', 'Who wrote to the broker?', 'Where is the team now?'],
   "suspects" => [[
@@ -75,13 +75,13 @@ return [
     "kind" => 'medical',
     "title" => 'Veterinary field note',
     "meta" => 'Naja Petersen · 12 March, 08:10',
-    "body" => '<p>All fourteen dogs fell ill the same night. None had injuries or frostbite bad enough to explain the deaths.</p><p>The only shared food between 18:00 and 20:00 came from sack <b>LOT F-17</b>.</p><p class="note">Sealed samples were put in bag NP-02.</p>',
+    "body" => '<p>All fourteen dogs fell ill the same night. None had injuries or frostbite bad enough to explain the deaths.</p><p>The only shared food between 18:00 and 20:00 came from sack LOT F-17.</p><p class="note">Sealed samples were put in bag NP-02.</p>',
    ],
    "E03" => [
     "kind" => 'log',
     "title" => 'Feed inventory',
     "meta" => 'Stores · signed 11 March',
-    "body" => '<p>LOT F-17: six sacks delivered, seals F171–F176.</p><table class="log"><tr><td>17:40</td><td>Dog handler signs out sack F171</td></tr><tr><td>18:05</td><td>Logistics chief signs in replacement sack <b>F171-R</b> – “accidental tear”</td></tr></table><p class="note">The dog handler did not countersign the replacement.</p>',
+    "body" => '<p>LOT F-17: six sacks delivered, seals F171–F176.</p><table class="log"><tr><td>17:40</td><td>Dog handler signs out sack F171</td></tr><tr><td>18:05</td><td>Logistics chief signs in replacement sack F171-R – “accidental tear”</td></tr></table><p class="note">The dog handler did not countersign the replacement.</p>',
    ],
    "E04" => [
     "kind" => 'interview',
@@ -111,13 +111,13 @@ return [
     "kind" => 'report',
     "title" => 'Research field inventory',
     "meta" => 'Alma Sørensen · 11 March',
-    "body" => '<p>Two sealed geological cores, <b>GC-3</b> and <b>GC-4</b>, were catalogued for university custody and marked <b>not for private export</b>.</p><dl class="rows"><dt>Weight at packing</dt><dd>18.4 kg each</dd><dt>Certified by</dt><dd>Alma Sørensen and Erik Lund</dd></dl>',
+    "body" => '<p>Two sealed geological cores, GC-3 and GC-4, were catalogued for university custody and marked not for private export.</p><dl class="rows"><dt>Weight at packing</dt><dd>18.4 kg each</dd><dt>Certified by</dt><dd>Alma Sørensen and Erik Lund</dd></dl>',
    ],
    "E09" => [
     "kind" => 'audit',
     "title" => 'Cargo departure record',
     "meta" => 'Polar Air · 12 March, 17:54',
-    "body" => '<dl class="rows"><dt>Passengers</dt><dd>E. Lund, N. Petersen, T. Vinter, A. Sørensen, M. Ravn</dd><dt>Freight</dt><dd>Two sealed crates, declared “survival samples”, total <b>39.1 kg</b></dd><dt>Consignor</dt><dd>T. Vinter</dd><dt>Invoice</dt><dd>77B</dd><dt>Destination</dt><dd>Charter base, Constable Point</dd></dl>',
+    "body" => '<dl class="rows"><dt>Passengers</dt><dd>E. Lund, N. Petersen, T. Vinter, A. Sørensen, M. Ravn</dd><dt>Freight</dt><dd>Two sealed crates, declared “survival samples”, total 39.1 kg</dd><dt>Consignor</dt><dd>T. Vinter</dd><dt>Invoice</dt><dd>77B</dd><dt>Destination</dt><dd>Charter base, Constable Point</dd></dl>',
    ],
    "E10" => [
     "kind" => 'messages',
@@ -153,7 +153,7 @@ return [
     "kind" => 'report',
     "title" => 'Freight warehouse receipt',
     "meta" => 'Constable Point · 13 March',
-    "body" => '<p>Two crates under invoice 77B were held before onward shipping. Their weights and identifiers matched <b>GC-3 and GC-4</b>. Shipping was stopped when the university issued a hold notice.</p><p class="note">All five researchers had arrived safely the evening before.</p>',
+    "body" => '<p>Two crates under invoice 77B were held before onward shipping. Their weights and identifiers matched GC-3 and GC-4. Shipping was stopped when the university issued a hold notice.</p><p class="note">All five researchers had arrived safely the evening before.</p>',
    ],
   ],
   "checkpoints" => [

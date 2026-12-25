@@ -17,8 +17,8 @@ return [
  'cast' => true,
  'cover' => ['file' => 'the-last-broadcast/cover.jpg', 'prompt' => 'Cinematic illustration of an empty late-night radio studio, a vintage broadcast microphone on a boom arm in the foreground, a glowing red on-air lamp with no lettering, mixing desk lights blinking, a half-empty coffee cup and scattered papers, rain on a dark window with city lights beyond, deep red and teal palette, suspenseful noir mood, no people, no readable text, 4:3'],
  'intro' => [
-  'On the night of Wednesday 20 May 2026, radio host <b>Vera Skov</b> leaves the station after a controversial show about a private charitable foundation. She never turns up for her morning shift.',
-  'At <b>00:17</b> the station broadcasts a short message in her voice: <i>“If I don’t come back, follow the money. Someone has changed the archive.”</i> Her phone has been dead since 23:16. The police fear someone is holding her.',
+  'On the night of Wednesday 20 May 2026, radio host Vera Skov leaves the station after a controversial show about a private charitable foundation. She never turns up for her morning shift.',
+  'At 00:17 the station broadcasts a short message in her voice: <i>“If I don’t come back, follow the money. Someone has changed the archive.”</i> Her phone has been dead since 23:16. The police fear someone is holding her.',
   'But the sound file, the playout log and a handful of receipts tell a more tangled story. Two things are missing here: Vera, and the truth she was chasing.',
  ],
  'mission' => [
@@ -62,7 +62,7 @@ return [
     <p class="quote">Vera, you can’t accuse the foundation without documents. We could lose our sponsorship. Careful wording is not censorship. – Anton</p>'],
   'S-05' => ['kind' => 'calendar', 'title' => 'Vera’s calendar', 'meta' => 'Latest entries', 'body' => '
     <p class="cal-day">Thursday 21 May</p>
-    <table class="cal"><tr><td>07:00</td><td>Morning shift (studio 1)</td></tr><tr><td>07:30</td><td><b>Meeting N.</b></td></tr></table>
+    <table class="cal"><tr><td>07:00</td><td>Morning shift (studio 1)</td></tr><tr><td>07:30</td><td>Meeting N.</td></tr></table>
     '],
   'S-06' => ['kind' => 'log', 'title' => 'Phone records', 'meta' => 'Vera’s mobile', 'body' => '
     ' . gn_t([['23:12', 'Last contact with the network, at the station'], ['23:16', 'Phone goes offline']], ['Time', 'Event']) . '
@@ -71,30 +71,30 @@ return [
     <p class="quote">Your programme on 13 May contained serious untruths about the Lindholm Foundation. I demand a correction on air. Our annual report is public and speaks for itself. – Kasper Berg</p>
     '],
   'B-01' => ['kind' => 'log', 'title' => 'Playout system log', 'meta' => 'Scheduling and playback', 'body' => '
-    ' . gn_t([['20 May · 22:42', 'File <b>VERAS_NOTE_FINAL.wav</b> scheduled for 21 May, 00:17 · user <b>VSKOV</b>'], ['20 May · 23:29–23:58', 'Night playlist loaded · user SKRUSE · no changes to scheduled items'], ['21 May · 00:17', 'VERAS_NOTE_FINAL.wav played automatically · no manual start']], ['Time', 'Event']) . ''],
+    ' . gn_t([['20 May · 22:42', 'File VERAS_NOTE_FINAL.wav scheduled for 21 May, 00:17 · user VSKOV'], ['20 May · 23:29–23:58', 'Night playlist loaded · user SKRUSE · no changes to scheduled items'], ['21 May · 00:17', 'VERAS_NOTE_FINAL.wav played automatically · no manual start']], ['Time', 'Event']) . ''],
   'B-02' => ['kind' => 'lab', 'title' => 'Sound file metadata', 'meta' => 'VERAS_NOTE_FINAL.wav', 'body' => '
     <dl class="rows"><dt>Recorded</dt><dd>Edit suite 2, 20 May, 18:14</dd><dt>Last edited</dt><dd>20 May, 22:39</dd><dt>Profile</dt><dd>VSKOV</dd></dl>
     '],
   'B-03' => ['kind' => 'report', 'title' => 'The editing project', 'meta' => 'Edit suite 2', 'body' => '
     <p>The session holds two versions, both made on Vera’s own profile:</p>
-    <ul class="plain"><li><b>NOTE_DRAFT:</b> “If I go quiet…”</li><li><b>NOTE_FINAL:</b> “If I don’t come back…”</li></ul>'],
+    <ul class="plain"><li>NOTE_DRAFT: “If I go quiet…”</li><li>NOTE_FINAL: “If I don’t come back…”</li></ul>'],
   'B-04' => ['kind' => 'report', 'title' => 'Taxi receipt', 'meta' => '20 May, 23:24', 'body' => '
-    <p>Cash fare from the station’s back street to the <b>ferry quay</b>.</p>
+    <p>Cash fare from the station’s back street to the ferry quay.</p>
     <p class="note">The driver remembers a passenger in a dark jacket with a small suitcase, but can’t confirm who it was.</p>'],
   'B-05' => ['kind' => 'report', 'title' => 'Ferry terminal receipt', 'meta' => 'Overnight ferry to Osterby', 'body' => '
-    <dl class="rows"><dt>Ticket bought</dt><dd>20 May, 23:52</dd><dt>Booking code</dt><dd><b>N-730</b></dd><dt>Departure</dt><dd>00:35 (arrives Osterby 07:00)</dd><dt>Name</dt><dd>V. S.</dd><dt>Payment</dt><dd>Gift card, registered the day before</dd></dl>'],
+    <dl class="rows"><dt>Ticket bought</dt><dd>20 May, 23:52</dd><dt>Booking code</dt><dd>N-730</dd><dt>Departure</dt><dd>00:35 (arrives Osterby 07:00)</dd><dt>Name</dt><dd>V. S.</dd><dt>Payment</dt><dd>Gift card, registered the day before</dd></dl>'],
   'B-06' => ['kind' => 'calendar', 'title' => 'Nora’s calendar printout', 'meta' => 'Nora Dahl', 'body' => '
-    <table class="cal"><tr><td>21 May · 07:30</td><td>“<b>N-730</b>, bring the originals”</td></tr></table>
+    <table class="cal"><tr><td>21 May · 07:30</td><td>“N-730, bring the originals”</td></tr></table>
     <p>An earlier event called “Vera / meeting” has been deleted.</p>
     <p class="note">Nora says she only deleted it so nobody else would see the appointment.</p>'],
   'B-07' => ['kind' => 'audit', 'title' => 'The foundation’s annual report – two versions', 'meta' => 'Lindholm Foundation, annual report 2025', 'body' => '
     ' . gn_t([['Version on the website today', '1.4 million kr. – “advisory services”'], ['Older archived copy (same date)', '1.4 million kr. – “payment to Brask Holding ApS (related party)”']], ['Source', 'Line in the accounts']) . '
     <p class="note">Same date, same amount – different text.</p>'],
   'C-01' => ['kind' => 'audit', 'title' => 'The auditor’s paper copy', 'meta' => 'Original auditor’s list', 'body' => '
-    <p>The list shows <b>1.4 million kr.</b> transferred to Brask Holding ApS, a company owned by a member of the foundation’s board.</p>
+    <p>The list shows 1.4 million kr. transferred to Brask Holding ApS, a company owned by a member of the foundation’s board.</p>
     '],
   'C-02' => ['kind' => 'log', 'title' => 'Archive server change log', 'meta' => 'Lindholm Foundation website', 'body' => '
-    ' . gn_t([['19 May · 15:32', 'Web version of annual report 2025 replaced', 'User: Brightline Communications (external)', 'Approved by: <b>Kasper Berg</b>']], ['Time', 'Change', 'User', 'Approval']) . '
+    ' . gn_t([['19 May · 15:32', 'Web version of annual report 2025 replaced', 'User: Brightline Communications (external)', 'Approved by: Kasper Berg']], ['Time', 'Change', 'User', 'Approval']) . '
     <p class="note">The change removed the words “Brask Holding ApS (related party)”. It happened six days after Vera’s first programme and one day before her last.</p>'],
   'C-03' => ['kind' => 'messages', 'title' => 'Message from Vera to Nora', 'meta' => '20 May, 19:04', 'body' => '
     <div class="chat"><p class="msg out"><span>19:04 · Vera → Nora</span>I want to get away from the phones until the papers are with an independent editor. I’ll leave a trail so you know what to look into. Nobody must think I’ve been kidnapped.</p></div>'],
@@ -102,13 +102,13 @@ return [
     <div class="chat"><p class="msg in"><span>19:12 · Nora → Vera</span>Fine. But don’t make it dramatic. I’ll take the first flight and meet you at 07:30 at the terminal in Osterby – booking N-730. I’ll bring the originals.</p></div>'],
   'C-05' => ['kind' => 'photo', 'img' => ['file' => 'the-last-broadcast/kiosk.jpg', 'caption' => 'Receipt photo, ferry terminal kiosk, 00:21', 'prompt' => 'Grainy night-time photo inside a small ferry terminal kiosk under harsh fluorescent light, a woman in a dark jacket with a small wheeled suitcase standing at the counter, her face turned away and half hidden by her collar, coffee machine and rack of snacks, a ferry visible through the window, documentary snapshot style, no readable text'], 'title' => 'Photo from the ferry kiosk', 'meta' => '21 May, 00:21', 'body' => '
     {{IMG}}
-    <p>A receipt photo shows a woman in a dark jacket with a small suitcase. Her face is partly hidden. The receipt shows booking code <b>N-730</b>.</p>
+    <p>A receipt photo shows a woman in a dark jacket with a small suitcase. Her face is partly hidden. The receipt shows booking code N-730.</p>
     '],
   'C-06' => ['kind' => 'note', 'title' => 'Vera’s written statement', 'meta' => 'Sent through her lawyer, 22 May', 'body' => '
     <p class="quote">I travelled of my own free will to document a story without pressure. I planned the late broadcast myself, but the wording was careless and caused needless fear. Nobody kidnapped me. I am safe.</p>'],
   'C-07' => ['kind' => 'interview', 'title' => 'Statements: Anton and Selma', 'meta' => '21 May', 'body' => '
-    <p><b>Selma Kruse:</b> “I came in at 23:29 to load the night playlist, like every Wednesday. Vera’s file was already scheduled – I didn’t make it or touch it.”</p>
-    <p><b>Anton Vej:</b> “I wanted to avoid a legal fight, that’s true. But I have no access to put anything on the playout schedule, and I was at home all evening.”</p>'],
+    <p>Selma Kruse: “I came in at 23:29 to load the night playlist, like every Wednesday. Vera’s file was already scheduled – I didn’t make it or touch it.”</p>
+    <p>Anton Vej: “I wanted to avoid a legal fight, that’s true. But I have no access to put anything on the playout schedule, and I was at home all evening.”</p>'],
  ],
  'checkpoints' => [
   'A' => ['title' => 'The voice in the dark', 'prompt' => 'Vera left at 23:11. Nobody was in the building at 00:17. How could she be heard on air?',

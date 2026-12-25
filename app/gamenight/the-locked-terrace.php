@@ -19,7 +19,7 @@ return [
    "file" => 'the-locked-terrace/cover.jpg',
    "prompt" => 'Night view of a Seville apartment terrace with wrought-iron railing, an overturned terracotta planter and spilled soil, warm street light below, orange trees, tense noir mood, no people, no text, 4:3',
   ],
-  "intro" => ['On the evening of 24 April, neighbours in a Seville apartment block hear a loud argument. Soon after, <b>Mateo Ruiz</b> calls for help: his wife <b>Elena</b> has vanished. On the terrace he shows the police a cracked phone and an overturned planter.', 'A neighbour heard a metal door on the other side of the courtyard. And bank records suggest the argument was about much more than jealousy.', 'Did Elena leave of her own free will? Who staged the terrace – and what was the real money behind it all?'],
+  "intro" => ['On the evening of 24 April, neighbours in a Seville apartment block hear a loud argument. Soon after, Mateo Ruiz calls for help: his wife Elena has vanished. On the terrace he shows the police a cracked phone and an overturned planter.', 'A neighbour heard a metal door on the other side of the courtyard. And bank records suggest the argument was about much more than jealousy.', 'Did Elena leave of her own free will? Who staged the terrace – and what was the real money behind it all?'],
   "mission" => ['Find out what happened to Elena.', 'Explain who arranged the scene on the terrace, and when.', 'Uncover the real financial motive.', 'Back up your accusation with at least three document numbers.'],
   "questions" => ['What does the terrace really show?', 'Which door did someone use at 21:56 and 22:07?', 'Whose phone was lying on the terrace?', 'Where was Elena at 22:19?', 'Who tried to move 180,000 euros – and to whom?', 'Why does Elena not want her address shared?'],
   "suspects" => [[
@@ -99,13 +99,13 @@ return [
     "kind" => 'log',
     "title" => 'Key-card audit',
     "meta" => 'Building manager · 24 April',
-    "body" => '<table class="log"><tr><td>21:56</td><td>Rear service stairs opened with resident code <b>ER-02</b> (Elena)</td></tr><tr><td>22:07</td><td>Same door opened with master code <b>MR-01</b> (Mateo)</td></tr></table><p class="note">Both events were logged locally on the door, not through an app.</p>',
+    "body" => '<table class="log"><tr><td>21:56</td><td>Rear service stairs opened with resident code ER-02 (Elena)</td></tr><tr><td>22:07</td><td>Same door opened with master code MR-01 (Mateo)</td></tr></table><p class="note">Both events were logged locally on the door, not through an app.</p>',
    ],
    "E07" => [
     "kind" => 'report',
     "title" => 'Taxi receipt',
     "meta" => 'Licensed driver · 24 April',
-    "body" => '<p>A taxi picked up Elena and Carmen in the rear street at <b>22:01</b> and dropped them at a private clinic at <b>22:19</b>.</p><p class="note">The driver’s licence record and a road-toll time confirm the journey.</p>',
+    "body" => '<p>A taxi picked up Elena and Carmen in the rear street at 22:01 and dropped them at a private clinic at 22:19.</p><p class="note">The driver’s licence record and a road-toll time confirm the journey.</p>',
    ],
    "E08" => [
     "kind" => 'medical',
@@ -117,7 +117,7 @@ return [
     "kind" => 'lab',
     "title" => 'Phone ownership check',
     "meta" => 'Device serial reference',
-    "body" => '<p>The phone found on the terrace was bought and registered by <b>Mateo Ruiz</b>. Elena’s own phone was later handed in by her lawyer.</p><p class="note">Mateo told the police the terrace phone was Elena’s.</p>',
+    "body" => '<p>The phone found on the terrace was bought and registered by Mateo Ruiz. Elena’s own phone was later handed in by her lawyer.</p><p class="note">Mateo told the police the terrace phone was Elena’s.</p>',
     "img" => [
      "file" => 'the-locked-terrace/terrace-phone.jpg',
      "caption" => 'The phone found on the terrace',
@@ -128,7 +128,7 @@ return [
     "kind" => 'audit',
     "title" => 'Bank security alert',
     "meta" => '23 April, 17:34',
-    "body" => '<p>Elena’s company account reported a beneficiary change: <b>EUR 180,000</b> to a company called <b>SOLARIS OPERATIONS SL</b>. The change used Mateo’s administrator login MR-FIN.</p><p class="note">The transfer was held until the owner confirms it by phone.</p>',
+    "body" => '<p>Elena’s company account reported a beneficiary change: EUR 180,000 to a company called SOLARIS OPERATIONS SL. The change used Mateo’s administrator login MR-FIN.</p><p class="note">The transfer was held until the owner confirms it by phone.</p>',
    ],
    "E11" => [
     "kind" => 'messages',
@@ -140,13 +140,13 @@ return [
     "kind" => 'audit',
     "title" => 'Business ledger extract',
     "meta" => 'April · audit',
-    "body" => '<p>SOLARIS OPERATIONS SL was set up recently, with <b>Mateo</b> as its only registered manager. It had no service contract with Elena’s company.</p><p class="note">The proposed payment was coded “consulting” with no matching invoice.</p>',
+    "body" => '<p>SOLARIS OPERATIONS SL was set up recently, with Mateo as its only registered manager. It had no service contract with Elena’s company.</p><p class="note">The proposed payment was coded “consulting” with no matching invoice.</p>',
    ],
    "E13" => [
     "kind" => 'report',
     "title" => 'Police scene reconstruction',
     "meta" => '25 April, 11:00',
-    "body" => '<p>Glass from the phone lay on top of the fresh soil – so the planter fell first. The phone’s last motion event was at <b>22:11</b>, after the taxi had left.</p><p class="note">The police cannot say who tipped the planter, but rule out that the phone fell while Elena was leaving.</p>',
+    "body" => '<p>Glass from the phone lay on top of the fresh soil – so the planter fell first. The phone’s last motion event was at 22:11, after the taxi had left.</p><p class="note">The police cannot say who tipped the planter, but rule out that the phone fell while Elena was leaving.</p>',
    ],
    "E14" => [
     "kind" => 'interview',

@@ -19,7 +19,7 @@ return [
    "file" => 'the-second-name/cover.jpg',
    "prompt" => 'Early-morning platform of a grand old railway station in Kolkata, mist, a lone brown handbag on a bench, warm amber light and deep shadows, a red stairwell in the background, mystery mood, no people, no text, 4:3',
   ],
-  "intro" => ['At 06:15 on 17 March a confused woman with a head injury is found near platform 8 at Howrah Station in Kolkata. In her handbag: a brass key and a folded paper marked “Mira S.”', 'A kind couple, Harish and Lakshmi Sen, say they know her as <b>Mira Sen</b>. At the hospital she gives another name: <b>Anamika Roy</b>. A day later a notice appears claiming the Sens have kidnapped her.', 'Who is she, why did she leave – and who is trying to take control of her again?'],
+  "intro" => ['At 06:15 on 17 March a confused woman with a head injury is found near platform 8 at Howrah Station in Kolkata. In her handbag: a brass key and a folded paper marked “Mira S.”', 'A kind couple, Harish and Lakshmi Sen, say they know her as Mira Sen. At the hospital she gives another name: Anamika Roy. A day later a notice appears claiming the Sens have kidnapped her.', 'Who is she, why did she leave – and who is trying to take control of her again?'],
   "mission" => ['Find out who the woman really is.', 'Explain what happened at the station.', 'Uncover who is trying to get her back – and how.', 'Back up your accusation with at least three document numbers.'],
   "questions" => ['Which name is her legal name?', 'Which papers were written before anyone reported a kidnapping?', 'Did she board the train?', 'Who followed her at the station?', 'Whose phone number is on the “missing” notice?', 'What does she want now?'],
   "suspects" => [[
@@ -74,7 +74,7 @@ return [
     "kind" => 'medical',
     "title" => 'Hospital intake',
     "meta" => '17 March, 07:25',
-    "body" => '<p>Patient gives the name <b>Anamika Roy</b>, age 28. Staff note disorientation after a head injury. She keeps saying: “Do not contact Kabir.”</p><p class="note">Second entry: “Patient asks for a private room and an independent advocate.”</p>',
+    "body" => '<p>Patient gives the name Anamika Roy, age 28. Staff note disorientation after a head injury. She keeps saying: “Do not contact Kabir.”</p><p class="note">Second entry: “Patient asks for a private room and an independent advocate.”</p>',
    ],
    "E03" => [
     "kind" => 'medical',
@@ -133,7 +133,7 @@ return [
     "kind" => 'photo',
     "title" => 'CCTV review',
     "meta" => 'Station cameras',
-    "body" => '<p>At 05:26 a person in a pale blue shirt enters the east stairwell 17 seconds after the woman. A street camera later shows the same man getting into a car registered to <b>Kabir Roy’s office</b>.</p><p class="note">The face cannot be identified with certainty.</p>',
+    "body" => '<p>At 05:26 a person in a pale blue shirt enters the east stairwell 17 seconds after the woman. A street camera later shows the same man getting into a car registered to Kabir Roy’s office.</p><p class="note">The face cannot be identified with certainty.</p>',
     "img" => [
      "file" => 'the-second-name/stairwell.jpg',
      "caption" => 'East stairwell, 05:26',
@@ -150,7 +150,7 @@ return [
     "kind" => 'report',
     "title" => 'The “missing person” notice',
     "meta" => 'Submitted 18 March',
-    "body" => '<p>A printed notice calls the woman “Mira Sen” and claims the Sen couple kidnapped her. Its contact number belongs to a <b>private investigator hired by Kabir Roy</b>.</p><p class="note">The notice appeared one day before the official missing-person investigation.</p>',
+    "body" => '<p>A printed notice calls the woman “Mira Sen” and claims the Sen couple kidnapped her. Its contact number belongs to a private investigator hired by Kabir Roy.</p><p class="note">The notice appeared one day before the official missing-person investigation.</p>',
    ],
    "E14" => [
     "kind" => 'report',
@@ -162,7 +162,7 @@ return [
     "kind" => 'lab',
     "title" => 'Identity check',
     "meta" => 'Official registration cross-check · 20 March',
-    "body" => '<p>A protected comparison of birth-registration and biometric records matches the patient to <b>Anamika Roy</b>. There is no registered “Mira Sen” matching her.</p><p class="note">The identity data is restricted and has not been given to Kabir Roy.</p>',
+    "body" => '<p>A protected comparison of birth-registration and biometric records matches the patient to Anamika Roy. There is no registered “Mira Sen” matching her.</p><p class="note">The identity data is restricted and has not been given to Kabir Roy.</p>',
    ],
   ],
   "checkpoints" => [

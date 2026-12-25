@@ -17,8 +17,8 @@ return [
  'cast' => true,
  'cover' => ['file' => 'the-blue-folder/cover.jpg', 'prompt' => 'Moody cinematic illustration of a blue cardboard document folder lying on a glass desk in a dark modern office at night, technical drawings of a battery cell spilling out, a laptop glow and city lights through a rainy window, cool blue palette with one warm desk lamp, corporate espionage thriller mood, no people, no readable text, 4:3'],
  'intro' => [
-  'NordVektor, a green-energy company in Aarhus, loses a major contract when its rival <b>Helion</b> unveils an almost identical design on 17 September 2026 at 09:00.',
-  'The security team quickly finds a download of the design from chief engineer <b>Nadia Lund</b>’s account the evening before. The case looks obvious. But Nadia insists that someone is planting evidence.',
+  'NordVektor, a green-energy company in Aarhus, loses a major contract when its rival Helion unveils an almost identical design on 17 September 2026 at 09:00.',
+  'The security team quickly finds a download of the design from chief engineer Nadia Lund’s account the evening before. The case looks obvious. But Nadia insists that someone is planting evidence.',
   'Find the real leak – and decide who used the company’s trust as cover.',
  ],
  'mission' => [
@@ -50,17 +50,17 @@ return [
  ],
  'docs' => [
   'A01' => ['kind' => 'report', 'title' => 'Incident report NV-441', 'meta' => 'NordVektor security team', 'body' => '
-    <dl class="rows"><dt>What</dt><dd>NordVektor’s design ‘VektorCell 4’ was shown by the rival Helion</dd><dt>When</dt><dd>17 September, 09:00</dd><dt>Download</dt><dd>16 September, <b>21:13</b>, user <b>NADIA.L</b></dd><dt>File fetched</dt><dd>VC4-42 from engineering/final</dd></dl>
+    <dl class="rows"><dt>What</dt><dd>NordVektor’s design ‘VektorCell 4’ was shown by the rival Helion</dd><dt>When</dt><dd>17 September, 09:00</dd><dt>Download</dt><dd>16 September, 21:13, user NADIA.L</dd><dt>File fetched</dt><dd>VC4-42 from engineering/final</dd></dl>
     <p class="note">The rival’s file has the same diagrams as NordVektor’s internal design document.</p>'],
   'A02' => ['kind' => 'lab', 'title' => 'The file’s fingerprint', 'meta' => 'Checksum comparison', 'body' => '
-    ' . gn_t([['Leaked PDF (shown by Helion)', '<b>8D42</b>', 'identical figures, different page numbers, one extra footnote'], ['NordVektor’s latest approved engineering PDF', '<b>4AC1</b>', '–']], ['File', 'Fingerprint', 'Note']) . '
+    ' . gn_t([['Leaked PDF (shown by Helion)', '8D42', 'identical figures, different page numbers, one extra footnote'], ['NordVektor’s latest approved engineering PDF', '4AC1', '–']], ['File', 'Fingerprint', 'Note']) . '
     '],
   'A03' => ['kind' => 'calendar', 'title' => 'Nadia’s timeline', 'meta' => 'Wednesday 16 September', 'body' => '
     <table class="cal"><tr><td>20:48</td><td>Nadia leaves the building (door log).</td></tr><tr><td>20:57</td><td>Bus card swiped at Sondergade.</td></tr>
     <tr><td>21:04–21:31</td><td>Video call with her sister from her private tablet.</td></tr></table>
     <p class="note">Nadia denies any download.</p>'],
   'A04' => ['kind' => 'log', 'title' => 'VPN overview', 'meta' => '16 September', 'body' => '
-    ' . gn_t([['21:13', 'Login as NADIA.L', 'From an IP the company knows as an external cloud server'], ['', 'Method', '<b>Token refresh</b> – no new password, no MFA'], ['', 'Token issued', '3 September, from the company’s test environment']], ['Time', 'Event', 'Details']) . ''],
+    ' . gn_t([['21:13', 'Login as NADIA.L', 'From an IP the company knows as an external cloud server'], ['', 'Method', 'Token refresh – no new password, no MFA'], ['', 'Token issued', '3 September, from the company’s test environment']], ['Time', 'Event', 'Details']) . ''],
   'A05' => ['kind' => 'list', 'title' => 'Access groups', 'meta' => 'Who can read what', 'body' => '
     ' . gn_t([['engineering/final', 'Nadia Lund (read)'], ['compliance/audit', 'Rikke Falck, Henrik Dahl (read)'], ['marketing/launch', 'Lea Storm, Emil Friis'], ['all areas', 'IT (Oskar) can manage access, but cannot read the encrypted audit archive without a separate key']], ['Area', 'Access']) . ''],
   'A06' => ['kind' => 'messages', 'title' => 'Henrik’s internal email', 'meta' => '16 September, 18:22', 'body' => '
@@ -69,10 +69,10 @@ return [
     <p>Lea met Helion’s sales director at a public industry conference. She says they only talked industry politics.</p>
     <p class="note">According to the conference’s open meeting calendar they sat together for 12 minutes.</p>'],
   'B01' => ['kind' => 'list', 'title' => 'Version list', 'meta' => 'VektorCell 4 design document', 'body' => '
-    ' . gn_t([['engineering/final', 'VC4-42', '11 Sept', '16', 'none', '4AC1'], ['compliance/audit', '<b>VC4-42-A</b>', '14 Sept', '<b>17</b>', '‘Kestrel-7 test cell’', '<b>8D42</b>']], ['Area', 'Version', 'Exported', 'Pages', 'Footnote', 'Fingerprint']) . '
+    ' . gn_t([['engineering/final', 'VC4-42', '11 Sept', '16', 'none', '4AC1'], ['compliance/audit', 'VC4-42-A', '14 Sept', '17', '‘Kestrel-7 test cell’', '8D42']], ['Area', 'Version', 'Exported', 'Pages', 'Footnote', 'Fingerprint']) . '
     <p class="note">The leaked PDF has 17 pages and the Kestrel-7 footnote.</p>'],
   'B02' => ['kind' => 'log', 'title' => 'Export journal', 'meta' => '16 September', 'body' => '
-    ' . gn_t([['19:48', 'VC4-42-A exported from compliance/audit', 'user <b>RFALCK</b> · session C-884 · PDF/A · destination ‘internal review’']], ['Time', 'Event', 'Details']) . '
+    ' . gn_t([['19:48', 'VC4-42-A exported from compliance/audit', 'user RFALCK · session C-884 · PDF/A · destination ‘internal review’']], ['Time', 'Event', 'Details']) . '
     <p class="note">No export from engineering/final after 17:30. (The 21:13 download from NADIA.L fetched the 16-page VC4-42.)</p>'],
   'B03' => ['kind' => 'calendar', 'title' => 'Compliance calendar', 'meta' => 'Rikke Falck · 16 September', 'body' => '
     <table class="cal"><tr><td>All day</td><td>Home office</td></tr><tr><td>19:40–20:02</td><td>Quarterly audit export</td></tr></table>
@@ -85,20 +85,20 @@ return [
     <p class="msg out"><span>Oskar Moller</span>Security risk. The token must only be used in the sandbox.</p>
     <p class="msg in"><span>Rikke Falck</span>My responsibility.</p></div>'],
   'B06' => ['kind' => 'report', 'title' => 'Cloud provider account overview', 'body' => '
-    <p>The external IP used at 21:13 belongs to NordVektor’s own <b>test sandbox</b>, set up in <b>Rikke’s department</b>.</p>
+    <p>The external IP used at 21:13 belongs to NordVektor’s own test sandbox, set up in Rikke’s department.</p>
     '],
   'B07' => ['kind' => 'report', 'title' => 'Print service receipt', 'meta' => 'CopyPoint', 'body' => '
-    <dl class="rows"><dt>16 Sept, 20:06</dt><dd>A 17-page file placed in the upload queue</dd><dt>Customer</dt><dd><b>RFalck Consulting</b></dd><dt>Collection code</dt><dd>K7</dd><dt>Paid</dt><dd>Private card ending 6208</dd></dl>'],
+    <dl class="rows"><dt>16 Sept, 20:06</dt><dd>A 17-page file placed in the upload queue</dd><dt>Customer</dt><dd>RFalck Consulting</dd><dt>Collection code</dt><dd>K7</dd><dt>Paid</dt><dd>Private card ending 6208</dd></dl>'],
   'C01' => ['kind' => 'audit', 'title' => 'Rikke’s payment overview', 'body' => '
-    <dl class="rows"><dt>15 Sept</dt><dd>RFalck Consulting receives <b>185,000 kr.</b> from Northcap Advisory for ‘market diligence’</dd><dt>Account</dt><dd>Opened three months ago</dd></dl>
+    <dl class="rows"><dt>15 Sept</dt><dd>RFalck Consulting receives 185,000 kr. from Northcap Advisory for ‘market diligence’</dd><dt>Account</dt><dd>Opened three months ago</dd></dl>
     <p class="note">The payment is not registered as approved side employment.</p>'],
   'C02' => ['kind' => 'report', 'title' => 'Northcap registration', 'meta' => 'Public company register, 1 August', 'body' => '
-    <p>Northcap Advisory is adviser to <b>Helion’s investor group</b> – not an independent technical auditor.</p>'],
+    <p>Northcap Advisory is adviser to Helion’s investor group – not an independent technical auditor.</p>'],
   'C03' => ['kind' => 'photo', 'title' => 'CopyPoint collection log', 'meta' => '16 September',
     'img' => ['file' => 'the-blue-folder/copypoint-cam.jpg', 'caption' => 'CopyPoint counter camera, 20:29', 'prompt' => 'Grainy colour CCTV still from above a print-shop counter at night, a person in a long dark coat seen from behind and the side, face hidden by a raised collar, holding a bright yellow document folder, stacks of paper and a large copier in the background, security-camera look, no readable text'],
     'body' => '
     {{IMG}}
-    <p><b>20:29</b>: code K7 collected by a person whose booking name is <b>R. Falck</b>.</p>
+    <p>20:29: code K7 collected by a person whose booking name is R. Falck.</p>
     <p class="note">The camera shows a dark coat and a yellow folder, but no certain face identification.</p>'],
   'C04' => ['kind' => 'interview', 'title' => 'Oskar’s statement', 'body' => '
     <p>“I warned about T-19, but I had no rights to compliance/audit. The fake engineering download is an attack on Nadia’s alibi. No technician can tell where someone physically was from a token refresh alone.”</p>'],

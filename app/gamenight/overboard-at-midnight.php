@@ -17,7 +17,7 @@ return [
  'cast' => true,
  'cover' => ['file' => 'overboard-at-midnight/cover.jpg', 'prompt' => 'Cinematic illustration of the empty aft deck of a large overnight ferry at night, a single leather shoe lying by the white railing, black sea and the ship’s churning wake under a cold moon, deck lamps glowing, noir mood, deep blue and amber palette, no people, no text, 4:3'],
  'intro' => [
-  'The <b>MS Nordlys</b> sails from Kiel at 19:00 and reaches Oslo at 09:45. Among the passengers: <b>Henrik Sand</b>, 41, heir to a shipping fortune, travelling with his girlfriend, his half-sister and his business partner.',
+  'The MS Nordlys sails from Kiel at 19:00 and reaches Oslo at 09:45. Among the passengers: Henrik Sand, 41, heir to a shipping fortune, travelling with his girlfriend, his half-sister and his business partner.',
   'At 07:10 Henrik is missing. His cabin bed is untouched, and at 05:30 a deckhand found one of his shoes by the rail on deck 7 aft. The captain has turned the ship around to search – and asked you to find out what happened before she docks.',
  ],
  'mission' => [
@@ -55,9 +55,9 @@ return [
     <div class="chat"><p class="msg out"><span>00:58 · Henrik → Lea</span>Going up to the back deck to sort out the money thing. Won’t be long. Don’t wait up.</p><p class="msg in"><span>01:02 · Lea</span>Ok. Be nice 😘 I’m still at the bar.</p></div>
     <p class="note">The phone’s last connection: 01:13, aft deck Wi-Fi point.</p>'],
   'A03' => ['kind' => 'photo', 'title' => 'Aft deck camera', 'meta' => 'Deck 7, camera 12 (night mode)', 'img' => ['file' => 'overboard-at-midnight/deck.jpg', 'caption' => 'Camera 12 at 01:14', 'prompt' => 'Grainy black and white night-vision CCTV still of a ferry’s aft deck, two blurred figures by the railing, one in a pale jacket, one in a dark hooded coat, faces not visible, ship wake behind, timestamp-style framing without readable text, 4:3'], 'body' => '
-    <p><b>01:14</b> – two figures at the rail: one in a pale jacket, one in a <b>dark hooded coat</b>. Faces not visible.</p>
-    <p><b>01:16</b> – only the figure in the dark coat, walking towards the deck door.</p>
-    <p><b>01:17</b> – deck empty.</p>
+    <p>01:14 – two figures at the rail: one in a pale jacket, one in a dark hooded coat. Faces not visible.</p>
+    <p>01:16 – only the figure in the dark coat, walking towards the deck door.</p>
+    <p>01:17 – deck empty.</p>
     {{IMG}}'],
   'A04' => ['kind' => 'list', 'title' => 'Henrik’s party', 'meta' => 'Booking, deck 7 and 8', 'body' => '
     ' . gn_t([['Henrik Sand', '7112', 'Cream linen jacket at dinner'], ['Lea Horn', '7112', 'Girlfriend'], ['Ingrid Sand', '8020', 'Half-sister'], ['Paul Meyer', '7140', 'Business partner']], ['Name', 'Cabin', 'Note']) . ''],
@@ -85,17 +85,17 @@ return [
   'C01' => ['kind' => 'interview', 'title' => 'The business partner', 'meta' => 'Paul Meyer', 'body' => '
     <p>“I went out for a cigarette at about ten past one. Henrik was at the rail with a woman in a dark hooded coat – I assumed it was Lea and left them to it. I was back inside within a few minutes. When I left him he was alive.”</p>'],
   'C02' => ['kind' => 'report', 'title' => 'Search of cabin 7140', 'meta' => 'Ship’s security', 'body' => '
-    <p>In the wardrobe: a <b>navy hooded coat</b>, still damp, with salt spray on the shoulders. One button torn off.</p>
+    <p>In the wardrobe: a navy hooded coat, still damp, with salt spray on the shoulders. One button torn off.</p>
     <p class="note">Found on deck 7 aft, by the rail: a navy coat button.</p>'],
   'C03' => ['kind' => 'audit', 'title' => 'Loan agreement', 'meta' => 'Sand Shipping / Meyer Logistics', 'body' => '
-    <p>Henrik Sand lent Paul Meyer’s company <b>€2,000,000</b>. Repayment due 1 October. Unpaid.</p>
+    <p>Henrik Sand lent Paul Meyer’s company €2,000,000. Repayment due 1 October. Unpaid.</p>
     <p class="note">Email, Henrik to Paul, 10 Nov: “Pay by Friday or my lawyers file on Monday. I won’t carry you any longer.”</p>'],
   'C04' => ['kind' => 'audit', 'title' => 'Partnership insurance', 'meta' => 'Joint venture policy', 'body' => '
-    <p>Key-person cover on Henrik Sand: <b>€3,000,000</b>, paid to the joint venture – which Paul Meyer controls alone if Henrik dies. On his death the loan is also written off against the policy.</p>'],
+    <p>Key-person cover on Henrik Sand: €3,000,000, paid to the joint venture – which Paul Meyer controls alone if Henrik dies. On his death the loan is also written off against the policy.</p>'],
   'C05' => ['kind' => 'interview', 'title' => 'The girlfriend', 'meta' => 'Lea Horn', 'body' => '
     <p>“We had a row at dinner, I admit it. But I was at the bar until it closed – ask Svea. I don’t even own a dark coat; I was wearing a red dress.”</p>'],
   'C06' => ['kind' => 'note', 'title' => 'Smokers’ corner', 'meta' => 'Ship’s rules', 'body' => '
-    <p>Smoking is permitted only on <b>deck 9, port side</b>. Deck 7 aft is non-smoking and has no ashtrays.</p>
+    <p>Smoking is permitted only on deck 9, port side. Deck 7 aft is non-smoking and has no ashtrays.</p>
     <p class="note">No cigarette ends were found on deck 7 aft in the morning.</p>'],
  ],
  'checkpoints' => [

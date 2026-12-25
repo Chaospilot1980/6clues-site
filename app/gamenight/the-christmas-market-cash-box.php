@@ -17,8 +17,8 @@ return [
  'cast' => true,
  'cover' => ['file' => 'the-christmas-market-cash-box/cover.jpg', 'prompt' => 'Cinematic illustration of a snowy town Christmas market at night, wooden stalls with fairy lights, a big decorated tree in the square, and in the foreground a small wooden office cabin with its door ajar and an empty open cash box on the counter inside, cosy yet suspicious mood, warm gold and deep green palette, no people, no text, 4:3'],
  'intro' => [
-  'Saturday night at the <b>Ashby Christmas Market</b>. Forty stalls, mulled wine, a Santa’s grotto and, at seven o’clock, the big lights switch-on. All evening the stalls drop their charity takings into a cash box in the organiser’s cabin.',
-  'At 19:15 the organiser goes to bank the money. The cabin is shut, the keypad untouched – and the cash box, with <b>£8,200</b> for the children’s hospice, has gone. The market committee has asked you to find it before Monday’s newspaper does.',
+  'Saturday night at the Ashby Christmas Market. Forty stalls, mulled wine, a Santa’s grotto and, at seven o’clock, the big lights switch-on. All evening the stalls drop their charity takings into a cash box in the organiser’s cabin.',
+  'At 19:15 the organiser goes to bank the money. The cabin is shut, the keypad untouched – and the cash box, with £8,200 for the children’s hospice, has gone. The market committee has asked you to find it before Monday’s newspaper does.',
  ],
  'mission' => [
   'Work out when the cash box was taken.',
@@ -52,10 +52,10 @@ return [
     <dl class="rows"><dt>18:30</dt><dd>Maggie counts the box: £8,200. Locks the cabin.</dd><dt>19:15</dt><dd>Maggie returns to bank the money – box gone</dd></dl>
     <p class="note">No damage to the door, the keypad or the window.</p>'],
   'A02' => ['kind' => 'log', 'title' => 'Cabin keypad log', 'meta' => 'Organiser’s cabin', 'body' => '
-    ' . gn_t([['18:30', 'Locked', 'Code entered'], ['18:42', '<b>Opened</b>', 'Code entered'], ['18:45', 'Locked', 'Code entered'], ['19:15', 'Opened', 'Code entered']], ['Time', 'Door', 'Method']) . '
+    ' . gn_t([['18:30', 'Locked', 'Code entered'], ['18:42', 'Opened', 'Code entered'], ['18:45', 'Locked', 'Code entered'], ['19:15', 'Opened', 'Code entered']], ['Time', 'Door', 'Method']) . '
     <p class="note">The keypad does not record whose code was used – there is only one code.</p>'],
   'A03' => ['kind' => 'photo', 'title' => 'The cabin', 'meta' => 'Police photo, Saturday 19:40', 'img' => ['file' => 'the-christmas-market-cash-box/cabin.jpg', 'caption' => 'Inside the organiser’s cabin', 'prompt' => 'Inside a small wooden Christmas market office cabin at night, a desk with an empty space where a box stood, a red Santa sack hanging on a hook in the corner, a string of fairy lights, a window onto the snowy market, documentary photo style, no readable text, 4:3'], 'body' => '
-    <p>The desk where the cash box stood. On a hook in the corner: <b>Santa’s spare sack</b> and a box of sweets for the grotto.</p>
+    <p>The desk where the cash box stood. On a hook in the corner: Santa’s spare sack and a box of sweets for the grotto.</p>
     {{IMG}}'],
   'A04' => ['kind' => 'calendar', 'title' => 'Evening programme', 'meta' => 'Market poster', 'body' => '
     <dl class="rows"><dt>16:00–20:00</dt><dd>Santa’s grotto (bookings via the photographer)</dd><dt>18:30–19:00</dt><dd>Carols round the tree – Ashby Community Choir</dd><dt>19:00</dt><dd>Lights switch-on by the organiser</dd></dl>'],
@@ -64,13 +64,13 @@ return [
   'A06' => ['kind' => 'list', 'title' => 'Market map notes', 'meta' => 'Committee', 'body' => '
     ' . gn_t([['Organiser’s cabin', 'Behind the grotto, 20 m'], ['Santa’s grotto', 'Corner of the square'], ['Christmas tree & stage', 'Centre of the square'], ['Entrance gate', 'North side'], ['Car park', '400 m south']], ['Place', 'Where']) . ''],
   'B01' => ['kind' => 'report', 'title' => 'Stage video', 'meta' => 'Live stream, town Facebook page', 'body' => '
-    <p>18:30–19:05: Lucy Green conducting the choir at the tree. <b>Maggie Flynn</b> beside the stage with the microphone, introducing each carol, the whole time.</p>'],
+    <p>18:30–19:05: Lucy Green conducting the choir at the tree. Maggie Flynn beside the stage with the microphone, introducing each carol, the whole time.</p>'],
   'B02' => ['kind' => 'receipt', 'title' => 'Entrance gate till', 'meta' => 'Tickets', 'body' => '
     ' . gn_t([['18:35', 'Family ticket', 'N. Price'], ['18:41', '2 adults', 'N. Price'], ['18:44', '1 adult', 'N. Price'], ['18:50', 'Family ticket', 'N. Price']], ['Time', 'Sale', 'Served by']) . ''],
   'B03' => ['kind' => 'log', 'title' => 'Security radio log', 'meta' => 'Raj Patel', 'body' => '
     <dl class="rows"><dt>18:36</dt><dd>“Walking to car park – complaint about blocked exit.”</dd><dt>18:43</dt><dd>“At car park, moving a van.” (car park camera confirms)</dd><dt>18:58</dt><dd>“Back in the square.”</dd></dl>'],
   'B04' => ['kind' => 'list', 'title' => 'Grotto photo bookings', 'meta' => 'Grotto photographer', 'body' => '
-    ' . gn_t([['18:20', 'The Ahmeds'], ['18:28', 'The Coopers'], ['18:35–18:52', '<b>“Santa is feeding the reindeer – back soon!”</b>'], ['18:52', 'The Lis'], ['19:00', 'The Murphys']], ['Time', 'Family']) . ''],
+    ' . gn_t([['18:20', 'The Ahmeds'], ['18:28', 'The Coopers'], ['18:35–18:52', '“Santa is feeding the reindeer – back soon!”'], ['18:52', 'The Lis'], ['19:00', 'The Murphys']], ['Time', 'Family']) . ''],
   'B05' => ['kind' => 'interview', 'title' => 'The mulled wine seller', 'meta' => 'Elsa Berg', 'body' => '
     <p>“I was at my stall all night – my till shows it. About twenty to seven I saw Santa walking round the back of the grotto towards the cabins with his sack over his shoulder. I thought he was fetching more sweets.”</p>
     <p class="note">Elsa’s stall till: sales every few minutes from 18:00 to 19:30.</p>'],
@@ -81,7 +81,7 @@ return [
   'C02' => ['kind' => 'letter', 'title' => 'Letter in Harry’s coat', 'meta' => 'From his landlord', 'body' => '
     <p class="handwriting">Mr Knight – you are now £2,900 behind with the rent. If it is not paid in full by Monday 8 December I will start eviction proceedings. This is your final warning.</p>'],
   'C03' => ['kind' => 'report', 'title' => 'Search of the grotto', 'meta' => 'Police, Saturday 20:15', 'body' => '
-    <p>Behind the grotto’s back curtain: Santa’s main sack. Inside, under the sweets: <b>three paper money bands</b> printed “Ashby Market – Charity”, and £600 in notes.</p>'],
+    <p>Behind the grotto’s back curtain: Santa’s main sack. Inside, under the sweets: three paper money bands printed “Ashby Market – Charity”, and £600 in notes.</p>'],
   'C04' => ['kind' => 'interview', 'title' => 'The assistant', 'meta' => 'Noah Price', 'body' => '
     <p>“Yes, I know the code, and yes, I’m broke – I’m a student. But I was on the gate all evening selling tickets. I couldn’t leave it for a second; there were queues.”</p>'],
   'C05' => ['kind' => 'note', 'title' => 'Cash-box bands', 'meta' => 'Market treasurer', 'body' => '

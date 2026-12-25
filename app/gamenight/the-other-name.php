@@ -17,8 +17,8 @@ return [
  'cast' => true,
  'cover' => ['file' => 'the-other-name/cover.jpg', 'prompt' => 'Cinematic illustration of an empty ferry quay at dawn in a small Scandinavian harbour town, cold blue mist over the water, a lone woman seen from behind in a thin coat standing by a ticket machine, an old brass locker key with a stamped number tag in the foreground on wet concrete, muted blue and grey palette with a faint yellow sunrise, quiet and uneasy mood, no readable text, 4:3'],
  'intro' => [
-  'At 05:42 on 3 March 2026, a confused woman is found by the ticket machine on the ferry quay in <b>Sundby</b> – no bag, no phone, no name. She slowly starts calling herself <b>Liv</b>, and Signe Birk gives her a room and work at her small guesthouse.',
-  'Eight months later, in October, an anonymous envelope arrives at the guesthouse. Inside is a photo of Liv at a yellow gate with a small boy, and on the back: <b>YOU PROMISED TO COME BACK</b>. At the same time, strangers begin asking for her – and a man turns up who says he is her husband.',
+  'At 05:42 on 3 March 2026, a confused woman is found by the ticket machine on the ferry quay in Sundby – no bag, no phone, no name. She slowly starts calling herself Liv, and Signe Birk gives her a room and work at her small guesthouse.',
+  'Eight months later, in October, an anonymous envelope arrives at the guesthouse. Inside is a photo of Liv at a yellow gate with a small boy, and on the back: YOU PROMISED TO COME BACK. At the same time, strangers begin asking for her – and a man turns up who says he is her husband.',
   'The Birk family want to know who Liv was – and who is trying to fetch her home. <i>Mature theme · 16+: this case deals with a controlling relationship. Nothing graphic is described.</i>',
  ],
  'mission' => [
@@ -51,17 +51,17 @@ return [
  'docs' => [
   'S-01' => ['kind' => 'report', 'title' => 'Ferry guard’s report', 'meta' => '3 March · 05:42', 'body' => '
     <p>A woman of about 35 is sitting by the ticket machine. No ticket, phone or luggage. She asks three times which town she is in.</p>
-    <dl class="rows"><dt>On her wrist</dt><dd>A faded bluish mark</dd><dt>In her pocket</dt><dd>A key stamped with the number <b>218</b></dd><dt>Also</dt><dd>A folded bus ticket dated <b>2 March</b></dd></dl>
+    <dl class="rows"><dt>On her wrist</dt><dd>A faded bluish mark</dd><dt>In her pocket</dt><dd>A key stamped with the number 218</dd><dt>Also</dt><dd>A folded bus ticket dated 2 March</dd></dl>
     <p class="note">The guard called an ambulance at 05:49. The woman was taken to the emergency department in Sundby with no name.</p>'],
   'S-02' => ['kind' => 'medical', 'title' => 'Emergency department notes', 'meta' => 'Sundby Hospital · 3 March', 'body' => '
     <p>Mild concussion and a small injury at the hairline. The cause cannot be determined – a fall on the icy quay cannot be ruled out.</p>
     <p>The patient cannot remember her name or address. She reads, counts and talks about her childhood without difficulty, but struggles to recall the last few months.</p>
     '],
   'S-03' => ['kind' => 'report', 'title' => 'Bus ticket – route 71', 'body' => '
-    <dl class="rows"><dt>Bought</dt><dd>2 March, 21:18, at the terminal in <b>Linde</b></dd><dt>Departure</dt><dd>21:40 towards Sundby (the slow route, not the direct evening bus to the ferry)</dd><dt>Ticket no.</dt><dd>…8821</dd></dl>
+    <dl class="rows"><dt>Bought</dt><dd>2 March, 21:18, at the terminal in Linde</dd><dt>Departure</dt><dd>21:40 towards Sundby (the slow route, not the direct evening bus to the ferry)</dd><dt>Ticket no.</dt><dd>…8821</dd></dl>
     <p class="note">Linde is 70 km from Sundby. The bus arrives in Sundby at 23:55.</p>'],
   'S-04' => ['kind' => 'report', 'title' => 'The key marked 218', 'meta' => 'Statement from a locksmith', 'body' => '
-    <p>The key profile is used for the luggage lockers at <b>Linde bus terminal</b>. Number 218 is a locker number, not a room number.</p>
+    <p>The key profile is used for the luggage lockers at Linde bus terminal. Number 218 is a locker number, not a room number.</p>
     <p class="note">The lockers have anonymous access, but the system records the time each locker is opened, locked or tried.</p>'],
   'S-05' => ['kind' => 'photo', 'img' => ['file' => 'the-other-name/yellow-gate.jpg', 'caption' => 'The photo sent to the guesthouse', 'prompt' => 'Faded instant-camera style photograph of a woman in her thirties and a small boy in a yellow raincoat seen from behind, standing hand in hand at a painted yellow wooden garden gate set in a white fence, overcast early-spring day, bare trees, soft washed-out colours, nostalgic and slightly unsettling, faces not visible, no readable text'], 'title' => 'The photo sent to the guesthouse', 'meta' => 'Arrived at the guesthouse 20 October', 'body' => '
     {{IMG}}
@@ -75,37 +75,37 @@ return [
     <tr><td>21 Mar</td><td>Starts helping out at the guesthouse of her own free will.</td></tr>
     <tr><td>20 Oct</td><td>The envelope with the photo arrives. Liv is very upset.</td></tr></table>'],
   'S-07' => ['kind' => 'interview', 'title' => 'Martin Holm’s visit', 'meta' => 'Notes by Signe Birk, 24 October', 'body' => '
-    <p>Martin shows a marriage certificate for <b>Anna Holm</b>, born 1990. He says Anna disappeared after a row, and he wants his wife home.</p>
+    <p>Martin shows a marriage certificate for Anna Holm, born 1990. He says Anna disappeared after a row, and he wants his wife home.</p>
     <p>“I won’t talk to her here. You will hand her over to me. She’s confused – she doesn’t know what’s good for her.”</p>
     <p class="note">The marriage certificate has no photo. Martin refused to leave a phone number.</p>'],
   'S-08' => ['kind' => 'interview', 'title' => 'Interview: Jonas Birk', 'meta' => 'Signe’s son · 25 October', 'body' => '
     <p>“I like Liv, but she’s hiding something. She never wants to be in photos, and she jumps every time the phone rings.”</p>
     <p>“In mid-October a man phoned twice asking if we had a woman of about 35 staying here. I said no. I’d never send her something like that photo – I didn’t even know there was a boy.”</p>'],
   'B-01' => ['kind' => 'log', 'title' => 'Locker 218 – system log', 'meta' => 'Linde bus terminal', 'body' => '
-    ' . gn_t([['2 Mar · 20:56', 'Locker 218 locked with the key', 'Camera: woman in a red raincoat'], ['10 Mar · 11:12', '<b>Failed attempt</b> – wrong key', 'Camera: man in a cap'], ['24 Oct · 14:05', 'Opened with the key, with Liv’s written consent', 'Police present']], ['Time', 'Event', 'Note']) . '
+    ' . gn_t([['2 Mar · 20:56', 'Locker 218 locked with the key', 'Camera: woman in a red raincoat'], ['10 Mar · 11:12', 'Failed attempt – wrong key', 'Camera: man in a cap'], ['24 Oct · 14:05', 'Opened with the key, with Liv’s written consent', 'Police present']], ['Time', 'Event', 'Note']) . '
     <p class="note">Faces cannot be identified on the camera. The original key has been with Liv since she was found.</p>'],
   'B-02' => ['kind' => 'report', 'title' => 'What was in locker 218', 'meta' => 'Opened 24 October with Liv’s consent', 'body' => '
-    <ul class="plain"><li>A receipt from the <b>Havblik crisis centre</b>.</li><li>A child’s drawing signed <b>ELIAS</b>.</li><li>A USB stick in a sealed envelope.</li><li>A red raincoat.</li></ul>
+    <ul class="plain"><li>A receipt from the Havblik crisis centre.</li><li>A child’s drawing signed ELIAS.</li><li>A USB stick in a sealed envelope.</li><li>A red raincoat.</li></ul>
     <p class="note">Liv recognises the drawing straight away. She does not recognise the USB stick.</p>'],
   'B-03' => ['kind' => 'report', 'title' => 'Havblik admission note', 'meta' => 'Havblik crisis centre, Linde', 'body' => '
-    <dl class="rows"><dt>Client</dt><dd>A.H., arrived 27 February with her son <b>Elias, 7</b></dd><dt>Contact</dt><dd>Ada Krog</dd></dl>
+    <dl class="rows"><dt>Client</dt><dd>A.H., arrived 27 February with her son Elias, 7</dd><dt>Contact</dt><dd>Ada Krog</dd></dl>
     <p>On 2 March, at the client’s own request, client and child were moved to two separate temporary addresses for safety reasons. Elias is staying with an approved carer.</p>
     <p class="note">Addresses are never given out.</p>'],
   'B-04' => ['kind' => 'note', 'img' => ['file' => 'the-other-name/drawing.jpg', 'caption' => 'The drawing from locker 218', 'prompt' => 'A child’s wax-crayon drawing on slightly crumpled white paper: a big yellow gate in a fence, a tall stick figure and a small stick figure in a yellow raincoat holding hands, a blue sky with a round sun, naive childlike style, scanned flat, no readable letters'], 'title' => 'The child’s drawing', 'body' => '
     {{IMG}}
-    <p>The drawing shows the same yellow gate as the photo. It is signed <b>ELIAS, 1 MARCH</b>. Beside the gate, in a child’s writing: <b>MUM AND ME</b>.</p>'],
+    <p>The drawing shows the same yellow gate as the photo. It is signed ELIAS, 1 MARCH. Beside the gate, in a child’s writing: MUM AND ME.</p>'],
   'B-05' => ['kind' => 'report', 'title' => 'Text file on the USB stick', 'meta' => 'readme.txt · last changed 2 March, 19:12', 'body' => '
     <p class="quote">If you are reading this, I have left Martin. I am not taking Elias back to him. Contact Ada through Havblik. I have saved the recordings here, because he always says nobody will believe me. – Anna</p>'],
   'B-06' => ['kind' => 'log', 'title' => 'Havblik phone list', 'body' => '
-    ' . gn_t([['2 Mar · 20:14', 'Ada calls Anna – 4 min 12 s'], ['3 Mar · 06:08', 'Ada calls the social worker at <b>Linde</b> Hospital: “Has Anna Holm been brought in?” Answer: no'], ['10 Mar · 11:19', 'Mikkel Gade calls Havblik’s main number and asks for Anna Holm. He is told nothing.']], ['Time', 'Call']) . ''],
+    ' . gn_t([['2 Mar · 20:14', 'Ada calls Anna – 4 min 12 s'], ['3 Mar · 06:08', 'Ada calls the social worker at Linde Hospital: “Has Anna Holm been brought in?” Answer: no'], ['10 Mar · 11:19', 'Mikkel Gade calls Havblik’s main number and asks for Anna Holm. He is told nothing.']], ['Time', 'Call']) . ''],
   'B-07' => ['kind' => 'audit', 'title' => 'Mikkel Gade’s invoice', 'meta' => 'Gade Investigations · to Martin Holm', 'body' => '
-    <dl class="rows"><dt>Job</dt><dd>“Locating spouse”, from 5 March</dd><dt>Expense 10 Mar</dt><dd>Parking, Linde bus terminal, 10:49</dd><dt>Expense 18 Oct</dt><dd><b>Photo print and postage</b></dd><dt>Approved</dt><dd>19 October by M. Holm</dd></dl>'],
+    <dl class="rows"><dt>Job</dt><dd>“Locating spouse”, from 5 March</dd><dt>Expense 10 Mar</dt><dd>Parking, Linde bus terminal, 10:49</dd><dt>Expense 18 Oct</dt><dd>Photo print and postage</dd><dt>Approved</dt><dd>19 October by M. Holm</dd></dl>'],
   'C-01' => ['kind' => 'report', 'title' => 'Recordings on the USB stick', 'meta' => 'Police summary – contents not reproduced', 'body' => '
     <p>Three sound files dated 21, 24 and 27 February.</p>
-    <ul class="plain"><li><b>21 Feb:</b> A man threatens to take Elias away from his mother.</li><li><b>24 Feb:</b> Anna asks him to stay away from her.</li><li><b>27 Feb:</b> Anna says clearly that she is seeking protection.</li></ul>
+    <ul class="plain"><li>21 Feb: A man threatens to take Elias away from his mother.</li><li>24 Feb: Anna asks him to stay away from her.</li><li>27 Feb: Anna says clearly that she is seeking protection.</li></ul>
     '],
   'C-02' => ['kind' => 'report', 'title' => 'Where is the yellow gate?', 'meta' => 'Address check', 'body' => '
-    <p>The yellow gate stands at Havblik’s <b>former premises</b> in Linde – not at Martin’s home. The council’s old photo of the building shows identical gate fittings.</p>
+    <p>The yellow gate stands at Havblik’s former premises in Linde – not at Martin’s home. The council’s old photo of the building shows identical gate fittings.</p>
     <p class="note">The photo was taken on a visiting day at the crisis centre on 1 March, two days before Anna was found in Sundby.</p>'],
   'C-03' => ['kind' => 'interview', 'title' => 'Ada Krog’s written statement', 'meta' => '26 October', 'body' => '
     <p>“Anna had planned to leave the relationship. I helped her with a safety plan, but she took the bus on her own. Elias was placed safely somewhere else.”</p>
@@ -114,7 +114,7 @@ return [
     <p>Anna is an adult and can decide for herself whether to contact Martin. Elias is staying with an approved carer under the temporary safety plan.</p>
     <p class="note">Any reunion between mother and child must be arranged through the social worker – not through the husband who is seeking her out.</p>'],
   'C-05' => ['kind' => 'log', 'title' => 'Photo lab order confirmation', 'meta' => 'Order 55120', 'body' => '
-    ' . gn_t([['18 Oct · 11:40', 'Customer: <b>Mikkel Gade</b> · one photo print + one postage label to Birk Guesthouse, Sundby'], ['', 'Order note printed on the back: “YOU PROMISED TO COME BACK”'], ['19 Oct', 'Posted from Linde']], ['Time', 'Order']) . '
+    ' . gn_t([['18 Oct · 11:40', 'Customer: Mikkel Gade · one photo print + one postage label to Birk Guesthouse, Sundby'], ['', 'Order note printed on the back: “YOU PROMISED TO COME BACK”'], ['19 Oct', 'Posted from Linde']], ['Time', 'Order']) . '
     <p class="note">The original file was taken on 1 March with Anna’s phone and stored in an old family cloud album. Mikkel received it from Martin, who still had the password.</p>'],
   'C-06' => ['kind' => 'messages', 'title' => 'Martin’s messages to Mikkel', 'meta' => 'Handed over by Mikkel Gade’s lawyer', 'body' => '
     <div class="chat"><p class="msg in"><span>18 Oct, 10:06 · Martin → Mikkel</span>She doesn’t believe she’s Anna. Make her unsure. Remind her of the boy. Don’t mention my name.</p>

@@ -17,7 +17,7 @@ return [
  'cast' => true,
  'cover' => ['file' => 'the-silent-stradivarius/cover.jpg', 'prompt' => 'Cinematic illustration of an empty concert hall stage after a performance, a single antique violin lying in an open velvet-lined case under a spotlight, rows of red seats in shadow, dramatic noir mood, warm gold and deep red palette, no people, no text, 4:3'],
  'intro' => [
-  'Friday night at <b>Halvorsen Hall</b>. Soloist Ana Petrov plays the <b>“Aurora”</b>, a Stradivarius from 1721 lent to her by the Lindqvist Foundation. Standing ovation. Two encores.',
+  'Friday night at Halvorsen Hall. Soloist Ana Petrov plays the “Aurora”, a Stradivarius from 1721 lent to her by the Lindqvist Foundation. Standing ovation. Two encores.',
   'At 21:40 the foundation’s curator takes the violin back – and finds a superb modern copy in its case. The real Aurora, insured for €4 million, has vanished. The foundation wants it back quietly. You have one evening.',
  ],
  'mission' => [
@@ -51,30 +51,30 @@ return [
   'A01' => ['kind' => 'report', 'title' => 'Incident note', 'meta' => 'Halvorsen Hall · Friday', 'body' => '
     <dl class="rows"><dt>18:30</dt><dd>Curator inspects the Aurora and hands it to Ana</dd><dt>19:30</dt><dd>Concert begins – first half: Sibelius concerto</dd><dt>20:05–20:25</dt><dd>Interval – violin locked in its case in dressing room 4</dd><dt>20:25</dt><dd>Second half – Bruch concerto, two encores</dd><dt>21:40</dt><dd>Curator finds a copy in the case</dd></dl>'],
   'A02' => ['kind' => 'lab', 'title' => 'Curator’s check, 18:30', 'meta' => 'Clara Voss, Lindqvist Foundation', 'body' => '
-    <p>Aurora examined in dressing room 4. Label, varnish and wood all genuine. Known marks present, including the <b>small chip on the left side of the scroll</b> (since 1890).</p>
+    <p>Aurora examined in dressing room 4. Label, varnish and wood all genuine. Known marks present, including the small chip on the left side of the scroll (since 1890).</p>
     <p class="note">Signed and handed to the soloist at 18:35.</p>'],
   'A03' => ['kind' => 'photo', 'title' => 'Press photos', 'meta' => 'Hall photographer', 'img' => ['file' => 'the-silent-stradivarius/stage.jpg', 'caption' => 'Close-up of the scroll, 20:03', 'prompt' => 'Close-up photograph of the scroll and pegbox of an antique violin under warm stage light, a tiny chip in the varnish visible on the left side of the scroll, shallow depth of field, concert hall bokeh, no readable text, 4:3'], 'body' => '
-    <p><b>20:03</b> – last bars of the Sibelius: chip on the scroll clearly visible.</p>
-    <p><b>20:41</b> – Bruch, slow movement, same angle: <b>scroll undamaged</b>.</p>
+    <p>20:03 – last bars of the Sibelius: chip on the scroll clearly visible.</p>
+    <p>20:41 – Bruch, slow movement, same angle: scroll undamaged.</p>
     {{IMG}}'],
   'A04' => ['kind' => 'lab', 'title' => 'Expert opinion on the copy', 'meta' => 'Foundation expert, Saturday', 'body' => '
-    <p>Superb workmanship. Varnish less than a month old. Every mark of the Aurora reproduced – <b>except the chip on the scroll</b>, which the maker seems to have missed.</p>
+    <p>Superb workmanship. Varnish less than a month old. Every mark of the Aurora reproduced – except the chip on the scroll, which the maker seems to have missed.</p>
     <p class="note">This is the work of a top professional violin maker, made with the original to hand.</p>'],
   'A05' => ['kind' => 'interview', 'title' => 'The soloist', 'meta' => 'Ana Petrov', 'body' => '
     <p>“After the Sibelius I put the Aurora in its case, spun the lock and left it in room 4. Then I went straight to the green room for the radio interview. In the second half it felt… a little brighter. I put it down to nerves.”</p>'],
   'A06' => ['kind' => 'list', 'title' => 'Who was in the building', 'meta' => 'Backstage list', 'body' => '
     ' . gn_t([['Ana Petrov', 'Soloist', 'Dressing room 4'], ['Oskar Dahl', 'Agent', 'Artist pass'], ['Clara Voss', 'Curator', 'Seat 1-12, stalls'], ['Felix Brandt', 'Violin maker (guest)', 'Seat 14-3, stalls'], ['Mei Lin', 'Orchestra leader', 'Dressing room 5'], ['Jonas Eide', 'Stage manager', 'Master key']], ['Name', 'Role', 'Room / access']) . ''],
   'B01' => ['kind' => 'log', 'title' => 'Dressing room door log', 'meta' => 'Corridor B, electronic locks', 'body' => '
-    ' . gn_t([['20:06', 'Room 4', 'Artist pass 1'], ['20:07', 'Room 5', 'Orchestra pass 17'], ['20:11', 'Room 4', '<b>Artist pass 2</b>'], ['20:14', 'Room 4', 'Artist pass 2 (exit)'], ['20:22', 'Room 4', 'Artist pass 1']], ['Time', 'Door', 'Opened by']) . '
+    ' . gn_t([['20:06', 'Room 4', 'Artist pass 1'], ['20:07', 'Room 5', 'Orchestra pass 17'], ['20:11', 'Room 4', 'Artist pass 2'], ['20:14', 'Room 4', 'Artist pass 2 (exit)'], ['20:22', 'Room 4', 'Artist pass 1']], ['Time', 'Door', 'Opened by']) . '
     <p class="note">Master key: not used all evening.</p>'],
   'B02' => ['kind' => 'list', 'title' => 'Pass register', 'meta' => 'Stage door', 'body' => '
     ' . gn_t([['Artist pass 1', 'A. Petrov', '17:45'], ['Artist pass 2', 'O. Dahl', '17:50'], ['Orchestra pass 17', 'M. Lin', '18:10']], ['Pass', 'Signed out by', 'Time']) . '
     <p class="note">Passes are personal. None was reported lost.</p>'],
   'B03' => ['kind' => 'report', 'title' => 'Radio interview', 'meta' => 'Live stream, green room', 'body' => '
-    <p>Ana Petrov on air with the presenter from <b>20:08 to 20:21</b>, on camera throughout.</p>
+    <p>Ana Petrov on air with the presenter from 20:08 to 20:21, on camera throughout.</p>
     <p class="note">The green room is on the floor above corridor B.</p>'],
   'B04' => ['kind' => 'note', 'title' => 'The violin case', 'meta' => 'Foundation case, combination lock', 'body' => '
-    <p>Three-digit combination. Known to: <b>the soloist and her agent</b> (“in case Ana forgets it on tour”). The foundation keeps a sealed copy in Oslo.</p>'],
+    <p>Three-digit combination. Known to: the soloist and her agent (“in case Ana forgets it on tour”). The foundation keeps a sealed copy in Oslo.</p>'],
   'B05' => ['kind' => 'interview', 'title' => 'The orchestra leader', 'meta' => 'Mei Lin', 'body' => '
     <p>“Yes, I was in corridor B at the interval – my own room is number 5, I went to change a string. Ana and I don’t get on; everyone knows that. I never went near room 4.”</p>
     <p class="note">Her pass opened room 5 only (B01).</p>'],
@@ -92,7 +92,7 @@ return [
   'C05' => ['kind' => 'letter', 'title' => 'Letter in Oskar’s hotel room', 'meta' => 'Sent from Geneva', 'body' => '
     <p class="handwriting">Dear Mr Dahl – my client’s offer stands: €1.5 million for the instrument we discussed, no questions and no paperwork. He understands your… difficulties with the bank. Delivery by Sunday.</p>'],
   'C06' => ['kind' => 'audit', 'title' => 'Insurance file', 'meta' => 'Lindqvist Foundation', 'body' => '
-    <p>The Aurora’s insured value was raised from €3.2m to <b>€4m</b> in October – the routine five-yearly valuation, requested by the insurer, not by the curator.</p>
+    <p>The Aurora’s insured value was raised from €3.2m to €4m in October – the routine five-yearly valuation, requested by the insurer, not by the curator.</p>
     <p class="note">The foundation itself receives nothing from a theft: the policy pays only to recover or replace the instrument.</p>'],
  ],
  'checkpoints' => [

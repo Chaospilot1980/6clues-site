@@ -22,7 +22,7 @@ return [
  ],
  'worksheet' => ['Who is responsible for Alexander\'s death?', 'What was the motive?', 'What happened between 22:25 and 22:43?', 'Why was the door locked?', 'Why did the power go out?'],
  'intro' => [
-  'On Saturday 17 October 2026, property investor <b>Alexander Voss</b> invites six people to dinner at Villa Nordlys, his remote house on the Danish coast. Over dinner he announces that tomorrow morning he will publish documents that could ruin several of their lives.',
+  'On Saturday 17 October 2026, property investor Alexander Voss invites six people to dinner at Villa Nordlys, his remote house on the Danish coast. Over dinner he announces that tomorrow morning he will publish documents that could ruin several of their lives.',
   'At 22:43 the power goes out. Seven minutes later the backup supply starts. At 22:52 Alexander is found dead in his study. The door was locked. A window stood ajar. The police first call it an accident.',
   'Three weeks later, Alexander\'s sister hands you the original case file. She is certain her brother\'s death was no accident.',
  ],
@@ -59,19 +59,19 @@ return [
     <p>Based on the first medical assessment, the case was initially registered as a possible fall. Following the sister\'s request, it has been reopened as a suspicious death.</p>'],
   'P02' => ['kind' => 'plan', 'title' => 'Floor plan and access routes', 'body' => '
     {{FLOORPLAN}}
-    <ul class="plain"><li><b>North:</b> Study – one door to the corridor, one window to the garden.</li>
-    <li><b>East:</b> East corridor between dining room and study. Every pass is logged by card reader <b>K2</b>.</li>
-    <li><b>South:</b> Dining room, kitchen and stairs to the bedrooms.</li>
-    <li><b>West:</b> Conservatory with a door to the terrace. Card reader <b>K5</b> at the entrance from the hall.</li>
-    <li><b>Plant room</b> next to the kitchen.</li></ul>
+    <ul class="plain"><li>North: Study – one door to the corridor, one window to the garden.</li>
+    <li>East: East corridor between dining room and study. Every pass is logged by card reader K2.</li>
+    <li>South: Dining room, kitchen and stairs to the bedrooms.</li>
+    <li>West: Conservatory with a door to the terrace. Card reader K5 at the entrance from the hall.</li>
+    <li>Plant room next to the kitchen.</li></ul>
     <p class="note">There is no inside door between the study and the conservatory. The route between them runs through the east corridor and the hall.</p>'],
   'P03' => ['kind' => 'list', 'title' => 'The six guests', 'body' => '
-    <table class="guests"><tr><td><b>Nora Vale</b>, 46</td><td>Business partner. Runs the property company with Alexander.</td></tr>
-    <tr><td><b>Mara Voss</b>, 49</td><td>Ex-wife. In dispute over the prenuptial agreement and wills.</td></tr>
-    <tr><td><b>Elias Lund</b>, 58</td><td>Family lawyer. Manages private company documents.</td></tr>
-    <tr><td><b>Viktor Holm</b>, 39</td><td>House manager. Responsible for the house and its keys.</td></tr>
-    <tr><td><b>Emil Voss</b>, 42</td><td>Alexander\'s younger brother. Owes Alexander money.</td></tr>
-    <tr><td><b>Liv Brandt</b>, 31</td><td>Personal assistant. Has access to calendars and invitations.</td></tr></table>
+    <table class="guests"><tr><td>Nora Vale, 46</td><td>Business partner. Runs the property company with Alexander.</td></tr>
+    <tr><td>Mara Voss, 49</td><td>Ex-wife. In dispute over the prenuptial agreement and wills.</td></tr>
+    <tr><td>Elias Lund, 58</td><td>Family lawyer. Manages private company documents.</td></tr>
+    <tr><td>Viktor Holm, 39</td><td>House manager. Responsible for the house and its keys.</td></tr>
+    <tr><td>Emil Voss, 42</td><td>Alexander\'s younger brother. Owes Alexander money.</td></tr>
+    <tr><td>Liv Brandt, 31</td><td>Personal assistant. Has access to calendars and invitations.</td></tr></table>
     <p>All six were invited to dinner. The other staff left the property at 21:45.</p>'],
   'P04' => ['kind' => 'interview', 'title' => 'Interview: Nora Vale', 'meta' => 'Interviewed 18 October, 09:40', 'body' => '
     <p>“Alexander was angry about an audit question. We agreed to talk the next day. I went to the conservatory at about 22:25 to call my daughter, and I stayed there until after the power cut. I didn\'t go past the study.”</p>
@@ -90,19 +90,19 @@ return [
     <p>“I know the study window has had trouble closing properly before. But nobody could get in through it without forcing it.”</p>
     <p>“I went to the study with Elias at 22:51, opened it with the emergency key and found Alexander.”</p>'],
   'P08' => ['kind' => 'interview', 'title' => 'Interviews: Emil Voss and Liv Brandt', 'meta' => 'Interviewed 18 October', 'body' => '
-    <p><b>Emil Voss:</b> “I called a creditor from the kitchen at about 22:30. I didn\'t want Alexander to hear. I was back in the dining room before the lights went out. I was furious that he refused to lend me more money.”</p>
-    <p><b>Liv Brandt:</b> “I tidied up after dinner and then sat in the library. At about 22:20 Alexander asked me to put a folder marked ORIGINALS on his desk. It held audit papers. I saw him alive at 22:24.”</p>'],
+    <p>Emil Voss: “I called a creditor from the kitchen at about 22:30. I didn\'t want Alexander to hear. I was back in the dining room before the lights went out. I was furious that he refused to lend me more money.”</p>
+    <p>Liv Brandt: “I tidied up after dinner and then sat in the library. At about 22:20 Alexander asked me to put a folder marked ORIGINALS on his desk. It held audit papers. I saw him alive at 22:24.”</p>'],
   'P09' => ['kind' => 'calendar', 'title' => 'Extract from Alexander\'s calendar', 'body' => '
     <p class="cal-day">17 October 2026</p>
     <table class="cal"><tr><td>21:00</td><td>Dinner continues.</td></tr><tr><td>22:25</td><td>Liv delivers ORIGINALS.</td></tr>
-    <tr><td>22:30</td><td><b>N.V.:</b> ‘Go through appendix 417 with no one else present.’ Private meeting in the study.</td></tr>
+    <tr><td>22:30</td><td>N.V.: ‘Go through appendix 417 with no one else present.’ Private meeting in the study.</td></tr>
     <tr><td>23:00</td><td>Call external auditor.</td></tr></table>
     <p class="cal-day">18 October</p><table class="cal"><tr><td>08:30</td><td>Send documents to the board and the auditor.</td></tr></table>
     <p class="note">NOTE added by Alexander at 18:52: ‘N.V. must get the chance to explain herself first.’</p>'],
   'P10' => ['kind' => 'medical', 'title' => 'Preliminary forensic assessment', 'meta' => 'Supplementary note dated 26 October', 'body' => '
     <dl class="rows"><dt>Cause of death</dt><dd>Severe injury from a blow to the back of the head. The injury is not typical of a simple fall from standing.</dd>
-    <dt>Likely time of death</dt><dd><b>Between 22:33 and 22:40</b> on 17 October. The interval is uncertain.</dd></dl>
-    <p>Under the nails of the right hand: traces of <b>dark blue textile</b> and a very small piece of <b>gold-coloured metal</b>. The material has been secured for later analysis.</p>
+    <dt>Likely time of death</dt><dd>Between 22:33 and 22:40 on 17 October. The interval is uncertain.</dd></dl>
+    <p>Under the nails of the right hand: traces of dark blue textile and a very small piece of gold-coloured metal. The material has been secured for later analysis.</p>
     <p>No signs that the deceased survived beyond the power cut at 22:43.</p>'],
   'P11' => ['kind' => 'log', 'title' => 'K2 / K5 access log', 'body' => '
     <p class="log-head">K2 · EAST CORRIDOR</p>
@@ -139,8 +139,8 @@ return [
     <p>The metal fragment is gold-coloured, with a particular alloy and groove profile that match the remaining cufflink on Nora\'s jacket.</p>
     '],
   'P17' => ['kind' => 'audit', 'title' => 'Appendix 417 / accounting irregularity', 'meta' => 'Internal audit sheet – Voss & Vale Properties A/S', 'body' => '
-    <dl class="rows"><dt>Invoice 417</dt><dd>‘Due diligence, Coast Project’</dd><dt>Payee</dt><dd>Helix Advisory</dd><dt>Amount</dt><dd><b>DKK 2,480,000</b></dd></dl>
-    <p>Bank appendix: the receiving account is controlled by the company <b>Vale Invest Holding ApS</b>. Company register copy: Vale Invest Holding ApS is 100% owned by <b>Nora Vale</b>.</p>
+    <dl class="rows"><dt>Invoice 417</dt><dd>‘Due diligence, Coast Project’</dd><dt>Payee</dt><dd>Helix Advisory</dd><dt>Amount</dt><dd>DKK 2,480,000</dd></dl>
+    <p>Bank appendix: the receiving account is controlled by the company Vale Invest Holding ApS. Company register copy: Vale Invest Holding ApS is 100% owned by Nora Vale.</p>
     <p class="quote">Email draft from Alexander, 18:52: ‘This is misuse of company money. Tomorrow the auditor and the board get everything. Nora gets one last chance to explain tonight.’</p>
     '],
   'P18' => ['kind' => 'note', 'title' => 'Note found on the desk', 'body' => '

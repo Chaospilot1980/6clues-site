@@ -19,7 +19,7 @@ return [
    "file" => 'the-silicon-mole/cover.jpg',
    "prompt" => 'Night view of a glass high-rise technology campus in Shenzhen, one lit office floor, rain on the window, cool blue palette with one red accent light, corporate espionage mood, no people, no text, 4:3',
   ],
-  "intro" => ['On the night of 14 June, the CAD files for <b>Project X9</b> – X-Tech’s new semiconductor prototype in Shenzhen – are copied out of the approved repository. At 08:20 the next morning a competitor shows slides with the same secret measurements.', 'The security report blames senior engineer <b>Jian Wu</b>: his badge was logged near the archive at the exact minute of the leak. But the transfer itself came through a remote maintenance account, and a huge supplier payment that same night has the board worried.', 'Who really took the design, how was the engineer framed – and which alarming records have nothing to do with it?'],
+  "intro" => ['On the night of 14 June, the CAD files for Project X9 – X-Tech’s new semiconductor prototype in Shenzhen – are copied out of the approved repository. At 08:20 the next morning a competitor shows slides with the same secret measurements.', 'The security report blames senior engineer Jian Wu: his badge was logged near the archive at the exact minute of the leak. But the transfer itself came through a remote maintenance account, and a huge supplier payment that same night has the board worried.', 'Who really took the design, how was the engineer framed – and which alarming records have nothing to do with it?'],
   "mission" => ['Find out who actually transferred the X9 design.', 'Explain how Jian Wu came to look guilty.', 'Sort the real clues from the alarming but unrelated records.', 'Back up your accusation with at least three document numbers.'],
   "questions" => ['What exactly was copied, and when?', 'Does a badge record prove who was holding the badge?', 'Which record describes the file transfer itself?', 'Where was the owner of the maintenance account during the transfer?', 'Why was the security report changed?', 'Who benefits from the leak?'],
   "suspects" => [[
@@ -64,7 +64,7 @@ return [
     "kind" => 'report',
     "title" => 'Breach declaration',
     "meta" => 'X-Tech · 15 June',
-    "body" => '<p>Project X9 prototype CAD files were copied outside the approved repository at <b>23:47 on 14 June</b>.</p><p>At 08:20 the next day a public competitor presentation showed matching, non-public measurements.</p>',
+    "body" => '<p>Project X9 prototype CAD files were copied outside the approved repository at 23:47 on 14 June.</p><p>At 08:20 the next day a public competitor presentation showed matching, non-public measurements.</p>',
    ],
    "E02" => [
     "kind" => 'log',
@@ -99,7 +99,7 @@ return [
     "kind" => 'log',
     "title" => 'Repository audit trace',
     "meta" => 'Automated · digitally signed',
-    "body" => '<table class="log"><tr><td>23:46:58</td><td>Account EXT-AV requested X9/CAD/master</td></tr><tr><td>23:47:09</td><td>Service gateway issued transfer token <b>9F2</b></td></tr><tr><td>23:47:31</td><td>External destination connected using token 9F2</td></tr></table><p class="note">No command came from Jian Wu’s engineer account.</p>',
+    "body" => '<table class="log"><tr><td>23:46:58</td><td>Account EXT-AV requested X9/CAD/master</td></tr><tr><td>23:47:09</td><td>Service gateway issued transfer token 9F2</td></tr><tr><td>23:47:31</td><td>External destination connected using token 9F2</td></tr></table><p class="note">No command came from Jian Wu’s engineer account.</p>',
     "img" => [
      "file" => 'the-silicon-mole/cad-laptop.jpg',
      "caption" => 'The X9 design on screen',
@@ -128,7 +128,7 @@ return [
     "kind" => 'audit',
     "title" => 'Consultant invoice history',
     "meta" => 'Accounts payable',
-    "body" => '<p>On 15 June Aaron Vale submitted a new offshore consulting invoice for <b>USD 310,000</b>, marked “competitive intelligence research”.</p><p>No X-Tech contract approved such a service. His accounting contact asked for payment through an unrelated company.</p>',
+    "body" => '<p>On 15 June Aaron Vale submitted a new offshore consulting invoice for USD 310,000, marked “competitive intelligence research”.</p><p>No X-Tech contract approved such a service. His accounting contact asked for payment through an unrelated company.</p>',
    ],
    "E11" => [
     "kind" => 'photo',
@@ -151,7 +151,7 @@ return [
     "kind" => 'lab',
     "title" => 'Device artifact',
     "meta" => 'Internal forensics',
-    "body" => '<p>Temporary laptop AV-17 still holds the destination host <b>export-gateway.example</b> and token reference <b>9F2</b>. The laptop was returned to the company on 16 June.</p><p class="note">Jian’s laptop contains no trace of token 9F2.</p>',
+    "body" => '<p>Temporary laptop AV-17 still holds the destination host export-gateway.example and token reference 9F2. The laptop was returned to the company on 16 June.</p><p class="note">Jian’s laptop contains no trace of token 9F2.</p>',
    ],
    "E14" => [
     "kind" => 'interview',
@@ -163,7 +163,7 @@ return [
     "kind" => 'log',
     "title" => 'External gateway receipt',
     "meta" => 'Automated receipt · 15 June',
-    "body" => '<p>export-gateway.example acknowledged a completed archive transfer at <b>23:47:31</b> with session token <b>9F2</b>. The manifest lists X9/CAD/master and five restricted design files.</p><p class="note">The receipt does not name any person.</p>',
+    "body" => '<p>export-gateway.example acknowledged a completed archive transfer at 23:47:31 with session token 9F2. The manifest lists X9/CAD/master and five restricted design files.</p><p class="note">The receipt does not name any person.</p>',
    ],
   ],
   "checkpoints" => [

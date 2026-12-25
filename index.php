@@ -166,6 +166,8 @@ function home(): void {
   </div>
   <?php $md = date('m-d'); if ($md >= '11-15' && $md <= '12-26'): ?>
   <p class="xmas-strip">🎄 <b>Christmas specials:</b> <a href="/christmas-murder-mystery">Christmas murder mysteries</a> · <a href="/christmas-escape-room">Christmas escape rooms</a> · <a href="/christmas-murder-mystery-for-kids">for kids</a> · <a href="/christmas-classroom-activities">for the classroom</a></p>
+  <?php elseif ($md >= '12-27' || $md <= '01-05'): ?>
+  <p class="xmas-strip">🎆 <b>New Year’s Eve:</b> <a href="/new-years-eve-murder-mystery">New Year’s Eve murder mysteries</a> · <a href="/escape/the-midnight-balloons">a family escape room</a> · <a href="/game-night/the-last-countdown">a printable party case</a> · <a href="/new-year-classroom-activities">back to school in January</a></p>
   <?php endif; ?>
 </section>
 <?php endif; ?>

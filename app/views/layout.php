@@ -59,7 +59,7 @@ window.GA4_ID = <?= json_encode($ga) ?>;
       <a href="/mysteries" title="Short whodunits – 10–20 minutes, online or printed">Mysteries</a>
       <a href="/escape" title="Point-and-click escape rooms in your browser – 30–60 minutes">Escape rooms</a>
       <a href="/game-night" title="Printable murder mystery parties for 2–8 players">Game Night</a>
-      <?php $xmas = (int)date('n') >= 11; ?><a href="/seasonal"><?= $xmas ? 'Christmas' : 'Seasonal' ?></a>
+      <?php $smd = date('m-d'); $slab = ($smd >= '11-01' && $smd <= '12-26') ? 'Christmas' : (($smd >= '12-27' || $smd <= '01-05') ? 'New Year' : 'Seasonal'); ?><a href="/seasonal"><?= $slab ?></a>
       <a href="/classroom" title="Everything for teachers">Schools</a>
       <a href="/rankings">Rankings</a>
       <?php else: ?>
@@ -97,7 +97,7 @@ function page_end(): void {
     <nav class="foot-links" aria-label="Find a game">
       <div><b>Play</b><a href="/mysteries">All mysteries</a><a href="/daily">Today’s case</a><a href="/escape">Escape rooms</a><a href="/game-night">Game Night</a><a href="/true-crime-mystery-games">Based on true stories</a><a href="/rankings">Rankings</a></div>
       <div><b>For who?</b><a href="/murder-mystery-for-kids">Kids</a><a href="/free-escape-rooms-for-kids">Escape rooms for kids</a><a href="/murder-mystery-for-teens">Teens</a><a href="/murder-mystery-games-for-adults">Adults</a><a href="/whodunit-puzzles-for-adults">Hard whodunits</a><a href="/classroom">Schools &amp; teachers</a><a href="/class">Pupils: join your class</a></div>
-      <div><b>Occasion</b><a href="/murder-mystery-dinner-party">Dinner party</a><a href="/office-murder-mystery-party">Office &amp; team building</a><a href="/how-to-host-a-murder-mystery-party">How to host a party</a><a href="/christmas-murder-mystery">Christmas</a><a href="/christmas-escape-room">Christmas escape rooms</a><a href="/christmas-murder-mystery-for-kids">Christmas for kids</a><a href="/christmas-classroom-activities">Christmas in the classroom</a><a href="/new-years-eve-murder-mystery">New Year’s Eve</a></div>
+      <div><b>Occasion</b><a href="/murder-mystery-dinner-party">Dinner party</a><a href="/office-murder-mystery-party">Office &amp; team building</a><a href="/how-to-host-a-murder-mystery-party">How to host a party</a><a href="/new-years-eve-murder-mystery">New Year’s Eve</a><a href="/christmas-murder-mystery">Christmas</a><a href="/christmas-escape-room">Christmas escape rooms</a><a href="/christmas-murder-mystery-for-kids">Christmas for kids</a><a href="/christmas-classroom-activities">Christmas in the classroom</a></div>
       <div><b>How to play</b><a href="/detective-games-online">Play online</a><a href="/printable-murder-mystery-games">Print &amp; play</a><a href="/escape-room-at-home">Escape room at home</a><a href="/classroom-escape-room">Escape rooms in class</a><a href="/#how">How it works</a></div>
     </nav>
     <p><a href="/privacy">Privacy &amp; cookies</a> · <a href="#" data-cookie-settings>Cookie settings</a> · <a href="mailto:<?= e(cfg('contact_email')) ?>">Contact</a> · <?= implode(' · ', array_map(fn($l) => '<a href="/?setlang=' . $l . '" data-nolang lang="' . $l . '">' . e(LANGS[$l]) . '</a>', array_filter(array_keys(LANGS), fn($l) => $l !== 'en' && lang_live($l)))) ?></p>

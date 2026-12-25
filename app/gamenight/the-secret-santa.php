@@ -17,8 +17,8 @@ return [
  'cast' => true,
  'cover' => ['file' => 'the-secret-santa/cover.jpg', 'prompt' => 'Cinematic illustration of an office Christmas party at night, a decorated tree in a modern design studio lounge with wrapped presents underneath, one bottle-shaped present in gold paper with little reindeer standing out in the foreground, blurred colleagues with paper crowns and fairy lights in the background, warm red and gold palette, festive but mysterious mood, no faces, no text, 4:3'],
  'intro' => [
-  'Friday 11 December, the Christmas party at <b>Larkfield Design</b>, a London design studio. Seven colleagues, one tree, one rule: everybody brings a wrapped gift for the colleague they drew in the Secret Santa.',
-  'At 21:40 finance director <b>Henrik Dahl</b> collapses in the lounge, twenty minutes after toasting with the cherry liqueur from his Secret Santa gift. The hospital finds a strong sleeping medicine in the bottle. Henrik will be fine – but someone wanted him asleep tonight.',
+  'Friday 11 December, the Christmas party at Larkfield Design, a London design studio. Seven colleagues, one tree, one rule: everybody brings a wrapped gift for the colleague they drew in the Secret Santa.',
+  'At 21:40 finance director Henrik Dahl collapses in the lounge, twenty minutes after toasting with the cherry liqueur from his Secret Santa gift. The hospital finds a strong sleeping medicine in the bottle. Henrik will be fine – but someone wanted him asleep tonight.',
  ],
  'mission' => [
   'Find out who put the sleeping medicine in Henrik’s gift.',
@@ -49,8 +49,8 @@ return [
  ],
  'docs' => [
   'A01' => ['kind' => 'report', 'title' => 'The incident report', 'meta' => 'Police note · Friday night', 'body' => '
-    <p>At 21:40 finance director <b>Henrik Dahl</b> (52) collapses on the sofa in the lounge. Colleagues call an ambulance at 21:41.</p>
-    <dl class="rows"><dt>Ambulance arrives</dt><dd>21:45</dd><dt>Ambulance leaves with Henrik</dt><dd><b>21:52</b></dd><dt>Hospital finding</dt><dd>A strong prescription sleeping medicine, dissolved in the cherry liqueur</dd><dt>Condition</dt><dd>Stable – expected to recover fully</dd></dl>
+    <p>At 21:40 finance director Henrik Dahl (52) collapses on the sofa in the lounge. Colleagues call an ambulance at 21:41.</p>
+    <dl class="rows"><dt>Ambulance arrives</dt><dd>21:45</dd><dt>Ambulance leaves with Henrik</dt><dd>21:52</dd><dt>Hospital finding</dt><dd>A strong prescription sleeping medicine, dissolved in the cherry liqueur</dd><dt>Condition</dt><dd>Stable – expected to recover fully</dd></dl>
     <p class="note">Henrik opened the bottle at the gift exchange (21:00–21:20) and was the only one who drank from it.</p>'],
   'A02' => ['kind' => 'list', 'title' => 'The Secret Santa draw', 'meta' => 'Drawn from a hat · 1 December · kept by Camilla', 'body' => '
     ' . gn_t([['Camilla Berg', 'Peter Holm'], ['Henrik Dahl', 'Louise Frost'], ['Louise Frost', 'Sofie Amini'], ['Mads Kjaer', 'Henrik Dahl'], ['Peter Holm', 'Mads Kjaer'], ['Sofie Amini', 'Tobias Lind'], ['Tobias Lind', 'Camilla Berg']], ['Gives a gift to …', '… this colleague']) . '
@@ -61,18 +61,18 @@ return [
     <p class="note">The name cards are loose cards tied on with ribbon. Seven parcels, seven names – everything was in place at 19:00.</p>'],
   'A04' => ['kind' => 'interview', 'title' => 'Interview: Sofie Amini', 'meta' => 'Studio manager · Friday, 23:00', 'body' => '
     <p>“The tree was in the lounge. Between seven and nine I was mostly at the door letting in the caterers – people were in and out of the lounge all evening.”</p>
-    <p>“At the exchange I got a <b>flat red parcel</b> with my name on it – a heavy book about Danish modernist furniture. Lovely, but a bit of a strange choice for me. Henrik got the gold one.”</p>'],
+    <p>“At the exchange I got a flat red parcel with my name on it – a heavy book about Danish modernist furniture. Lovely, but a bit of a strange choice for me. Henrik got the gold one.”</p>'],
   'A05' => ['kind' => 'interview', 'title' => 'Interview: Mads Kjaer', 'meta' => 'Junior designer · Friday, 23:10', 'body' => '
     <p>“I drew Henrik. He loves furniture design, so I bought him a book on Danish modernism and wrapped it in plain red paper.”</p>
     <p>“And yes – at lunch I said I’d like to ‘put something in his drink’ after he cut my overtime. It was a stupid joke. I would never do it.”</p>'],
   'A06' => ['kind' => 'interview', 'title' => 'Henrik’s statement', 'meta' => 'Hospital · Saturday morning', 'body' => '
-    <p>“My parcel was in <b>gold paper with little reindeer</b>, shaped like a bottle, with a card saying ‘Henrik’. A cherry liqueur – I took a proper glass for the toast.”</p>
+    <p>“My parcel was in gold paper with little reindeer, shaped like a bottle, with a card saying ‘Henrik’. A cherry liqueur – I took a proper glass for the toast.”</p>
     <p>“I worked upstairs in the finance office until about seven, then came down for the party. I don’t remember much after half past nine. On Monday I was going to present a sensitive report to the partners. It’s on the shared drive.”</p>'],
   'B01' => ['kind' => 'log', 'title' => 'Access card log', 'meta' => 'Building system · card H.DAHL', 'body' => '
     ' . gn_t([['08:51', 'Ground floor main door', 'H.DAHL'], ['13:02', 'Ground floor main door', 'H.DAHL'], ['18:40', '4th floor – finance office', 'H.DAHL'], ['22:05', '4th floor – finance office', 'H.DAHL']], ['Time', 'Door', 'Card']) . '
     <p class="note">The party was on the ground floor. Doors on the 4th floor only open with a card after 18:00.</p>'],
   'B02' => ['kind' => 'list', 'title' => 'Hospital property list', 'meta' => 'Admitted 22:14 · H. Dahl', 'body' => '
-    <dl class="rows"><dt>Jacket</dt><dd>Wallet, phone, house keys, a paper crown</dd><dt>Access card</dt><dd><b>Not among his belongings</b></dd></dl>
+    <dl class="rows"><dt>Jacket</dt><dd>Wallet, phone, house keys, a paper crown</dd><dt>Access card</dt><dd>Not among his belongings</dd></dl>
     <p class="note">Henrik always keeps his access card in the inside pocket of his jacket. He had taken the jacket off for the party.</p>'],
   'B03' => ['kind' => 'note', 'title' => 'Sofie’s notes on the evening', 'meta' => 'Written for the police', 'body' => '
     <p class="handwriting">21:41 – Called 999. Camilla sat with Henrik.<br>21:47 – Louise fetched Henrik’s jacket from the cloakroom “for the paramedics”.<br>21:51 – Louise handed the jacket to the paramedics at the door.<br>21:52 – Ambulance gone.</p>
@@ -88,11 +88,11 @@ return [
     <p>On 1 December at lunch everyone drew a name from a hat and wrote it on Camilla’s sheet next to their own name, then signed it. Nobody drew their own name.</p>
     <p class="note">Camilla could not have chosen who gave Henrik a gift – the draw was witnessed by all seven.</p>'],
   'C01' => ['kind' => 'report', 'title' => 'Henrik’s draft report', 'meta' => 'Restored from backup · for the partners, Monday', 'body' => '
-    <p class="quote">“Expense card <b>…4471</b>: 23 claims for client dinners between June and November that never took place – £3,960 in total. I will ask for the card holder to be suspended on Monday.”</p>
+    <p class="quote">“Expense card …4471: 23 claims for client dinners between June and November that never took place – £3,960 in total. I will ask for the card holder to be suspended on Monday.”</p>
     <p class="note">The file was deleted from the shared drive on Friday night. IT found it on the backup.</p>'],
   'C02' => ['kind' => 'receipt', 'title' => 'Receipt from the bin', 'meta' => 'Found in the 4th floor kitchen', 'body' => '
     ' . gn_t([['Friday 11 Dec, 16:12', 'Holloway Wines'], ['Cherry liqueur 50 cl', '£19.00'], ['Gold wrapping paper, reindeer', '£3.50'], ['Paid with card', '…4471']], []) . '
-    <p class="note">Company expense cards are registered to one person each. Card …4471 is registered to <b>L. Frost</b>.</p>'],
+    <p class="note">Company expense cards are registered to one person each. Card …4471 is registered to L. Frost.</p>'],
   'C03' => ['kind' => 'log', 'title' => 'Shared drive log', 'meta' => 'IT · Peter Holm', 'body' => '
     ' . gn_t([['22:06', 'FIN-03 (shared finance PC, 4th floor)', 'Logged in with H.DAHL’s card and PIN'], ['22:08', 'FIN-03', 'File ‘Q4 expense review.docx’ deleted'], ['22:09', 'FIN-03', 'Logged out']], ['Time', 'Computer', 'Event']) . '
     <p class="note">The finance PCs use a card reader plus a 4-digit PIN. Henrik’s PIN was on a sticky note under his keyboard – something his own team had teased him about for months.</p>'],
@@ -103,7 +103,7 @@ return [
     <p class="handwriting">Ladies’ and gents’ toilets, ground floor: CLOSED FOR CLEANING 21:55 – 22:20. Door locked. Please use the 4th floor.</p>
     <p class="note">The cleaner confirms the door was locked the whole time and that nobody asked to come in.</p>'],
   'C06' => ['kind' => 'report', 'title' => 'Monday morning', 'meta' => 'Police note · 08:40', 'body' => '
-    <p>In the shredder bin next to FIN-03 the police find <b>Henrik’s access card</b> and the yellow sticky note with his PIN.</p>
+    <p>In the shredder bin next to FIN-03 the police find Henrik’s access card and the yellow sticky note with his PIN.</p>
     <p class="note">The paramedics confirm they were given only the jacket – nobody handed them an access card.</p>'],
  ],
  'checkpoints' => [

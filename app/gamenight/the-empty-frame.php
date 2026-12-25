@@ -17,8 +17,8 @@ return [
  'cast' => true,
  'cover' => ['file' => 'the-empty-frame/cover.jpg', 'prompt' => 'Cinematic night illustration of an elegant museum gallery, an ornate empty gilt picture frame on a dark red wall lit by a single spotlight, a velvet rope in front, distant party lights through a doorway, art-heist noir mood, deep burgundy and gold palette, no people, no text, 4:3'],
  'intro' => [
-  'On Saturday night the <b>Calder Art Museum</b> holds its winter fundraiser: champagne, a charity auction and two hundred guests in evening dress. At 22:40 the director leads a group of donors into Gallery 4 – and stops dead.',
-  'The heavy gilt frame of <b>“Girl with a Lantern”</b> (Hendrik Vos, 1662) still hangs on the wall. The painting itself is gone. The alarm never sounded. The police think a guest slipped away from the party. The insurer has asked you to find out what really happened.',
+  'On Saturday night the Calder Art Museum holds its winter fundraiser: champagne, a charity auction and two hundred guests in evening dress. At 22:40 the director leads a group of donors into Gallery 4 – and stops dead.',
+  'The heavy gilt frame of “Girl with a Lantern” (Hendrik Vos, 1662) still hangs on the wall. The painting itself is gone. The alarm never sounded. The police think a guest slipped away from the party. The insurer has asked you to find out what really happened.',
  ],
  'mission' => [
   'Find out when the painting really left the wall.',
@@ -49,7 +49,7 @@ return [
  ],
  'docs' => [
   'A01' => ['kind' => 'report', 'title' => 'Incident report', 'meta' => 'Duty manager · Saturday night', 'body' => '
-    <dl class="rows"><dt>22:40</dt><dd>Director Isabel Crane finds the frame in Gallery 4 <b>empty</b></dd><dt>Frame</dt><dd>Still on the wall, screws untouched</dd><dt>Canvas</dt><dd>Cut neatly from its stretcher – <b>gone</b></dd><dt>22:41</dt><dd>Alarm raised by hand; all exits closed</dd></dl>
+    <dl class="rows"><dt>22:40</dt><dd>Director Isabel Crane finds the frame in Gallery 4 empty</dd><dt>Frame</dt><dd>Still on the wall, screws untouched</dd><dt>Canvas</dt><dd>Cut neatly from its stretcher – gone</dd><dt>22:41</dt><dd>Alarm raised by hand; all exits closed</dd></dl>
     <p class="note">Guests searched as they left. Nothing found.</p>'],
   'A02' => ['kind' => 'log', 'title' => 'Alarm system printout', 'meta' => 'Gallery 4 · frame sensor G4-07', 'body' => '
     ' . gn_t([['17:40', 'G4-07 ARMED'], ['17:58', 'G4-07 MAINTENANCE MODE – code 4471'], ['18:20', 'G4-07 ARMED – code 4471'], ['22:41', 'Building alarm – manual']], ['Time', 'Event']) . '
@@ -58,15 +58,15 @@ return [
     <dl class="rows"><dt>17:30–18:00</dt><dd>Press preview, Gallery 4</dd><dt>19:00</dt><dd>Doors open – champagne in the Great Hall</dd><dt>21:00</dt><dd>Charity auction</dd><dt>22:30</dt><dd>Director’s private tour for top donors</dd></dl>
     <p class="note">Gallery 4 is roped off to guests during the party.</p>'],
   'A04' => ['kind' => 'photo', 'title' => 'Event photographer’s contact sheet', 'meta' => 'Three frames', 'img' => ['file' => 'the-empty-frame/preview.jpg', 'caption' => 'Press preview, 17:50', 'prompt' => 'Press preview in an elegant museum gallery, a small Dutch golden age painting of a girl holding a lantern in a large gilt frame on a dark red wall, a few journalists with cameras, warm spotlights, documentary photo style, no readable text, 4:3'], 'body' => '
-    <p><b>17:50</b> – Press preview: “Girl with a Lantern” on the wall in Gallery 4.</p>
-    <p><b>19:15</b> – Gallery 4 doorway, velvet rope across it, lights dimmed.</p>
-    <p><b>22:30</b> – Tom Okafor crossing the service corridor with a stack of large flat boxes.</p>
+    <p>17:50 – Press preview: “Girl with a Lantern” on the wall in Gallery 4.</p>
+    <p>19:15 – Gallery 4 doorway, velvet rope across it, lights dimmed.</p>
+    <p>22:30 – Tom Okafor crossing the service corridor with a stack of large flat boxes.</p>
     {{IMG}}'],
   'A05' => ['kind' => 'list', 'title' => 'Night guard’s round sheet', 'meta' => 'Ravi Mehta', 'body' => '
     ' . gn_t([['20:00', 'Gallery 4', 'Checked from the rope – OK'], ['21:00', 'Gallery 4', 'Checked from the rope – OK'], ['22:00', 'Gallery 4', 'Checked from the rope – OK']], ['Time', 'Room', 'Note']) . '
     <p class="note">During events, Gallery 4 lighting is turned down to 10 %.</p>'],
   'A06' => ['kind' => 'report', 'title' => 'Alarm code policy', 'meta' => 'Security handbook, extract', 'body' => '
-    <p>Every member of staff who may switch sensors to maintenance mode has a <b>personal four-digit code</b>. Codes must never be written down or shared.</p>
+    <p>Every member of staff who may switch sensors to maintenance mode has a personal four-digit code. Codes must never be written down or shared.</p>
     <dl class="rows"><dt>2210</dt><dd>I. Crane</dd><dt>4471</dt><dd>M. Webb</dd><dt>3906</dt><dd>R. Mehta</dd></dl>
     <p class="note">The conservator has no code; when she works on a hung painting, security switches the sensor for her.</p>'],
   'B01' => ['kind' => 'interview', 'title' => 'Head of security’s statement', 'meta' => 'Marcus Webb', 'body' => '
@@ -85,7 +85,7 @@ return [
     <p>“Gallery 4 was roped off and nearly dark. I checked from the rope every hour, like always. You can see the gold frame shining from there – I never thought to look closer.”</p>
     <p class="note">Ravi spent the party at the Great Hall doors; the doorman confirms it.</p>'],
   'B06' => ['kind' => 'report', 'title' => 'Catering delivery note', 'meta' => 'Tom Okafor', 'body' => '
-    <p>Tom’s flat boxes at 22:30 held <b>48 empty canapé trays</b>, carried out to the van for collection. The van was searched at 22:50 and the trays counted.</p>
+    <p>Tom’s flat boxes at 22:30 held 48 empty canapé trays, carried out to the van for collection. The van was searched at 22:50 and the trays counted.</p>
     <p class="note">Each box measured 60 × 40 cm. The painting measures 46 × 38 cm – but the boxes were searched and empty.</p>'],
   'C01' => ['kind' => 'log', 'title' => 'Courier manifest', 'meta' => 'Speedline Fine Art Transport', 'body' => '
     ' . gn_t([['19:31', 'Collection, conservation studio', 'Crate CS-12, “frame samples”', '18 kg'], ['—', 'Signed for by', 'L. Hartmann', ''], ['20:40', 'Address changed by phone', 'From: Antwerp restorer → To: 14 Quay Lane', '']], ['Time', 'Event', 'Item', 'Weight']) . ''],
@@ -97,7 +97,7 @@ return [
   'C04' => ['kind' => 'messages', 'title' => 'Messages on the conservator’s phone', 'meta' => 'Recovered by the police', 'body' => '
     <div class="chat"><p class="msg in"><span>Fri 21:12 · “Q”</span>Our friend is impatient. Saturday as agreed?</p><p class="msg out"><span>Fri 21:15 · Lena</span>She travels Saturday evening, before the party. Quay Lane by ten. Then we are square.</p><p class="msg in"><span>Sat 22:05 · “Q”</span>Arrived. Beautiful. Debt cleared.</p></div>'],
   'C05' => ['kind' => 'audit', 'title' => 'Insurance file', 'meta' => 'Isabel Crane', 'body' => '
-    <p>The museum raised the painting’s insurance from £2 m to £3.5 m last month. Board minutes: the increase was <b>demanded by the insurer</b> after a new valuation, and approved by the full board.</p>
+    <p>The museum raised the painting’s insurance from £2 m to £3.5 m last month. Board minutes: the increase was demanded by the insurer after a new valuation, and approved by the full board.</p>
     <p class="note">Isabel spent the whole party with donors in the Great Hall and ran the auction from 21:00.</p>'],
   'C06' => ['kind' => 'report', 'title' => 'The collector’s letter', 'meta' => 'Sophie Lind to the museum, two weeks earlier', 'body' => '
     <p class="quote">“If the museum is ever forced to sell ‘Girl with a Lantern’, I would pay a fair price and lend it straight back for public display.”</p>
