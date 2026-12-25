@@ -32,8 +32,8 @@ return [
  ],
  'others' => [
   '<b>Marcus</b>’s code was used, but he was at the gym from 17:52 to 18:58 (B01).',
-  '<b>Tom</b>’s flat boxes held 48 empty trays and were searched (B06).',
-  '<b>Isabel</b>’s insurance increase was demanded by the insurer, and she was with donors all evening (C05).',
+  '<b>Tom</b>’s flat boxes held 48 empty trays and were searched (B06); his ‘last job’ message (A07) means he is quitting catering. The box cutter in the cloakroom (B07) was a red herring – the canvas left at 19:31, hours before.',
+  '<b>Isabel</b> called the painting the museum’s only real asset (C07), but the insurance increase was demanded by the insurer, and she was with donors all evening (C05).',
   '<b>Sophie</b> wanted to buy the painting honestly and was beside the auctioneer all evening (C06).',
   '<b>Ravi</b> checked from the rope as usual and stayed at the Great Hall doors (A05, B05).',
  ],

@@ -43,9 +43,9 @@ return [
   ['id' => 'ravi-mehta', 'name' => 'Ravi Mehta', 'role' => 'Night guard'],
  ],
  'packets' => [
-  'START' => ['label' => 'Start folder', 'docs' => ['A01', 'A02', 'A03', 'A04', 'A05', 'A06']],
-  'B' => ['label' => 'Envelope B', 'when' => 'you can say when the painting really left the wall', 'docs' => ['B01', 'B02', 'B03', 'B04', 'B05', 'B06']],
-  'C' => ['label' => 'Envelope C', 'when' => 'you can say how the painting left the building', 'docs' => ['C01', 'C02', 'C03', 'C04', 'C05', 'C06']],
+  'START' => ['label' => 'Start folder', 'docs' => ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07']],
+  'B' => ['label' => 'Envelope B', 'when' => 'you can say when the painting really left the wall', 'docs' => ['B01', 'B02', 'B03', 'B04', 'B05', 'B06', 'B07']],
+  'C' => ['label' => 'Envelope C', 'when' => 'you can say how the painting left the building', 'docs' => ['C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07']],
  ],
  'docs' => [
   'A01' => ['kind' => 'report', 'title' => 'Incident report', 'meta' => 'Duty manager · Saturday night', 'body' => '
@@ -86,7 +86,7 @@ return [
     <p class="note">Ravi spent the party at the Great Hall doors; the doorman confirms it.</p>'],
   'B06' => ['kind' => 'report', 'title' => 'Catering delivery note', 'meta' => 'Tom Okafor', 'body' => '
     <p>Tom’s flat boxes at 22:30 held 48 empty canapé trays, carried out to the van for collection. The van was searched at 22:50 and the trays counted.</p>
-    <p class="note">Each box measured 60 × 40 cm. The painting measures 46 × 38 cm – but the boxes were searched and empty.</p>'],
+    <p class="note">Each box measured 60 × 40 cm.</p>'],
   'C01' => ['kind' => 'log', 'title' => 'Courier manifest', 'meta' => 'Speedline Fine Art Transport', 'body' => '
     ' . gn_t([['19:31', 'Collection, conservation studio', 'Crate CS-12, “frame samples”', '18 kg'], ['—', 'Signed for by', 'L. Hartmann', ''], ['20:40', 'Address changed by phone', 'From: Antwerp restorer → To: 14 Quay Lane', '']], ['Time', 'Event', 'Item', 'Weight']) . ''],
   'C02' => ['kind' => 'list', 'title' => 'Earlier crates from the studio', 'meta' => 'Courier account history', 'body' => '
@@ -95,13 +95,19 @@ return [
   'C03' => ['kind' => 'interview', 'title' => 'The Antwerp restorer', 'meta' => 'Phone note by the insurer', 'body' => '
     <p>“Frame samples? We never asked for any. We haven’t worked with the Calder since spring. No crate has arrived here.”</p>'],
   'C04' => ['kind' => 'messages', 'title' => 'Messages on the conservator’s phone', 'meta' => 'Recovered by the police', 'body' => '
-    <div class="chat"><p class="msg in"><span>Fri 21:12 · “Q”</span>Our friend is impatient. Saturday as agreed?</p><p class="msg out"><span>Fri 21:15 · Lena</span>She travels Saturday evening, before the party. Quay Lane by ten. Then we are square.</p><p class="msg in"><span>Sat 22:05 · “Q”</span>Arrived. Beautiful. Debt cleared.</p></div>'],
+    <div class="chat"><p class="msg in"><span>Fri 21:12 · “Q”</span>Our friend is impatient. Saturday as agreed?</p><p class="msg out"><span>Fri 21:15 · Lena</span>Saturday evening. Before the party gets going. Quay Lane by ten.</p><p class="msg in"><span>Sat 22:05 · “Q”</span>Arrived. Beautiful. We are square.</p></div>'],
   'C05' => ['kind' => 'audit', 'title' => 'Insurance file', 'meta' => 'Isabel Crane', 'body' => '
     <p>The museum raised the painting’s insurance from £2 m to £3.5 m last month. Board minutes: the increase was demanded by the insurer after a new valuation, and approved by the full board.</p>
     <p class="note">Isabel spent the whole party with donors in the Great Hall and ran the auction from 21:00.</p>'],
   'C06' => ['kind' => 'report', 'title' => 'The collector’s letter', 'meta' => 'Sophie Lind to the museum, two weeks earlier', 'body' => '
     <p class="quote">“If the museum is ever forced to sell ‘Girl with a Lantern’, I would pay a fair price and lend it straight back for public display.”</p>
     <p class="note">Sophie stood beside the auctioneer all evening, bidding for the charity lots – three photographs show her there between 21:00 and 22:30.</p>'],
+  'A07' => ['kind' => 'messages', 'title' => 'Tom’s message to his sister', 'meta' => 'Handed over by Tom', 'body' => '
+    <div class="chat"><p class="msg out"><span>Sat 16:02 · Tom</span>Big job tonight at the Calder. After this one I’m out – done with this business for good.</p><p class="msg in"><span>16:05 · Sis</span>About time 😂</p></div>'],
+  'B07' => ['kind' => 'list', 'title' => 'Lost property, Saturday night', 'meta' => 'Cloakroom book', 'body' => '
+    ' . gn_t([['22:55', 'Box cutter, yellow, retractable', 'Great Hall cloakroom, under coat rail 3'], ['23:10', 'Man’s glove, black leather', 'Front steps'], ['23:20', 'Auction paddle no. 17', 'Great Hall']], ['Time', 'Item', 'Found']) . ''],
+  'C07' => ['kind' => 'messages', 'title' => 'Isabel’s email to the chairman', 'meta' => 'Three weeks earlier', 'body' => '
+    <p class="quote">“Unless something changes, we cannot pay the roof repairs next year. Frankly, the Lantern is the only asset we have that is worth anything.”</p>'],
  ],
  'checkpoints' => [
   'A' => ['title' => 'The time', 'prompt' => 'When did the painting really leave the wall – during the party, or before?',
@@ -109,11 +115,11 @@ return [
                      'ok' => 'The frame sensor was switched off from 17:58 to 18:20, and after that nobody looked closer than the rope. Open envelope B.'],
           'hints' => ['The alarm watches the frame. What happened to the alarm before the party?', 'A02: maintenance mode 17:58–18:20. A04 and A05: after 17:50, nobody saw the painting up close.']],
   'B' => ['title' => 'The route', 'prompt' => 'How did the painting leave the building, when every guest was searched?',
-          'gate' => ['q' => 'How did the painting get out?', 'choices' => ['In the caterer’s flat boxes', 'In a courier crate from the conservation studio', 'Under a guest’s coat'], 'answer' => 1,
+          'gate' => ['q' => 'How did the painting get out?', 'choices' => ['In the caterer’s flat boxes', 'In a courier crate', 'Under a guest’s coat', 'Through the roof hatch above Gallery 4'], 'answer' => 1,
                      'ok' => 'Code 4471 was on a note in the conservation studio, and something left that studio by courier at 19:31. Open envelope C.'],
           'hints' => ['Who could have used Marcus’s code – and where was it written?', 'B02 shows where the code was kept; B03 shows who was in that room and who came to collect.']],
   'final' => ['title' => 'The accusation', 'prompt' => 'Who stole “Girl with a Lantern”, how – and why?',
-          'hints' => ['Compare the weight of crate CS-12 with all the earlier crates.', 'C01, C02 and C03 show what was in the crate; C04 shows why.']],
+          'hints' => ['Weigh everything that left the building – and ask the people it was supposedly sent to.', 'Who signed for it, and who changed its address in the middle of the party?']],
  ],
  'accuse' => [
   'culprit_q' => 'Who stole the painting?',
