@@ -79,3 +79,14 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 - 24 Dec 10:43 Scanditech daily run: Chrome offline – no code change (b065346 + 6b80919 still undeployed), no AI check.
 - 25 Dec 10:13 daily run (Chrome offline): /whodunit-puzzles-for-adults answer-first 'In short' (live L3 count, 15–30 min, Case Files 2–4 h) + 3 FAQs (score, hardest case, play with friends) → 5 FAQPage Qs. No browser checks.
 - 25 Dec 10:43 Scanditech daily run: Chrome offline – no code change (b065346 + 6b80919 still undeployed), no AI check.
+
+## 25 Dec 2026 (afternoon, Dennis: "too easy, bold clues, missing images, newsletter never arrived")
+- Difficulty: <b>/<strong> stripped from all Game Night clue files (327) and, at render time, from L2+ mystery evidence/posters (mystery_unbold, applied AFTER translation so i18n hashes stay valid).
+- Escape engine v10: LEVEL from data-level; L2+ modal text unbolds plain <b>/<u>/<strong> only (widgets use <b id=..> – v9 broke them, fixed); L2+ hints cost 5/5/10 min.
+- Rewrote NYE Express + A Table for Two clue text (no spelled-out codes / times). Both Playwright-won.
+- 6 missing Game Night images generated + installed (tools/gamenight_images.md now 0 open).
+- The Snowbound Lodge (L1, partner/solo) live: 4 painted rooms, hotspots calibrated, linked from /free-escape-rooms-for-kids, IndexNow sent.
+- ChatGPT: 10 image chats deleted.
+- New Year newsletter (nl2) queued 14:29 to 354 subscribers; Dennis's copy confirmed in Gmail INBOX 14:30. 25 + 40/run, all Simply replies "250 Ok". /admin/maildiag?q=1 shows queue results (ME rows first).
+- Note: _domainkey has no DKIM record for 6clues.com – SPF+DMARC pass via Simply; consider enabling DKIM at Simply.
+- Open: deeper Game Night difficulty (red herrings / fewer direct statements) not yet done.
