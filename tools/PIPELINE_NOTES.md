@@ -78,3 +78,4 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 - 24 Dec 10:13 daily run (Chrome offline): /office-murder-mystery-party was already answer-first; made it season-proof for January (dropped 'New for December', added Case Files Lot 47 + Villa Nordlys for new-year kick-offs + FAQ 'January kick-off / team day') → 7 FAQPage Qs. No GSC/AI checks/newsletter test (no browser).
 - 24 Dec 10:43 Scanditech daily run: Chrome offline – no code change (b065346 + 6b80919 still undeployed), no AI check.
 - 25 Dec 10:13 daily run (Chrome offline): /whodunit-puzzles-for-adults answer-first 'In short' (live L3 count, 15–30 min, Case Files 2–4 h) + 3 FAQs (score, hardest case, play with friends) → 5 FAQPage Qs. No browser checks.
+- 25 Dec 10:43 Scanditech daily run: Chrome offline – no code change (b065346 + 6b80919 still undeployed), no AI check.
