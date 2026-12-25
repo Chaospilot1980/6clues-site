@@ -8,7 +8,7 @@ declare(strict_types=1);
 const CASEFILES = [
     'lot-47' => [],
     'villa-nordlys' => [],
-    'the-night-crossing' => ['draft' => true],
+    'the-night-crossing' => [],
 ];
 
 function cf_data(string $slug): ?array {
