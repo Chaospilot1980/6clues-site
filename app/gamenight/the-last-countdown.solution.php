@@ -8,7 +8,7 @@ return [
  'evidence' => ['A03', 'A04', 'A05', 'A06', 'A07', 'A08', 'B01', 'B02', 'B03', 'B04', 'B08', 'C01', 'C02', 'C03', 'C04', 'C05', 'C06'],
  'summary' => [
   'The killer is <b>Hannah Price</b>, the club manager. Since June she had been taking rare bottles from the cellar, selling them online as “hp_finewines” and signing the stock book “complete” every month. On 30 December Julian counted the cellar himself and found 14 bottles missing.',
-  'At 23:41 Julian texted her: “Cellar. Straight after the countdown. Bring the stock book.” Hannah knew the DJ counts down from his laptop, which runs fast – at 23:52 she even radioed the firework barge to ask them to fire on the DJ’s countdown, which they refused. So the cheering, the kisses and the “midnight photo” all happened at 23:54, six minutes before real midnight.',
+  'At 23:41 Julian texted the staff group: whoever had been signing the stock book should come to the cellar straight after the countdown and bring it – and only Hannah had signed it (C03). Hannah knew the DJ counts down from his laptop, which runs fast – at 23:52 she even radioed the firework barge to ask them to fire on the DJ’s countdown, which they refused. So the cheering, the kisses and the “midnight photo” all happened at 23:54, six minutes before real midnight.',
   'Julian went down at 23:55 with his personal code. Hannah followed at 23:58 with the staff code, struck him with a magnum at 00:02, took the stock book and left by the exit button at 00:06. Two minutes later she walked into the kitchen from the staff corridor with cellar dust on her red dress and carried the desserts up – and told the police she had watched the whole firework show from the terrace. Everybody, including the killer, was “in the midnight photo” – because it was not taken at midnight.',
  ],
  'conclusions' => [
@@ -16,11 +16,11 @@ return [
   ['Julian died at 00:02 in the cellar, which he entered at 23:55.', 'B03, B04'],
   ['The staff code opened the door at 23:58 and the exit button was pressed at 00:06; only Hannah, Rosa and Marco know the staff code.', 'B03, B08'],
   ['Rosa was pouring champagne on the terrace until 00:05 and Marco never left the kitchen camera – Hannah is missing from the whole firework video.', 'A03, B02, C01'],
-  ['Hannah came out of the staff corridor at 00:08 with cellar dust on her dress, and red silk was caught on rack C – her claim to have watched the fireworks is false.', 'A04, C01, C02, C06'],
+  ['Hannah came out of the staff corridor at 00:08 with grey dust on her hem (Marco took it for flour – it is the cellar’s brick dust), and red silk was caught on rack C; only Hannah wore red silk (A03). Her claim to have watched the fireworks is false.', 'A03, A04, C01, C02, C06'],
   ['Motive: 14 missing bottles signed off by Hannah and sold online from Kingsmouth; Julian had summoned her to the cellar with the stock book, which has vanished.', 'C03, C04, C05, C06'],
  ],
  'timeline' => [
-  ['23:41', 'Julian texts Hannah: cellar, straight after the countdown, bring the stock book', 'C05'],
+  ['23:41', 'Julian texts the staff group: whoever signs the stock book – cellar, straight after the countdown', 'C05, C03'],
   ['23:52', 'Hannah asks the firework barge to fire on the DJ’s countdown – refused', 'B01'],
   ['23:54', 'The DJ’s countdown (six minutes fast): the “midnight photo” and the first Happy New Year messages', 'A06, A07, A08'],
   ['23:55', 'Julian opens the cellar with his personal code', 'B03, B04'],
@@ -34,6 +34,7 @@ return [
   ['00:20', 'Rosa finds Julian', 'A01, B07'],
  ],
  'others' => [
+  '<b>Rosa</b> had the staff code and an empty Krug box in her locker (C09), but the box is a display piece and she is pouring champagne in the video until 00:05 (B02). The auction shipping labels are in Hannah’s locker.',
   '<b>Celia</b> inherits the club (C08), but she is at the railing in her silver dress for the whole firework video (B02).',
   '<b>Oliver</b> wanted to sell and argued with Julian (B06, C05), but the lobby camera shows him on the phone from 23:57 to 00:05 (B05) – he could not reach the cellar.',
   '<b>Felix</b> did go to the cellar door at 23:57 – but his old code was refused (B03, C07), he never learned the new one (B08), and he is in the video from 00:00 (B02).',

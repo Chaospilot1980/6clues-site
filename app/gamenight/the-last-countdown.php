@@ -46,7 +46,7 @@ return [
  'packets' => [
   'START' => ['label' => 'Start folder', 'docs' => ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07', 'A08']],
   'B' => ['label' => 'Envelope B', 'when' => 'you agree what time it really was when the guests cheered “Happy New Year” – and what that does to everybody’s alibi', 'docs' => ['B01', 'B02', 'B03', 'B04', 'B05', 'B06', 'B07', 'B08']],
-  'C' => ['label' => 'Envelope C', 'when' => 'you can say who could have been inside the cellar between 23:58 and 00:06 – and who is ruled out', 'docs' => ['C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07', 'C08']],
+  'C' => ['label' => 'Envelope C', 'when' => 'you can say who could have been inside the cellar between 23:58 and 00:06 – and who is ruled out', 'docs' => ['C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07', 'C08', 'C09']],
  ],
  'docs' => [
   'A01' => ['kind' => 'report', 'title' => 'The first police report', 'meta' => 'Kingsmouth Police · 1 January, 01:10', 'body' => '
@@ -110,7 +110,7 @@ return [
     ' . gn_t([['23:48–00:12', 'Marco Rossi at the pass, plating 40 desserts, never out of shot'], ['00:08', 'A woman in a red dress with a headset comes in from the staff corridor and picks up two dessert trays'], ['00:09', 'She leaves towards the service lift with the trays']], ['Time', 'What the camera shows']) . '
     <p class="note">The staff corridor connects the back stairs (cellar) and the kitchen. The service lift goes up to the bar.</p>'],
   'C02' => ['kind' => 'interview', 'title' => 'Interview: Marco Rossi', 'meta' => 'Head chef · 1 January, 02:45', 'body' => '
-    <p>“I didn’t leave the pass all night – forty desserts don’t plate themselves. Hannah came for the trays at about eight minutes past twelve, out of breath, and there was grey dust on the hem of her dress. I thought she’d run down the back stairs.”</p>
+    <p>“I didn’t leave the pass all night – forty desserts don’t plate themselves. Hannah came for the trays at about eight minutes past twelve, a bit out of breath. Something grey on the hem of her dress – flour, I thought, my kitchen is full of it.”</p>
     <p>“The fireworks? I heard them, I didn’t see them.”</p>'],
   'C03' => ['kind' => 'audit', 'title' => 'Julian’s own stock count', 'meta' => 'Wine cellar · 30 December · in Julian’s handwriting', 'body' => '
     ' . gn_t([['Château Lafite 1982', '6', '2'], ['Krug Clos du Mesnil 1996', '4', '0'], ['Romanée-Conti 1990', '3', '1'], ['Dom Pérignon P2 1998', '6', '2']], ['Wine', 'Stock book says', 'Actually in the cellar']) . '
@@ -121,18 +121,21 @@ return [
   'C05' => ['kind' => 'messages', 'title' => 'Julian’s last messages', 'meta' => 'From Julian’s phone · found on the body', 'body' => '
     <div class="chat"><p class="msg out"><span>Julian → Oliver · 19:12</span>The answer is still no. I am not selling. Stop asking.</p>
     <p class="msg out"><span>Julian → Felix · 21:30</span>You know why. Not tonight.</p>
-    <p class="msg out"><span>Julian → Hannah · 23:41</span>Cellar. Straight after the countdown. Bring the stock book.</p>
-    <p class="msg in"><span>Hannah → Julian · 23:42</span>Of course. See you down there.</p></div>
+    <p class="msg out"><span>Julian → “Staff – Marsh Club” group (Hannah, Rosa, Marco) · 23:41</span>Whoever has been signing the stock book: cellar, straight after the countdown. Bring it.</p>
+    <p class="msg in"><span>Rosa → group · 23:43</span>Not me, I only pour it 😅</p></div>
     <p class="note">The stock book was not found in the cellar, the office or the bar.</p>'],
   'C06' => ['kind' => 'lab', 'title' => 'Forensic report: the cellar', 'meta' => 'Scene examination · 1 January', 'body' => '
     <dl class="rows"><dt>Magnum (the weapon)</dt><dd>Wiped. No usable prints.</dd><dt>Rack C, at shoulder height</dt><dd>Three fibres of red silk caught on a splinter</dd><dt>Floor</dt><dd>Fine grey dust from the old brick floor – it clings to fabric and shoes</dd><dt>Under rack B</dt><dd>An empty space where a heavy book or ledger has stood; the dust around it is undisturbed</dd></dl>
-    <p class="note">None of the staff uniforms or the other guests’ clothes contain red silk.</p>'],
+'],
   'C07' => ['kind' => 'interview', 'title' => 'Interview: Felix Marsh (second interview)', 'meta' => 'Julian’s son · 2 January', 'body' => '
     <p>“All right – it was me at the cellar door at 23:57. I worked here for six summers and I still had the old code in my head. Dad promised me a bottle of the ’82 Lafite for my thirtieth, then cut me off after our row. I wanted to take it myself.”</p>
     <p>“The code didn’t work, so I went straight back up for the fireworks. I never got in. Check the video.”</p>'],
   'C08' => ['kind' => 'letter', 'title' => 'From the solicitor', 'meta' => 'Hargreaves & Lowe · 2 January', 'body' => '
     <p>Mr Marsh changed his will on 20 November. The club shares go to his wife, Celia Marsh; his son Felix receives nothing. Mr Pike’s 40 % share is not affected, but under the partnership agreement he may now buy Mr Marsh’s share from the estate at a fixed price.</p>
     <p class="note">Mrs Marsh says she did not know about the new will. Mr Pike says he did.</p>'],
+  'C09' => ['kind' => 'list', 'title' => 'Search of the staff lockers', 'meta' => '1 January, 04:00', 'body' => '
+    ' . gn_t([['Rosa Linden', 'Empty wooden box “Krug Clos du Mesnil 1996”, corkscrews, spare apron'], ['Marco Rossi', 'Knives, chef’s whites, painkillers'], ['Hannah Price', 'Handbag, spare headset battery, a roll of auction-house shipping labels']], ['Locker', 'Contents']) . '
+    <p class="note">Rosa: “The empty box is from the Krug tasting in November – we keep them for the display shelf.”</p>'],
  ],
  'checkpoints' => [
   'A' => ['title' => 'Six minutes too early', 'prompt' => 'Everybody is in the midnight photo. But when was the midnight photo really taken?',
@@ -140,11 +143,11 @@ return [
                      'ok' => 'The camera, which is right to the second, says 23:54:10 (A06). The network time stamps on the “Happy New Year” messages say 23:54 (A08), and the sky in the photo is still dark. Danny counted from his own laptop (A07). So the midnight photo only proves where people were at 23:54 – not when Julian died. Open envelope B.'],
           'hints' => ['Which clocks in the start folder can you trust? Look at the notes under A06 and A08.', 'Compare the camera time (A06) with the message times (A08) – and with what the people who received them said.']],
   'B' => ['title' => 'The door and the video', 'prompt' => 'Julian went down at 23:55. Someone with the staff code followed at 23:58. Who was not on the terrace?',
-          'gate' => ['q' => 'Who could have been in the cellar between 23:58 and 00:06?', 'choices' => ['Felix – he tried the cellar door at 23:57', 'Someone with the staff code who is missing from the firework video', 'Oliver – he left the terrace after the countdown'], 'answer' => 1,
+          'gate' => ['q' => 'Who could have been in the cellar between 23:58 and 00:06?', 'choices' => ['Felix – he tried the cellar door at 23:57', 'Someone with the staff code who is missing from the firework video', 'Oliver – he left the terrace after the countdown', 'Rosa – she fetched bottles after the fireworks began'], 'answer' => 1,
                      'ok' => 'Julian’s watch stops at 00:02 (B04). The staff code opened the door at 23:58 and someone pressed the exit button at 00:06 (B03). Only three people know the staff code (B08). Rosa is pouring champagne in the video until 00:05 (B02, A03). Felix’s old code was refused and he is in the video; Oliver is on the lobby camera (B05). That leaves the chef and the manager. Open envelope C.'],
           'hints' => ['Translate the clothes in the video (B02) into names with the photo-booth list (A03).', 'Then put the keypad (B03), the watch (B04) and the staff memo (B08) side by side.']],
   'final' => ['title' => 'The accusation', 'prompt' => 'Who killed Julian, how did the alibi work, and why?',
-          'hints' => ['Who was in the kitchen all the time – and who came in from the staff corridor at 00:08 (C01)?', 'What did Julian want brought to the cellar, and whose signature is in the stock book (C03, C05)?']],
+          'hints' => ['Who was in the kitchen all the time – and who came in from the staff corridor at 00:08 (C01)?', 'Julian asked for whoever signed the stock book. Whose signature is it – and whose clothes leave red silk behind?']],
  ],
  'accuse' => [
   'culprit_q' => 'Who killed Julian Marsh?',
