@@ -368,6 +368,81 @@ D = {
     {"ev": "transfer", "a": "“Advisory fees. Perfectly legal. Our compliance department approved them.”", "need": "phone"}]}}
 }
 
+# ---------------- EXPANSION v2 (25 Dec evening): harder, more paper, more smoke ----------------
+def doc(env, id):
+    return next(x for x in D['docs'][env] if x['id'] == id)
+def stmt_first(id):
+    return next(x for x in D['statements_first'] if x['id'] == id)
+# 1) fewer giveaways
+stmt_first('st-tobias-1')['text'] = "I fetched Johan's pills from the suite at about half past eleven – Karin gave me her card for it – and brought them to him in the Polaris Bar. I gave Karin her card back in the lounge straight after.\nFrom midnight until nearly two I sat in the bar. Ask the barman. Johan left at about a quarter to one and said he was going for his cigar. That's the last time I saw him."
+doc('C', 'st-bartender-2')['text'] = "Detective: Look at the till. 01:31:40, a double malt whisky on card 9114-B.\nJonas Berge: Half past one on a stag night? I couldn't tell you who ordered what. The tall one in the blazer had a whisky at some point, I think. People came in wet all night – the smokers went up and down those stairs every ten minutes.\nDetective: Did anyone leave table 14 between one and half past?\nJonas Berge: I was making forty aquavits. I didn't look at table 14."
+doc('B', 'st-karin-2')['text'] = "Detective: The ATM shows your card at 01:21 and 01:23. You told us you went to bed.\nKarin Ekberg: ...I left the suite at about ten to one. I needed cash for Mikkel – he owes a man €2,300 and Johan would not pay. I didn't want Johan to know.\nDetective: And your key card?\nKarin Ekberg: I gave it to Tobias at half past eleven so he could fetch Johan's pills. Did he give it back? I thought so. Maybe. I'd had two glasses of wine. When I wanted to go back in, it wasn't in my bag. I said 'lost' at reception because that's what it was."
+dm = doc('C', 'draft-mail')
+dm['body'] = ["Henrik – withdraw the proxy first thing tomorrow, before the meeting. I will be there myself and I vote NO.", "I have seen the payments. Halvorsen has paid NOK 1.5 million to a little 'advisory' company in Grünerløkka that was set up in June and has no staff. I know whose bed that money sleeps in. Someone has been feeding them everything since the summer.", "I'll deal with it in Oslo. Not a word to Karin yet. – J."]
+# 2) more paper in envelope A
+D['docs']['A'] += [
+ {"id": "programme", "type": "list", "title": "'Polaris Today' – ship's programme, Friday 13 November", "by": "Slipped under every cabin door at 15:00", "lines": [
+   "17:00–22:00 Sea Store open (deck 7) – 20 % off 'Polaris' rain jackets today!",
+   "18:00 & 20:00 Explorer restaurant – dinner seatings (deck 8)",
+   "20:00–01:00 Casino Polaris (deck 8)",
+   "21:00–02:00 Polaris Bar (deck 8 aft) – live music 21:30–01:30: 'The Kiel Brothers'",
+   "21:00–02:00 Sky Lounge (deck 9 forward) – tea, coffee, quiet",
+   "Stern smoking area (deck 9 aft) open all night. Please do not feed the gulls – they nest on the stern rails!",
+   "Ship's time = Norwegian time all voyage. Breakfast from 06:30. Arrival Oslo 09:45."]},
+ {"id": "seating", "type": "list", "title": "Explorer restaurant – reservation card, table 3, 20:00", "by": "From the head waiter's book", "lines": [
+   "Ekberg party, 5 covers. Booked by T. Wahl.",
+   "Head of table: Mr J. Ekberg. Right: Mrs K. Ekberg. Left: Ms S. Lind. Then Mr M. Ekberg, Mr T. Wahl.",
+   "Note from head waiter: 20:05 Mr Ekberg stood and gave a short speech; Mr M. Ekberg left the table 20:10, came back 20:25.",
+   "20:15 Gentleman from table 9 (Mr Henning) spoke to Mr Ekberg at the buffet – raised voices.",
+   "21:15 Lady from table 11 (Ms Moe) at table 3 – 'please ask her to sit down'.",
+   "Bill: charged to cabin 9116 (T. Wahl), 21:48."]},
+ {"id": "karin-bag", "type": "list", "title": "Contents of Karin Ekberg's handbag (shown voluntarily, 14 Nov 10:40)", "by": "Constable R. Lie", "lines": [
+   "Envelope marked 'M.' containing €1,000 in €50 notes.",
+   "Pharmacy bag, Apotheke am Hafen, Kiel: 1 pack zopiclone 7.5 mg (sleeping tablets), 20 tablets, 4 missing. Receipt inside.",
+   "Reading glasses, lipstick, a folded 'Polaris Today' programme.",
+   "Bank card …4471. Cabin card 9114-C (issued 01:44).",
+   "No cabin card 9114-B."]},
+ {"id": "pharmacy", "type": "invoice", "head": "KASSENBON", "cols": ["Item", "Qty", "Price EUR", "Amount EUR"], "title": "Receipt – Apotheke am Hafen, Kiel", "from": "Apotheke am Hafen", "addr": "Kaistraße 12 · 24103 Kiel", "no": "Beleg 0448-117", "date": "13.11.2026 12:41", "to": "Privatrezept – K. Ekberg", "lines": [["Zopiclon 7,5 mg, 20 Tbl.", "1", "14,90", "14,90"], ["Reisetabletten (seasickness)", "1", "6,20", "6,20"]], "subtotal": "EUR 21,10", "vat": "incl. MwSt 19 %", "total": "EUR 21,10", "pay": "EC-Karte …4471"}]
+# 3) more in envelope B
+D['docs']['B'] += [
+ {"id": "st-oow", "type": "statement", "who": "Kari Brandvik (2nd officer, officer of the watch 00:00–04:00)", "time": "15 Nov, 09:00", "text": "Detective: Your log says the S-6 detection at 01:22:10 was a bird.\nKari Brandvik: We'd had gulls on the stern all evening and two false alarms that week. The screen showed a short track, about a second. I called it at 01:22:40.\nDetective: Did it look like a bird?\nKari Brandvik: ...Birds usually go sideways or up. That one went straight down. I didn't think about it until the purser called at half past seven. I told the captain 'no relevant alarms' because I hadn't connected it. I regret that."},
+ {"id": "st-cleaner", "type": "statement", "who": "Marit Sandvik (night cleaner)", "time": "15 Nov, 11:30", "text": "I clean the aft stairwell decks 8 and 9 at night. At about twenty-five past one a big man came down the stairs from deck 9, fast, wet through. Grey suit, I think – or dark. The light on that landing is poor. He didn't look at me.\nThe card? I found that in the morning when I did the bar, 07:15 or so. Gave it to reception."},
+ {"id": "st-deckhand", "type": "statement", "who": "Per Olsen (deck hand)", "time": "14 Nov, 08:10", "text": "I came out on the stern deck at 06:40 to hose off the gull mess. The shoe was by the rail, lying on its side, full of water. In the shelter ashtray: one cigar, about half smoked, and two cigarette butts. Door D9-AFT was shut and working normally. I came back in with my crew card at 06:42 and told the bridge."},
+ {"id": "mikkel-iou", "type": "notebook", "title": "Note found in Mikkel Ekberg's jacket pocket", "lines": ["IOU – €2,300 – to Rune H. – by arrival Oslo.", "(signed) M. Ekberg", "On the back, in different handwriting: 'Or I tell your father what you did with the company card. R.'"]},
+ {"id": "mikkel-hand", "type": "list", "title": "Medical note – Mikkel Ekberg (examined at Oslo police station, 14 Nov 14:00)", "by": "Police doctor E. Haug", "lines": ["Fresh abrasion across the knuckles of the right hand, 3 cm, less than 24 h old.", "Mikkel Ekberg: 'I punched the casino door when they refused me credit.' Casino staff confirm a 'bang' on the cage door at about 00:57.", "No other injuries. Jacket (size L) damp, intact."]}]
+# 4) more in envelope C
+D['docs']['C'] += [
+ {"id": "booking", "type": "table", "title": "Nordic Sea Line – booking 77-41120 (cabins 9114, 9116, 9118)", "note": "Booking record obtained from the shipping line.", "cols": ["Field", "Entry"], "rows": [["Booked by", "Tobias Wahl, on behalf of Ekberg Shipping AS"], ["Booked on", "28 October 2026"], ["Cabins", "9114 (suite), 9116, 9118"], ["Payment", "Company card Ekberg Shipping AS"], ["Emergency contact (cabin 9116)", "Ida Berg, partner – +47 916 03 552"], ["Special requests", "Cabin 9116 next to the suite, please. Quiet corner booth in the Polaris Bar reserved 23:30–02:00 (table 14)."]]},
+ {"id": "elin-notes", "type": "notebook", "title": "Elin Moe – notebook (seized 14 Nov, pages from 13 Nov)", "lines": ["J.E. never answers mail. Crew say: cigar at the stern ~01:00 every night, rain or not.", "Corner him there? Alone, no lawyers. Photo + 3 questions.", "21:15 – table 3. Told him Monday. He laughed. Tall assistant watched me the whole time – writes everything down.", "00:50 – S.L. text!! Sky Lounge 5 min. FILES.", "→ forget the stern tonight."]},
+ {"id": "diary", "type": "notebook", "title": "Johan Ekberg – pocket diary, week 46 (found in his suite)", "lines": ["Fri 13 – Night boat. Dinner 20:00. Say it at dinner – watch their faces.", "Sat 14 – 10:00 EGM Continental. GO MYSELF. Vote NO.", "H.S. – proxy?! Tomorrow 08:00 latest.", "Ask T. about 'Nordkapp'. Let him explain first.", "M. – not one krone more.", "K. – foundation lunch Tue."]},
+ {"id": "halvorsen-letter", "type": "memo", "title": "Letter – Halvorsen Maritime ASA to the board of Ekberg Shipping AS", "from": "Peder Halvorsen, CEO", "date": "30 October 2026", "body": ["Our offer of NOK 2.1 billion is final. It lapses at midnight on 30 November 2026, when our bank financing expires.", "We have every confidence that the shareholders will see the value of the offer at the meeting on 14 November.", "Our deal director Lars Henning remains at your disposal."]}]
+# 5) drive: public posts (open from the start)
+D['items']['insta-stag'] = {"type": "post", "title": "@jonte.kiel.stag – Instagram post (public)", "account": "jonte.kiel.stag", "posted": "14 November 2026, 01:19", "img": "insta-stag.jpg", "caption": "LAST NIGHT OF FREEDOM 🍻⚓ the boys took over the boat bar #stag #kieloslo #polterabend", "likes": 41, "exif": {"Camera": "iPhone 14", "Taken": "2026:11:14 01:17:42", "Location": "56.98 N, 10.94 E (Kattegat)"}, "note": "Found by the police on 20 November. The photographer was in the Polaris Bar with the stag party from cabins 8410–8412."}
+D['items']['insta-elin'] = {"type": "post", "title": "@elinmoe.journalist – post (public)", "account": "elinmoe.journalist", "posted": "13 November 2026, 22:14", "caption": "On a night boat with a man who has not answered a single question in three years. Tonight he might. #shipping #scrapping", "likes": 212}
+next(f for f in D['drive']['folders'] if f['id'] == 'open')['items'] += ['insta-stag', 'insta-elin']
+# 6) accusation: more options, stricter
+A = D['accuse']
+A['evidence'] += [
+ {"id": "e26", "text": "Instagram post by @jonte.kiel.stag, taken 01:17:42"},
+ {"id": "e27", "text": "Night cleaner: a big wet man on the aft stairs at about 01:25"},
+ {"id": "e28", "text": "Karin's sleeping tablets from Kiel"},
+ {"id": "e29", "text": "Elin Moe's notebook: 'Corner him there?'"},
+ {"id": "e30", "text": "Mikkel's IOU and the scraped knuckles"},
+ {"id": "e31", "text": "Booking record: Ida Berg is Tobias's partner"},
+ {"id": "e32", "text": "Johan's pocket diary: 'Ask T. about Nordkapp'"}]
+A['pick'] = 5
+A['answer']['must'] = ["e1", "e3"]
+A['answer']['one_of'] = [["e15", "e16", "e17", "e18", "e19", "e25", "e31", "e32"], ["e2", "e10", "e26", "e11", "e13", "e14", "e27", "e12"]]
+A['answer']['valid'] += ["e26", "e27", "e31", "e32"]
+D['hints']['who'][2] = "A phone can stay on a table. A watch goes where its owner goes – and somebody at that party was taking photos."
+D['hints']['proof'][2] = "Essential: the D9-AFT reader log and the watch data. Then one piece showing why (proxy, unsent email, minutes, company extract, bank statement, booking record, diary or Lars Henning's message), one piece tying card 9114-B or the empty table to the killer, and one more from the time-line."
+D['feedback']['evidence_wrong'] = "Right person, right method – but a jury would not convict on that. Put them at the stern at 01:22, show how they got back in, tie Karin's card to them, and show why."
+D['interrogations']['karin-ekberg']['confront'] += [{"ev": "pharmacy", "a": "“Sleeping tablets. I haven't slept properly since Mikkel started gambling. Four are gone because I took four – one a night since Monday. Johan's body is in the sea, Detective. You can't test him for my pills.”"}]
+D['interrogations']['mikkel-ekberg']['confront'] += [{"ev": "mikkel-hand", "a": "He looks at his knuckles. “The casino door. Ask them. I didn't touch my father.”", "need": "security"}]
+D['interrogations']['elin-moe']['confront'] += [{"ev": "elin-notes", "a": "“‘Corner him there.’ With a camera and three questions. Then Sofia texted, and I had something better than Johan Ekberg's lies.”", "need": "phone"}]
+D['interrogations']['tobias-wahl']['confront'] += [{"ev": "insta-stag", "a": "He studies the photo for a long time. “That could be any table.” A pause. “And any phone.”"}, {"ev": "booking", "a": "“I booked a quiet table. Johan liked a quiet table.”", "need": "phone"}]
+D['solution'].insert(4, "Look closely at the stag party's Instagram photo, taken at 01:17:42: in the background the corner booth by the aft stairs – table 14, which Tobias had reserved – is empty, with a phone lying on the table.")
+
 out = ROOT / 'app/casefiles/the-night-crossing.json'
 out.write_text(json.dumps(D, ensure_ascii=False, indent=1))
 # integrity checks

@@ -103,11 +103,11 @@ def doc(it, env):
         wreport(w, it['time'], it['text'], img(f'people-{it["who"]}.jpg') if it['who'] in names else '', 't-pink' if env == 'C' else 't-blue', 'INTERVIEW TRANSCRIPT')
     elif t == 'invoice':
         lines = ''.join(f'<tr><td>{E(a)}</td><td class="r">{E(b)}</td><td class="r">{E(c)}</td><td class="r">{E(d)}</td></tr>' for a, b, c, d in it['lines'])
-        P(f'<div class="inv"><div class="ivh"><div><b class="ivf">{E(it["from"])}</b><br><span class="small">{E(it["addr"])}</span></div><div class="ivt">INVOICE</div></div>'
-          f'<p class="small">{E(it["no"])} · {E(it["date"])}<br>To: {E(it["to"])}</p><table class="ivtab"><tr><th>Description</th><th>Qty</th><th>Price DKK</th><th>Amount DKK</th></tr>{lines}</table>'
-          f'<p class="r">Subtotal {E(it["subtotal"])}<br>{E(it["vat"])}<br><b class="ivtot">TOTAL {E(it["total"])}</b></p><p class="small">{E(it["pay"])}</p><p class="hand" style="font-size:18pt">{E(it["note"])}</p></div><p class="small c" style="margin-top:8mm">{E(it["found"])}</p>', 'p-inv')
+        P(f'<div class="inv"><div class="ivh"><div><b class="ivf">{E(it["from"])}</b><br><span class="small">{E(it["addr"])}</span></div><div class="ivt">{E(it.get("head", "INVOICE"))}</div></div>'
+          f'<p class="small">{E(it["no"])} · {E(it["date"])}<br>To: {E(it["to"])}</p><table class="ivtab"><tr>{"".join(f"<th>{E(c)}</th>" for c in it.get("cols", ["Description", "Qty", "Price DKK", "Amount DKK"]))}</tr>{lines}</table>'
+          f'<p class="r">Subtotal {E(it["subtotal"])}<br>{E(it["vat"])}<br><b class="ivtot">TOTAL {E(it["total"])}</b></p><p class="small">{E(it["pay"])}</p><p class="hand" style="font-size:18pt">{E(it.get("note", ""))}</p></div><p class="small c" style="margin-top:8mm">{E(it.get("found", ""))}</p>', 'p-inv')
     elif t == 'post':
-        P(f'<div class="web"><p class="mono tiny">instagram.com/{E(it["account"])}</p><h2>@{E(it["account"])}</h2><p class="small">{E(it["posted"])}</p><p style="font-size:14pt">{E(it["caption"])}</p><p class="small">♥ {E(it.get("likes", ""))}</p></div>', 'p-web')
+        P(f'<div class="web"><p class="mono tiny">instagram.com/{E(it["account"])}</p><h2>@{E(it["account"])}</h2><p class="small">{E(it["posted"])}</p>{('<img src="' + img(it['img']) + '" style="width:100%;max-height:120mm;object-fit:cover">') if it.get('img') else ''}<p style="font-size:14pt">{E(it["caption"])}</p><p class="small">♥ {E(it.get("likes", ""))}</p></div>', 'p-web')
     elif t == 'browser':
         secs = ''.join(f'<div class="brw"><div class="brwh">{E(x["device"])} · {E(x["owner"])}</div>' + ''.join(f'<p><span class="mono">{E(a)}</span> {"↗" if k == "visit" else "⌕"} {E(q)}</p>' for a, k, q in x['rows']) + '</div>' for x in it['sections'])
         P(f'<div class="letterhead"><b>{UNIT}</b><span class="mono">{E(D["case_no"])}</span></div><h2>{ti}</h2><p class="small">{E(it.get("note", ""))}</p>{secs}', 'p-letter')

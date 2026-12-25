@@ -462,6 +462,62 @@
       ]
      }
     ]
+   },
+   {
+    "id": "menu",
+    "type": "list",
+    "title": "Dinner, Saturday 17 October – menu card and the house manager's notes",
+    "by": "Viktor Holm's copy, found in the kitchen",
+    "lines": [
+     "19:30 Jerusalem artichoke soup · 20:00 Fried plaice, brown butter · 20:45 Apple cake",
+     "Wine: Chablis 2022 (6 bottles opened), port with dessert.",
+     "Seating: A.V. head – right Nora, left Mara – then Elias, Emil, Liv at the foot (near the door, 'for the phone').",
+     "20:50 A.V. speech: the audit report goes out Sunday 09:00. Mara left the table, came back 21:05.",
+     "21:20 A.V. to Emil, loud: 'Monday the IOU goes to Elias. Monday.'",
+     "21:40 Coffee in the library. Liv took A.V.'s laptop bag up to the study 21:45."
+    ]
+   },
+   {
+    "id": "viktor-list",
+    "type": "notebook",
+    "title": "Viktor Holm – shopping list, kitchen notice board",
+    "lines": [
+     "Saturday – Bilka Hjørring:",
+     "– 63 A fuse for the inverter (!!!) – ask the electrician AGAIN",
+     "– brass polish – A.V. wants the bronzes in the study done before the guests",
+     "– rat bait for the cellar (NOT near the wine)",
+     "– candles, matches – just in case",
+     "– coffee, cream, 2 × butter, plaice for 7"
+    ]
+   },
+   {
+    "id": "taxi",
+    "type": "invoice",
+    "head": "RECEIPT",
+    "title": "Receipt – Aarhus Taxa",
+    "from": "Aarhus Taxa ApS",
+    "addr": "Sønder Allé 9 · 8000 Aarhus C",
+    "no": "Tur 88-21704",
+    "date": "17.10.2026",
+    "to": "Mara Voss",
+    "lines": [
+     [
+      "Aarhus C → Kystvejen 18, Løkken (15:40–18:35)",
+      "1",
+      "2,940.00",
+      "2,940.00"
+     ],
+     [
+      "Pre-booked return: Kystvejen 18 → Aarhus, pickup 23:15",
+      "1",
+      "booked",
+      "—"
+     ]
+    ],
+    "subtotal": "DKK 2,940.00",
+    "vat": "incl. VAT",
+    "total": "DKK 2,940.00",
+    "pay": "Card …3381 · Return booking cancelled by phone at 23:31"
    }
   ],
   "B": [
@@ -641,6 +697,54 @@
     "who": "viktor-holm",
     "time": "19 Oct, 11:40",
     "text": "Detective: The service log shows the inverter warned you three times.\nViktor Holm: I know. I should have fixed it. When it tripped I panicked – if Alexander found out, I was finished. So I said 'tampering'. Nobody tampered with anything.\nDetective: Who did you see on your way up?\nViktor Holm: Nobody. It was dark. Liv came down the stairs just after I'd opened the door – in that grey cardigan of hers. She'd been wearing it since dinner."
+   },
+   {
+    "id": "pawn",
+    "type": "invoice",
+    "head": "PAWN TICKET",
+    "cols": [
+     "Item",
+     "Qty",
+     "Loan DKK",
+     "Total DKK"
+    ],
+    "title": "Pawn ticket – Aalborg Pantelånerkontor",
+    "from": "Aalborg Pantelånerkontor",
+    "addr": "Algade 41 · 9000 Aalborg",
+    "no": "Pant 2026-3317",
+    "date": "15.10.2026",
+    "to": "Emil Voss",
+    "lines": [
+     [
+      "Rolex Submariner, steel, papers",
+      "1",
+      "38,000.00",
+      "38,000.00"
+     ]
+    ],
+    "subtotal": "Loan: DKK 38,000.00",
+    "vat": "Interest 3 % per month",
+    "total": "Redeem by 15.01.2027",
+    "pay": "Paid out in cash"
+   },
+   {
+    "id": "halberg-draft",
+    "type": "memo",
+    "title": "Draft letter on Nora Vale's laptop (seized 18 Oct)",
+    "from": "Nora Vale → Halberg Capital (draft, not sent)",
+    "date": "Saved 17 October, 18:02",
+    "body": [
+     "Jens – if Alexander will not sell his 50 % to you, I will. My price stands until 1 November.",
+     "After Sunday's report he will either be very reasonable or very dangerous. Either way, this house has to be sold.",
+     "Not a word to anyone in the family."
+    ]
+   },
+   {
+    "id": "st-neighbour",
+    "type": "statement",
+    "who": "Jytte Kjær (Kystvejen 22, neighbour)",
+    "time": "18 Oct, 11:00",
+    "text": "My doorbell camera points at the road. Nobody came along the road or the beach path between nine and eleven – only the taxi that came and turned round at about half past eleven, without anyone.\nAt about half past ten I saw a light upstairs in the villa go on and off. Then all the lights went out a little later. A storm night, you know."
    }
   ],
   "C": [
@@ -842,6 +946,61 @@
        "We have asked management who uses the login 'lbr'."
       ]
      }
+    ]
+   },
+   {
+    "id": "netto",
+    "type": "invoice",
+    "head": "RECEIPT",
+    "title": "Receipt found in the pocket of a grey staff cardigan (seized, laundry basket)",
+    "from": "Netto Løkken",
+    "addr": "Søndergade 24 · 9480 Løkken",
+    "no": "Bon 4471-0093",
+    "date": "17.10.2026 16:12",
+    "to": "—",
+    "lines": [
+     [
+      "Charger, USB, basic phones",
+      "1",
+      "79.00",
+      "79.00"
+     ],
+     [
+      "Chewing gum",
+      "1",
+      "12.00",
+      "12.00"
+     ]
+    ],
+    "subtotal": "DKK 91.00",
+    "vat": "incl. VAT 18.20",
+    "total": "DKK 91.00",
+    "pay": "Business card – NV ADVISORY APS – cardholder S. MIKKELSEN – …5506"
+   },
+   {
+    "id": "st-sara-2",
+    "type": "statement",
+    "who": "Sara Mikkelsen",
+    "time": "22 Oct, 13:00",
+    "text": "Detective: The NV Advisory card was used in Løkken at 16:12 on Saturday. Where were you?\nSara Mikkelsen: In Copenhagen. At work until five, my colleagues can tell you.\nDetective: Who has the card?\nSara Mikkelsen: ...Liv looks after the company. I signed what she asked me to sign. She said it was a way to save tax on her freelance work. I never had the card. I never had the phone either."
+   },
+   {
+    "id": "post-emil",
+    "type": "post",
+    "title": "@emilvoss.food – story (public), 17 October 21:58",
+    "account": "emilvoss.food",
+    "posted": "17 October 2026, 21:58",
+    "caption": "Family dinners at the big house 🙃 Some people count spoons, some count IOUs. #family #sundaytomorrow",
+    "likes": 64
+   },
+   {
+    "id": "elias-bank",
+    "type": "memo",
+    "title": "Email – Elias Lund to Jyske Bank (from his iPad, court order)",
+    "from": "Elias Lund → private banking",
+    "date": "16 October 2026, 23:40",
+    "body": [
+     "I will cover the overdraft in full by 1 November. A large fee is due to me from a client's estate work. Please do not contact the Bar Council."
     ]
    }
   ]
@@ -1770,7 +1929,7 @@
    "emil-voss",
    "liv-brandt"
   ],
-  "pick": 4,
+  "pick": 5,
   "methods": [
    {
     "id": "m1",
@@ -1901,6 +2060,30 @@
    {
     "id": "e25",
     "text": "Doorbell camera at Kystvejen 22"
+   },
+   {
+    "id": "e26",
+    "text": "Netto Løkken receipt, 16:12, paid with the NV Advisory card"
+   },
+   {
+    "id": "e27",
+    "text": "Mara's taxi, pre-booked return at 23:15"
+   },
+   {
+    "id": "e28",
+    "text": "Viktor's shopping list: the 63 A fuse"
+   },
+   {
+    "id": "e29",
+    "text": "Emil's pawn ticket, 15 October"
+   },
+   {
+    "id": "e30",
+    "text": "Nora's unsent draft to Halberg Capital"
+   },
+   {
+    "id": "e31",
+    "text": "Sara Mikkelsen's second statement"
    }
   ],
   "answer": {
@@ -1910,7 +2093,25 @@
     "e2",
     "e4"
    ],
-   "one_of": [],
+   "one_of": [
+    [
+     "e5",
+     "e6",
+     "e7",
+     "e19",
+     "e20",
+     "e21",
+     "e22",
+     "e26",
+     "e31"
+    ],
+    [
+     "e1",
+     "e3",
+     "e10",
+     "e9"
+    ]
+   ],
    "valid": [
     "e1",
     "e2",
@@ -1924,7 +2125,9 @@
     "e19",
     "e20",
     "e21",
-    "e22"
+    "e22",
+    "e26",
+    "e31"
    ]
   }
  },
@@ -1952,13 +2155,13 @@
   "proof": [
    "A jury needs: one person in the study wing at the time of the murder, how it was done, and why.",
    "The Wi-Fi log, read with the DHCP table and the device sheet, puts one person in AP-EAST from 22:30 to 22:36. Add one piece that shows how (card, lock or the phone call) and one that shows why (the money trail).",
-   "The Wi-Fi log and the DHCP table/device sheet are essential. Then two of: the lock log, the card log, the camera stills, the fibres, Sara's statement, or the money trail."
+   "Essential: the Wi-Fi roaming log and the DHCP table with the device sheet. Then one piece of the money trail (CVR, the 22:27 text, Sara's statements, the Instagram post, the invoices, the search history, the auditor's page 3 or the Netto receipt), one piece about the door (K2 log, lock log, hall stills or the fibres) – and one more that fits."
   ]
  },
  "feedback": {
   "culprit_wrong": "The evidence does not support that accusation. Everybody in this house had a reason – and most of them lied to you. Check every alibi against the things that cannot lie: sensors, Wi-Fi, cards and cameras.",
   "method_wrong": "You have the right person – but that is not how it happened. Whose card went in at 22:30, and how was the door locked at 22:39 with nobody inside?",
-  "evidence_wrong": "Right person, right method – but a jury would not convict on that. Put them in the study wing at the time of the murder, connect them to the lock, and show the motive.",
+  "evidence_wrong": "Right person, right method – but a jury would not convict on that. Put their phone in the study at 22:30, show how they got through the door and locked it, and show why they had to.",
   "solved": "Case closed."
  },
  "solution": [
@@ -1969,6 +2172,7 @@
   "Alexander confronted her. When he turned towards the safe, she struck him once from behind with the bronze sculpture – a left-handed blow to the left side of the back of the head – leaving fibres from her grey staff cardigan on his shoulder and on the sculpture's base (Viktor's staff jumper is the same yarn – but Viktor's phone never left the plant room). She wiped the sculpture, took the 417 folder and left at 22:36:37 with Nora's card. At 22:37:02 she dropped the card back into Nora's bag and went upstairs (AP-UP 22:37:31).",
   "At 22:39 she locked the study from the lock app on her phone, so that he would look like a man who had locked himself in and fallen. Alexander's 19:05 text ('lock the study when I go up') gave her a ready excuse. The open window was a coincidence – nothing came in through it.",
   "Everyone else lied, but not about murder. Nora was on a secret video call with Halberg Capital (M5, AP-CONS, Jens Halberg). Mara had been in the study from 22:13 to 22:19, but Alexander was alive after that: he phoned Elias at 22:22 and texted NV at 22:27. Emil was upstairs stealing his IOU, not in the kitchen (M3, Pixel-8 on AP-UP). Viktor covered up a power cut he had been warned about three times – it came at 22:43, after the murder. Elias heard Mara's argument, not the killing.",
+  "A Netto receipt in the pocket of her grey cardigan shows the NV Advisory company card – in Sara's name – buying a charger for a basic phone in Løkken at 16:12 that afternoon, while Sara was at work in Copenhagen.",
   "The proof: Wi-Fi log + DHCP + device sheet (Liv's phone in the study wing from 22:30 to 22:36), the lock log (the same phone locked the door at 22:39), and the money trail from Alexander's 22:27 text to NV Advisory, Sara Mikkelsen and the flat in Jægersborggade."
  ],
  "interrogations": {
@@ -2025,6 +2229,11 @@
     {
      "ev": "cam-2229",
      "a": "“That's not my arm. I was wearing a navy blazer. Look at the sleeve.”"
+    },
+    {
+     "ev": "halberg-draft",
+     "a": "“A business letter, Detective. If I had wanted Alexander gone I would have bought him out, not hit him with a statue.”",
+     "need": "security"
     }
    ]
   },
@@ -2071,6 +2280,10 @@
     {
      "ev": "st-elias-1",
      "a": "“Elias heard us shouting. Of course he did. That was at quarter past ten – not at half past.”"
+    },
+    {
+     "ev": "taxi",
+     "a": "“I booked the taxi home for 23:15 before I even arrived. I always do with Alexander – I knew I'd want to leave. I cancelled it when… when they found him.”"
     }
    ]
   },
@@ -2110,6 +2323,11 @@
     {
      "ev": "email-audit",
      "a": "He reads it twice. “NV Advisory. I didn't know. He never told me about this.”",
+     "need": "phone"
+    },
+    {
+     "ev": "elias-bank",
+     "a": "“An overdraft is not a motive. It is Tuesday for a lawyer in Aalborg.”",
      "need": "phone"
     }
    ]
@@ -2153,6 +2371,10 @@
     {
      "ev": "cam-2252",
      "a": "“That's me. Running. That's all I did that night – run.”"
+    },
+    {
+     "ev": "viktor-list",
+     "a": "He reddens. “Three times I asked for that fuse. Three times. Yes, I knew it would go one day. That's not the same as making it go.”"
     }
    ]
   },
@@ -2195,6 +2417,11 @@
     {
      "ev": "wifi",
      "a": "He leans over the list. “Pixel-8 – that's my phone. Upstairs from twenty-five past. See? Upstairs.”",
+     "need": "security"
+    },
+    {
+     "ev": "pawn",
+     "a": "“My watch. To pay my staff their last wages. Not everything I do is about Alexander.”",
      "need": "security"
     }
    ]
@@ -2262,6 +2489,11 @@
     {
      "ev": "sms-nv",
      "a": "Her pen stops. “I don't know whose number that is.” Her voice is very even.",
+     "need": "phone"
+    },
+    {
+     "ev": "netto",
+     "a": "A very long pause. “That's not my cardigan.” Another pause. “All the staff cardigans look the same.”",
      "need": "phone"
     }
    ]

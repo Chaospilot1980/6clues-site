@@ -245,7 +245,7 @@
    "id": "st-tobias-1",
    "who": "tobias-wahl",
    "time": "14 Nov, 12:10",
-   "text": "I fetched Johan's pills from the suite at about half past eleven – Karin gave me her card for it – and brought them to him in the Polaris Bar. I gave Karin her card back in the lounge straight after.\nFrom midnight until nearly two I sat at my table in the bar. I never left. Ask the barman. My phone was on the bar Wi-Fi the whole night, if you need proof.\nJohan left the bar at about a quarter to one and said he was going for his cigar. That's the last time I saw him."
+   "text": "I fetched Johan's pills from the suite at about half past eleven – Karin gave me her card for it – and brought them to him in the Polaris Bar. I gave Karin her card back in the lounge straight after.\nFrom midnight until nearly two I sat in the bar. Ask the barman. Johan left at about a quarter to one and said he was going for his cigar. That's the last time I saw him."
   },
   {
    "id": "st-elin-1",
@@ -431,6 +431,83 @@
     "who": "Ingrid Bergström (cabin 9112)",
     "time": "14 Nov, 09:05",
     "text": "Around half past twelve there was shouting next door in the big suite. A woman said: 'Then I hope you just disappear, Johan.' A man laughed. A door slammed a little later.\nAfter that it was quiet. I fell asleep at about one."
+   },
+   {
+    "id": "programme",
+    "type": "list",
+    "title": "'Polaris Today' – ship's programme, Friday 13 November",
+    "by": "Slipped under every cabin door at 15:00",
+    "lines": [
+     "17:00–22:00 Sea Store open (deck 7) – 20 % off 'Polaris' rain jackets today!",
+     "18:00 & 20:00 Explorer restaurant – dinner seatings (deck 8)",
+     "20:00–01:00 Casino Polaris (deck 8)",
+     "21:00–02:00 Polaris Bar (deck 8 aft) – live music 21:30–01:30: 'The Kiel Brothers'",
+     "21:00–02:00 Sky Lounge (deck 9 forward) – tea, coffee, quiet",
+     "Stern smoking area (deck 9 aft) open all night. Please do not feed the gulls – they nest on the stern rails!",
+     "Ship's time = Norwegian time all voyage. Breakfast from 06:30. Arrival Oslo 09:45."
+    ]
+   },
+   {
+    "id": "seating",
+    "type": "list",
+    "title": "Explorer restaurant – reservation card, table 3, 20:00",
+    "by": "From the head waiter's book",
+    "lines": [
+     "Ekberg party, 5 covers. Booked by T. Wahl.",
+     "Head of table: Mr J. Ekberg. Right: Mrs K. Ekberg. Left: Ms S. Lind. Then Mr M. Ekberg, Mr T. Wahl.",
+     "Note from head waiter: 20:05 Mr Ekberg stood and gave a short speech; Mr M. Ekberg left the table 20:10, came back 20:25.",
+     "20:15 Gentleman from table 9 (Mr Henning) spoke to Mr Ekberg at the buffet – raised voices.",
+     "21:15 Lady from table 11 (Ms Moe) at table 3 – 'please ask her to sit down'.",
+     "Bill: charged to cabin 9116 (T. Wahl), 21:48."
+    ]
+   },
+   {
+    "id": "karin-bag",
+    "type": "list",
+    "title": "Contents of Karin Ekberg's handbag (shown voluntarily, 14 Nov 10:40)",
+    "by": "Constable R. Lie",
+    "lines": [
+     "Envelope marked 'M.' containing €1,000 in €50 notes.",
+     "Pharmacy bag, Apotheke am Hafen, Kiel: 1 pack zopiclone 7.5 mg (sleeping tablets), 20 tablets, 4 missing. Receipt inside.",
+     "Reading glasses, lipstick, a folded 'Polaris Today' programme.",
+     "Bank card …4471. Cabin card 9114-C (issued 01:44).",
+     "No cabin card 9114-B."
+    ]
+   },
+   {
+    "id": "pharmacy",
+    "type": "invoice",
+    "head": "KASSENBON",
+    "cols": [
+     "Item",
+     "Qty",
+     "Price EUR",
+     "Amount EUR"
+    ],
+    "title": "Receipt – Apotheke am Hafen, Kiel",
+    "from": "Apotheke am Hafen",
+    "addr": "Kaistraße 12 · 24103 Kiel",
+    "no": "Beleg 0448-117",
+    "date": "13.11.2026 12:41",
+    "to": "Privatrezept – K. Ekberg",
+    "lines": [
+     [
+      "Zopiclon 7,5 mg, 20 Tbl.",
+      "1",
+      "14,90",
+      "14,90"
+     ],
+     [
+      "Reisetabletten (seasickness)",
+      "1",
+      "6,20",
+      "6,20"
+     ]
+    ],
+    "subtotal": "EUR 21,10",
+    "vat": "incl. MwSt 19 %",
+    "total": "EUR 21,10",
+    "pay": "EC-Karte …4471"
    }
   ],
   "B": [
@@ -585,7 +662,7 @@
     "type": "statement",
     "who": "karin-ekberg",
     "time": "16 Nov, 14:00",
-    "text": "Detective: The ATM shows your card at 01:21 and 01:23. You told us you went to bed.\nKarin Ekberg: ...I left the suite at about ten to one. I needed cash for Mikkel – he owes a man €2,300 and Johan would not pay. I didn't want Johan to know.\nDetective: And your key card?\nKarin Ekberg: I gave it to Tobias at half past eleven so he could fetch Johan's pills. He never gave it back. I only noticed when I wanted to go back in. I said 'lost' at reception because I didn't want to make trouble for him."
+    "text": "Detective: The ATM shows your card at 01:21 and 01:23. You told us you went to bed.\nKarin Ekberg: ...I left the suite at about ten to one. I needed cash for Mikkel – he owes a man €2,300 and Johan would not pay. I didn't want Johan to know.\nDetective: And your key card?\nKarin Ekberg: I gave it to Tobias at half past eleven so he could fetch Johan's pills. Did he give it back? I thought so. Maybe. I'd had two glasses of wine. When I wanted to go back in, it wasn't in my bag. I said 'lost' at reception because that's what it was."
    },
    {
     "id": "st-mikkel-2",
@@ -607,6 +684,48 @@
     "who": "lars-henning",
     "time": "17 Nov, 11:00",
     "text": "Detective: Your message at 20:20 says: 'Our friend says he has it handled.' Who is 'our friend'?\nLars Henning: A figure of speech. Someone close to the family who believed Johan could be persuaded.\nDetective: A name.\nLars Henning: I will discuss that with my lawyer present. I did not leave my cabin. Your own door log will tell you that."
+   },
+   {
+    "id": "st-oow",
+    "type": "statement",
+    "who": "Kari Brandvik (2nd officer, officer of the watch 00:00–04:00)",
+    "time": "15 Nov, 09:00",
+    "text": "Detective: Your log says the S-6 detection at 01:22:10 was a bird.\nKari Brandvik: We'd had gulls on the stern all evening and two false alarms that week. The screen showed a short track, about a second. I called it at 01:22:40.\nDetective: Did it look like a bird?\nKari Brandvik: ...Birds usually go sideways or up. That one went straight down. I didn't think about it until the purser called at half past seven. I told the captain 'no relevant alarms' because I hadn't connected it. I regret that."
+   },
+   {
+    "id": "st-cleaner",
+    "type": "statement",
+    "who": "Marit Sandvik (night cleaner)",
+    "time": "15 Nov, 11:30",
+    "text": "I clean the aft stairwell decks 8 and 9 at night. At about twenty-five past one a big man came down the stairs from deck 9, fast, wet through. Grey suit, I think – or dark. The light on that landing is poor. He didn't look at me.\nThe card? I found that in the morning when I did the bar, 07:15 or so. Gave it to reception."
+   },
+   {
+    "id": "st-deckhand",
+    "type": "statement",
+    "who": "Per Olsen (deck hand)",
+    "time": "14 Nov, 08:10",
+    "text": "I came out on the stern deck at 06:40 to hose off the gull mess. The shoe was by the rail, lying on its side, full of water. In the shelter ashtray: one cigar, about half smoked, and two cigarette butts. Door D9-AFT was shut and working normally. I came back in with my crew card at 06:42 and told the bridge."
+   },
+   {
+    "id": "mikkel-iou",
+    "type": "notebook",
+    "title": "Note found in Mikkel Ekberg's jacket pocket",
+    "lines": [
+     "IOU – €2,300 – to Rune H. – by arrival Oslo.",
+     "(signed) M. Ekberg",
+     "On the back, in different handwriting: 'Or I tell your father what you did with the company card. R.'"
+    ]
+   },
+   {
+    "id": "mikkel-hand",
+    "type": "list",
+    "title": "Medical note – Mikkel Ekberg (examined at Oslo police station, 14 Nov 14:00)",
+    "by": "Police doctor E. Haug",
+    "lines": [
+     "Fresh abrasion across the knuckles of the right hand, 3 cm, less than 24 h old.",
+     "Mikkel Ekberg: 'I punched the casino door when they refused me credit.' Casino staff confirm a 'bang' on the cage door at about 00:57.",
+     "No other injuries. Jacket (size L) damp, intact."
+    ]
    }
   ],
   "C": [
@@ -689,7 +808,7 @@
     "type": "statement",
     "who": "Jonas Berge (bartender, Polaris Bar)",
     "time": "19 Nov, 13:00",
-    "text": "Detective: Look at the till. 01:31:40, a double malt whisky on card 9114-B.\nJonas Berge: That's the tall one, the assistant. I remember because he held the card to the terminal and then looked at it funny, like it was the wrong one. His hair was wet. I said 'Been out for air?' and he said he'd been in the toilet.\nDetective: Was he at table 14 all the time before that?\nJonas Berge: I said 'most of the night'. Around a quarter past one his table was empty for a while – his phone lying there on the table. I noticed because the stag lot wanted the table."
+    "text": "Detective: Look at the till. 01:31:40, a double malt whisky on card 9114-B.\nJonas Berge: Half past one on a stag night? I couldn't tell you who ordered what. The tall one in the blazer had a whisky at some point, I think. People came in wet all night – the smokers went up and down those stairs every ten minutes.\nDetective: Did anyone leave table 14 between one and half past?\nJonas Berge: I was making forty aquavits. I didn't look at table 14."
    },
    {
     "id": "proxy",
@@ -711,9 +830,9 @@
     "from": "Johan Ekberg → advokat Henrik Strand",
     "date": "Draft saved 13 November, 23:10 – not sent (the ship's Wi-Fi in the suite was down 23:05–23:20)",
     "body": [
-     "Henrik – withdraw the proxy for Tobias first thing tomorrow, before the meeting. I will be there myself and I vote NO.",
-     "I have seen the payment. Halvorsen paid NOK 1.5 million to a company owned by Tobias's girlfriend. He has been feeding them everything since the summer.",
-     "I'll deal with him in Oslo. Not a word to Karin yet. – J."
+     "Henrik – withdraw the proxy first thing tomorrow, before the meeting. I will be there myself and I vote NO.",
+     "I have seen the payments. Halvorsen has paid NOK 1.5 million to a little 'advisory' company in Grünerløkka that was set up in June and has no staff. I know whose bed that money sleeps in. Someone has been feeding them everything since the summer.",
+     "I'll deal with it in Oslo. Not a word to Karin yet. – J."
     ]
    },
    {
@@ -839,6 +958,79 @@
     "who": "tobias-wahl",
     "time": "19 Nov, 15:30",
     "text": "Detective: Karin's card 9114-B came in through the stern door at 01:24:40 and paid for a whisky at your table at 01:31. The cleaner found it under your seat cushion.\nTobias Wahl: Then Karin must have dropped it in the bar earlier. Anyone could have picked it up.\nDetective: Your watch climbed a floor at 01:14 and your pulse hit 151 at 01:22.\nTobias Wahl: I went for a walk. I needed air. I didn't go near the stern.\nDetective: You voted Johan's shares at ten o'clock while he was missing.\nTobias Wahl: I followed his instructions. ...I want a lawyer."
+   },
+   {
+    "id": "booking",
+    "type": "table",
+    "title": "Nordic Sea Line – booking 77-41120 (cabins 9114, 9116, 9118)",
+    "note": "Booking record obtained from the shipping line.",
+    "cols": [
+     "Field",
+     "Entry"
+    ],
+    "rows": [
+     [
+      "Booked by",
+      "Tobias Wahl, on behalf of Ekberg Shipping AS"
+     ],
+     [
+      "Booked on",
+      "28 October 2026"
+     ],
+     [
+      "Cabins",
+      "9114 (suite), 9116, 9118"
+     ],
+     [
+      "Payment",
+      "Company card Ekberg Shipping AS"
+     ],
+     [
+      "Emergency contact (cabin 9116)",
+      "Ida Berg, partner – +47 916 03 552"
+     ],
+     [
+      "Special requests",
+      "Cabin 9116 next to the suite, please. Quiet corner booth in the Polaris Bar reserved 23:30–02:00 (table 14)."
+     ]
+    ]
+   },
+   {
+    "id": "elin-notes",
+    "type": "notebook",
+    "title": "Elin Moe – notebook (seized 14 Nov, pages from 13 Nov)",
+    "lines": [
+     "J.E. never answers mail. Crew say: cigar at the stern ~01:00 every night, rain or not.",
+     "Corner him there? Alone, no lawyers. Photo + 3 questions.",
+     "21:15 – table 3. Told him Monday. He laughed. Tall assistant watched me the whole time – writes everything down.",
+     "00:50 – S.L. text!! Sky Lounge 5 min. FILES.",
+     "→ forget the stern tonight."
+    ]
+   },
+   {
+    "id": "diary",
+    "type": "notebook",
+    "title": "Johan Ekberg – pocket diary, week 46 (found in his suite)",
+    "lines": [
+     "Fri 13 – Night boat. Dinner 20:00. Say it at dinner – watch their faces.",
+     "Sat 14 – 10:00 EGM Continental. GO MYSELF. Vote NO.",
+     "H.S. – proxy?! Tomorrow 08:00 latest.",
+     "Ask T. about 'Nordkapp'. Let him explain first.",
+     "M. – not one krone more.",
+     "K. – foundation lunch Tue."
+    ]
+   },
+   {
+    "id": "halvorsen-letter",
+    "type": "memo",
+    "title": "Letter – Halvorsen Maritime ASA to the board of Ekberg Shipping AS",
+    "from": "Peder Halvorsen, CEO",
+    "date": "30 October 2026",
+    "body": [
+     "Our offer of NOK 2.1 billion is final. It lapses at midnight on 30 November 2026, when our bank financing expires.",
+     "We have every confidence that the shareholders will see the value of the offer at the meeting on 14 November.",
+     "Our deal director Lars Henning remains at your disposal."
+    ]
    }
   ]
  },
@@ -887,7 +1079,9 @@
     "id": "open",
     "title": "Open sources",
     "items": [
-     "gossip"
+     "gossip",
+     "insta-stag",
+     "insta-elin"
     ]
    },
    {
@@ -1730,6 +1924,29 @@
      "Approved. 91 %."
     ]
    ]
+  },
+  "insta-stag": {
+   "type": "post",
+   "title": "@jonte.kiel.stag – Instagram post (public)",
+   "account": "jonte.kiel.stag",
+   "posted": "14 November 2026, 01:19",
+   "img": "insta-stag.jpg",
+   "caption": "LAST NIGHT OF FREEDOM 🍻⚓ the boys took over the boat bar #stag #kieloslo #polterabend",
+   "likes": 41,
+   "exif": {
+    "Camera": "iPhone 14",
+    "Taken": "2026:11:14 01:17:42",
+    "Location": "56.98 N, 10.94 E (Kattegat)"
+   },
+   "note": "Found by the police on 20 November. The photographer was in the Polaris Bar with the stag party from cabins 8410–8412."
+  },
+  "insta-elin": {
+   "type": "post",
+   "title": "@elinmoe.journalist – post (public)",
+   "account": "elinmoe.journalist",
+   "posted": "13 November 2026, 22:14",
+   "caption": "On a night boat with a man who has not answered a single question in three years. Tonight he might. #shipping #scrapping",
+   "likes": 212
   }
  },
  "locks": {
@@ -1787,7 +2004,7 @@
    "elin-moe",
    "lars-henning"
   ],
-  "pick": 4,
+  "pick": 5,
   "methods": [
    {
     "id": "m1",
@@ -1918,6 +2135,34 @@
    {
     "id": "e25",
     "text": "Lars Henning's message at 20:20: 'Our friend says he has it handled'"
+   },
+   {
+    "id": "e26",
+    "text": "Instagram post by @jonte.kiel.stag, taken 01:17:42"
+   },
+   {
+    "id": "e27",
+    "text": "Night cleaner: a big wet man on the aft stairs at about 01:25"
+   },
+   {
+    "id": "e28",
+    "text": "Karin's sleeping tablets from Kiel"
+   },
+   {
+    "id": "e29",
+    "text": "Elin Moe's notebook: 'Corner him there?'"
+   },
+   {
+    "id": "e30",
+    "text": "Mikkel's IOU and the scraped knuckles"
+   },
+   {
+    "id": "e31",
+    "text": "Booking record: Ida Berg is Tobias's partner"
+   },
+   {
+    "id": "e32",
+    "text": "Johan's pocket diary: 'Ask T. about Nordkapp'"
    }
   ],
   "answer": {
@@ -1934,7 +2179,19 @@
      "e17",
      "e18",
      "e19",
-     "e25"
+     "e25",
+     "e31",
+     "e32"
+    ],
+    [
+     "e2",
+     "e10",
+     "e26",
+     "e11",
+     "e13",
+     "e14",
+     "e27",
+     "e12"
     ]
    ],
    "valid": [
@@ -1957,7 +2214,11 @@
     "e18",
     "e19",
     "e24",
-    "e25"
+    "e25",
+    "e26",
+    "e27",
+    "e31",
+    "e32"
    ]
   }
  },
@@ -1975,7 +2236,7 @@
   "who": [
    "Every alibi on board was built for 00:50. Check each suspect against 01:22 instead – with things that cannot lie: doors, readers, Wi-Fi, tills and the ATM.",
    "Somebody came back in from the stern at 01:24:40 on Karin's card. Where was Karin at that moment – and who had held that card since 23:34?",
-   "A phone can stay on a table. A watch goes where its owner goes."
+   "A phone can stay on a table. A watch goes where its owner goes – and somebody at that party was taking photos."
   ],
   "how": [
    "There is only one way back in from the stern deck at night – and it logs the card.",
@@ -1985,13 +2246,13 @@
   "proof": [
    "A jury needs: the killer at the stern at 01:22, how they got back in, and why.",
    "The door reader (card 9114-B at 01:24:40) and the watch data are the heart of it. Add one piece that shows why.",
-   "Essential: the D9-AFT reader log and the watch data. Then one motive document (the proxy, the unsent email, the minutes, the company extract, the bank statement or Lars Henning's message) – and one more piece from the time-line or the card trail."
+   "Essential: the D9-AFT reader log and the watch data. Then one piece showing why (proxy, unsent email, minutes, company extract, bank statement, booking record, diary or Lars Henning's message), one piece tying card 9114-B or the empty table to the killer, and one more from the time-line."
   ]
  },
  "feedback": {
   "culprit_wrong": "The evidence does not support that accusation. Most of these people lied to you – but lying about where you were is not the same as being at the stern at the moment Johan went over. Find that moment first, then test every alibi against it.",
   "method_wrong": "You have the right person – but that is not how it happened. When did Johan really go over, how did the killer keep an alibi in the bar, and whose card brought them back inside?",
-  "evidence_wrong": "Right person, right method – but a jury would not convict on that. Put them at the stern at 01:22, show how they got back in, and show why.",
+  "evidence_wrong": "Right person, right method – but a jury would not convict on that. Put them at the stern at 01:22, show how they got back in, tie Karin's card to them, and show why.",
   "solved": "Case closed."
  },
  "solution": [
@@ -1999,6 +2260,7 @@
   "Since June 2026 Tobias had been passing inside information about Ekberg Shipping to the buyer, Halvorsen Maritime. Halvorsen paid NOK 1.5 million to Nordkapp Rådgivning AS – a company with no employees, owned by Tobias's partner Ida Berg – and NOK 200,000 went straight on to Tobias. Johan found the payment. At dinner he announced that he would vote no himself and that he knew someone had been 'talking to Halvorsen'. At 23:10 he wrote to his lawyer to withdraw Tobias's proxy before the meeting – but the suite's Wi-Fi was down and the email was never sent.",
   "At 23:29 Karin gave Tobias her card, 9114-B, to fetch Johan's pills. He used it at 23:34 and kept it.",
   "From midnight Tobias sat at table 14 in the Polaris Bar, in a corner booth by the stairs that lead straight up to the stern deck. He knew Johan smoked a cigar there every night. Johan left the bar at 00:47, walked on the promenade, and stepped out on the stern deck at about 01:07. Mikkel was already there; they quarrelled, and Mikkel went back in on his own card at 01:12:40.",
+  "Look closely at the stag party's Instagram photo, taken at 01:17:42: in the background the corner booth by the aft stairs – table 14, which Tobias had reserved – is empty, with a phone lying on the table.",
   "At about 01:13 Tobias left his table – his phone stayed on it, logged on the bar's access point all night. His watch went with him: one floor up at 01:14, his pulse climbing to 151 between 01:20 and 01:23. Wearing the navy 'Polaris' rain jacket he had bought at 18:40, he went out through D9-AFT and pushed Johan over the stern rail. The MOB radar saw an object fall at 01:22:10; the officer of the watch called it a gull. Johan's phone dropped off the Wi-Fi at 01:22:14. The rain jacket left a fibre on a rail bolt – and was never found.",
   "The stern camera stamped the struggle 01:15:31, but it had been running 6 min 40 s slow since a firmware update on 9 November: the real time was 01:22:11.",
   "To get back in, Tobias needed a cabin card – and his own would have put him on the stern deck. He used Karin's: D9-AFT logged 9114-B at 01:24:40. At that moment Karin was on deck 7 at the ATM and talking to a steward, two decks down and 110 m forward. Back in the bar, rattled and soaked, Tobias paid for a double whisky at 01:31:40 – with the same card. The bartender noticed the wet hair. Later he pushed the card under the seat cushion at table 14, where a cleaner found it at 07:20.",
@@ -2047,6 +2309,10 @@
     {
      "ev": "st-neighbour",
      "a": "“‘I hope you just disappear.’ Yes. I said that. Thirty-eight years, and those are the last words I said to his face.”"
+    },
+    {
+     "ev": "pharmacy",
+     "a": "“Sleeping tablets. I haven't slept properly since Mikkel started gambling. Four are gone because I took four – one a night since Monday. Johan's body is in the sea, Detective. You can't test him for my pills.”"
     }
    ]
   },
@@ -2090,6 +2356,11 @@
      "ev": "chat-mikkel",
      "a": "“‘Dad says no.’ I wrote that at quarter past one from my cabin, where I'd just got in. Check your door thing.”",
      "need": "phone"
+    },
+    {
+     "ev": "mikkel-hand",
+     "a": "He looks at his knuckles. “The casino door. Ask them. I didn't touch my father.”",
+     "need": "security"
     }
    ]
   },
@@ -2182,6 +2453,15 @@
      "ev": "draft-mail",
      "a": "Tobias goes very still. “I've never seen that.” A pause. “I'd like to speak to a lawyer now.”",
      "need": "phone"
+    },
+    {
+     "ev": "insta-stag",
+     "a": "He studies the photo for a long time. “That could be any table.” A pause. “And any phone.”"
+    },
+    {
+     "ev": "booking",
+     "a": "“I booked a quiet table. Johan liked a quiet table.”",
+     "need": "phone"
     }
    ]
   },
@@ -2220,6 +2500,11 @@
     {
      "ev": "chat-sofia",
      "a": "She sighs. “Well. My source has apparently named herself.”",
+     "need": "phone"
+    },
+    {
+     "ev": "elin-notes",
+     "a": "“‘Corner him there.’ With a camera and three questions. Then Sofia texted, and I had something better than Johan Ekberg's lies.”",
      "need": "phone"
     }
    ]
