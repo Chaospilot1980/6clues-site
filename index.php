@@ -2320,7 +2320,7 @@ function escape_play(string $slug): void {
 <?php $nx = escape_next($slug); ?><div id="escape" data-slug="<?= e($slug) ?>" data-level="<?= (int)(ESCAPE_ROOMS[$slug]['level'] ?? 1) ?>"<?= $nx ? ' data-next="' . e(json_encode($nx, JSON_UNESCAPED_UNICODE)) . '"' : '' ?> data-csrf="<?= e(csrf_token()) ?>" data-name="<?= e($u ? first_name((string)$u['name']) : (($_SESSION['alias'] ?? '') ?: 'detective')) ?>"<?= $u ? '' : ' data-guest="1"' ?>></div>
 <script>window.ESCAPE_STATE = <?= json_encode($state, JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
 <script src="/assets/js/escape-engine.js?v=9"></script>
-<script src="/assets/js/escape-<?= e($slug) ?>.js?v=14"></script>
+<script src="/assets/js/escape-<?= e($slug) ?>.js?v=<?= (int)@filemtime(__DIR__ . '/assets/js/escape-' . $slug . '.js') ?>"></script>
 </body></html>
 <?php
 }
