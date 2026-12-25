@@ -95,7 +95,11 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 
 ## 25 Dec evening – difficulty v2 (Dennis: "big games must be hard: red herrings, shopping lists, interviews… something you enjoy puzzling over")
 - Villa Nordlys v2 LIVE (tools/casefiles/expand_villa_nordlys.py, idempotent): +10 docs, pick 5, two proof groups. PDF rebuilt (60 p).
-- Night Crossing v2 READY but HELD: builder v2 done (+15 docs, Instagram photo clue 'insta-stag.jpg' = bar at 01:17 with corner booth/table 14 EMPTY and a phone on its table, stag party in foreground). Needs that image (ChatGPT, Chrome was offline) → rebuild JSON (python3 tools/casefiles/build_the_night_crossing.py), casefile_media, PDF, commit, deploy.
+- Night Crossing v2 LIVE since 18:55 (image made, PDF 63 p). Was: builder v2 done (+15 docs, Instagram photo clue 'insta-stag.jpg' = bar at 01:17 with corner booth/table 14 EMPTY and a phone on its table, stag party in foreground). Needs that image (ChatGPT, Chrome was offline) → rebuild JSON (python3 tools/casefiles/build_the_night_crossing.py), casefile_media, PDF, commit, deploy.
 - Dennis's Philippine case kit photos are in his ChatGPT (he gave explicit OK to look at them) – study them for document variety/style when Chrome is online.
 - Game nights hardening pattern (done: overboard-at-midnight, the-silent-stradivarius): remove 'note' lines that state conclusions; names → IDs needing a cross-reference; neutral gate questions/choices; vaguer hints; +3–4 red-herring docs (A07, B07, B08, C07); update solution evidence/conclusions/others.
-- TODO next (2 per run): false-signal, the-last-countdown, the-empty-frame, the-blue-folder, the-secret-santa, the-christmas-market-cash-box, then the L3 files in the other format (the-last-broadcast, the-last-invitation, the-other-name, under-the-floorboards, zero-point).
+- Done also: false-signal, the-last-countdown, the-empty-frame.
+- TODO next (2 per run): the-blue-folder, the-secret-santa, the-christmas-market-cash-box, then the L3 files in the other format (the-last-broadcast, the-last-invitation, the-other-name, under-the-floorboards, zero-point).
+
+- Dennis's 'Cold Case Zero' kit photos: NOT found in his ChatGPT (searched chats, library/Rum, history search). Only a mention in 'Promovering af gådespil'. Ask him where they are if needed.
+- Two old image chats of ours remain in his ChatGPT ('Billedgenerering' – Hogmanay prompt, 'Noirfest ved den italienske søvilla.png'); auto mode blocked deleting them – needs Dennis's explicit OK.
