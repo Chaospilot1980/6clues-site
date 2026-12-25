@@ -7,6 +7,7 @@
 window.EscapeEngine = function (define) {
 const root = document.getElementById('escape');
 const SLUG = root.dataset.slug, CSRF = root.dataset.csrf, NAME = root.dataset.name || 'Detective';
+const LEVEL = +root.dataset.level || 1; // level 2+: no bold/underline giveaways in documents, dearer hints (Dennis 25 Dec: 'alt for let')
 /* Partner mode: two players, two devices, each in their own part of the room; shared flags are synced through the server. */
 const PAIR = root.dataset.pair || '', SIDE = root.dataset.side || '', MATE = root.dataset.mate || 'your partner';
 let SF = Object.assign({}, window.ESCAPE_SHARED || {});
@@ -29,7 +30,7 @@ const door = (x, y, w, h, open, t) => `<rect x="${x}" y="${y}" width="${w}" heig
 const exit = (t, x = 40, y = 830) => `<text x="${x}" y="${y}" class="lbl big">${t}</text>`;
 const paper = (x, y, w, h, lines = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#e9dcb8" stroke="#4a3a2a" stroke-width="6"/>${Array.from({ length: lines }, (_, i) => `<line x1="${x + 18}" y1="${y + 34 + i * (h - 50) / lines}" x2="${x + w - 18}" y2="${y + 34 + i * (h - 50) / lines}" stroke="#8a7a5a" stroke-width="3"/>`).join('')}`;
 
-function modal(html, onReady) { $('mbody').innerHTML = html; $('modal').hidden = false; onReady && onReady($('mbody')); }
+function modal(html, onReady) { if (LEVEL >= 2) html = String(html).replace(/<\/?(?:b|u|strong)(?:\s[^>]*)?>/gi, ''); $('mbody').innerHTML = html; $('modal').hidden = false; onReady && onReady($('mbody')); }
 function closeModal() { $('modal').hidden = true; render(); }
 const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
 /* number lock: digits wheels; check(code) returns true when solved */
@@ -133,7 +134,7 @@ const stage = () => G.stages.find(s => !s[1]() && (!PAIR || !s[3] || s[3] === SI
 $('hint').addEventListener('click', () => {
   if (!S.started || paused) return;
   const st = stage(); if (!st) return;
-  const n = S.hints[st[0]] || 0, cost = n >= 2 ? 5 : 3;
+  const n = S.hints[st[0]] || 0, cost = LEVEL >= 2 ? (n >= 2 ? 10 : 5) : (n >= 2 ? 5 : 3);
   const shown = st[2].slice(0, n).map(t => `<li>${t}</li>`).join('');
   modal(`<h2>Hints</h2>${shown ? `<ol class="hints">${shown}</ol>` : '<p>Hints come in three steps: a nudge, a clearer pointer, then the answer.</p>'}${n < 3 ? `<button class="btn" id="more">${n === 2 ? 'Show the answer' : n ? 'A clearer hint' : 'Give me a nudge'} (+${cost} min)</button>` : '<p class="small">That’s everything for this step.</p>'}`, m => {
     const b = m.querySelector('#more'); b && b.addEventListener('click', () => { S.hints[st[0]] = n + 1; S.penalty += cost * 60000; S.hintCount++; save(); tick(); $('hint').click(); });

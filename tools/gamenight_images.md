@@ -48,52 +48,12 @@ Portrait of Kabir Roy – Anamika’s husband · 1024 × 1024 px (1:1)
 
 > Portrait of a man, about 35, Indian, neatly trimmed beard, pale blue shirt, expensive watch, controlled and cold expression. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
 
-## 021 · The Secret Santa (`the-secret-santa/`)
+## 022 · The Last Countdown (`the-last-countdown/`)
 
-### `the-secret-santa/cover.jpg`
-Case cover on the site and the printed front page · 1600 × 1200 px (4:3)
+### `the-second-name/people/kabir-roy.jpg`
+Portrait of Kabir Roy – Anamika’s husband · 1024 × 1024 px (1:1)
 
-> Cinematic illustration of an office Christmas party at night, a decorated tree in a modern design studio lounge with wrapped presents underneath, one bottle-shaped present in gold paper with little reindeer standing out in the foreground, blurred colleagues with paper crowns and fairy lights in the background, warm red and gold palette, festive but mysterious mood, no faces, no text, 4:3 Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
-
-### `the-secret-santa/gift-table.jpg`
-Evidence photo in document A03 – caption: “Sofie’s photo of the tree at 19:00” · 1600 × 1200 px (4:3)
-
-> Photograph of wrapped Christmas presents under a decorated tree in a modern office lounge, one bottle-shaped present in gold paper with small reindeer and a white name card tied with ribbon, next to a flat rectangular present in plain red paper, several other parcels, warm fairy lights, documentary phone-photo style, the name cards too small to read, no people, no readable text Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
-
-### `the-secret-santa/photo-series.jpg`
-Evidence photo in document B04 – caption: “Frame 22:07 of the series by the tree” · 1600 × 1200 px (4:3)
-
-> Contact sheet style photograph of a small group of five office colleagues in paper Christmas crowns posing in front of a decorated tree in a modern lounge, warm flash light, festive, faces small and slightly blurred, documentary party photo, no text Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
-
-### `the-secret-santa/people/camilla-berg.jpg`
-Portrait of Camilla Berg – HR manager, ran the Secret Santa draw · 1024 × 1024 px (1:1)
-
-> Portrait of a woman, 55, silver hair in a low bun, burgundy cardigan with a Christmas brooch, warm but businesslike. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
-
-### `the-secret-santa/people/louise-frost.jpg`
-Portrait of Louise Frost – Finance controller, reports to Henrik · 1024 × 1024 px (1:1)
-
-> Portrait of a woman, 41, neat blonde bob, small gold earrings, navy blazer over a cream jumper, a paper Christmas crown in her hand, polite but tense. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
-
-### `the-secret-santa/people/mads-kjaer.jpg`
-Portrait of Mads Kjaer – Junior designer, Henrik’s Secret Santa · 1024 × 1024 px (1:1)
-
-> Portrait of a man, 26, messy dark curls, thin moustache, black turtleneck, a red paper crown slightly askew, sheepish grin. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
-
-### `the-secret-santa/people/peter-holm.jpg`
-Portrait of Peter Holm – IT manager, looks after access cards · 1024 × 1024 px (1:1)
-
-> Portrait of a man, 38, ginger beard, hoodie under a tweed jacket, lanyard with a key card, calm and technical. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
-
-### `the-secret-santa/people/sofie-amini.jpg`
-Portrait of Sofie Amini – Studio manager, party host · 1024 × 1024 px (1:1)
-
-> Portrait of a woman, 33, long dark wavy hair, green velvet dress, clipboard, friendly and organised. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
-
-### `the-secret-santa/people/sofie-amini.jpg`
-Portrait of Sofie Amini – Studio manager, party host · 1024 × 1024 px (1:1)
-
-> Portrait of a woman, 33, long dark wavy hair, green velvet dress, clipboard, friendly and organised. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+> Portrait of a man, about 35, Indian, neatly trimmed beard, pale blue shirt, expensive watch, controlled and cold expression. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
 
 ---
-Status: 104 of 119 images delivered.
+Status: 116 of 123 images delivered.

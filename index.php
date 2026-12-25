@@ -2317,9 +2317,9 @@ function escape_play(string $slug): void {
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/escape.css?v=6">
 </head><body>
-<?php $nx = escape_next($slug); ?><div id="escape" data-slug="<?= e($slug) ?>"<?= $nx ? ' data-next="' . e(json_encode($nx, JSON_UNESCAPED_UNICODE)) . '"' : '' ?> data-csrf="<?= e(csrf_token()) ?>" data-name="<?= e($u ? first_name((string)$u['name']) : (($_SESSION['alias'] ?? '') ?: 'detective')) ?>"<?= $u ? '' : ' data-guest="1"' ?>></div>
+<?php $nx = escape_next($slug); ?><div id="escape" data-slug="<?= e($slug) ?>" data-level="<?= (int)(ESCAPE_ROOMS[$slug]['level'] ?? 1) ?>"<?= $nx ? ' data-next="' . e(json_encode($nx, JSON_UNESCAPED_UNICODE)) . '"' : '' ?> data-csrf="<?= e(csrf_token()) ?>" data-name="<?= e($u ? first_name((string)$u['name']) : (($_SESSION['alias'] ?? '') ?: 'detective')) ?>"<?= $u ? '' : ' data-guest="1"' ?>></div>
 <script>window.ESCAPE_STATE = <?= json_encode($state, JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
-<script src="/assets/js/escape-engine.js?v=8"></script>
+<script src="/assets/js/escape-engine.js?v=9"></script>
 <script src="/assets/js/escape-<?= e($slug) ?>.js?v=14"></script>
 </body></html>
 <?php
@@ -2701,9 +2701,9 @@ function partner_escape(string $code): void {
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/escape.css?v=6">
 </head><body>
-<div id="escape" data-slug="<?= e($p['slug']) ?>" data-csrf="<?= e(csrf_token()) ?>" data-name="<?= e($me === 'A detective' ? 'Detective' : $me) ?>" data-pair="<?= e($p['code']) ?>" data-side="<?= $side ?>" data-mate="<?= e($mate === 'A detective' ? 'your partner' : $mate) ?>"></div>
+<div id="escape" data-slug="<?= e($p['slug']) ?>" data-level="<?= (int)(ESCAPE_ROOMS[$p['slug']]['level'] ?? 1) ?>" data-csrf="<?= e(csrf_token()) ?>" data-name="<?= e($me === 'A detective' ? 'Detective' : $me) ?>" data-pair="<?= e($p['code']) ?>" data-side="<?= $side ?>" data-mate="<?= e($mate === 'A detective' ? 'your partner' : $mate) ?>"></div>
 <script>window.ESCAPE_STATE = <?= json_encode($state, JSON_HEX_TAG | JSON_HEX_AMP) ?>; window.ESCAPE_SHARED = <?= json_encode($shared, JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
-<script src="/assets/js/escape-engine.js?v=8"></script>
+<script src="/assets/js/escape-engine.js?v=9"></script>
 <script src="/assets/js/escape-<?= e($p['slug']) ?>.js?v=<?= $v ?>"></script>
 </body></html>
 <?php
