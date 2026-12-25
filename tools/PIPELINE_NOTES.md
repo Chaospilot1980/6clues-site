@@ -90,3 +90,5 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 - New Year newsletter (nl2) queued 14:29 to 354 subscribers; Dennis's copy confirmed in Gmail INBOX 14:30. 25 + 40/run, all Simply replies "250 Ok". /admin/maildiag?q=1 shows queue results (ME rows first).
 - Note: _domainkey has no DKIM record for 6clues.com – SPF+DMARC pass via Simply; consider enabling DKIM at Simply.
 - Open: deeper Game Night difficulty (red herrings / fewer direct statements) not yet done.
+- Evening: new premium Case File "The Night Crossing" (premium_of overboard-at-midnight) live. Builder tools/casefiles/build_the_night_crossing.py (has integrity checks), deck plan tools/casefiles/deckplan_the_night_crossing.py, 24 ChatGPT images (chats deleted), media via casefile_media.py, 50-page PDF (needs pip qrcode). Play-tested on live as admin via API (locks, wrong/right accusations), progress reset afterwards.
+- Newsletter nl2 fully sent (354/354, 0 failed).
