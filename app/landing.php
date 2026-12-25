@@ -202,7 +202,7 @@ function landings(): array {
             'h1' => 'Hard whodunit puzzles for adults',
             'kicker' => 'Mastermind cases · free',
             'description' => 'Hard, fair-play whodunit puzzles for adults: timelines, alibis and evidence that only fits one suspect. Free murder mysteries to solve online or print.',
-            'lead' => 'For readers who always guess the killer by chapter three. These level 3 cases are built like proper fair-play mysteries: every alibi can be checked against a log, a receipt or a timetable – and exactly one suspect’s story falls apart.',
+            'lead' => '<b>In short:</b> Six Clues has ' . count($mys(fn($m) => (int)$m['level'] === 3)) . ' free level 3 whodunits for adults – six clues each, 15–30 minutes, online or printed – plus the Case Files <a href="/case-files/lot-47">Lot 47</a> and <a href="/case-files/villa-nordlys">Villa Nordlys</a> for a 2–4 hour challenge. For readers who always guess the killer by chapter three. These level 3 cases are built like proper fair-play mysteries: every alibi can be checked against a log, a receipt or a timetable – and exactly one suspect’s story falls apart.',
             'sections' => fn() => [
                 ['Mastermind cases', 'Level 3 – timelines, decoys and one lie.', $mysGrid($mys(fn($m) => (int)$m['level'] === 3))],
                 ['Hard escape rooms', 'Level 2 rooms with false trails.', $escGrid($esc(fn($r) => (int)($r['level'] ?? 1) >= 2))],
@@ -210,6 +210,9 @@ function landings(): array {
             'faq' => [
                 ['Are the puzzles fair?', 'Yes. Every solution follows from the six clues alone – no hidden information and no trick endings.'],
                 ['How long does a level 3 case take?', 'Usually 15–30 minutes. Check the timelines carefully – the lie is always in the details.'],
+                ['How is the score worked out?', 'The fewer of the six clues you open before you name the culprit, the better your score. Solve it with two clues and you beat almost everyone.'],
+                ['What is the hardest case on Six Clues?', 'The Case File <a href="/case-files/villa-nordlys">Villa Nordlys</a>: a printable police dossier, a digital evidence room and interrogations, for 1–6 players and 2–3 hours.'],
+                ['Can I play with friends?', 'Yes. Solve a case together on one screen, or send the challenge link after you solve it and see who needs the fewest clues.'],
             ],
         ],
         'printable-murder-mystery-games' => [
