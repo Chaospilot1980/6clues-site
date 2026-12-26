@@ -44,9 +44,9 @@ return [
   ['id' => 'emil-friis', 'name' => 'Emil Friis', 'role' => 'Intern on the launch material'],
  ],
  'packets' => [
-  'START' => ['label' => 'Start folder', 'docs' => ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07']],
-  'B' => ['label' => 'Envelope B', 'when' => 'you can explain what the 21:13 login really shows', 'docs' => ['B01', 'B02', 'B03', 'B04', 'B05', 'B06', 'B07']],
-  'C' => ['label' => 'Envelope C', 'when' => 'you can say exactly which version of the design leaked', 'docs' => ['C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07']],
+  'START' => ['label' => 'Start folder', 'docs' => ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07', 'A08']],
+  'B' => ['label' => 'Envelope B', 'when' => 'you can explain what the 21:13 login really shows', 'docs' => ['B01', 'B02', 'B03', 'B04', 'B05', 'B06', 'B07', 'B08']],
+  'C' => ['label' => 'Envelope C', 'when' => 'you can say exactly which version of the design leaked', 'docs' => ['C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07', 'C08']],
  ],
  'docs' => [
   'A01' => ['kind' => 'report', 'title' => 'Incident report NV-441', 'meta' => 'NordVektor security team', 'body' => '
@@ -70,10 +70,10 @@ return [
     <p class="note">According to the conference’s open meeting calendar they sat together for 12 minutes.</p>'],
   'B01' => ['kind' => 'list', 'title' => 'Version list', 'meta' => 'VektorCell 4 design document', 'body' => '
     ' . gn_t([['engineering/final', 'VC4-42', '11 Sept', '16', 'none', '4AC1'], ['compliance/audit', 'VC4-42-A', '14 Sept', '17', '‘Kestrel-7 test cell’', '8D42']], ['Area', 'Version', 'Exported', 'Pages', 'Footnote', 'Fingerprint']) . '
-    <p class="note">The leaked PDF has 17 pages and the Kestrel-7 footnote.</p>'],
+'],
   'B02' => ['kind' => 'log', 'title' => 'Export journal', 'meta' => '16 September', 'body' => '
     ' . gn_t([['19:48', 'VC4-42-A exported from compliance/audit', 'user RFALCK · session C-884 · PDF/A · destination ‘internal review’']], ['Time', 'Event', 'Details']) . '
-    <p class="note">No export from engineering/final after 17:30. (The 21:13 download from NADIA.L fetched the 16-page VC4-42.)</p>'],
+    <p class="note">No export from engineering/final after 17:30.</p>'],
   'B03' => ['kind' => 'calendar', 'title' => 'Compliance calendar', 'meta' => 'Rikke Falck · 16 September', 'body' => '
     <table class="cal"><tr><td>All day</td><td>Home office</td></tr><tr><td>19:40–20:02</td><td>Quarterly audit export</td></tr></table>
     <p class="note">The calendar entry was created three weeks earlier.</p>'],
@@ -102,27 +102,33 @@ return [
     <p class="note">The camera shows a dark coat and a yellow folder, but no certain face identification.</p>'],
   'C04' => ['kind' => 'interview', 'title' => 'Oskar’s statement', 'body' => '
     <p>“I warned about T-19, but I had no rights to compliance/audit. The fake engineering download is an attack on Nadia’s alibi. No technician can tell where someone physically was from a token refresh alone.”</p>'],
-  'C05' => ['kind' => 'messages', 'title' => 'Email from the rival’s adviser', 'meta' => '16 September, 22:08 · to Rikke', 'body' => '
+  'C05' => ['kind' => 'messages', 'title' => 'Email from the rival’s adviser', 'meta' => '16 September, 22:08 · to rf.consult@mailbox.example', 'body' => '
     <p class="quote">“Thank you for your technical assessment. We have received the PDF/A version including the Kestrel note. We assume your confidentiality still applies.”</p>
     <p class="note">The sender’s domain belongs to Northcap.</p>'],
   'C06' => ['kind' => 'report', 'title' => 'Conflict of interest policy', 'body' => '
     <p>Staff with compliance duties must declare in writing any paid work for companies with a financial interest in ongoing tenders.</p>
     <p class="note">NordVektor’s register holds no declaration from Rikke.</p>'],
   'C07' => ['kind' => 'note', 'title' => 'Nadia’s private note', 'body' => '
-    <p>Nadia had complained about the compliance process before, so she had a possible motive to hurt Rikke. But she had no access to the 17-page version.</p>
-    '],
+    <p class="handwriting">If compliance blocks one more release I go to the board myself. R. thinks she owns this company.</p>
+    <p class="note">Found in Nadia’s desk drawer, undated.</p>'],
+  'A08' => ['kind' => 'audit', 'title' => 'Bonus scheme 2026', 'meta' => 'Management extract', 'body' => '
+    <p>Henrik Dahl (CEO): bonus of 40 % of salary if the Helion tender is won – 0 % if it is lost.</p><p class="note">Approved by the board in March.</p>'],
+  'B08' => ['kind' => 'messages', 'title' => 'Lea’s LinkedIn message', 'meta' => 'From Helion’s sales director · 10 September', 'body' => '
+    <div class="chat"><p class="msg in"><span>10 Sept · Helion sales</span>Great talking yesterday. If you ever want a change, our door is open – we pay better 😉</p><p class="msg out"><span>Lea</span>Ha, thanks. Happy where I am.</p></div>'],
+  'C08' => ['kind' => 'letter', 'title' => 'Oskar’s resignation', 'meta' => 'Handed in 15 September', 'body' => '
+    <p>I resign with one month’s notice. I can no longer be responsible for a security set-up where exceptions are approved over my head.</p><p class="note">Oskar has accepted a job at a bank. He has no contact with Helion.</p>'],
  ],
  'checkpoints' => [
   'A' => ['title' => 'The obvious suspect', 'prompt' => 'The download came from Nadia’s account. Does that mean Nadia did it?',
-          'gate' => ['q' => 'What does the 21:13 login really show?', 'choices' => ['Nadia typed her password and MFA code from home', 'An old test token in Nadia’s name was refreshed from a cloud server – not a new login by Nadia', 'Nadia was in the office at 21:13'], 'answer' => 1,
+          'gate' => ['q' => 'What does the 21:13 login really show?', 'choices' => ['Nadia logged in from home with password and MFA', 'A stored token in her name was renewed from a server – no person needed', 'Nadia was still in the office', 'Someone used Nadia’s stolen laptop'], 'answer' => 1,
                      'ok' => 'A token refresh needs no password and no person – and Nadia was on a video call. Open envelope B.'],
-          'hints' => ['Don’t put too much weight on the account name. How was the login made?', 'Read A04 next to A03: no password, no MFA, a test token – while Nadia was on a call.']],
+          'hints' => ['Don’t put too much weight on the account name. How was the login made?', 'Where was Nadia at 21:13 – and what does the login record say about how it was made?']],
   'B' => ['title' => 'Which version leaked?', 'prompt' => 'The diagrams match – but which exact file did the rival get?',
-          'gate' => ['q' => 'Which copy of the design leaked?', 'choices' => ['The engineers’ 16-page VC4-42', 'The 17-page compliance copy VC4-42-A with the Kestrel-7 footnote', 'A draft from the intern’s launch material'], 'answer' => 1,
+          'gate' => ['q' => 'Which copy of the design leaked?', 'choices' => ['VC4-42 from engineering/final', 'VC4-42-A from compliance/audit', 'A launch draft from marketing/launch'], 'answer' => 1,
                      'ok' => '17 pages, the Kestrel-7 footnote and fingerprint 8D42 – the compliance copy, not Nadia’s file. Open envelope C.'],
-          'hints' => ['Compare page count, footnote and fingerprint.', 'B01 lists both versions. Which one matches A02 – and who exported it (B02)?']],
+          'hints' => ['Compare page count, footnote and fingerprint.', 'Match every detail of the leaked file – then find out who exported that version, and when.']],
   'final' => ['title' => 'The accusation', 'prompt' => 'Who leaked the design, how did it reach the rival – and what was the download from Nadia’s account?',
-          'hints' => ['Follow both the document’s route and the money’s route.', 'B02, B07 and C03 follow the file; C01, C02 and C05 follow the money.']],
+          'hints' => ['Follow both the document’s route and the money’s route.', 'The leaked file went somewhere physical before it went to the rival. And somebody was paid the day before.']],
  ],
  'accuse' => [
   'culprit_q' => 'Who leaked the design?',
