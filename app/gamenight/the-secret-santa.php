@@ -43,9 +43,9 @@ return [
   ['id' => 'peter-holm', 'name' => 'Peter Holm', 'role' => 'IT manager, looks after access cards'],
  ],
  'packets' => [
-  'START' => ['label' => 'Start folder', 'docs' => ['A01', 'A02', 'A03', 'A04', 'A05', 'A06']],
+  'START' => ['label' => 'Start folder', 'docs' => ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07']],
   'B' => ['label' => 'Envelope B', 'when' => 'you agree which parcel Henrik really opened – and whose gift it was meant to be', 'docs' => ['B01', 'B02', 'B03', 'B04', 'B05', 'B06']],
-  'C' => ['label' => 'Envelope C', 'when' => 'you can say who had Henrik’s access card after he collapsed – and who could not have used it at 22:05', 'docs' => ['C01', 'C02', 'C03', 'C04', 'C05', 'C06']],
+  'C' => ['label' => 'Envelope C', 'when' => 'you can say who had Henrik’s access card after he collapsed – and who could not have used it at 22:05', 'docs' => ['C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07', 'C08']],
  ],
  'docs' => [
   'A01' => ['kind' => 'report', 'title' => 'The incident report', 'meta' => 'Police note · Friday night', 'body' => '
@@ -86,13 +86,13 @@ return [
     <p>“I went outside for a cigarette at about ten to ten, when the ambulance had gone, and came straight back in for the group photos.”</p>'],
   'B06' => ['kind' => 'audit', 'title' => 'How the draw was made', 'meta' => 'Camilla’s note · signed by all seven', 'body' => '
     <p>On 1 December at lunch everyone drew a name from a hat and wrote it on Camilla’s sheet next to their own name, then signed it. Nobody drew their own name.</p>
-    <p class="note">Camilla could not have chosen who gave Henrik a gift – the draw was witnessed by all seven.</p>'],
+'],
   'C01' => ['kind' => 'report', 'title' => 'Henrik’s draft report', 'meta' => 'Restored from backup · for the partners, Monday', 'body' => '
     <p class="quote">“Expense card …4471: 23 claims for client dinners between June and November that never took place – £3,960 in total. I will ask for the card holder to be suspended on Monday.”</p>
     <p class="note">The file was deleted from the shared drive on Friday night. IT found it on the backup.</p>'],
   'C02' => ['kind' => 'receipt', 'title' => 'Receipt from the bin', 'meta' => 'Found in the 4th floor kitchen', 'body' => '
     ' . gn_t([['Friday 11 Dec, 16:12', 'Holloway Wines'], ['Cherry liqueur 50 cl', '£19.00'], ['Gold wrapping paper, reindeer', '£3.50'], ['Paid with card', '…4471']], []) . '
-    <p class="note">Company expense cards are registered to one person each. Card …4471 is registered to L. Frost.</p>'],
+    <p class="note">Company expense cards are registered to one person each.</p>'],
   'C03' => ['kind' => 'log', 'title' => 'Shared drive log', 'meta' => 'IT · Peter Holm', 'body' => '
     ' . gn_t([['22:06', 'FIN-03 (shared finance PC, 4th floor)', 'Logged in with H.DAHL’s card and PIN'], ['22:08', 'FIN-03', 'File ‘Q4 expense review.docx’ deleted'], ['22:09', 'FIN-03', 'Logged out']], ['Time', 'Computer', 'Event']) . '
     <p class="note">The finance PCs use a card reader plus a 4-digit PIN. Henrik’s PIN was on a sticky note under his keyboard – something his own team had teased him about for months.</p>'],
@@ -105,6 +105,12 @@ return [
   'C06' => ['kind' => 'report', 'title' => 'Monday morning', 'meta' => 'Police note · 08:40', 'body' => '
     <p>In the shredder bin next to FIN-03 the police find Henrik’s access card and the yellow sticky note with his PIN.</p>
     <p class="note">The paramedics confirm they were given only the jacket – nobody handed them an access card.</p>'],
+  'C07' => ['kind' => 'list', 'title' => 'Expense cards – register extract', 'meta' => 'Finance department', 'body' => '
+    ' . gn_t([['…4402', 'T. Lind', 'Creative'], ['…4415', 'C. Berg', 'Office'], ['…4458', 'H. Dahl', 'Finance'], ['…4471', 'L. Frost', 'Finance'], ['…4489', 'P. Holm', 'IT']], ['Card', 'Holder', 'Department']) . ''],
+  'C08' => ['kind' => 'list', 'title' => 'Camilla’s handbag', 'meta' => 'Shown voluntarily, Friday 23:45', 'body' => '
+    <p>Prescription sleeping tablets (for jet lag after a work trip to Singapore), half the strip used. Lipstick, keys, a Secret Santa sheet.</p><p class="note">The hospital has not yet named the exact medicine found in the liqueur.</p>'],
+  'A07' => ['kind' => 'messages', 'title' => 'Tobias’s message to a friend', 'meta' => 'Friday 18:12 · handed over by Tobias', 'body' => '
+    <div class="chat"><p class="msg out"><span>18:12 · Tobias</span>If Henrik gets the partnership instead of me I swear I’ll quit by New Year. Tonight I just have to smile at him.</p></div>'],
  ],
  'checkpoints' => [
   'A' => ['title' => 'The wrong Santa', 'prompt' => 'Henrik’s Secret Santa bought him a book. So where did the bottle come from?',
@@ -112,11 +118,11 @@ return [
                      'ok' => 'At 19:00 the gold bottle was tagged SOFIE and the red book was tagged HENRIK (A03). At the exchange they had swapped (A04, A06): the name cards were moved. The bottle was Louise’s gift to Sofie (A02) – but that alone doesn’t say who swapped the cards. Open envelope B.'],
           'hints' => ['Compare the draw (A02) with the checklist at 19:00 (A03).', 'Then compare what Sofie (A04) and Henrik (A06) actually received.']],
   'B' => ['title' => 'The card in the jacket', 'prompt' => 'Henrik was in an ambulance – so who opened the finance office with his card at 22:05?',
-          'gate' => ['q' => 'Who could have used Henrik’s access card at 22:05?', 'choices' => ['Henrik himself', 'The person who fetched his jacket and is missing from the photo series', 'Anyone at the party – the photos prove nothing'], 'answer' => 1,
+          'gate' => ['q' => 'Who could have used Henrik’s access card at 22:05?', 'choices' => ['Henrik himself', 'Someone who handled his jacket and was away from the party at 22:05', 'Anyone at the party – the photos prove nothing', 'The paramedics'], 'answer' => 1,
                      'ok' => 'The card was no longer in the jacket when Henrik reached hospital (B02). Only Louise handled the jacket (B03), and she is the only one missing from every frame between 22:03 and 22:12 (B04). Open envelope C.'],
-          'hints' => ['Where was Henrik at 22:05 (A01, B01)?', 'Who touched the jacket (B03) – and who is missing from the photos (B04)?']],
+          'hints' => ['Where was Henrik at 22:05?', 'Where did he keep his card – who touched that – and who cannot be seen at the party at 22:05?']],
   'final' => ['title' => 'The accusation', 'prompt' => 'Who drugged Henrik, how did the bottle reach him, and what was it all for?',
-          'hints' => ['What was deleted while Henrik was in the ambulance – and who was it about?', 'Put C01, C02, C03 and C05 side by side.']],
+          'hints' => ['What was deleted while Henrik was in the ambulance – and whose card number is in it?', 'Test every alibi for 22:05 against the building, not the people.']],
  ],
  'accuse' => [
   'culprit_q' => 'Who drugged Henrik?',

@@ -5,7 +5,7 @@ return [
  'where' => 'c',
  'trace' => 'b',
  'hide' => 'b',
- 'evidence' => ['A02', 'A03', 'A04', 'A06', 'B01', 'B02', 'B03', 'B04', 'C01', 'C02', 'C03', 'C04', 'C05', 'C06'],
+ 'evidence' => ['C07', 'A02', 'A03', 'A04', 'A06', 'B01', 'B02', 'B03', 'B04', 'C01', 'C02', 'C03', 'C04', 'C05', 'C06'],
  'summary' => [
   'The culprit is <b>Louise Frost</b>, the finance controller. Henrik had found 23 false dinner claims on her expense card (…4471) and was going to present them to the partners on Monday.',
   'Louise drew Sofie in the Secret Santa and bought her a cherry liqueur – with her own expense card – wrapped in gold reindeer paper. Before the exchange she dissolved a sleeping medicine in the bottle and swapped the loose name cards: the bottle got the HENRIK card from Mads’s book, and the book got the SOFIE card. So Henrik opened the bottle and Sofie got the book.',
@@ -33,8 +33,8 @@ return [
  ],
  'others' => [
   '<b>Mads</b> made a stupid joke, but his gift was the red book – and he is in every photo from 22:03 (A03, A05, B04).',
-  '<b>Tobias</b> wanted the partnership, but he was back for the photos from 22:03 (B04, B05).',
-  '<b>Camilla</b> could not rig the draw – it was drawn from a hat and signed by all seven (B06) – and she is in the photos.',
+  '<b>Tobias</b> wanted the partnership badly (A07), but he was back for the photos from 22:03 (B04, B05).',
+  '<b>Camilla</b> carries sleeping tablets (C08), but the liqueur, the paper and the card number all lead to Louise (C02, C07); and she could not rig the draw – it was drawn from a hat and signed by all seven (B06) – and she is in the photos.',
   '<b>Peter</b> runs the card system, but the login needed Henrik’s physical card in the reader on the 4th floor while Peter was posing by the tree (B04, C03).',
   '<b>Sofie</b> received the book that was meant for Henrik and was in every photo (A04, B04).',
  ],
