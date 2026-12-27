@@ -43,9 +43,9 @@ return [
   ['id' => 'lucy-green', 'name' => 'Lucy Green', 'role' => 'Choir leader'],
  ],
  'packets' => [
-  'START' => ['label' => 'Start folder', 'docs' => ['A01', 'A02', 'A03', 'A04', 'A05', 'A06']],
+  'START' => ['label' => 'Start folder', 'docs' => ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07']],
   'B' => ['label' => 'Envelope B', 'when' => 'you can say when the cash box was taken', 'docs' => ['B01', 'B02', 'B03', 'B04', 'B05', 'B06']],
-  'C' => ['label' => 'Envelope C', 'when' => 'you can say who could have taken it', 'docs' => ['C01', 'C02', 'C03', 'C04', 'C05', 'C06']],
+  'C' => ['label' => 'Envelope C', 'when' => 'you can say who could have taken it', 'docs' => ['C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07']],
  ],
  'docs' => [
   'A01' => ['kind' => 'report', 'title' => 'Theft report', 'meta' => 'Ashby Christmas Market · Saturday', 'body' => '
@@ -72,7 +72,7 @@ return [
   'B04' => ['kind' => 'list', 'title' => 'Grotto photo bookings', 'meta' => 'Grotto photographer', 'body' => '
     ' . gn_t([['18:20', 'The Ahmeds'], ['18:28', 'The Coopers'], ['18:35–18:52', '“Santa is feeding the reindeer – back soon!”'], ['18:52', 'The Lis'], ['19:00', 'The Murphys']], ['Time', 'Family']) . ''],
   'B05' => ['kind' => 'interview', 'title' => 'The mulled wine seller', 'meta' => 'Elsa Berg', 'body' => '
-    <p>“I was at my stall all night – my till shows it. About twenty to seven I saw Santa walking round the back of the grotto towards the cabins with his sack over his shoulder. I thought he was fetching more sweets.”</p>
+    <p>“I was at my stall all night – my till shows it. About twenty to seven I saw someone in red walking round the back of the grotto towards the cabins with a sack. Santa? One of the elves? Half the volunteers are in red tonight.”</p>
     <p class="note">Elsa’s stall till: sales every few minutes from 18:00 to 19:30.</p>'],
   'B06' => ['kind' => 'interview', 'title' => 'The choir leader', 'meta' => 'Lucy Green', 'body' => '
     <p>“Last year someone said I pocketed the choir’s collection. It wasn’t true then and it isn’t true now. I was conducting thirty singers in front of the whole town.”</p>'],
@@ -87,19 +87,23 @@ return [
   'C05' => ['kind' => 'note', 'title' => 'Cash-box bands', 'meta' => 'Market treasurer', 'body' => '
     <p>All charity money is banded in £200 bundles with printed paper bands “Ashby Market – Charity”. The bands are kept in the cash box itself and nowhere else.</p>'],
   'C06' => ['kind' => 'interview', 'title' => 'The photographer', 'meta' => 'Grotto bookings', 'body' => '
-    <p>“Harry put up the reindeer sign at twenty-five to seven and went out the back. He was gone about a quarter of an hour. He came back a bit out of breath and wouldn’t stop fiddling with his sack.”</p>'],
+    <p>“Harry put up the reindeer sign and went out the back – I was busy editing the last family’s photos, so I didn’t watch the curtain. When he came back we carried on as normal.”</p>'],
+  'A07' => ['kind' => 'messages', 'title' => 'Noah’s text', 'meta' => 'To his flatmate · Saturday 16:10', 'body' => '
+    <div class="chat"><p class="msg out"><span>16:10 · Noah</span>I need £500 by Friday or the landlord changes the locks. Don’t ask. I’ll sort it.</p></div>'],
+  'C07' => ['kind' => 'letter', 'title' => 'Letter on Maggie’s desk', 'meta' => 'From the bank · 1 December', 'body' => '
+    <p>Re: Ashby Christmas Market Committee account. The account is £1,450 overdrawn. Please bring it back into credit by 31 December.</p><p class="note">Maggie: “That’s why I bank the takings every night.”</p>'],
  ],
  'checkpoints' => [
   'A' => ['title' => 'The moment', 'prompt' => 'When was the cash box taken?',
           'gate' => ['q' => 'When did it happen?', 'choices' => ['Before 18:30', 'Between 18:42 and 18:45', 'At 19:15'], 'answer' => 1,
                      'ok' => 'The box was counted at 18:30, and the only time the cabin opened before 19:15 was 18:42–18:45. Open envelope B.'],
-          'hints' => ['There was no forced entry – look at the keypad.', 'A01 and A02: one opening between the count and the discovery.']],
+          'hints' => ['There was no forced entry – look at the keypad.', 'Between the count and the discovery, how often did the door open?']],
   'B' => ['title' => 'The code holders', 'prompt' => 'Which of the four people with the code has no alibi at 18:42?',
           'gate' => ['q' => 'Who could have opened the cabin?', 'choices' => ['Maggie', 'Noah', 'Raj', 'Harry'], 'answer' => 3,
                      'ok' => 'Maggie was on stage, Noah at the gate and Raj in the car park. Santa had put up his “reindeer” sign from 18:35 to 18:52. Open envelope C.'],
-          'hints' => ['A05 names the four people with the code.', 'B01, B02 and B03 place three of them; B04 shows a gap for the fourth.']],
+          'hints' => ['Who has the code? Only they matter.', 'Check each code holder minute by minute against something that cannot lie – a till, a camera, a booking list.']],
   'final' => ['title' => 'The accusation', 'prompt' => 'Who took the cash box, and why?',
-          'hints' => ['Compare Santa’s story with the bookings and the photographer.', 'C01 against B04 and C06; C03 and C05 link the sack to the cash box; C02 is the reason.']],
+          'hints' => ['Test Santa’s story against the bookings.', 'What was found that can only have come out of the cash box – and why would anyone need £8,200 by Monday?']],
  ],
  'accuse' => [
   'culprit_q' => 'Who stole the charity cash box?',

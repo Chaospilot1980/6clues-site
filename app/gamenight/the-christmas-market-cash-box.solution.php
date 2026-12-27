@@ -28,10 +28,10 @@ return [
   ['19:15', 'Maggie finds the box gone', 'A01'],
  ],
  'others' => [
-  '<b>Noah</b> is short of money, but sold tickets at 18:41 and 18:44 (B02, C04).',
+  '<b>Noah</b> is desperate for £500 (A07), but sold tickets at 18:41 and 18:44 (B02, C04).',
   '<b>Raj</b> was in the car park, confirmed by camera (B03).',
   '<b>Lucy</b> has an old rumour against her but was conducting in front of the town – and never had the code (B06, A05).',
-  '<b>Elsa</b> was serving at her stall all evening (B05), and <b>Maggie</b> was on stage (B01).',
+  '<b>Elsa</b> was serving at her stall all evening (B05), and <b>Maggie</b> – despite the overdrawn market account (C07) – was on stage the whole time (B01).',
  ],
  'fairness' => 'The student assistant with no money looks like the obvious suspect. The gate till clears him, and the grotto booking list shows a gap in Santa’s alibi exactly when the cabin opened.',
 ];
