@@ -116,3 +116,11 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 - Built-in browser (remote-devices Claude_Browser) tools are no longer in this session – no fallback when Chrome is offline. Chrome tab creation now sometimes waits for an approval that times out.
 - Game night TODO next: the-last-invitation, the-other-name, under-the-floorboards, zero-point.
 - Scanditech 27 Dec: no browser → no code change, no AI check (next: "KNX installer Marbella").
+
+## 27 Dec midday push (Dennis: "much more traffic – don't wait for tomorrow")
+- GSC 28 d non-brand demand: office murder mystery party/game 313 impr (pos 71–80), whodunit team building game 46 (pos 92), detective games online cluster ~180 (pos ~62), free christmas murder mystery game 22 (pos 20). 90 % of clicks are brand.
+- NEW landing /team-building-murder-mystery (route regex in index.php line 32 + footer link) + office page: format table + step-by-step; detective-games-online 'In short' + investigation FAQ. Deployed 71d66e6/3400f9d, IndexNow.
+- Outreach (this week's 2, from hello@6clues.com via /admin/outreach): paraash@hoorayteams.com (13 Free Murder Mystery Games for Teams), tasia@museumhack.com (19 Online Murder Mystery Games). Emails from published company patterns (no addresses on pages) – watch for bounces. Next week: snacknation, teambonding, confetti blog.
+- GSC URL-inspection deep link now 404s – rely on sitemap + IndexNow.
+- Scanditech "KNX installer Marbella" (gl=es): NO AI Overview; Scanditech in the local pack (3rd: Smart-IoT, Sostera, Scanditech) and organic #2 (home page) + /services KNX page further down page 1. Competitors: uncom.es (ads, 'certified'), marbelladomotica.es #1, bilotex.com, livius.one, smart-iot.es.
+- Asked Dennis: create a Pinterest profile for 6clues (printables) on hello@6clues.com? (needs his OK).
