@@ -44,9 +44,9 @@ return [
   ['id' => 'lukas-engel', 'name' => 'Lukas Engel', 'role' => 'Station temp who saw Vera leave'],
  ],
  'packets' => [
-  'START' => ['label' => 'Start folder', 'docs' => ['S-01', 'S-02', 'S-03', 'S-04', 'S-05', 'S-06', 'S-07']],
-  'B' => ['label' => 'Envelope B', 'when' => 'you can explain how Vera could be heard at 00:17 without anyone in the studio', 'docs' => ['B-01', 'B-02', 'B-03', 'B-04', 'B-05', 'B-06', 'B-07']],
-  'C' => ['label' => 'Envelope C', 'when' => 'you can say what N-730 means', 'docs' => ['C-01', 'C-02', 'C-03', 'C-04', 'C-05', 'C-06', 'C-07']],
+  'START' => ['label' => 'Start folder', 'docs' => ['S-01', 'S-02', 'S-03', 'S-04', 'S-05', 'S-06', 'S-07', 'S-08']],
+  'B' => ['label' => 'Envelope B', 'when' => 'you can explain how Vera could be heard at 00:17 without anyone in the studio', 'docs' => ['B-01', 'B-02', 'B-03', 'B-04', 'B-05', 'B-06', 'B-07', 'B-08']],
+  'C' => ['label' => 'Envelope C', 'when' => 'you can say what N-730 means', 'docs' => ['C-01', 'C-02', 'C-03', 'C-04', 'C-05', 'C-06', 'C-07', 'C-08', 'C-09', 'C-10']],
  ],
  'docs' => [
   'S-01' => ['kind' => 'report', 'title' => 'First police report', 'meta' => 'Thursday 21 May, 09:10', 'body' => '
@@ -57,7 +57,7 @@ return [
     <p>In the background, the three notes of the station’s own break jingle can be heard.</p>'],
   'S-03' => ['kind' => 'log', 'title' => 'Door access log', 'meta' => 'Radio station, 20–21 May', 'body' => '
     ' . gn_t([['23:11', 'Vera Skov', 'Out – main door'], ['23:29', 'Selma Kruse', 'In – side door'], ['23:58', 'Selma Kruse', 'Out – side door'], ['00:17', '—', 'No access recorded']], ['Time', 'Card', 'Door']) . '
-    <p class="note">The station’s playout system can run scheduled items with nobody in the building.</p>'],
+'],
   'S-04' => ['kind' => 'messages', 'title' => 'Email from the head of programmes', 'meta' => 'Anton Vej → Vera Skov, 19 May', 'body' => '
     <p class="quote">Vera, you can’t accuse the foundation without documents. We could lose our sponsorship. Careful wording is not censorship. – Anton</p>'],
   'S-05' => ['kind' => 'calendar', 'title' => 'Vera’s calendar', 'meta' => 'Latest entries', 'body' => '
@@ -91,15 +91,15 @@ return [
     ' . gn_t([['Version on the website today', '1.4 million kr. – “advisory services”'], ['Older archived copy (same date)', '1.4 million kr. – “payment to Brask Holding ApS (related party)”']], ['Source', 'Line in the accounts']) . '
     <p class="note">Same date, same amount – different text.</p>'],
   'C-01' => ['kind' => 'audit', 'title' => 'The auditor’s paper copy', 'meta' => 'Original auditor’s list', 'body' => '
-    <p>The list shows 1.4 million kr. transferred to Brask Holding ApS, a company owned by a member of the foundation’s board.</p>
+    <p>The list shows 1.4 million kr. transferred on 3 March 2025 to Brask Holding ApS, account 5301-0044172.</p>
     '],
   'C-02' => ['kind' => 'log', 'title' => 'Archive server change log', 'meta' => 'Lindholm Foundation website', 'body' => '
     ' . gn_t([['19 May · 15:32', 'Web version of annual report 2025 replaced', 'User: Brightline Communications (external)', 'Approved by: Kasper Berg']], ['Time', 'Change', 'User', 'Approval']) . '
-    <p class="note">The change removed the words “Brask Holding ApS (related party)”. It happened six days after Vera’s first programme and one day before her last.</p>'],
+'],
   'C-03' => ['kind' => 'messages', 'title' => 'Message from Vera to Nora', 'meta' => '20 May, 19:04', 'body' => '
-    <div class="chat"><p class="msg out"><span>19:04 · Vera → Nora</span>I want to get away from the phones until the papers are with an independent editor. I’ll leave a trail so you know what to look into. Nobody must think I’ve been kidnapped.</p></div>'],
+    <div class="chat"><p class="msg out"><span>19:04 · Vera → Nora</span>I need to get away from the phones for a few days until the papers are somewhere safe. Don’t panic if you hear strange things tonight.</p></div>'],
   'C-04' => ['kind' => 'messages', 'title' => 'Nora’s reply', 'meta' => '20 May, 19:12', 'body' => '
-    <div class="chat"><p class="msg in"><span>19:12 · Nora → Vera</span>Fine. But don’t make it dramatic. I’ll take the first flight and meet you at 07:30 at the terminal in Osterby – booking N-730. I’ll bring the originals.</p></div>'],
+    <div class="chat"><p class="msg in"><span>19:12 · Nora → Vera</span>Fine. Don’t make it dramatic. 07:30 as agreed – I’ll bring the originals.</p></div>'],
   'C-05' => ['kind' => 'photo', 'img' => ['file' => 'the-last-broadcast/kiosk.jpg', 'caption' => 'Receipt photo, ferry terminal kiosk, 00:21', 'prompt' => 'Grainy night-time photo inside a small ferry terminal kiosk under harsh fluorescent light, a woman in a dark jacket with a small wheeled suitcase standing at the counter, her face turned away and half hidden by her collar, coffee machine and rack of snacks, a ferry visible through the window, documentary snapshot style, no readable text'], 'title' => 'Photo from the ferry kiosk', 'meta' => '21 May, 00:21', 'body' => '
     {{IMG}}
     <p>A receipt photo shows a woman in a dark jacket with a small suitcase. Her face is partly hidden. The receipt shows booking code N-730.</p>
@@ -109,18 +109,29 @@ return [
   'C-07' => ['kind' => 'interview', 'title' => 'Statements: Anton and Selma', 'meta' => '21 May', 'body' => '
     <p>Selma Kruse: “I came in at 23:29 to load the night playlist, like every Wednesday. Vera’s file was already scheduled – I didn’t make it or touch it.”</p>
     <p>Anton Vej: “I wanted to avoid a legal fight, that’s true. But I have no access to put anything on the playout schedule, and I was at home all evening.”</p>'],
+  'S-08' => ['kind' => 'report', 'title' => 'Station handbook (extract)', 'meta' => 'Radio Nord · technical notes', 'body' => '
+    <ul class="plain"><li>The playout system plays the night playlist, adverts and any item scheduled in advance by a staff profile – with or without anyone in the building.</li><li>Jingles are added automatically between items.</li><li>Live calls from outside must be put through by a producer in the studio.</li></ul>'],
+  'B-08' => ['kind' => 'audit', 'title' => 'Selma’s overtime claim', 'meta' => 'Wednesday 20 May', 'body' => '
+    ' . gn_t([['Night playlist', '23:30–00:20', '50 min']], ['Task', 'Time claimed', 'Paid']) . '
+    <p class="note">Selma: “Union rules – a call-in is always paid as at least 50 minutes.”</p>'],
+  'C-08' => ['kind' => 'list', 'title' => 'Company register – Brask Holding ApS', 'meta' => 'Public extract', 'body' => '
+    <dl class="rows"><dt>Owner</dt><dd>Mikael Brask (100 %)</dd><dt>Bank account</dt><dd>5301-0044172</dd><dt>Activity</dt><dd>Holding</dd></dl>'],
+  'C-09' => ['kind' => 'list', 'title' => 'Lindholm Foundation – board', 'meta' => 'From the foundation’s website', 'body' => '
+    <dl class="rows"><dt>Chair</dt><dd>Helle Lindholm</dd><dt>Director</dt><dd>Kasper Berg</dd><dt>Board member</dt><dd>Mikael Brask</dd><dt>Board member</dt><dd>Ruth Okafor</dd></dl>'],
+  'C-10' => ['kind' => 'messages', 'title' => 'Anton’s email to the sponsor', 'meta' => 'Anton Vej → Nordbank, 20 May, 16:40', 'body' => '
+    <p class="quote">Don’t worry about tonight’s show. I have asked Vera to soften the wording. We value our partnership.</p>'],
  ],
  'checkpoints' => [
   'A' => ['title' => 'The voice in the dark', 'prompt' => 'Vera left at 23:11. Nobody was in the building at 00:17. How could she be heard on air?',
-          'gate' => ['q' => 'What is the most likely explanation for the broadcast at 00:17?', 'choices' => ['Vera was secretly in the studio at 00:17', 'The message was recorded earlier and played automatically', 'Someone broke in and played a stolen recording'], 'answer' => 1,
+          'gate' => ['q' => 'What is the most likely explanation for the broadcast at 00:17?', 'choices' => ['Vera was secretly in the studio at 00:17', 'The message was recorded earlier and played automatically', 'Someone broke in and played a stolen recording', 'An AI voice clone was used'], 'answer' => 1,
                      'ok' => 'No door opened at 00:17, and the playout system runs scheduled items on its own. Open envelope B.'],
-          'hints' => ['A voice on the radio doesn’t prove where the speaker is at that moment.', 'Look at the door log in S-03 and its note.']],
+          'hints' => ['A voice on the radio doesn’t prove where the speaker is at that moment.', 'Who was in the building at 00:17 – and what can the station’s equipment do on its own?']],
   'B' => ['title' => 'The playback', 'prompt' => 'Who scheduled the message, and where did Vera go after 23:11?',
-          'gate' => ['q' => 'What links Vera to the code N-730?', 'choices' => ['A car number plate seen near the station', 'Her ferry booking and her 07:30 meeting with Nora', 'A bank account at the foundation'], 'answer' => 1,
-                     'ok' => 'N-730 is the ferry booking – and “N.” at 07:30 is Nora. Open envelope C.'],
-          'hints' => ['Find what N-730 means across the documents.', 'Compare Vera’s calendar (S-05), the ferry receipt (B-05) and Nora’s calendar (B-06).']],
+          'gate' => ['q' => 'What links Vera to the code N-730?', 'choices' => ['A car number plate seen near the station', 'A ferry booking and a 07:30 appointment', 'A bank account at the foundation', 'A hotel room number'], 'answer' => 1,
+                     'ok' => 'N-730 is a ferry booking – and someone else has the same code at 07:30. Open envelope C.'],
+          'hints' => ['Find every place the code N-730 – or “N.” – turns up.', 'Calendars, receipts and timetables: who is meeting whom, where, at 07:30?']],
   'final' => ['title' => 'The accusation', 'prompt' => 'Vera wasn’t the only thing that went missing. Who covered up what – and how did Vera’s night really go?',
-          'hints' => ['Compare the two versions of the same annual report.', 'Who approved the change on the archive server – and when?']],
+          'hints' => ['Compare the two versions of the same annual report – word by word.', 'Who owns the company the money went to, and who approved the change online?']],
  ],
  'accuse' => [
   'culprit_q' => 'Who is responsible for the cover-up Vera was chasing?',
