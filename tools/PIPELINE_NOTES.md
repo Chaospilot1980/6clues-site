@@ -103,3 +103,10 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 
 - Dennis's 'Cold Case Zero' kit photos: NOT found in his ChatGPT (searched chats, library/Rum, history search). Only a mention in 'Promovering af gådespil'. Ask him where they are if needed.
 - Two old image chats of ours remain in his ChatGPT ('Billedgenerering' – Hogmanay prompt, 'Noirfest ved den italienske søvilla.png'); auto mode blocked deleting them – needs Dennis's explicit OK.
+
+## 26–27 Dec daily runs (run of 26 Dec was interrupted ~21 h by a worker restart; finished 27 Dec 08:30)
+- 6clues: NYE cases public 26 Dec (the-missing-midnight-bell, the-harbour-fireworks-key, death-at-the-hogmanay-ball + winter death-at-the-ski-lodge) verified local + live in /mysteries and /new-years-eve-murder-mystery (es/de/fr); ski lodge is not on the NYE landing (winter case, fine). IndexNow 9 URLs.
+- Game nights hardened: the-blue-folder, the-secret-santa. TODO next (2 per run): the-christmas-market-cash-box, the-last-broadcast, the-last-invitation, the-other-name, under-the-floorboards, zero-point (+ any other L2/L3).
+- AI answers (a): /printable-murder-mystery-games answer-first + 2 FAQs (hardest printable = Case Files; no kit). Deployed fecb33e, IndexNow.
+- AI answers (b): Google "free escape rooms online" (US) – AI Overview cites Enchambered (Sacramento Escape Room), Online Escape Room Games (Pirate Panic), Somewhere 2 eScape; 6clues absent. AIO lists player count, minutes, difficulty and 'free' per site → keep those facts explicit on /free-escape-rooms-online & /escape-room-at-home.
+- Scanditech: b065346 + 6b80919 were already deployed 25 Dec (prompt status was stale). Google "smart home Marbella" (gl=es): no AI Overview; ads uncom.es, smarthomemarbella.es, Magnum; organic smarthomemarbella.es, artecon.es, marbellasmarthomes.com. GSC card: scanditech.es 113 impressions/28 d (+927 %), avg pos 53.6, 0 clicks. No code change this run.
