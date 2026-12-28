@@ -351,7 +351,7 @@ function landings(): array {
             'h1' => 'Murder mystery games for teens – free',
             'kicker' => 'Teens · 12–17 · free',
             'description' => 'Free murder mystery games for teenagers: whodunit cases to solve online or print, online escape rooms and party kits for sleepovers and birthdays. No gore, no download.',
-            'lead' => 'Too old for treasure hunts, too young for gory crime shows? These cases are real logic puzzles: read the statements, compare the alibis, spot the lie and name the culprit – alone, with friends at a sleepover, or as a team race at a birthday party.',
+            'lead' => '<b>In short:</b> Six Clues has ' . count($mys(fn($m) => (int)$m['level'] >= 2)) . ' free murder mystery games that suit teens aged about 12–17 – short whodunits of 15–30 minutes with six clues each (level 2 medium, level 3 hard), playable online or printed, plus ' . count(gn_slugs()) . ' printable party kits for 2–8 players (1½–2½ hours) for sleepovers and birthdays. No gore, no sign-up, no download. Too old for treasure hunts, too young for gory crime shows? These cases are real logic puzzles: read the statements, compare the alibis, spot the lie and name the culprit – alone, with friends at a sleepover, or as a team race at a birthday party.',
             'sections' => fn() => [
                 ['Whodunits for teens (medium)', 'Proper mysteries with suspects, alibis and a twist – solvable in 15–20 minutes. Younger players can start with <a href="/murder-mystery-for-kids">murder mysteries for kids</a>.', $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] === 2), 0, 12))],
                 ['Hard cases for sharp minds', 'For teens who want a real challenge – and a chance to beat the adults. More in <a href="/murder-mystery-games-for-adults">murder mystery games for adults</a>.', $mysGrid(array_slice($mys(fn($m) => (int)$m['level'] === 3), 0, 8))],
@@ -362,6 +362,9 @@ function landings(): array {
                 ['What age are they for?', 'Most teens from about 12 can solve the medium cases; the hard cases suit strong puzzlers from 14 and adults.'],
                 ['Can a group of teens play together?', 'Yes. Share one screen or print the case, or split into teams and race to name the culprit with the fewest clues.'],
                 ['Is it free?', 'Yes – every case, escape room and party kit on Six Clues is free, with no download or app.'],
+                ['What is a good murder mystery for a teen sleepover or birthday party?', 'A printable game night for 2–8 players: print the case, seal envelopes B and C, and let the group investigate for 1½–2½ hours. For a quicker game, split the guests into teams and race through the same short whodunit – fewest clues to the right culprit wins.'],
+                ['Do teens need an account to play?', 'No. Every case can be played straight away in the browser on a phone or laptop. An optional free account only saves times for the leaderboard.'],
+                ['Are there online escape rooms for teens too?', 'Yes – free <a href="/escape-room-at-home">online escape rooms</a> of 30–60 minutes, including two-player rooms where each friend sees a different room on their own phone.'],
             ],
         ],
         'office-murder-mystery-party' => [

@@ -8,7 +8,7 @@ return [
  'teaser' => 'Property investor Alexander Voss gathers six guests at his seaside villa and promises to expose them all in the morning. By 22:52 he is dead behind a locked door.',
  'minutes' => [90, 120],
  'players' => [2, 6],
- 'revision' => '1.1',
+ 'revision' => '2.0',
  'level' => 3,
  'genre' => 'Murder',
  'caseref' => 'NV-2026-1017',
@@ -48,9 +48,9 @@ return [
   ['id' => 'liv-brandt', 'name' => 'Liv Brandt', 'role' => 'Personal assistant, 31'],
  ],
  'packets' => [
-  'START' => ['label' => 'Start folder', 'docs' => ['P01', 'P02', 'P03', 'P04', 'P05', 'P06', 'P07', 'P08', 'P09', 'P10']],
-  'B' => ['label' => 'Envelope B', 'when' => 'you can explain why a locked door doesn\'t prove Alexander was alone', 'docs' => ['P11', 'P12', 'P13', 'P14', 'P15']],
-  'C' => ['label' => 'Envelope C', 'when' => 'you have found a statement that clashes with a technical record', 'docs' => ['P16', 'P17', 'P18', 'P19']],
+  'START' => ['label' => 'Start folder', 'docs' => ['P01', 'P02', 'P03', 'P04', 'P05', 'P06', 'P07', 'P08', 'P09', 'P10', 'P20']],
+  'B' => ['label' => 'Envelope B', 'when' => 'you can explain why a locked door doesn\'t prove Alexander was alone', 'docs' => ['P11', 'P12', 'P13', 'P14', 'P15', 'P21', 'P22']],
+  'C' => ['label' => 'Envelope C', 'when' => 'you have found a statement that clashes with a technical record', 'docs' => ['P16', 'P17', 'P18', 'P19', 'P23', 'P24']],
  ],
  'docs' => [
   'P01' => ['kind' => 'report', 'title' => 'Police incident report', 'body' => '
@@ -98,7 +98,7 @@ return [
     <tr><td>22:30</td><td>N.V.: ‘Go through appendix 417 with no one else present.’ Private meeting in the study.</td></tr>
     <tr><td>23:00</td><td>Call external auditor.</td></tr></table>
     <p class="cal-day">18 October</p><table class="cal"><tr><td>08:30</td><td>Send documents to the board and the auditor.</td></tr></table>
-    <p class="note">NOTE added by Alexander at 18:52: ‘N.V. must get the chance to explain herself first.’</p>'],
+    <p>Shared calendar entry, colour: grey (private).</p>'],
   'P10' => ['kind' => 'medical', 'title' => 'Preliminary forensic assessment', 'meta' => 'Supplementary note dated 26 October', 'body' => '
     <dl class="rows"><dt>Cause of death</dt><dd>Severe injury from a blow to the back of the head. The injury is not typical of a simple fall from standing.</dd>
     <dt>Likely time of death</dt><dd>Between 22:33 and 22:40 on 17 October. The interval is uncertain.</dd></dl>
@@ -106,18 +106,19 @@ return [
     <p>No signs that the deceased survived beyond the power cut at 22:43.</p>'],
   'P11' => ['kind' => 'log', 'title' => 'K2 / K5 access log', 'body' => '
     <p class="log-head">K2 · EAST CORRIDOR</p>
-    <table class="log"><tr><td>22:21:14</td><td>LIV</td><td>entry</td></tr><tr><td>22:24:52</td><td>LIV</td><td>pass out</td></tr>
-    <tr><td>22:30:51</td><td>NORA</td><td>entry</td></tr><tr><td>22:36:09</td><td>NORA</td><td>pass out</td></tr>
-    <tr><td>22:51:38</td><td>VIKTOR</td><td>entry</td></tr><tr><td>22:51:41</td><td>ELIAS</td><td>pass</td></tr></table>
+    <table class="log"><tr><td>22:21:14</td><td>C-11</td><td>entry</td></tr><tr><td>22:24:52</td><td>C-11</td><td>pass out</td></tr>
+    <tr><td>22:30:51</td><td>C-14</td><td>entry</td></tr><tr><td>22:36:09</td><td>C-14</td><td>pass out</td></tr>
+    <tr><td>22:51:38</td><td>C-07</td><td>entry</td></tr><tr><td>22:51:41</td><td>C-22</td><td>pass</td></tr><tr><td>22:58:30</td><td>C-02</td><td>entry</td></tr></table>
     <p class="log-head">K5 · CONSERVATORY</p>
-    <table class="log"><tr><td>22:41:12</td><td>NORA</td><td>entry</td></tr><tr><td>22:47:36</td><td>MARA</td><td>pass out towards hall</td></tr></table>
+    <table class="log"><tr><td>22:41:12</td><td>C-14</td><td>entry</td></tr><tr><td>22:19:05</td><td>C-19</td><td>entry</td></tr><tr><td>22:22:40</td><td>C-19</td><td>pass out</td></tr><tr><td>22:47:36</td><td>C-16</td><td>pass out towards hall</td></tr></table>
+    <p class="small">Readers log card numbers only. Doors without a reader (kitchen, library, stairs, terrace) are not logged.</p>
     '],
   'P12' => ['kind' => 'log', 'title' => 'Smart lock / door status', 'meta' => 'Local lock log, study door D1', 'body' => '
     <table class="log"><tr><td>19:12:40</td><td>ALEXANDER – routine ‘Private work’ activated</td></tr><tr><td>22:30:55</td><td>door opened</td></tr>
     <tr><td>22:36:11</td><td>door closed</td></tr><tr><td>22:39:00</td><td>automatic lock activated by routine</td></tr>
     <tr><td>22:43:17</td><td>power failure (lock keeps mechanical bolt)</td></tr><tr><td>22:50:21</td><td>power restored</td></tr>
     <tr><td>22:52:04</td><td>door opened with mechanical emergency key</td></tr></table>
-    <p class="note">The routine locks the door automatically at 22:39 every evening if it is closed. It does not need anyone to be in the room at that moment.</p>'],
+    '],
   'P13' => ['kind' => 'report', 'title' => 'Internal technical fault report', 'meta' => 'Service company note, 18 October', 'body' => '
     <p>Mains supply interrupted at 22:43:17. Backup generator started at 22:50:21.</p>
     <p>The fault was caused by a neglected relay in the backup power control. No sign of sabotage or of anyone switching off the mains by hand.</p>
@@ -128,20 +129,21 @@ return [
     <p class="msg out"><span>22:20 · Nora → Alexander</span>We\'ll talk. Let\'s avoid a scene in front of the others.</p>
     <p class="msg out"><span>22:26 · Nora → her daughter</span>Will call later. Busy.</p>
     <p class="msg out"><span>22:44 · Nora → her daughter</span>Sorry, the evening ran late. Will call tomorrow.</p></div>
-    <p class="note">The phone record shows the times of the messages. It shows no call between Nora and her daughter between 22:25 and 22:43.</p>'],
+    '],
   'P15' => ['kind' => 'photo', 'img' => ['file' => 'the-last-invitation/p15-dinner.jpg', 'caption' => 'Dinner at Villa Nordlys, 20:17', 'prompt' => 'Candid flash photo of an elegant dinner party in a Scandinavian seaside villa at night, six guests around a long table with candles and wine glasses; in focus a woman of about 46 in a dark navy woven jacket with small gold hexagonal cufflinks; warm tones, slightly grainy, documentary style, no text'], 'title' => 'Photo from the dinner / clothing', 'meta' => 'Caption of photo taken at 20:17 by Liv', 'body' => '
     {{IMG}}
     <p>Nora wears a dark blue jacket of clearly woven fabric and gold-coloured cufflinks shaped like a hexagon with three narrow grooves. Both cufflinks are visible in the photo.</p>
     <p>Elias wears a grey suit, Emil a black jumper, Viktor an olive-green shirt, Liv a white blouse and Mara a burgundy dress.</p>
-    <p class="note">A later photo of Nora at 23:18 shows that the cufflink on her right sleeve is missing. Nora says it ‘must have fallen off earlier in the evening’.</p>'],
+    '],
   'P16' => ['kind' => 'lab', 'title' => 'Forensic analysis of material', 'meta' => 'Laboratory report, 29 October', 'body' => '
-    <p>The textile found under Alexander\'s nails is consistent with the dark blue fabric of Nora\'s jacket. On its own this is not a unique identification.</p>
-    <p>The metal fragment is gold-coloured, with a particular alloy and groove profile that match the remaining cufflink on Nora\'s jacket.</p>
+    <p>The textile found under Alexander\'s nails is a dark blue, tightly woven wool blend – typical of tailored jackets. On its own this is not a unique identification.</p>
+    <p>No textile from the deceased\'s own clothing (charcoal knit) was found under the nails.</p>
+    <p>The metal fragment is gold-coloured, with a particular alloy and groove profile that fragment is part of a small hexagonal piece with narrow parallel grooves – most likely jewellery or a clothing fastener. Which item it came from has not been established.</p>
     '],
   'P17' => ['kind' => 'audit', 'title' => 'Appendix 417 / accounting irregularity', 'meta' => 'Internal audit sheet – Voss & Vale Properties A/S', 'body' => '
     <dl class="rows"><dt>Invoice 417</dt><dd>‘Due diligence, Coast Project’</dd><dt>Payee</dt><dd>Helix Advisory</dd><dt>Amount</dt><dd>DKK 2,480,000</dd></dl>
-    <p>Bank appendix: the receiving account is controlled by the company Vale Invest Holding ApS. Company register copy: Vale Invest Holding ApS is 100% owned by Nora Vale.</p>
-    <p class="quote">Email draft from Alexander, 18:52: ‘This is misuse of company money. Tomorrow the auditor and the board get everything. Nora gets one last chance to explain tonight.’</p>
+    <p>Bank appendix: the receiving account belongs to the company NVH Holding ApS (CVR 41 77 20 93).</p>
+    <p class="quote">Email draft from Alexander, 18:52: ‘This is misuse of company money. Tomorrow the auditor and the board get everything. The person behind this gets one last chance to explain tonight.’</p>
     '],
   'P18' => ['kind' => 'note', 'title' => 'Note found on the desk', 'body' => '
     <p>On the back of the top sheet in the ORIGINALS folder: an unsent handwritten note in Alexander\'s distinctive writing.</p>
@@ -152,18 +154,39 @@ return [
     <p>“I lied about staying in my room all evening. After the power cut I went to the library to fetch a letter about the will. At 22:47 I went through the conservatory because the hall was dark. I was afraid of being blamed for something if anyone saw me.”</p>
     <p>Lawyer Elias confirms that an unresolved letter about the will exists. The K5 record at 22:47 fits Mara\'s corrected route.</p>
     '],
+  'P20' => ['kind' => 'list', 'title' => 'Guest card register', 'meta' => 'Issued by Viktor Holm, 17 October 16:00', 'body' => '
+    <table class="guests"><tr><td>C-02</td><td>Spare card – kept in the key cabinet by the kitchen</td></tr><tr><td>C-07</td><td>Staff – house manager</td></tr>
+    <tr><td>C-11</td><td>Staff – personal assistant</td></tr><tr><td>C-14</td><td>Guest room 2 (business partner)</td></tr>
+    <tr><td>C-16</td><td>Guest room 4 (Mrs Voss)</td></tr><tr><td>C-19</td><td>Guest room 1 (family)</td></tr>
+    <tr><td>C-22</td><td>Guest room 3 (legal adviser)</td></tr><tr><td>C-25</td><td>Not issued</td></tr></table>
+    <p>Cards are not personal and are not checked against faces. Guests were asked to carry their own card all evening.</p>'],
+  'P21' => ['kind' => 'note', 'title' => 'Letter in Emil\'s jacket pocket', 'meta' => 'Secured 18 October', 'body' => '
+    <p class="handwriting">Emil – the 400,000 is due on Monday. I will not extend it again. If it is not paid, I tell Mum and the bank. – A.</p>
+    <p>Emil confirms the debt. “I had no way to pay it on Monday. That doesn\'t make me a killer.”</p>'],
+  'P22' => ['kind' => 'audit', 'title' => 'Invoice from Holm Facility Service', 'meta' => 'Found in the plant room', 'body' => '
+    <dl class="rows"><dt>Invoice</dt><dd>HFS-0931, 12 October</dd><dt>Text</dt><dd>Replacement of relay, backup power control</dd><dt>Amount</dt><dd>DKK 18,400 – paid by Villa Nordlys 14 October</dd></dl>
+    <p>Holm Facility Service is Viktor Holm\'s own sole proprietorship. No new relay was found in the plant room.</p>'],
+  'P23' => ['kind' => 'list', 'title' => 'Company register extracts', 'meta' => 'Ordered by Alexander\'s sister, 31 October', 'body' => '
+    <table class="guests"><tr><td>Helix Advisory</td><td>Trade name. Registered to NVH Holding ApS. No employees.</td></tr>
+    <tr><td>NVH Holding ApS<br>CVR 41 77 20 93</td><td>Owner: N. Vale (100 %). Registered address: Strandvejen 211, Hellerup.</td></tr>
+    <tr><td>Lund & Co Advokater</td><td>Owners: E. Lund (60 %), M. Lund (40 %).</td></tr>
+    <tr><td>EV Consult ApS</td><td>Owner: E. Voss (100 %). Under compulsory dissolution since September.</td></tr>
+    <tr><td>Holm Facility Service</td><td>Sole proprietorship: V. Holm.</td></tr></table>'],
+  'P24' => ['kind' => 'messages', 'title' => 'Liv\'s draft message, never sent', 'meta' => 'From Liv\'s phone, saved 22:27', 'body' => '
+    <div class="chat"><p class="msg out"><span>Draft · Liv → Alexander</span>I know what is in the ORIGINALS folder now. You promised me the job in London. If you go ahead tomorrow without me, I will tell the board how you have treated people.</p></div>
+    <p>Liv: “I was angry and wrote it in the library. I never sent it. I didn\'t go back to the study.”</p>'],
  ],
  'checkpoints' => [
   'A' => ['title' => 'The locked door', 'prompt' => 'The study was locked when Alexander was found. Does that prove he was alone when he died?',
           'unlock' => 'B', 'button' => 'We can explain it – open envelope B',
-          'hints' => ['A locked door only tells you when it was locked – not who was inside at that moment.', 'Read what Elias says about the study lock in P06. A lock on a timer doesn\'t care whether anyone is in the room.'],
+          'hints' => ['A locked door tells you when it was locked – not who was inside at that moment.', 'Someone in the start folder describes how the study is usually locked at night.'],
           'fallback' => 'Stuck? You may open envelope B after 25 minutes anyway.'],
   'B' => ['title' => 'The shaky alibi', 'prompt' => 'Whose statement conflicts with the independent timestamps? Find more than one document that shows it.',
           'unlock' => 'C', 'button' => 'We\'ve found it – open envelope C',
-          'hints' => ['Put P04 next to the K2/K5 log in P11. Where does Nora say she was?', 'Nora says she was in the conservatory from about 22:25 – but her card passes K2 at 22:30 and only enters the conservatory (K5) at 22:41. P14 shows no call to her daughter either.'],
+          'hints' => ['The log only shows card numbers. Find out whose card is whose before you trust anyone\'s account of where they were.', 'Compare what each guest says about 22:25–22:45 with the readers that cover the rooms they name – and with what their phone shows.'],
           'fallback' => 'Stuck? You may open envelope C after another 25 minutes.'],
   'final' => ['title' => 'The accusation', 'prompt' => 'Who killed Alexander, why, and how did the locked door fool everyone? Back it up with at least four documents.',
-          'hints' => ['Combine the meeting, the alibi, the motive and the physical contact into one explanation.', 'P09, P11, P14 and P16–P18 form one chain of evidence.']],
+          'hints' => ['A strong accusation needs a meeting, an opportunity, a motive and something physical – from different documents.', 'Follow the money in the audit sheet all the way to a person. Then look closely at what everyone was wearing.']],
  ],
  'choices' => [
   'motive' => [

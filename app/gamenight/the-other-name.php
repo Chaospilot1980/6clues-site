@@ -10,7 +10,7 @@ return [
  'level' => 3,
  'minutes' => [100, 150],
  'players' => [2, 6],
- 'revision' => '1.0',
+ 'revision' => '2.0',
  'caseref' => 'SUN-2026-0303',
  'stamp' => 'MISSING',
  'envelope' => '#C9B8C9', 'flap' => '#AE98AE',
@@ -45,8 +45,8 @@ return [
  ],
  'packets' => [
   'START' => ['label' => 'Start folder', 'docs' => ['S-01', 'S-02', 'S-03', 'S-04', 'S-05', 'S-06', 'S-07', 'S-08']],
-  'B' => ['label' => 'Envelope B', 'when' => 'you can explain where key 218 leads – and where it doesn’t', 'docs' => ['B-01', 'B-02', 'B-03', 'B-04', 'B-05', 'B-06', 'B-07']],
-  'C' => ['label' => 'Envelope C', 'when' => 'you can say what locker 218 reveals about Liv’s past', 'docs' => ['C-01', 'C-02', 'C-03', 'C-04', 'C-05', 'C-06', 'C-07']],
+  'B' => ['label' => 'Envelope B', 'when' => 'you can explain where key 218 leads – and where it doesn’t', 'docs' => ['B-01', 'B-02', 'B-03', 'B-04', 'B-05', 'B-06', 'B-07', 'B-08']],
+  'C' => ['label' => 'Envelope C', 'when' => 'you can say what locker 218 reveals about Liv’s past', 'docs' => ['C-01', 'C-02', 'C-03', 'C-04', 'C-05', 'C-06', 'C-07', 'C-08', 'C-09']],
  ],
  'docs' => [
   'S-01' => ['kind' => 'report', 'title' => 'Ferry guard’s report', 'meta' => '3 March · 05:42', 'body' => '
@@ -61,7 +61,8 @@ return [
     <dl class="rows"><dt>Bought</dt><dd>2 March, 21:18, at the terminal in Linde</dd><dt>Departure</dt><dd>21:40 towards Sundby (the slow route, not the direct evening bus to the ferry)</dd><dt>Ticket no.</dt><dd>…8821</dd></dl>
     <p class="note">Linde is 70 km from Sundby. The bus arrives in Sundby at 23:55.</p>'],
   'S-04' => ['kind' => 'report', 'title' => 'The key marked 218', 'meta' => 'Statement from a locksmith', 'body' => '
-    <p>The key profile is used for the luggage lockers at Linde bus terminal. Number 218 is a locker number, not a room number.</p>
+    <p>The key profile is a standard luggage-locker profile. In this region it is used at two places: Linde bus terminal (lockers 101–260) and Sundby ferry terminal (older series, lockers 1–120). Number 218 is a locker number, not a room number.</p>
+    <p>The hospital and the guesthouse use electronic key cards only.</p>
     <p class="note">The lockers have anonymous access, but the system records the time each locker is opened, locked or tried.</p>'],
   'S-05' => ['kind' => 'photo', 'img' => ['file' => 'the-other-name/yellow-gate.jpg', 'caption' => 'The photo sent to the guesthouse', 'prompt' => 'Faded instant-camera style photograph of a woman in her thirties and a small boy in a yellow raincoat seen from behind, standing hand in hand at a painted yellow wooden garden gate set in a white fence, overcast early-spring day, bare trees, soft washed-out colours, nostalgic and slightly unsettling, faces not visible, no readable text'], 'title' => 'The photo sent to the guesthouse', 'meta' => 'Arrived at the guesthouse 20 October', 'body' => '
     {{IMG}}
@@ -99,40 +100,52 @@ return [
   'B-06' => ['kind' => 'log', 'title' => 'Havblik phone list', 'body' => '
     ' . gn_t([['2 Mar · 20:14', 'Ada calls Anna – 4 min 12 s'], ['3 Mar · 06:08', 'Ada calls the social worker at Linde Hospital: “Has Anna Holm been brought in?” Answer: no'], ['10 Mar · 11:19', 'Mikkel Gade calls Havblik’s main number and asks for Anna Holm. He is told nothing.']], ['Time', 'Call']) . ''],
   'B-07' => ['kind' => 'audit', 'title' => 'Mikkel Gade’s invoice', 'meta' => 'Gade Investigations · to Martin Holm', 'body' => '
-    <dl class="rows"><dt>Job</dt><dd>“Locating spouse”, from 5 March</dd><dt>Expense 10 Mar</dt><dd>Parking, Linde bus terminal, 10:49</dd><dt>Expense 18 Oct</dt><dd>Photo print and postage</dd><dt>Approved</dt><dd>19 October by M. Holm</dd></dl>'],
+    <dl class="rows"><dt>Client no.</dt><dd>0412</dd><dt>Job</dt><dd>Assignment from 5 March (see client file)</dd><dt>Expense 10 Mar</dt><dd>Parking, Linde bus terminal, 10:49</dd><dt>Expense 18 Oct</dt><dd>Photo print and postage</dd><dt>Approved</dt><dd>19 October by the client</dd></dl>'],
+  'B-08' => ['kind' => 'messages', 'title' => 'Jonas’s messages to a friend', 'meta' => 'Shown voluntarily by Jonas, 26 October', 'body' => '
+    <div class="chat"><p class="msg out"><span>14 Sep · Jonas → Rasmus</span>If she’s lying about who she is, I’ll find out. Already paid someone to look into her.</p>
+    <p class="msg in"><span>14 Sep · Rasmus → Jonas</span>Mate. Does your mum know?</p>
+    <p class="msg out"><span>15 Oct · Jonas → Rasmus</span>She’ll leave soon enough anyway.</p></div>'],
   'C-01' => ['kind' => 'report', 'title' => 'Recordings on the USB stick', 'meta' => 'Police summary – contents not reproduced', 'body' => '
     <p>Three sound files dated 21, 24 and 27 February.</p>
     <ul class="plain"><li>21 Feb: A man threatens to take Elias away from his mother.</li><li>24 Feb: Anna asks him to stay away from her.</li><li>27 Feb: Anna says clearly that she is seeking protection.</li></ul>
     '],
   'C-02' => ['kind' => 'report', 'title' => 'Where is the yellow gate?', 'meta' => 'Address check', 'body' => '
     <p>The yellow gate stands at Havblik’s former premises in Linde – not at Martin’s home. The council’s old photo of the building shows identical gate fittings.</p>
-    <p class="note">The photo was taken on a visiting day at the crisis centre on 1 March, two days before Anna was found in Sundby.</p>'],
+    <p>The council has no record of a yellow gate at any private address in Linde. Havblik moved out of the building in May.</p>'],
   'C-03' => ['kind' => 'interview', 'title' => 'Ada Krog’s written statement', 'meta' => '26 October', 'body' => '
     <p>“Anna had planned to leave the relationship. I helped her with a safety plan, but she took the bus on her own. Elias was placed safely somewhere else.”</p>
     <p>“When Anna didn’t answer the next morning, I called the hospital in Linde. Nobody had seen her. I never knew she had ended up in Sundby, and I didn’t know why she had lost her memory.”</p>'],
   'C-04' => ['kind' => 'report', 'title' => 'Letter from the social worker', 'meta' => 'Linde Council', 'body' => '
     <p>Anna is an adult and can decide for herself whether to contact Martin. Elias is staying with an approved carer under the temporary safety plan.</p>
     <p class="note">Any reunion between mother and child must be arranged through the social worker – not through the husband who is seeking her out.</p>'],
-  'C-05' => ['kind' => 'log', 'title' => 'Photo lab order confirmation', 'meta' => 'Order 55120', 'body' => '
-    ' . gn_t([['18 Oct · 11:40', 'Customer: Mikkel Gade · one photo print + one postage label to Birk Guesthouse, Sundby'], ['', 'Order note printed on the back: “YOU PROMISED TO COME BACK”'], ['19 Oct', 'Posted from Linde']], ['Time', 'Order']) . '
-    <p class="note">The original file was taken on 1 March with Anna’s phone and stored in an old family cloud album. Mikkel received it from Martin, who still had the password.</p>'],
+  'C-05' => ['kind' => 'log', 'title' => 'Photo lab – October orders', 'meta' => 'Linde Foto & Print, extract', 'body' => '
+    ' . gn_t([['12 Oct · 09:15', 'Order 55108 · customer J. Birk · 200 brochure prints “Birk Guesthouse – winter offer”, delivered to Sundby'], ['18 Oct · 11:40', 'Order 55120 · customer Gade Investigations · one photo print + one postage label to Birk Guesthouse, Sundby · text printed on the back (customer’s wording)'], ['19 Oct · 08:55', 'Order 55120 handed in for posting at Linde post office'], ['19 Oct · 13:30', 'Order 55133 · customer A. Krog · 30 flyers “Havblik – new address, open day”']], ['Time', 'Order']) . '
+    <p>Image metadata on the print file: taken 1 March, 14:22, on a phone registered to “Anna H”. Uploaded to a shared cloud album “Family 2019–”. The album has two members with the password: “Anna H” and “M. Holm”. Last login 17 October, 22:51, by M. Holm.</p>'],
   'C-06' => ['kind' => 'messages', 'title' => 'Martin’s messages to Mikkel', 'meta' => 'Handed over by Mikkel Gade’s lawyer', 'body' => '
     <div class="chat"><p class="msg in"><span>18 Oct, 10:06 · Martin → Mikkel</span>She doesn’t believe she’s Anna. Make her unsure. Remind her of the boy. Don’t mention my name.</p>
     <p class="msg in"><span>19 Oct, 08:32 · Martin → Mikkel</span>She’ll come home when she’s scared enough.</p></div>'],
   'C-07' => ['kind' => 'note', 'title' => 'Liv’s note after talking it through', 'meta' => '27 October', 'body' => '
     <p class="handwriting">I remember the yellow gate now, and Elias. I don’t know if I’ll remember every day. I want to talk to Ada and the social worker. I don’t want anyone to give Martin my address. I will choose what happens now.</p>'],
+  'C-08' => ['kind' => 'list', 'title' => 'Gade Investigations – client register', 'meta' => 'Handed over by Mikkel Gade’s lawyer', 'body' => '
+    <table class="guests"><tr><td>0407</td><td>K. Lind · insurance check · closed July</td></tr>
+    <tr><td>0409</td><td>J. Birk · background check on a lodger, 14 Sep · closed 30 Sep: “No records found under the name given. Nothing further.”</td></tr>
+    <tr><td>0412</td><td>M. Holm · locating spouse · from 5 March · open</td></tr>
+    <tr><td>0415</td><td>Sundby Marina · CCTV review · closed October</td></tr></table>'],
+  'C-09' => ['kind' => 'interview', 'title' => 'Interview: Mikkel Gade', 'meta' => 'With his lawyer · 28 October', 'body' => '
+    <p>“I find people. What clients do with that is their business. I didn’t write the text on the back – the client gave me the wording, I just placed the order.”</p>
+    <p>“I have never met the woman. I tried a locker key profile once in March on a hunch. It didn’t fit.”</p>'],
  ],
  'checkpoints' => [
   'A' => ['title' => 'The key', 'prompt' => 'Liv had a key, a bus ticket and no memory. Where was she coming from – and where does key 218 lead?',
-          'gate' => ['q' => 'Where does key 218 belong?', 'choices' => ['A room in Martin Holm’s house', 'A luggage locker at Linde bus terminal', 'A room at the Birk guesthouse'], 'answer' => 1,
+          'gate' => ['q' => 'Where does key 218 belong?', 'choices' => ['A luggage locker at Sundby ferry terminal', 'A luggage locker at Linde bus terminal', 'Room 218 at Sundby Hospital', 'A room at the Birk guesthouse'], 'answer' => 1,
                      'ok' => 'The key belongs to locker 218 at Linde bus terminal – the start of a journey Liv planned herself. Open envelope B.'],
-          'hints' => ['A marriage certificate gives nobody the right to decide over an adult.', 'Put the bus ticket, the locksmith’s statement and the locker together.']],
+          'hints' => ['A number can mean many things. Check which places could actually have a 218.', 'Where did her journey start – and does that place have a locker with that number?']],
   'B' => ['title' => 'The past gets an address', 'prompt' => 'What does locker 218 tell you about who Liv was – and what she had planned?',
-          'gate' => ['q' => 'What does the locker show about Liv’s past?', 'choices' => ['She is Anna Holm, who planned to leave Martin and keep Elias safe', 'She was taken from the crisis centre against her will', 'She stole a stranger’s belongings and identity'], 'answer' => 0,
+          'gate' => ['q' => 'What does the locker show about Liv’s past?', 'choices' => ['She is Anna Holm, and she arranged herself for Elias to be placed safely before she left', 'She is Anna Holm, and Elias was taken from her at the crisis centre', 'She is a Havblik employee who left with a client’s belongings', 'She is A.H.’s sister, who was minding Elias'], 'answer' => 0,
                      'ok' => 'The admission note, the drawing and her own text file show that Anna planned to leave and made Elias safe. Open envelope C.'],
-          'hints' => ['Read the text file on the USB stick and the Havblik admission note side by side.', 'Who tried locker 218 on 10 March – and who parked at Linde terminal that morning?']],
+          'hints' => ['Whose words are on the USB stick – and do the initials and dates match anything else in the envelope?', 'Read the admission note carefully: who asked for the child to be moved?']],
   'final' => ['title' => 'The accusation', 'prompt' => 'Who is behind the photo, who sent it, and what should happen now?',
-          'hints' => ['Who paid for the photo print and the postage – and what was the goal?', 'Read Martin’s messages and Liv’s own note. Whose choice is it?']],
+          'hints' => ['More than one person paid somebody to look into Liv. Separate the jobs by client number and date.', 'The one who places an order is not always the one who wanted it. Who wrote the words, and who had the picture?']],
  ],
  'accuse' => [
   'culprit_q' => 'Who is behind the photo meant to frighten Liv?',
