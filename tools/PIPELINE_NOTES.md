@@ -134,3 +134,5 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 - AI answers (a): /murder-mystery-for-teens 'In short' (157 cases L2+, 22 kits) + 3 FAQs. Next: / (home).
 - OWED when Chrome is back: IndexNow for /escape-room-at-home, /game-night/the-christmas-market-cash-box, /game-night/the-last-broadcast, /game-night/the-last-invitation, /game-night/the-other-name, /murder-mystery-for-teens; verify live; Monday weekly report numbers (GSC non-brand clicks, Pinterest, /admin/growth) vs 30-day targets.
 - Portal: waiting for Dennis's OK to create itch.io account (hello@6clues.com; he types the password).
+
+- Scanditech 28 Dec: Chrome offline → no code change, no AI check (next: "KNX installer Marbella" Bing Copilot / "home automation Marbella").
