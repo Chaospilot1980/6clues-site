@@ -650,5 +650,184 @@ Setting: It's Valentine's Day at Willowbrook Garden Centre, and the café is pac
 ### `the-lovebird-breakout/photo-img-3.jpg`  (evidence photo, 1024 × 768 px, 4:3)
 > Candid snapshot as taken with that camera – “IMG_3” at 09:52, from “Card corner – photos by Arlo's dad” in the detective mystery “The Lovebird Breakout”: Nina is back, red in the face, and starts a new card. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
 
+## The Snipped Record Scarf (daily case 2027-02-09)
+
+Setting: It's a snowy Saturday at Pennywick Village Hall.
+
+### `the-snipped-record-scarf/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The Snipped Record Scarf” (sabotage): It's a snowy Saturday at Pennywick Village Hall. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-snipped-record-scarf/doreen-pike.jpg`
+> Portrait of Doreen Pike, Knitter, Pennywick Knitters, a character in the detective mystery “The Snipped Record Scarf”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-snipped-record-scarf/hugh-fenwick.jpg`
+> Portrait of Hugh Fenwick, Captain, Ashby Knitters, a character in the detective mystery “The Snipped Record Scarf”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-snipped-record-scarf/lily-shaw.jpg`
+> Portrait of Lily Shaw, Class 3 pupil, aged 9, a character in the detective mystery “The Snipped Record Scarf”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-snipped-record-scarf/peggy-marsh.jpg`
+> Portrait of Peggy Marsh, Organiser, Pennywick Knitters, a character in the detective mystery “The Snipped Record Scarf”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-snipped-record-scarf/ray-oakes.jpg`
+> Portrait of Ray Oakes, Caretaker, a character in the detective mystery “The Snipped Record Scarf”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-snipped-record-scarf/sanjay-rao.jpg`
+> Portrait of Sanjay Rao, Photographer, Pennywick Post, a character in the detective mystery “The Snipped Record Scarf”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-snipped-record-scarf/photo-img-310.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Grainy black-and-white security-camera still with a wide-angle lens – “IMG_310” at 10:22, from “Sanjay's camera – record day” in the detective mystery “The Snipped Record Scarf”: Team photo: Peggy, Hugh, Lily, Mr Oakes, me, nine knitters. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-snipped-record-scarf/photo-img-314.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Grainy black-and-white security-camera still with a wide-angle lens – “IMG_314” at 10:31, from “Sanjay's camera – record day” in the detective mystery “The Snipped Record Scarf”: Snowball fight: Lily hits Hugh. Peggy laughs. Mr Oakes grits. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-snipped-record-scarf/photo-img-318.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Grainy black-and-white security-camera still with a wide-angle lens – “IMG_318” at 10:41, from “Sanjay's camera – record day” in the detective mystery “The Snipped Record Scarf”: By the snipped end: golden stork-shaped scissors. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## The Golden Snowdrop Theft (daily case 2027-02-10)
+
+Setting: It's Snowdrop Weekend at Hazelcombe Manor, and visitors have come from all over the country to see the white carpets under the trees.
+
+### `the-golden-snowdrop-theft/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The Golden Snowdrop Theft” (theft): It's Snowdrop Weekend at Hazelcombe Manor, and visitors have come from all over the country to see the white carpets under the trees. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-golden-snowdrop-theft/agnes-bright.jpg`
+> Portrait of Agnes Bright, Head gardener, a character in the detective mystery “The Golden Snowdrop Theft”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-golden-snowdrop-theft/dr-hilary-wren.jpg`
+> Portrait of Dr Hilary Wren, Snowdrop expert and speaker, a character in the detective mystery “The Golden Snowdrop Theft”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-golden-snowdrop-theft/fern-pollard.jpg`
+> Portrait of Fern Pollard, Nursery owner, plant-fair stall, a character in the detective mystery “The Golden Snowdrop Theft”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-golden-snowdrop-theft/jack-moss.jpg`
+> Portrait of Jack Moss, Car-park volunteer, aged 16, a character in the detective mystery “The Golden Snowdrop Theft”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-golden-snowdrop-theft/major-clive-hartley.jpg`
+> Portrait of Major Clive Hartley, Snowdrop collector, a character in the detective mystery “The Golden Snowdrop Theft”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-golden-snowdrop-theft/ruth-kemble.jpg`
+> Portrait of Ruth Kemble, Volunteer tour guide, a character in the detective mystery “The Golden Snowdrop Theft”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-golden-snowdrop-theft/photo-img-801.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_801” at 13:35, from “Agnes's phone – walled garden” in the detective mystery “The Golden Snowdrop Theft”: 'Golden Hazel': three clumps of yellow-tipped snowdrops, all safe. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-golden-snowdrop-theft/photo-img-802.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_802” at 14:01, from “Agnes's phone – walled garden” in the detective mystery “The Golden Snowdrop Theft”: Three neat round holes where the clumps were – as if cut with a bulb planter. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-golden-snowdrop-theft/photo-img-803.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_803” at 14:03, from “Agnes's phone – walled garden” in the detective mystery “The Golden Snowdrop Theft”: One line of fresh boot prints in the frost, from the plant-fair gate to the bed and back. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-golden-snowdrop-theft/photo-img-901.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_901” at 12:40, from “Jack's photos – Snowdrop Weekend” in the detective mystery “The Golden Snowdrop Theft”: Fern's plant-fair stall: pots of plain white snowdrops, £8 each. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-golden-snowdrop-theft/photo-img-905.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_905” at 13:45, from “Jack's photos – Snowdrop Weekend” in the detective mystery “The Golden Snowdrop Theft”: Car park: Agnes on the tractor, pulling a car out of a snowdrift. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-golden-snowdrop-theft/photo-img-909.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_909” at 15:05, from “Jack's photos – Snowdrop Weekend” in the detective mystery “The Golden Snowdrop Theft”: Fern's stall again: a new pot of yellow-tipped snowdrops – 'VERY RARE! £450 a bulb'. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## The Flour Cannon Prank (daily case 2027-02-11)
+
+Setting: It's New Year's Eve at Brookfield Community Centre.
+
+### `the-flour-cannon-prank/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The Flour Cannon Prank” (prank): It's New Year's Eve at Brookfield Community Centre. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-flour-cannon-prank/bob-dunn.jpg`
+> Portrait of Bob Dunn, The Mayor, a character in the detective mystery “The Flour Cannon Prank”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-flour-cannon-prank/kitty-lamb.jpg`
+> Portrait of Kitty Lamb, Party organiser, a character in the detective mystery “The Flour Cannon Prank”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-flour-cannon-prank/ned-carter.jpg`
+> Portrait of Ned Carter, Baker, a character in the detective mystery “The Flour Cannon Prank”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-flour-cannon-prank/pip-lamb.jpg`
+> Portrait of Pip Lamb, Kitty's son, aged 11, a character in the detective mystery “The Flour Cannon Prank”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-flour-cannon-prank/ray-rossi.jpg`
+> Portrait of Ray Rossi, Magician, 'The Great Rayzini', a character in the detective mystery “The Flour Cannon Prank”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-flour-cannon-prank/sue-patel.jpg`
+> Portrait of Sue Patel, Kitchen volunteer, a character in the detective mystery “The Flour Cannon Prank”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-flour-cannon-prank/photo-img-601.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_601” at 18:28, from “Kitty's phone – New Year's Eve” in the detective mystery “The Flour Cannon Prank”: Last check: the cannon is full to the top with gold glitter. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-flour-cannon-prank/photo-img-607.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_607” at 18:38, from “Kitty's phone – New Year's Eve” in the detective mystery “The Flour Cannon Prank”: Lantern parade at the park gates: Kitty at the front, Pip with the big star lantern. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-flour-cannon-prank/photo-img-612.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_612” at 18:57, from “Kitty's phone – New Year's Eve” in the detective mystery “The Flour Cannon Prank”: Ned wheels his 2027 cake up to the stage. His black apron sparkles with gold glitter. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-flour-cannon-prank/photo-img-701.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_701” at 18:34, from “Sue's phone – the kitchen” in the detective mystery “The Flour Cannon Prank”: Me and the Mayor at the kitchen hatch – twenty cups of squash so far! The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-flour-cannon-prank/photo-img-703.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_703” at 18:42, from “Sue's phone – the kitchen” in the detective mystery “The Flour Cannon Prank”: The kitchen behind us: the 2027 cake, half iced. Nobody is icing it. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-flour-cannon-prank/photo-img-705.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_705” at 18:48, from “Sue's phone – the kitchen” in the detective mystery “The Flour Cannon Prank”: Still pouring with the Mayor – sixty cups! The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## The Valentine Proposal Ring (daily case 2027-02-12)
+
+Setting: It's Valentine's night at Rosie's Bistro.
+
+### `the-valentine-proposal-ring/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The Valentine Proposal Ring” (theft): It's Valentine's night at Rosie's Bistro. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-valentine-proposal-ring/dylan-shaw.jpg`
+> Portrait of Dylan Shaw, Waiter, a character in the detective mystery “The Valentine Proposal Ring”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-valentine-proposal-ring/felix-varga.jpg`
+> Portrait of Felix Varga, Violinist, a character in the detective mystery “The Valentine Proposal Ring”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-valentine-proposal-ring/hana-kerr.jpg`
+> Portrait of Hana Kerr, Head chef, a character in the detective mystery “The Valentine Proposal Ring”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-valentine-proposal-ring/rosie-hart.jpg`
+> Portrait of Rosie Hart, Owner of the bistro, a character in the detective mystery “The Valentine Proposal Ring”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-valentine-proposal-ring/sam-lowe.jpg`
+> Portrait of Sam Lowe, Tom's brother, a character in the detective mystery “The Valentine Proposal Ring”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-valentine-proposal-ring/tom-lowe.jpg`
+> Portrait of Tom Lowe, Nervous boyfriend, a character in the detective mystery “The Valentine Proposal Ring”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-valentine-proposal-ring/photo-img-401.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_401” at 20:58, from “Sam's phone – Valentine's night” in the detective mystery “The Valentine Proposal Ring”: Tom and Ella at table 4, holding hands. Behind them, Rosie takes coats at the front desk. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-valentine-proposal-ring/photo-img-404.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_404” at 21:06, from “Sam's phone – Valentine's night” in the detective mystery “The Valentine Proposal Ring”: My hot chocolate at table 9. On a chair by the corridor door: Felix's violin – but no Felix. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-valentine-proposal-ring/photo-img-407.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_407” at 21:16, from “Sam's phone – Valentine's night” in the detective mystery “The Valentine Proposal Ring”: The dome is lifted: no ring – just a gold chocolate coin. Ella thinks it's a joke! The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## Death at the Bobsleigh Track (daily case 2027-02-13)
+
+Setting: It's the last training night before the national championship at the Felsgrat bobsleigh track.
+
+### `death-at-the-bobsleigh-track/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “Death at the Bobsleigh Track” (murder): It's the last training night before the national championship at the Felsgrat bobsleigh track. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `death-at-the-bobsleigh-track/bruno-haas.jpg`
+> Portrait of Bruno Haas, Ice master, a character in the detective mystery “Death at the Bobsleigh Track”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-bobsleigh-track/dr-pieter-claes.jpg`
+> Portrait of Dr Pieter Claes, Track doctor, a character in the detective mystery “Death at the Bobsleigh Track”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-bobsleigh-track/konrad-vogt.jpg`
+> Portrait of Konrad Vogt, Coach and mechanic, Team Ritter, a character in the detective mystery “Death at the Bobsleigh Track”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-bobsleigh-track/lena-ritter.jpg`
+> Portrait of Lena Ritter, Pilot, sled #7, a character in the detective mystery “Death at the Bobsleigh Track”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-bobsleigh-track/mara-lindqvist.jpg`
+> Portrait of Mara Lindqvist, Rival pilot, sled #4, a character in the detective mystery “Death at the Bobsleigh Track”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `death-at-the-bobsleigh-track/sophie-klein.jpg`
+> Portrait of Sophie Klein, Timekeeper, a character in the detective mystery “Death at the Bobsleigh Track”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
 ---
-Status: 1906 of 2090 images delivered (one cover and six portraits per case, plus evidence photos).
+Status: 1906 of 2143 images delivered (one cover and six portraits per case, plus evidence photos).
