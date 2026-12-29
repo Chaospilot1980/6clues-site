@@ -229,12 +229,17 @@ function home(): void {
 <section class="wrap"><h2>What detectives say</h2><?= render_reviews($rv) ?></section>
 <?php endif; ?>
 
+<section class="wrap narrow"><h2>Six Clues in short</h2>
+  <p><b>Six Clues (6clues.com) is a free site for murder mystery games and detective puzzles.</b> It has <?= count(mysteries_en()) ?> short whodunits with six clues each (15–30 minutes, levels 1–3, a new one every day), <?= count(gn_slugs()) ?> printable Game Night murder mystery cases for 2–8 players (1½–2½ hours, sealed envelopes), <?= count(escape_rooms()) ?> online escape rooms (30–60 minutes, solo or two players on separate phones) and <?= count(CASEFILES) ?> Case Files – police dossiers for teams that take 2–4 hours. Everything is free, plays in the browser on a phone or laptop, and needs no download or sign-up.</p>
+</section>
 <?= faq_block([
   ['Are the murder mystery games really free?', 'Yes. Every daily mystery, every case in the <a href="/mysteries">library</a>, every <a href="/game-night">Game Night</a> case file and every <a href="/escape">online escape room</a> is free to play. You don\'t need an account – sign in only if you want to save your points, streak and escape times.'],
   ['How does a Six Clues mystery work?', 'Each case has six clues – a witness, a statement and a piece of evidence on each. Compare times, alibis and details, then name the culprit. Play online clue by clue, or print the six clue posters for a murder mystery party.'],
   ['Can I print the murder mystery games?', 'Yes. Every case has a printable version with clue posters and a solution sheet, and the Game Night cases come as full printable cold case files with sealed envelopes.'],
   ['Are the mysteries suitable for kids and families?', 'Level 1 cases are family-friendly detective puzzles for ages 8 and up. Level 2 and 3 are trickier whodunits for teens and adults.'],
   ['Is there a new mystery every day?', 'Yes – a new daily mystery appears every day. Solve it with as few clues as you can and compare your score with friends.'],
+  ['What is the hardest game on Six Clues?', 'The <a href="/case-files">Case Files</a>: printed police dossiers with three sealed envelopes, an online evidence room and plenty of false leads, built for teams and 2–4 hours of work. <a href="/case-files/villa-nordlys">Villa Nordlys</a> is the hardest. Among the short cases, level 3 whodunits are the toughest.'],
+  ['Can we play together on different phones?', 'Yes. The two-player <a href="/escape-room-at-home">escape rooms</a> give each player a different part of the room on their own phone, so you only get out by talking. Short mysteries can also be played as a race: everyone opens the same case and the fewest clues wins.'],
 ]) ?>
 <?php else: ?>
 <?= faq_block([

@@ -10,7 +10,7 @@ return [
  'level' => 3,
  'minutes' => [100, 150],
  'players' => [2, 6],
- 'revision' => '1.0',
+ 'revision' => '2.0',
  'caseref' => 'MOEN-2026-0603',
  'stamp' => 'FORGED',
  'envelope' => '#D2B48C', 'flap' => '#B8976A',
@@ -45,8 +45,8 @@ return [
  ],
  'packets' => [
   'START' => ['label' => 'Start folder', 'docs' => ['S-01', 'S-02', 'S-03', 'S-04', 'S-05', 'S-06', 'S-07']],
-  'B' => ['label' => 'Envelope B', 'when' => 'you can say exactly what the original power of attorney covered', 'docs' => ['B-01', 'B-02', 'B-03', 'B-04', 'B-05', 'B-06', 'B-07']],
-  'C' => ['label' => 'Envelope C', 'when' => 'you can say where the three supplementary signatures were really made', 'docs' => ['C-01', 'C-02', 'C-03', 'C-04', 'C-05', 'C-06', 'C-07']],
+  'B' => ['label' => 'Envelope B', 'when' => 'you can say exactly what the original power of attorney covered', 'docs' => ['B-01', 'B-02', 'B-03', 'B-04', 'B-05', 'B-06', 'B-07', 'B-08']],
+  'C' => ['label' => 'Envelope C', 'when' => 'you can say where the three supplementary signatures were really made', 'docs' => ['C-01', 'C-02', 'C-03', 'C-04', 'C-05', 'C-06', 'C-07', 'C-08', 'C-09']],
  ],
  'docs' => [
   'S-01' => ['kind' => 'report', 'title' => 'Land registry summary', 'meta' => 'Plot 14b, Moen', 'body' => '
@@ -65,11 +65,11 @@ return [
   'S-05' => ['kind' => 'report', 'title' => 'Minutes of the family meeting', 'meta' => '1 May', 'body' => '
     <p>Present: Klara, Mads and Ida (Ida by video).</p>
     <ul class="plain"><li>The main house on plot 14a is to be sold.</li><li>We will look into whether the orchard, plot 14b, can be kept separate.</li></ul>
-    <p class="note">Nobody gave explicit permission to sell 14b.</p>'],
+    <p>Next meeting: “when Mads has spoken to Eva”.</p>'],
   'S-06' => ['kind' => 'report', 'title' => 'Power of attorney for Peter Asmussen', 'meta' => 'Signed 10 May', 'body' => '
     <p class="quote">The undersigned heirs authorise estate agent Peter Asmussen to obtain offers and negotiate on our behalf concerning the property on plot 14a.</p>
     <p>Signed on paper by Klara Vester, Mads Vester and Ida Vester.</p>
-    <p class="note">The document does not mention plot 14b anywhere.</p>'],
+    <p>Witnessed by the estate lawyer. Valid until revoked.</p>'],
   'S-07' => ['kind' => 'report', 'title' => 'The estate agent’s advert', 'meta' => 'Asmussen Property · published 15 May', 'body' => '
     <p class="quote">Charming farmhouse on Moen with a view over the old orchard – which may be available as an optional extra.</p>
     <p class="note">Mads objected to the wording on 20 May.</p>'],
@@ -84,14 +84,14 @@ return [
     ' . gn_t([['10:14', 'Klara Vester', 'Browser BR-772', '192.168.8.14'], ['10:15', 'Mads Vester', 'Browser BR-772', '192.168.8.14'], ['10:17', 'Ida Vester', 'Browser BR-772', '192.168.8.14']], ['Time', 'Signer', 'Device', 'Local IP']) . '
     '],
   'B-04' => ['kind' => 'list', 'title' => 'Peter’s office equipment', 'meta' => 'Asmussen Property · IT list', 'body' => '
-    <dl class="rows"><dt>Office PC</dt><dd>Browser ID BR-772</dd><dt>User account</dt><dd>PTASMUSSEN</dd><dt>Office network</dt><dd>192.168.8.0–255</dd></dl>
-    <p class="note">The PC is in Peter’s private office.</p>'],
+    ' . gn_t([['BR-650', 'Reception PC', 'Front desk – shared; clients sign documents here at appointments'], ['BR-772', 'Workstation 3', 'Back office, locked – keys: P. Asmussen, office cleaner'], ['BR-803', 'Laptop', 'On loan to K. Vester 6–31 May for estate paperwork'], ['BR-915', 'Laptop', 'Spare – in the cupboard']], ['Browser ID', 'Device', 'Location / user']) . '
+    <p>Office network: 192.168.8.0–255. User accounts: PTASMUSSEN (workstation 3), RECEPTION (BR-650), GUEST (laptops).</p>'],
   'B-05' => ['kind' => 'audit', 'title' => 'Payment voucher', 'meta' => 'Sale of plot 14b', 'body' => '
     ' . gn_t([['Purchase price paid in', '620,000 kr.', 'Client account managed by Peter Asmussen'], ['Paid on to the estate', '580,000 kr.', ''], ['Difference', '40,000 kr.', '“Consultancy fee” – no invoice']], ['Item', 'Amount', 'Note']) . ''],
   'B-06' => ['kind' => 'report', 'title' => 'Strandblik Invest ApS', 'meta' => 'Public company register', 'body' => '
     <p>Strandblik Invest is owned by a holding company in which Jens Asmussen, Peter’s brother, holds 60 per cent.</p>
     <p>Peter never told the heirs about this connection.</p>
-    <p class="note">Minutes: Jens Asmussen chaired a board meeting in Aarhus on 29 May from 09:00 to 12:00 (signed by four board members).</p>'],
+    <p>Minutes: Jens Asmussen chaired a board meeting in Aarhus on 29 May from 09:00 to 12:00 (signed by four board members).</p>'],
   'B-07' => ['kind' => 'messages', 'title' => 'Mads’s objection', 'meta' => 'Emails, May', 'body' => '
     <div class="chat"><p class="msg out"><span>20 May · Mads → Peter</span>Plot 14b must not be sold until we have gone through Eva’s letter.</p>
     <p class="msg in"><span>21 May · Peter → Mads</span>Understood – I will wait for your decision.</p></div>'],
@@ -117,18 +117,27 @@ return [
   'C-07' => ['kind' => 'note', 'title' => 'Letter about the orchard', 'meta' => 'Ruth, 2004', 'body' => '
     <p class="handwriting">14b was the place Eva always went when she was sad. Keep it if you can, whoever’s name is on the deeds.</p>
     '],
+  'B-08' => ['kind' => 'audit', 'title' => 'Estate account statement', 'meta' => 'Ruth Vester’s estate · May–June', 'body' => '
+    ' . gn_t([['28 May', 'Transfer to K. Vester', '-25,000 kr.', 'Text: “refund”'], ['2 June', 'Transfer to K. Vester', '-4,850 kr.', 'Text: “rest”'], ['5 June', 'From Asmussen Property client account', '+580,000 kr.', 'Text: “14b”']], ['Date', 'Item', 'Amount', 'Text']) . '
+    <p>Klara has sole access to the estate account.</p>'],
+  'C-08' => ['kind' => 'log', 'title' => 'Asmussen Property – door access log', 'meta' => 'Back office door, 29 May', 'body' => '
+    ' . gn_t([['07:40', 'Key CL-1 (cleaner)', 'unlocked'], ['08:05', 'Key CL-1 (cleaner)', 'locked'], ['09:58', 'Key PA-1', 'unlocked'], ['10:31', 'Key PA-1', 'locked'], ['13:10', 'Key PA-1', 'unlocked']], ['Time', 'Key', 'Event']) . '
+    <p>Key PA-1 is registered to the owner of Asmussen Property.</p>'],
+  'C-09' => ['kind' => 'audit', 'title' => 'Funeral director’s invoice', 'meta' => 'Paid by Klara Vester, 14 April', 'body' => '
+    <dl class="rows"><dt>Funeral of Ruth Vester</dt><dd>29,850 kr.</dd><dt>Paid by</dt><dd>Klara Vester, private card, 14 April</dd></dl>
+    <p>Note on the minutes of 1 May: “Klara to be refunded the funeral costs from the estate.”</p>'],
  ],
  'checkpoints' => [
   'A' => ['title' => 'Two plots', 'prompt' => 'The orchard was sold “on behalf of the heirs”. But what had the heirs actually allowed?',
-          'gate' => ['q' => 'What does the power of attorney of 10 May cover?', 'choices' => ['Both plot 14a and plot 14b', 'Only plot 14a – offers and negotiation', 'Only plot 14b'], 'answer' => 1,
+          'gate' => ['q' => 'What does the power of attorney of 10 May cover?', 'choices' => ['Offers and a sale of plots 14a and 14b', 'Offers and negotiation for plot 14a only', 'A sale of plot 14a, with 14b to follow after the family meeting', 'Offers on plot 14b only'], 'answer' => 1,
                      'ok' => 'The original power of attorney never mentions 14b. So how did Peter get the right to sell it? Open envelope B.'],
-          'hints' => ['There are two different secrets in this case: the family relationship and the sale.', 'Compare the family meeting (S-05) with the power of attorney (S-06).']],
+          'hints' => ['There are two different secrets in this case: the family relationship and the sale.', 'Read the exact wording. Which plot numbers are actually written there?']],
   'B' => ['title' => 'Three signatures in three minutes', 'prompt' => 'The supplementary power of attorney carries three digital signatures. Who was really at the keyboard?',
-          'gate' => ['q' => 'Where were all three supplementary signatures made?', 'choices' => ['On three different phones', 'On one browser, BR-772, in Peter’s office', 'At the land registry office'], 'answer' => 1,
-                     'ok' => 'All three came from Peter’s office PC – while Ida was in the air. Open envelope C.'],
-          'hints' => ['A timestamped signature is not the same as a verified person at the keyboard.', 'Put the signing audit (B-03) next to Peter’s equipment list (B-04) and Ida’s flight (B-02).']],
+          'gate' => ['q' => 'Where were all three supplementary signatures made?', 'choices' => ['On the shared reception PC at the agent’s office', 'On workstation 3 in the agent’s locked back office', 'On the laptop lent to Klara', 'On each heir’s own phone'], 'answer' => 1,
+                     'ok' => 'All three came from workstation 3 in the locked back office – one device, three “signers”, three minutes. Open envelope C.'],
+          'hints' => ['A timestamped signature is not the same as a verified person at the keyboard.', 'A device ID is only useful once you know which device it is and where it stands.']],
   'final' => ['title' => 'The accusation', 'prompt' => 'Who forged the sale of the orchard, how – and what is the truth about Eva?',
-          'hints' => ['Follow the plot numbers, the browser ID and the money.', 'Read the foster care record and Ruth’s will together.']],
+          'hints' => ['Not every payment to an heir is suspicious, and not every key holder was there. Check the times.', 'For Eva: a letter tells you what Ruth felt; an official record tells you what Eva was.']],
  ],
  'accuse' => [
   'culprit_q' => 'Who forged the sale of plot 14b?',
@@ -145,7 +154,7 @@ return [
   'signatures' => [
    'a' => 'Each heir signed on their own phone.',
    'b' => 'Klara signed for her brother and sister.',
-   'c' => 'All three within three minutes on Peter’s office browser BR-772 – while Ida was on a plane.',
+   'c' => 'All three within three minutes on one browser in the agent’s locked back office – while Ida was on a plane.',
    'd' => 'The buyer forged them on paper.',
   ],
   'eva' => [

@@ -5,7 +5,7 @@ return [
  'poa' => 'b',
  'signatures' => 'c',
  'eva' => 'a',
- 'evidence' => ['S-05', 'S-06', 'B-01', 'B-02', 'B-03', 'B-04', 'B-05', 'B-06', 'B-07', 'C-04', 'C-06'],
+ 'evidence' => ['S-05', 'S-06', 'B-01', 'B-02', 'B-03', 'B-04', 'B-05', 'B-06', 'B-07', 'C-04', 'C-06', 'C-08'],
  'summary' => [
   'This case has two truths. The first is about the family: Eva Lund was not Ruth’s birth daughter and was never adopted. She came to the house as a <b>foster child</b> in the summer of 1979, aged 12, and Ruth loved her as her own. Ruth’s will leaves the property to her three children and a personal legacy of 50,000 kr. to Eva.',
   'The second truth is the crime. The heirs only ever allowed <b>Peter Asmussen</b> to negotiate on plot 14a. On 28 May he wrote that “BR-772 can do all three signatures from my office”. The next morning, between 10:14 and 10:17, all three “heirs” signed a supplementary power of attorney for plot 14b on his office browser – while Ida was in the air, Klara was at the dentist and Mads was delivering goods. A week after promising Mads to wait, he sold 14b.',
@@ -13,7 +13,7 @@ return [
  ],
  'conclusions' => [
   ['The family never allowed the sale of 14b, and the original power of attorney only covers 14a.', 'S-05, S-06'],
-  ['All three supplementary signatures were made within three minutes on browser BR-772 – Peter’s office PC.', 'B-01, B-03, B-04'],
+  ['All three supplementary signatures were made within three minutes on browser BR-772 – workstation 3 in the locked back office, where only key PA-1 (Peter) was used between 09:58 and 10:31.', 'B-01, B-03, B-04, C-08'],
   ['Ida was on a plane, Klara at the dentist and Mads on a delivery at the time.', 'B-02, C-06'],
   ['Peter planned the signatures in advance and broke his promise to wait.', 'B-07, C-04'],
   ['The buyer is linked to his brother, and 40,000 kr. disappeared without an invoice.', 'B-05, B-06'],
@@ -32,7 +32,8 @@ return [
   ['After the sale', 'Only 580,000 kr. reaches the estate', 'B-05'],
  ],
  'others' => [
-  '<b>Klara</b> handled the estate, but was at the dentist in Stege 10:00–10:40 when “her” signature was made in Peter’s office (C-06, B-03).',
+  '<b>Klara</b>’s transfers from the estate account (B-08) add up to 29,850 kr. – exactly the funeral bill she paid herself and was to be refunded (C-09). Her borrowed laptop was BR-803, not BR-772 (B-04). She handled the estate, but was at the dentist in Stege 10:00–10:40 when “her” signature was made in Peter’s office (C-06, B-03).',
+  '<b>The cleaner</b> also has a key to the back office, but locked it again at 08:05 – two hours before the signatures (C-08).',
   '<b>Mads</b> objected to selling 14b and was on a delivery at 10:15 (B-07, C-06).',
   '<b>Ida</b> was in the air from 10:10 to 13:22 with her phone off (B-02).',
   '<b>Eva</b> asked Peter to leave 14b alone and gains nothing from the sale (C-03).',

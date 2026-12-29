@@ -10,7 +10,7 @@ return [
  'level' => 3,
  'minutes' => [90, 150],
  'players' => [2, 6],
- 'revision' => '1.0',
+ 'revision' => '2.0',
  'caseref' => 'NSH-2026-1017',
  'stamp' => 'STOLEN',
  'envelope' => '#B9C3C9', 'flap' => '#9AA7AF',
@@ -44,8 +44,8 @@ return [
  ],
  'packets' => [
   'START' => ['label' => 'Start folder', 'docs' => ['S-01', 'S-02', 'S-03', 'S-04', 'S-05', 'S-06', 'S-07', 'S-08', 'S-09', 'S-10', 'S-11', 'S-12']],
-  'B' => ['label' => 'Envelope B', 'when' => 'you can explain how STARFALL could vanish without a physical alarm', 'docs' => ['B-01', 'B-02', 'B-03', 'B-04', 'B-05', 'B-06', 'B-07', 'B-08']],
-  'C' => ['label' => 'Envelope C', 'when' => 'you can name the minute the case was opened and who was there', 'docs' => ['C-01', 'C-02', 'C-03', 'C-04', 'C-05', 'C-06', 'C-07']],
+  'B' => ['label' => 'Envelope B', 'when' => 'you can explain how STARFALL could vanish without a physical alarm', 'docs' => ['B-01', 'B-02', 'B-03', 'B-04', 'B-05', 'B-06', 'B-07', 'B-09', 'B-10', 'B-08']],
+  'C' => ['label' => 'Envelope C', 'when' => 'you can name the minute the case was opened and who was there', 'docs' => ['C-01', 'C-02', 'C-03', 'C-04', 'C-05', 'C-06', 'C-08', 'C-09', 'C-07']],
  ],
  'docs' => [
   'S-01' => ['kind' => 'report', 'title' => 'How the case began', 'meta' => 'Nordhavn Science House · 17 October 2026', 'body' => '
@@ -59,6 +59,7 @@ return [
     <li>South: Staff corridor → tech room → service gate (about 30 metres, about 1 minute).</li>
     <li>East: Exhibition hall → control room (about 20 metres).</li></ul>
     <p>The service gate is used by suppliers. Camera K-2 looks from the staff corridor towards the exhibition hall. Camera K-3 looks towards the service gate.</p>
+    <p>The tech room has two doors: the main door to the south corridor (door sensor) and a fire door to the staff corridor (no sensor).</p>
     <p class="note">Case M-4 can only be opened without the normal alarm with a valid technician badge and a time-limited permit from a curator.</p>'],
   'S-03' => ['kind' => 'list', 'title' => 'People in the building', 'meta' => 'Six people with access to the house', 'body' => '
     <table class="guests"><tr><td>Nora Berg</td><td>Curator. Has the authority to switch on service access to case M-4. Under pressure from the lender.</td></tr>
@@ -102,15 +103,15 @@ return [
     <p>When you have discussed the first evidence, open envelope B. No web access is needed.</p>'],
   'B-01' => ['kind' => 'log', 'title' => 'Access log, case M-4', 'meta' => 'Source: door controller · synchronised to network time (NTP)', 'body' => '
     ' . gn_t([['20:25:11', 'SERVICE PERMIT', 'Nora Berg · valid until 20:37:11'], ['20:30:54', 'TECH BADGE', 'L-17 · service panel activated'], ['20:32:08', 'LATCH OPEN', 'service access approved'], ['20:33:42', 'LATCH CLOSED', 'service access approved'], ['20:34:09', 'LOAD BASELINE', '1.840 kg · calibration complete'], ['20:37:11', 'SERVICE PERMIT EXPIRED', ''], ['21:07:58', 'DIGITAL TAMPER EVENT', 'test channel']], ['Time', 'Event', 'Details']) . '
-    <p class="note">No other openings of M-4 were recorded that evening. A load sensor only records weight – not which object is lying on it.</p>'],
+    <p>No other openings of M-4 were recorded that evening.</p>'],
   'B-02' => ['kind' => 'photo', 'img' => ['file' => 'zero-point/k2-still.jpg', 'caption' => 'Camera K-2 still, local time 20:26:42', 'prompt' => 'Grainy black-and-white CCTV still from a ceiling camera looking down a narrow museum staff corridor, a person in a dark technician jacket seen from behind carrying a black hard equipment case with a strip of orange tape on the handle, face not visible, timestamp overlay area left blank, security-camera look'], 'title' => 'Camera K-2: printout', 'meta' => 'System check carried out after the incident', 'body' => '
-    <p>After a software update, camera K-2 had no access to network time. Its built-in clock ran exactly four minutes slow compared with the door controller.</p>
+    <p>After a software update, camera K-2 had no access to network time and runs on its own built-in clock.</p>
     ' . gn_t([['20:26:42', 'A person in a dark technician’s jacket with a rectangular equipment case walks from the workshop towards the exhibition hall.'], ['20:29:46', 'The same person walks from the exhibition hall towards the staff corridor with the case.']], ['K-2 local time', 'What the camera shows']) . '
     <p>The person’s face can’t be seen, but an orange tape marking is visible on the handle of the case. The clips are handed over in chronological order.</p>'],
   'B-03' => ['kind' => 'report', 'title' => 'Technical work order', 'meta' => 'WO-4421 · ordered by Nora', 'body' => '
     <dl class="rows"><dt>Task</dt><dd>Check M-4 temperature probe and calibrate the load cell. Requires the service panel to be switched on.</dd></dl>
     <p>Procedure: 1) Unlock the service panel. 2) Check the temperature reading. 3) Check the weight using an external reference block. 4) Close the service panel.</p>
-    <p class="note">Note from the manufacturer: opening the case lid itself is NOT needed for this type of calibration. A ‘LATCH OPEN’ event cannot be caused by a temperature adjustment.</p>'],
+    <p>Manufacturer’s manual, section 7.2: the temperature probe and load cell are reached from the service panel under the plinth.</p>'],
   'B-04' => ['kind' => 'report', 'title' => 'Workshop loans', 'meta' => 'Copy register: object REPLICA-R7', 'body' => '
     <p>18 October, planned school project: teaching copy REPLICA-R7 of STARFALL reserved for the workshop.</p>
     <p>17 October, 19:52: a note on the workshop table, written in ballpoint pen:</p>
@@ -124,11 +125,11 @@ return [
   'B-06' => ['kind' => 'log', 'title' => 'Tech room log', 'meta' => 'PLC and workstation', 'body' => '
     ' . gn_t([['20:26:12', 'LOGIN · Leo / L-17'], ['20:27:01', 'Ventilation profile opened'], ['20:28:50', 'Session set to idle'], ['20:40:33', 'SESSION RESUMED · Leo / L-17'], ['20:41:05', 'LOGOUT']], ['Time', 'Event']) . '
     <p>The system does not log whether anyone is physically in the tech room while a session is idle.</p>
-    <p class="note">According to the local door sensor, the tech room door was not opened between 20:28 and 20:40. But there is a second exit through the staff corridor that this sensor does not cover.</p>'],
+    <p>Door sensor, tech room main door: not opened between 20:28 and 20:40.</p>'],
   'B-07' => ['kind' => 'report', 'title' => 'Power and building report', 'meta' => 'Building operations, 20:00–21:20', 'body' => '
     <p>No power cuts, voltage drops or restarts of the door controller. Camera K-2’s time error was caused by missing time synchronisation, not a power failure.</p>
     <p>Between 20:30 and 20:36 there is no general fault in the alarm system. The case recorded a normal weight after 20:34.</p>
-    <p class="note">The operations manager stresses that a ‘digital tamper event’ can be triggered by a test signal without anything physically being opened.</p>'],
+    '],
   'B-08' => ['kind' => 'note', 'aid' => true, 'title' => 'Questions before envelope C', 'meta' => 'Checkpoint: time and method', 'body' => '
     <div class="aid"><p>STOP and discuss:</p><ol><li>At what exact time could the original have been removed?</li><li>Which evidence shows that the person using technician access did more than the work order required?</li><li>What does the wrong time on camera K-2 mean for the technician’s story?</li></ol></div>
     <p>When your table has a theory, you may open envelope C. Use the online helper for a discreet hint if you need one.</p>'],
@@ -138,17 +139,17 @@ return [
   'C-02' => ['kind' => 'audit', 'img' => ['file' => 'zero-point/h32-case.jpg', 'caption' => 'Transport case H-32 (stock photo)', 'prompt' => 'Product-style photo of an open black hard-shell transport case with grey foam insert, a fist-sized irregular cavity cut into the foam, a strip of orange tape wrapped around the handle, on a workshop bench, neutral lighting, no text'], 'title' => 'Equipment case and weights', 'meta' => 'Purchase slip and stock list', 'body' => '
     <p>A hard transport case of type H-32 was lent out from the museum workshop that day. It is black, has orange tape on the handle and a custom-cut foam insert shaped to STARFALL’s dimensions.</p>
     <dl class="rows"><dt>Case + foam</dt><dd>2.360 kg</dd><dt>STARFALL</dt><dd>1.840 kg</dd><dt>Total</dt><dd>4.200 kg</dd></dl>
-    <p class="note">A normal faulty light controller sent for return weighs 0.750 kg. The museum’s returned equipment had already been put in a different cage in the basement.</p>'],
+    <p class="note">A normal faulty light controller sent for return weighs 0.750 kg. </p>'],
   'C-03' => ['kind' => 'log', 'title' => 'Shipping terminal receipt', 'meta' => 'Operator record, local server', 'body' => '
     <p>Transaction log for shipment 81164, extracted at 21:03:</p>
-    ' . gn_t([['20:42:51', 'Label created at the terminal by the service gate · operator L-17 / Leo Strand · return code ‘EV-LIGHT’'], ['', 'Destination changed by hand from the supplier’s warehouse to storage box 14'], ['20:43:04', 'Label printed']], ['Time', 'Event']) . '
+    ' . gn_t([['20:42:51', 'Label created at the terminal by the service gate · operator L-17 · return code ‘EV-LIGHT’'], ['', 'Destination changed by hand from the supplier’s warehouse to storage box 14'], ['20:43:04', 'Label printed']], ['Time', 'Event']) . '
     <p class="note">The terminal clock is synchronised with the museum’s door controller. Any employee with an active badge may create a label, but the operator’s badge ID is recorded.</p>'],
   'C-04' => ['kind' => 'log', 'title' => 'Alarm log: digital test', 'meta' => 'Documentation from the security supplier', 'body' => '
     ' . gn_t([['21:07:58', 'TEST CHANNEL · ARMAN-SH · CASE TAMPER simulation'], ['21:08:01', 'TEST DELIVERY · delivered to central monitoring'], ['21:09:02', 'CALL INITIATED · Felix Holm']], ['Time', 'Event']) . '
     <p>Arman had a signed test permit from the museum’s operations manager. The test could send a ‘tamper’ event, but could not change the case’s physical lock log or the weight sensor’s baseline.</p>
-    <p class="note">The supplier’s technician has confirmed that the alarm at 21:07 was a simulation.</p>'],
+    '],
   'C-05' => ['kind' => 'report', 'title' => 'Storage box 14', 'meta' => 'Customer card and delivery record', 'body' => '
-    <p>The storage company’s card says: box 14 was rented the same week by a company registered as ‘LS Teknikservice’. Contact person: Leo Strand.</p>
+    <p>The storage company’s card says: box 14 was rented the same week by a company registered as ‘LS Teknikservice’ (CVR 39 41 06 12). Paid in cash.</p>
     ' . gn_t([['21:08:42', 'CityCycle Express delivers a parcel to night box 14']], ['Time', 'Event']) . '
     <p class="note">Nobody has opened box 14 since. The storage company has locked it for the police, but it has not been seized yet.</p>'],
   'C-06' => ['kind' => 'messages', 'title' => 'Financial background', 'meta' => 'Extract of messages handed over voluntarily', 'body' => '
@@ -158,18 +159,32 @@ return [
   'C-07' => ['kind' => 'note', 'aid' => true, 'title' => 'Accusation form', 'meta' => 'Fill in before you reveal the solution', 'body' => '
     <div class="aid"><ol><li>Who removed STARFALL?</li><li>In which time window – ideally at what minute – did it happen?</li><li>How were the alarm and weight systems fooled?</li><li>How did the meteorite get out of the museum?</li><li>Name at least four independent pieces of evidence that support your explanation.</li><li>Which suspicious details were red herrings – and why?</li></ol></div>
     <p>When everyone agrees, enter your accusation with the online helper. This document does not reveal the solution.</p>'],
+  'B-09' => ['kind' => 'log', 'title' => 'IT clock check', 'meta' => 'Arman Shah · after the incident', 'body' => '
+    ' . gn_t([['23:00:00', 'Door controller (NTP)', '23:00:00'], ['23:00:00', 'Camera K-2', '22:56:00'], ['23:00:00', 'Camera K-3', '23:00:00'], ['23:00:00', 'Shipping terminal', '23:00:00'], ['23:00:00', 'Tech room PLC', '23:00:02']], ['Reference time', 'Device', 'Device showed']) . '
+    <p>Arman: “Drift on K-2 has been stable since the update on 12 October.”</p>'],
+  'B-10' => ['kind' => 'messages', 'title' => 'Email to the curator', 'meta' => 'From the lender’s lawyer, 17 October 19:58', 'body' => '
+    <div class="chat"><p class="msg in"><span>19:58 · Lawyer → Nora Berg</span>My client intends to withdraw STARFALL on Monday. If the museum cannot guarantee security, the insurance terms will be invoked. Please confirm by tonight.</p>
+    <p class="msg out"><span>20:41 · Nora Berg → Lawyer</span>We will discuss this on Monday. Security is in order.</p></div>'],
+  'C-08' => ['kind' => 'list', 'title' => 'Company register and storage customers', 'meta' => 'Kajgade 6 storage · night boxes 10–16', 'body' => '
+    <table class="guests"><tr><td>Box 12</td><td>VL Events (Vera Lind, sole trader) – rented since 2024</td></tr>
+    <tr><td>Box 14</td><td>LS Teknikservice, CVR 39 41 06 12 – owner: Leo Strand (100 %) – rented 13 October</td></tr>
+    <tr><td>Box 15</td><td>Lind & Søn Transport – rented since 2023</td></tr>
+    <tr><td>Box 16</td><td>Empty</td></tr></table>'],
+  'C-09' => ['kind' => 'log', 'title' => 'Felix’s phone log', 'meta' => 'Handed over voluntarily', 'body' => '
+    ' . gn_t([['20:44', 'Outgoing call · CityCycle Express · 0:48'], ['21:09', 'Outgoing call · police 112 · 2:10'], ['21:14', 'Outgoing call · Nora Berg · 1:31']], ['Time', 'Call']) . '
+    <p>Felix: “The courier rang the front door instead of the service gate. I called the company to send him round the back.”</p>'],
  ],
  'checkpoints' => [
   'A' => ['title' => 'The silent alarm', 'prompt' => 'The glass is intact and the weight never changed. So how could STARFALL disappear without a physical alarm?',
-          'gate' => ['q' => 'What can the weight sensor in M-4 really tell you?', 'choices' => ['Which object is lying in the case', 'Only how much the object in the case weighs', 'Who opened the case'], 'answer' => 1,
+          'gate' => ['q' => 'What can the weight sensor in M-4 really tell you?', 'choices' => ['Which object is lying in the case', 'Only how much the object in the case weighs', 'Who opened the case', 'Whether the lid has been opened'], 'answer' => 1,
                      'ok' => 'A sensor measures kilograms, not identity – an object with the same weight would fool it. Open envelope B.'],
-          'hints' => ['A weight sensor records kilograms, not the identity of the object.', 'Who was allowed to open the case after closing time – and who has a copy of exactly the same weight?']],
+          'hints' => ['Think about what each sensor in the building actually measures – and what it cannot know.', 'Is there anything in the building that would weigh the same as STARFALL?']],
   'B' => ['title' => 'Time and method', 'prompt' => 'When exactly was the case opened – and was opening it part of the job?',
-          'gate' => ['q' => 'Camera K-2 shows the person with the equipment case at 20:26:42 and 20:29:46. What was the real time?', 'choices' => ['20:22 and 20:25', '20:26 and 20:29 – the camera is right', '20:30 and 20:33'], 'answer' => 2,
+          'gate' => ['q' => 'Camera K-2 shows the person with the equipment case at 20:26:42 and 20:29:46. What was the real time?', 'choices' => ['20:22 and 20:25', '20:26 and 20:29', '20:30 and 20:33', '20:34 and 20:37'], 'answer' => 2,
                      'ok' => 'K-2 runs four minutes slow – so the person with the taped case was in the hall exactly when the latch opened at 20:32. Open envelope C.'],
-          'hints' => ['Camera K-2 shows a time that is four minutes too early. Add four minutes.', 'Compare the work order (B-03) with the actual LATCH OPEN event in B-01.']],
+          'hints' => ['Not every clock in the building is synchronised. Find out how far off the odd one is – and in which direction.', 'Does the job that was ordered actually need the lid to be opened?']],
   'final' => ['title' => 'The accusation', 'prompt' => 'Who took STARFALL, when and how – and how did it leave the building?',
-          'hints' => ['Add the empty transport case’s weight to the original’s weight, and compare with the courier’s scanner.', 'Which badge created the shipping label, and who rented the storage box?']],
+          'hints' => ['Weights do not lie. Add up what could have been in the courier’s box.', 'Badges and companies have numbers. Trace each number to a person – and be careful with initials.']],
  ],
  'accuse' => [
   'culprit_q' => 'Who stole STARFALL?',

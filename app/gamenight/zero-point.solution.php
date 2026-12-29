@@ -5,7 +5,7 @@ return [
  'when' => 'b',
  'method' => 'b',
  'route' => 'c',
- 'evidence' => ['B-01', 'B-02', 'B-03', 'B-04', 'B-05', 'B-06', 'C-01', 'C-02', 'C-03', 'C-05', 'C-06'],
+ 'evidence' => ['B-01', 'B-02', 'B-03', 'B-04', 'B-05', 'B-06', 'C-01', 'C-02', 'C-03', 'C-05', 'C-06', 'C-08', 'B-09'],
  'summary' => [
   'The thief is <b>Leo Strand</b>, the external technician. Earlier in the evening he took the teaching copy <b>REPLICA-R7</b> – which weighs exactly the same as STARFALL – from the workshop and left a note signed ‘L / tech’. He packed it in the orange-taped transport case H-32.',
   'Nora’s service permit was genuine. Leo used it and his badge L-17 to activate the service panel at 20:30:54, but the work order never required the lid to be opened. At <b>20:32:08 the latch opened</b>. He lifted out the real meteorite, put R7 in its place and closed the latch at 20:33:42. The weight sensor saw 1.840 kg before and after, so no alarm sounded. Camera K-2 seemed to put him there at 20:26 and 20:29 – but it runs four minutes slow.',
@@ -14,9 +14,9 @@ return [
  'conclusions' => [
   ['The object in the case is the weight-identical replica R7, so the weight sensor could not notice the swap.', 'B-05, B-01'],
   ['The only opening of M-4 was LATCH OPEN at 20:32:08 – and the work order did not need it.', 'B-01, B-03'],
-  ['Corrected by four minutes, camera K-2 shows the person with the taped case in the hall at 20:30–20:33.', 'B-02'],
+  ['The IT clock check shows K-2 four minutes slow. Corrected, camera K-2 shows the person with the taped case in the hall at 20:30–20:33.', 'B-02, B-09'],
   ['Leo’s ‘tech room’ alibi is only an idle session, and there is an uncovered exit.', 'B-06, S-07'],
-  ['The courier box weighed exactly case plus meteorite and went to a box rented by Leo’s firm, with a label made on his badge.', 'C-01, C-02, C-03, C-05'],
+  ['The courier box weighed exactly case plus meteorite and went to box 14, rented by LS Teknikservice – owned by Leo – with a label made on his badge L-17.', 'C-01, C-02, C-03, C-05, C-08, S-03'],
   ['Leo owed a lender 180,000 by Monday and planned ‘case – pickup – box 14’.', 'C-06'],
  ],
  'timeline' => [
@@ -38,7 +38,9 @@ return [
   '<b>Selma</b> made the replica, but the note isn’t hers, and the case with the orange tape left her workshop without her (B-04).',
   '<b>Arman</b>’s alarm at 21:07 was an announced simulation that could not touch the lock or the weight (C-04).',
   '<b>Felix</b> called in the alarm and saw Leo near the staff corridor at about 20:30 – exactly when the camera, corrected, shows the case (S-08, B-02).',
-  '<b>Vera</b> booked a courier for one box, but the label was made on Leo’s badge, not hers (S-11, C-03).',
+  '<b>Nora</b> was under pressure from the lender (B-10), but she was emailing the lawyer at 20:41 and her permit cannot open the lid without a technician badge.',
+  '<b>Felix</b>’s call to CityCycle at 20:44 (C-09) only redirected the courier to the service gate – the label had been created at 20:42 on badge L-17.',
+  '<b>Vera</b>’s company also rents a night box at Kajgade 6 – but box 12, not 14 (C-08). <b>Vera</b> booked a courier for one box, but the label was made on Leo’s badge, not hers (S-11, C-03).',
  ],
  'fairness' => 'No single document convicts Leo: the badge proves the card was used and the box isn’t opened yet. The case rests on the corrected camera time, the unnecessary latch opening, the matching weights, the label made on his badge and the storage box rented by his firm.',
 ];
