@@ -122,7 +122,7 @@
       }[sort];
       var shown = 0, first = 0;
       sets.forEach(function (s, si) {
-        var list = s.order.slice(); if (cmp) list.sort(cmp);
+        var list = s.order.slice(); var dn = function (c) { return c.getAttribute('data-state') === 'done' ? 1 : 0; }; if (cmp) list.sort(function (a, b) { return (dn(a) - dn(b)) || cmp(a, b); });
         var n = 0;
         list.forEach(function (c) {
           var ok = (!lvl || c.getAttribute('data-level') === lvl) && (!crime || c.getAttribute('data-crime') === crime) && (!tru || c.getAttribute('data-true') === '1') && (!q || c.textContent.toLowerCase().indexOf(q) >= 0);

@@ -119,7 +119,7 @@ function need_mystery(string $slug): array {
 
 function home(): void {
     $u = current_user();
-    $prog = $u ? user_progress((int)$u['id']) : [];
+    $prog = player_progress();
     $site = cfg('site_name');
     page_start(['path' => '/', 'title' => t('Free Murder Mystery Games & Daily Detective Puzzles'),
         'description' => t('Free murder mystery games and detective puzzles for adults and families. Solve a new whodunit every day online, print a murder mystery party game, or play a free online escape room.'),
@@ -2346,8 +2346,10 @@ function escape_play(string $slug): void {
 // ===================== LIBRARY (/mysteries) =====================
 function library(): void {
     $u = current_user();
-    $prog = $u ? user_progress((int)$u['id']) : [];
+    $prog = player_progress();
     $all = mysteries();
+    // Cases already played go to the end, so new ones are at the top.
+    usort($all, fn($a, $b) => isset($prog[$a['slug']]['solved_at']) <=> isset($prog[$b['slug']]['solved_at']));
     page_start(['title' => t('Free Murder Mystery Games – Whodunit Puzzles to Play or Print'), 'path' => '/mysteries',
         'description' => is_en() ? count($all) . ' free murder mystery games and detective puzzles. Play each whodunit online clue by clue, or print the six clue posters for a mystery party at home, school or the office.'
             : t('{n} free murder mystery games and detective puzzles. Play each whodunit online clue by clue – the fewer clues you need, the more points you score.', ['n' => count($all)]),

@@ -114,7 +114,7 @@ function page_end(): void {
 </div>
 <?php endif; ?>
 <?php if ($ev): ?><span hidden data-ga-event="<?= e($ev) ?>"></span><?php endif; ?>
-<script src="/assets/js/app.js?v=8" defer></script>
+<script src="/assets/js/app.js?v=9" defer></script>
 </body>
 </html>
 <?php
@@ -138,7 +138,7 @@ function mystery_card(array $m, array $prog = []): string {
         . ' data-added="' . e($m['added'] ?? '') . '" data-players="' . ($st['players'] ?? 0) . '"'
         . ' data-rate="' . ($show ? (int)$st['rate'] : -1) . '" data-stars="' . ($st && $st['ratings'] >= 3 ? $st['stars'] : 0) . '"';
     $cv = mystery_cover_url($m['slug']);
-    return '<article class="card' . ($cv ? ' has-cover' : '') . '"' . $data . '>' . ($cv ? '<a class="card-cover" href="/mysteries/' . e($m['slug']) . '" tabindex="-1" aria-hidden="true"><img src="' . e($cv) . '" alt="" loading="lazy"></a>' : '') . '<div class="card-top">' . badge_row($m) . $status . '</div>'
+    return '<article class="card' . ($cv ? ' has-cover' : '') . ($state === 'done' ? ' is-done' : '') . '"' . $data . '>' . ($state === 'done' ? '<span class="done-tick" aria-hidden="true">✓</span>' : '') . ($cv ? '<a class="card-cover" href="/mysteries/' . e($m['slug']) . '" tabindex="-1" aria-hidden="true"><img src="' . e($cv) . '" alt="" loading="lazy"></a>' : '') . '<div class="card-top">' . badge_row($m) . $status . '</div>'
         . '<h3><a href="/mysteries/' . e($m['slug']) . '">' . e($m['title']) . '</a></h3>'
         . '<p>' . e($m['teaser']) . '</p>' . $meta . '</article>';
 }

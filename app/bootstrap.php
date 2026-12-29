@@ -283,6 +283,19 @@ function user_progress(int $uid): array {
     return $out;
 }
 
+/** Progress for whoever is playing: the account's, or – for a guest – this browser's plays (answered = closed). */
+function player_progress(): array {
+    $u = current_user();
+    if ($u) return user_progress((int)$u['id']);
+    $g = function_exists('guest_id') ? guest_id() : null; if (!$g) return [];
+    try {
+        $st = db()->prepare('SELECT slug, MAX(answered_at) a, MAX(correct) c FROM plays WHERE guest_id = ? AND user_id IS NULL GROUP BY slug');
+        $st->execute([$g]); $out = [];
+        foreach ($st->fetchAll() as $r) $out[$r['slug']] = $r['a'] ? ['solved_at' => $r['a'], 'gave_up' => $r['c'] ? 0 : 1] : ['open' => true, 'attempts' => 0];
+        return $out;
+    } catch (Throwable $e) { return []; }
+}
+
 /** Up to $n unsolved mysteries, closest to the player's current level first. */
 function suggestions(?array $user, int $n = 3, string $except = ''): array {
     $prog = $user ? user_progress((int)$user['id']) : [];
