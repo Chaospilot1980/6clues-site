@@ -142,3 +142,4 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 - AI answers (a): home (EN) 'Six Clues in short' block (209 whodunits, 22 game nights, 41 escape rooms, 3 case files) + 2 FAQs (hardest game, play on different phones). Next: /murder-mystery-for-kids.
 - STILL OWED when Chrome is back: IndexNow + verify for /, /escape-room-at-home, /murder-mystery-for-teens, /game-night/{the-christmas-market-cash-box,the-last-broadcast,the-last-invitation,the-other-name,under-the-floorboards,zero-point}; weekly report numbers.
 - Game night audit: remaining unhardened L2+: the-white-silence (L2, JSON-ish "level" format). All others left are L1 (keep easy).
+- Scanditech 29 Dec: Chrome offline → no code change (3rd day in a row).
