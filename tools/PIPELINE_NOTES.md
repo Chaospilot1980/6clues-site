@@ -143,3 +143,8 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 - STILL OWED when Chrome is back: IndexNow + verify for /, /escape-room-at-home, /murder-mystery-for-teens, /game-night/{the-christmas-market-cash-box,the-last-broadcast,the-last-invitation,the-other-name,under-the-floorboards,zero-point}; weekly report numbers.
 - Game night audit: remaining unhardened L2+: the-white-silence (L2, JSON-ish "level" format). All others left are L1 (keep easy).
 - Scanditech 29 Dec: Chrome offline → no code change (3rd day in a row).
+
+## 29 Dec evening – Dennis: "not on escape leaderboard first time, only 2nd" + "checkmark played games and put them last"
+- Likely causes fixed: (1) finish check required client time <= server wall time since run row created + 10 min – rejected valid first finishes when the run row was created late; replaced with t <= ESCAPE_LIMIT_MS. (2) Board shows top 10 only – a slower first time was simply invisible; now 'Your best: m:ss – #rank' under the board (guests: sign-in nudge). (3) Partner (two-phone) escapes never recorded a time – partner_escape finish now inserts an escape_runs row once per player per pair.
+- /escape: finished rooms get a green '✓ Escaped' badge, are dimmed and sorted to the end, with a count line. (site.css v34)
+- TODO: verify on live after the :07 cron deploy; check in /admin whether Dennis's own first runs had time_ms NULL (confirms cause 1).

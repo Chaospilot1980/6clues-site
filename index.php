@@ -2197,9 +2197,11 @@ function escape_index(): void {
 </section>
 <section class="wrap">
   <p>Browse: <a href="/free-escape-rooms-for-kids">escape rooms for kids</a> · <a href="/christmas-escape-room">Christmas escape rooms</a> · <a href="/classroom-escape-room">for the classroom</a></p>
+  <?php $doneE = escape_done_slugs(); $rooms = escape_rooms(); if ($doneE) { uksort($rooms, fn($a, $b) => isset($doneE[$a]) <=> isset($doneE[$b])); } ?>
+  <?php if ($doneE): ?><p class="small">✓ <?= count($doneE) ?> room<?= count($doneE) === 1 ? '' : 's' ?> escaped – those are moved to the end of the list.</p><?php endif; ?>
   <div class="grid">
-  <?php foreach (escape_rooms() as $slug => $r): ?>
-    <?php $cv = escape_cover($slug); ?><article class="card<?= $cv ? ' has-cover' : '' ?>"><?php if ($cv): ?><a class="card-cover" href="/escape/<?= e($slug) ?>" tabindex="-1" aria-hidden="true"><img src="<?= e($cv) ?>" alt="" loading="lazy"></a><?php endif; ?><div class="card-top"><span class="badge">Level <?= (int)($r['level'] ?? 1) ?></span><span class="badge badge-crime">Escape room</span><span class="badge"><?= e($r['status']) ?></span></div>
+  <?php foreach ($rooms as $slug => $r): ?>
+    <?php $cv = escape_cover($slug); ?><article class="card<?= $cv ? ' has-cover' : '' ?><?= isset($doneE[$slug]) ? ' is-done' : '' ?>"><?php if (isset($doneE[$slug])): ?><span class="done-tick" title="You escaped this room">✓ Escaped</span><?php endif; ?><?php if ($cv): ?><a class="card-cover" href="/escape/<?= e($slug) ?>" tabindex="-1" aria-hidden="true"><img src="<?= e($cv) ?>" alt="" loading="lazy"></a><?php endif; ?><div class="card-top"><span class="badge">Level <?= (int)($r['level'] ?? 1) ?></span><span class="badge badge-crime">Escape room</span><span class="badge"><?= e($r['status']) ?></span></div>
       <h3><a href="/escape/<?= e($slug) ?>"><?= e($r['title']) ?></a></h3><p><?= e($r['teaser']) ?></p>
       <p class="card-stats"><?= $r['minutes'] ?> min · <?= e($r['players']) ?> players · <?= $r['rooms'] ?> rooms · <?= $r['puzzles'] ?> puzzles</p></article>
   <?php endforeach; ?>
@@ -2273,6 +2275,9 @@ function escape_landing(string $slug): void {
   <?php foreach ($board as $n => $b): ?><tr><td class="num"><?= $n + 1 ?></td><td><?= e($b['alias'] ?: (first_name((string)$b['name']) ?: 'A detective')) ?></td><td class="num"><?= escape_clock((int)$b['t']) ?></td></tr><?php endforeach; ?>
   </tbody></table></div>
   <?php else: ?><p>Nobody has escaped yet. Will you be the first?</p><?php endif; ?>
+  <?php $mine = escape_my_best($slug); if ($mine && !in_array((int)($u['id'] ?? -1), array_map(fn($b) => (int)$b['user_id'], $board), true)): ?>
+    <p class="small">Your best: <b><?= escape_clock((int)$mine['t']) ?></b><?= $mine['rank'] ? ' – #' . (int)$mine['rank'] . ' on the leaderboard' : '' ?><?= $u ? '' : ' · <a href="/login?next=/escape/' . e($slug) . '">sign in</a> to put it on the leaderboard' ?>.</p>
+  <?php endif; ?>
 </section>
 <?= classroom_box('/escape/' . $slug, $r['title'], 'escape room') ?>
 <?= pin_box('esc-' . $slug, '/escape/' . $slug, 'Free online escape room: ' . $r['title'] . ' – play in your browser.') ?>
@@ -2308,8 +2313,10 @@ function escape_play(string $slug): void {
         if ($do === 'finish' && !$run['finished_at']) {
             $t = (int)($in['time_ms'] ?? 0);
             $real = (time() - strtotime($run['started_at'] . ' UTC')) * 1000;
-            // A finish counts only if the clock time is plausible: at least 3 minutes and not less than wall time allows.
-            $ok = $t >= 180000 && $t <= $real + 600000 && empty($in['overtime']);
+            // A finish counts if it took at least 3 minutes and was inside the time limit. (No upper wall-time check: the run row
+            // can be created long after the clock started – e.g. first save failed or the room was opened in another tab –
+            // and that wrongly kept first-time finishers off the leaderboard.)
+            $ok = $t >= 180000 && $t <= ESCAPE_LIMIT_MS && empty($in['overtime']);
             $pdo->prepare('UPDATE escape_runs SET finished_at = ?, time_ms = ?, hints = ? WHERE id = ?')->execute([now(), $ok ? $t : null, (int)($in['hints'] ?? 0), $run['id']]);
             log_event('escape_finished', $slug);
         }
@@ -2697,6 +2704,15 @@ function partner_escape(string $code): void {
         elseif ($do === 'save' || $do === 'finish') {
             $state = json_encode($in['state'] ?? new stdClass());
             if (strlen($state) < 60000) db()->prepare("UPDATE pairs SET $col = ? WHERE code = ?")->execute([$state, $p['code']]);
+        }
+        // A partner escape counts on the room's leaderboard too – once per player per pair.
+        if ($do === 'finish' && empty($_SESSION['pair_fin'][$p['code']])) {
+            $_SESSION['pair_fin'][$p['code']] = 1;
+            $t = (int)($in['time_ms'] ?? 0); $ok = $t >= 180000 && $t <= ESCAPE_LIMIT_MS && empty($in['overtime']);
+            $u = current_user();
+            db()->prepare('INSERT INTO escape_runs (user_id, guest_id, slug, state, started_at, updated_at, finished_at, time_ms, hints, active) VALUES (?,?,?,?,?,?,?,?,?,0)')
+                ->execute([$u ? (int)$u['id'] : 0, $u ? null : guest_id(true), $p['slug'], '{}', now(), now(), now(), $ok ? $t : null, (int)($in['hints'] ?? 0)]);
+            log_event('escape_finished', $p['slug']);
         }
         echo '{"ok":true}'; return;
     }

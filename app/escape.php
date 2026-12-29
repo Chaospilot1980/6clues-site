@@ -297,6 +297,27 @@ function escape_board(string $slug, int $limit = 10): array {
     $st->execute([$slug, ESCAPE_LIMIT_MS]);
     return $st->fetchAll();
 }
+/** Rooms this player (account or this browser) has finished: slug => true. */
+function escape_done_slugs(): array {
+    $u = current_user();
+    try {
+        if ($u) { $st = db()->prepare('SELECT DISTINCT slug FROM escape_runs WHERE user_id = ? AND finished_at IS NOT NULL'); $st->execute([(int)$u['id']]); }
+        elseif ($g = guest_id()) { $st = db()->prepare('SELECT DISTINCT slug FROM escape_runs WHERE user_id = 0 AND guest_id = ? AND finished_at IS NOT NULL'); $st->execute([$g]); }
+        else return [];
+        return array_fill_keys($st->fetchAll(PDO::FETCH_COLUMN), true);
+    } catch (Throwable $e) { return []; }
+}
+/** This player's best valid time in a room and, for an account, its rank among all players. */
+function escape_my_best(string $slug): ?array {
+    $u = current_user();
+    if ($u) { $st = db()->prepare('SELECT MIN(time_ms) FROM escape_runs WHERE user_id = ? AND slug = ? AND time_ms IS NOT NULL AND time_ms <= ?'); $st->execute([(int)$u['id'], $slug, ESCAPE_LIMIT_MS]); }
+    elseif ($g = guest_id()) { $st = db()->prepare('SELECT MIN(time_ms) FROM escape_runs WHERE user_id = 0 AND guest_id = ? AND slug = ? AND time_ms IS NOT NULL AND time_ms <= ?'); $st->execute([$g, $slug, ESCAPE_LIMIT_MS]); }
+    else return null;
+    $t = $st->fetchColumn(); if (!$t) return null;
+    $rank = 0;
+    if ($u) { $r = db()->prepare('SELECT COUNT(*) FROM (SELECT user_id, MIN(time_ms) b FROM escape_runs WHERE slug = ? AND user_id > 0 AND time_ms IS NOT NULL AND time_ms <= ? GROUP BY user_id) x WHERE b < ?'); $r->execute([$slug, ESCAPE_LIMIT_MS, (int)$t]); $rank = (int)$r->fetchColumn() + 1; }
+    return ['t' => (int)$t, 'rank' => $rank];
+}
 function escape_clock(int $ms): string { $s = intdiv($ms, 1000); return sprintf('%d:%02d', intdiv($s, 60), $s % 60); }
 
 /** Cover picture for an escape room: its most striking scene (falls back to the first scene file). */
