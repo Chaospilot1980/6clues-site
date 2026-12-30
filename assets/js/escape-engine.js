@@ -6,7 +6,7 @@
 'use strict';
 window.EscapeEngine = function (define) {
 const root = document.getElementById('escape');
-const SLUG = root.dataset.slug, CSRF = root.dataset.csrf, NAME = root.dataset.name || 'Detective';
+const SLUG = root.dataset.slug, NAME = root.dataset.name || 'Detective';
 const LEVEL = +root.dataset.level || 1; // level 2+: no bold/underline giveaways in documents, dearer hints (Dennis 25 Dec: 'alt for let')
 /* Partner mode: two players, two devices, each in their own part of the room; shared flags are synced through the server. */
 const PAIR = root.dataset.pair || '', SIDE = root.dataset.side || '', MATE = root.dataset.mate || 'your partner';
@@ -15,6 +15,7 @@ const LIMIT = 3600000, IMG = '/assets/img/escape/' + SLUG + '/';
 let G; // room definition
 const startRoom = () => (PAIR && G.starts && G.starts[SIDE]) || G.start;
 const fresh = () => ({ v: 1, room: startRoom(), inv: [], flags: {}, sf: {}, notes: [], elapsed: 0, penalty: 0, hints: {}, hintCount: 0, started: false, over: false });
+let CSRF = root.dataset.csrf;
 let S, F, sel = null, paused = false, dirty = false, last = performance.now(), finished = false;
 
 const $ = id => document.getElementById(id);
@@ -169,8 +170,10 @@ function setPause(p) {
 $('pause').addEventListener('click', () => setPause(true));
 document.addEventListener('visibilitychange', () => { if (document.hidden) setPause(true); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('modal').hidden) closeModal(); } if (e.key === 'p' && $('modal').hidden) setPause(!paused); });
-function post(action, extra = {}) {
-  return fetch(location.pathname, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify(Object.assign({ csrf: CSRF, do: action, state: S }, extra)) }).catch(() => {});
+function post(action, extra = {}, retry = true) {
+  const send = () => fetch(location.pathname, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, credentials: 'same-origin', body: JSON.stringify(Object.assign({ csrf: CSRF, do: action, state: S }, extra)) });
+  // If the session expired during a long pause, the server hands back a fresh token – retry once with it.
+  return send().then(r => r.status === 403 && retry ? r.json().then(j => { if (j && j.csrf) { CSRF = j.csrf; return post(action, extra, false); } }) : r).catch(() => {});
 }
 function save() { if (S.started) { dirty = false; post('save'); } }
 setInterval(() => { if (dirty && S.started && !finished) save(); }, 15000);

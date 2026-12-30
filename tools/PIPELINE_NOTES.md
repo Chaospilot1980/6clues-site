@@ -149,3 +149,4 @@ This file is the replacement, rebuilt from session context. Keep it in git. Neve
 - /escape: finished rooms get a green '✓ Escaped' badge, are dimmed and sorted to the end, with a count line. (site.css v34)
 - TODO: verify on live after the :07 cron deploy; check in /admin whether Dennis's own first runs had time_ms NULL (confirms cause 1).
 - 29 Dec 21:30: same for mysteries – player_progress() (account or guest plays), played cases get ✓ + dimmed and go last on /mysteries and home (also after JS sorting); app.js v9.
+- 30 Dec: Dennis escaped alchemists-attic + sealed-tomb (with pauses) – no time, no ✓. Cause: shared-host session GC (~24 min) deleted the session during the pause → stale CSRF → every save/finish 403'd silently. Fix: own session dir app/sessions (gitignored, 30-day gc), escape POST 403 returns a fresh token and the engine retries once (engine v11). His two finishes are lost (never reached the server). Verify on live.

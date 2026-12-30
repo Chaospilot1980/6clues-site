@@ -17,6 +17,15 @@ function redirect(string $path): never { header('Location: ' . (function_exists(
 // ---------- session ----------
 $secure = (($_SERVER['HTTPS'] ?? '') === 'on') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
 session_name('sixclues');
+// Own session folder with a long lifetime: on the shared host the default folder is cleaned after ~24 minutes,
+// so a paused escape room lost its session – and with it the CSRF token, so the finish was silently rejected.
+$sessDir = __DIR__ . '/sessions';
+if (!is_dir($sessDir)) @mkdir($sessDir, 0700, true);
+if (is_dir($sessDir) && is_writable($sessDir)) {
+    session_save_path($sessDir);
+    ini_set('session.gc_maxlifetime', (string)(60 * 60 * 24 * 30));
+    ini_set('session.gc_probability', '1'); ini_set('session.gc_divisor', '1000');
+}
 session_set_cookie_params(['lifetime' => 60 * 60 * 24 * 60, 'path' => '/', 'secure' => $secure, 'httponly' => true, 'samesite' => 'Lax']);
 session_start();
 
