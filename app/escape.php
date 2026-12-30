@@ -297,6 +297,16 @@ function escape_board(string $slug, int $limit = 10): array {
     $st->execute([$slug, ESCAPE_LIMIT_MS]);
     return $st->fetchAll();
 }
+/** This player's last 3 finished runs of a room (account, or this browser as a guest). */
+function escape_my_runs(string $slug): array {
+    $u = current_user();
+    try {
+        if ($u) { $st = db()->prepare('SELECT finished_at, time_ms FROM escape_runs WHERE user_id = ? AND slug = ? AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 3'); $st->execute([(int)$u['id'], $slug]); }
+        elseif ($g = guest_id()) { $st = db()->prepare('SELECT finished_at, time_ms FROM escape_runs WHERE user_id = 0 AND guest_id = ? AND slug = ? AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 3'); $st->execute([$g, $slug]); }
+        else return [];
+        return $st->fetchAll();
+    } catch (Throwable $e) { return []; }
+}
 /** Rooms this player (account or this browser) has finished: slug => true. */
 function escape_done_slugs(): array {
     $u = current_user();

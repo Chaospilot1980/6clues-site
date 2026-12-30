@@ -252,9 +252,10 @@ function remember_restore(): void {
     $st = $pdo->prepare('SELECT * FROM remember_tokens WHERE selector = ? AND expires_at >= ?');
     $st->execute([$m[1], now()]);
     $row = $st->fetch();
-    if (!$row || !hash_equals($row['token_hash'], hash('sha256', $m[2]))) { remember_cookie('', time() - 3600); return; }
-    // one-time token: rotate on use
-    $pdo->prepare('DELETE FROM remember_tokens WHERE id = ?')->execute([$row['id']]);
+    if (!$row || !hash_equals($row['token_hash'], hash('sha256', $m[2]))) return;   // don't wipe the cookie: a parallel request may already have rotated it
+    // Rotate on use, but keep the old token valid for 2 minutes: two requests sent at once (page + save + finish)
+    // used to race – the second found its token deleted and the player was silently logged out mid-escape.
+    $pdo->prepare('UPDATE remember_tokens SET expires_at = ? WHERE id = ? AND expires_at > ?')->execute([gmdate('Y-m-d H:i:s', time() + 120), $row['id'], gmdate('Y-m-d H:i:s', time() + 120)]);
     session_regenerate_id(true);
     $_SESSION['uid'] = (int)$row['user_id'];
     remember_issue((int)$row['user_id']);

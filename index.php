@@ -2183,6 +2183,7 @@ function gn_play(string $slug): void {
 // ===================== ESCAPE ROOMS =====================
 
 function escape_index(): void {
+    if (($cu = current_user()) && guest_id()) merge_guest_escapes((int)$cu['id']);
     page_start(['title' => 'Free Online Escape Rooms – ' . count(escape_rooms()) . ' Escape Games to Play in Your Browser', 'path' => '/escape',
         'jsonld' => [['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Free online escape rooms',
             'itemListElement' => array_values(array_map(fn($s, $k) => ['@type' => 'ListItem', 'position' => $k + 1, 'url' => url('/escape/' . $s), 'name' => escape_rooms()[$s]['title']], array_keys(escape_rooms()), array_keys(array_keys(escape_rooms()))))]],
@@ -2227,6 +2228,8 @@ function escape_landing(string $slug): void {
     $r = escape_room($slug);
     if (!$r) { not_found(); return; }
     $u = current_user();
+    // Escapes this browser finished while (silently) signed out belong to the account that is signed in now.
+    if ($u && guest_id()) merge_guest_escapes((int)$u['id']);
     $run = $u ? escape_run((int)$u['id'], $slug) : escape_run(0, $slug, guest_id());
     // Friends arriving from a shared escape-room result (bots and reloads not counted).
     if (($_GET['src'] ?? '') === 'share' && empty($_SESSION['esc_share'][$slug]) && !preg_match('/bot|crawl|spider|preview|facebookexternalhit|whatsapp|slack|telegram|discord|skype|linkedin|embedly|vkshare|pinterest|google-|headless/i', (string)($_SERVER['HTTP_USER_AGENT'] ?? ''))) {
@@ -2275,6 +2278,9 @@ function escape_landing(string $slug): void {
   <?php foreach ($board as $n => $b): ?><tr><td class="num"><?= $n + 1 ?></td><td><?= e($b['alias'] ?: (first_name((string)$b['name']) ?: 'A detective')) ?></td><td class="num"><?= escape_clock((int)$b['t']) ?></td></tr><?php endforeach; ?>
   </tbody></table></div>
   <?php else: ?><p>Nobody has escaped yet. Will you be the first?</p><?php endif; ?>
+  <?php $recent = escape_my_runs($slug); if ($recent): ?>
+    <p class="small">Your recent runs: <?= implode(' · ', array_map(fn($x) => e(substr((string)$x['finished_at'], 5, 11)) . ' UTC – ' . ($x['time_ms'] !== null ? '<b>' . escape_clock((int)$x['time_ms']) . '</b>' : 'not timed'), $recent)) ?><?= $u ? '' : ' – played without signing in' ?>.</p>
+  <?php endif; ?>
   <?php $mine = escape_my_best($slug); if ($mine && !in_array((int)($u['id'] ?? -1), array_map(fn($b) => (int)$b['user_id'], $board), true)): ?>
     <p class="small">Your best: <b><?= escape_clock((int)$mine['t']) ?></b><?= $mine['rank'] ? ' – #' . (int)$mine['rank'] . ' on the leaderboard' : '' ?><?= $u ? '' : ' · <a href="/login?next=/escape/' . e($slug) . '">sign in</a> to put it on the leaderboard' ?>.</p>
   <?php endif; ?>
@@ -2290,6 +2296,7 @@ function escape_play(string $slug): void {
     if (!$r) { not_found(); return; }
     $u = current_user();
     $uid = $u ? (int)$u['id'] : 0;
+    if ($u && guest_id()) merge_guest_escapes($uid);
     $gid = $u ? null : guest_id(true);   // guests play too; sign-in only to save a time on the leaderboard
     $pdo = db();
     if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
