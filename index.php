@@ -2314,12 +2314,14 @@ function escape_play(string $slug): void {
         if ($do === 'finish' && !$run['finished_at']) {
             $t = (int)($in['time_ms'] ?? 0);
             $real = (time() - strtotime($run['started_at'] . ' UTC')) * 1000;
-            // A finish counts if it took at least 3 minutes and was inside the time limit. (No upper wall-time check: the run row
+            // A finish counts if it took at least 30 seconds and was inside the time limit (a replay with known answers can take < 3 min). (No upper wall-time check: the run row
             // can be created long after the clock started – e.g. first save failed or the room was opened in another tab –
             // and that wrongly kept first-time finishers off the leaderboard.)
-            $ok = $t >= 180000 && $t <= ESCAPE_LIMIT_MS && empty($in['overtime']);
+            $ok = $t >= 30000 && $t <= ESCAPE_LIMIT_MS && empty($in['overtime']);
             $pdo->prepare('UPDATE escape_runs SET finished_at = ?, time_ms = ?, hints = ? WHERE id = ?')->execute([now(), $ok ? $t : null, (int)($in['hints'] ?? 0), $run['id']]);
             log_event('escape_finished', $slug);
+            echo json_encode(['ok' => true, 'counted' => $ok && $uid > 0, 'guest' => $uid === 0, 'reason' => $ok ? '' : (!empty($in['overtime']) || $t > ESCAPE_LIMIT_MS ? 'overtime' : 'short')]);
+            return;
         }
         echo json_encode(['ok' => true]);
         return;
@@ -2337,7 +2339,7 @@ function escape_play(string $slug): void {
 </head><body>
 <?php $nx = escape_next($slug); ?><div id="escape" data-slug="<?= e($slug) ?>" data-level="<?= (int)(ESCAPE_ROOMS[$slug]['level'] ?? 1) ?>"<?= $nx ? ' data-next="' . e(json_encode($nx, JSON_UNESCAPED_UNICODE)) . '"' : '' ?> data-csrf="<?= e(csrf_token()) ?>" data-name="<?= e($u ? first_name((string)$u['name']) : (($_SESSION['alias'] ?? '') ?: 'detective')) ?>"<?= $u ? '' : ' data-guest="1"' ?>></div>
 <script>window.ESCAPE_STATE = <?= json_encode($state, JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
-<script src="/assets/js/escape-engine.js?v=11"></script>
+<script src="/assets/js/escape-engine.js?v=12"></script>
 <script src="/assets/js/escape-<?= e($slug) ?>.js?v=<?= (int)@filemtime(__DIR__ . '/assets/js/escape-' . $slug . '.js') ?>"></script>
 </body></html>
 <?php
@@ -2711,7 +2713,7 @@ function partner_escape(string $code): void {
         // A partner escape counts on the room's leaderboard too – once per player per pair.
         if ($do === 'finish' && empty($_SESSION['pair_fin'][$p['code']])) {
             $_SESSION['pair_fin'][$p['code']] = 1;
-            $t = (int)($in['time_ms'] ?? 0); $ok = $t >= 180000 && $t <= ESCAPE_LIMIT_MS && empty($in['overtime']);
+            $t = (int)($in['time_ms'] ?? 0); $ok = $t >= 30000 && $t <= ESCAPE_LIMIT_MS && empty($in['overtime']);
             $u = current_user();
             db()->prepare('INSERT INTO escape_runs (user_id, guest_id, slug, state, started_at, updated_at, finished_at, time_ms, hints, active) VALUES (?,?,?,?,?,?,?,?,?,0)')
                 ->execute([$u ? (int)$u['id'] : 0, $u ? null : guest_id(true), $p['slug'], '{}', now(), now(), now(), $ok ? $t : null, (int)($in['hints'] ?? 0)]);
@@ -2732,7 +2734,7 @@ function partner_escape(string $code): void {
 </head><body>
 <div id="escape" data-slug="<?= e($p['slug']) ?>" data-level="<?= (int)(ESCAPE_ROOMS[$p['slug']]['level'] ?? 1) ?>" data-csrf="<?= e(csrf_token()) ?>" data-name="<?= e($me === 'A detective' ? 'Detective' : $me) ?>" data-pair="<?= e($p['code']) ?>" data-side="<?= $side ?>" data-mate="<?= e($mate === 'A detective' ? 'your partner' : $mate) ?>"></div>
 <script>window.ESCAPE_STATE = <?= json_encode($state, JSON_HEX_TAG | JSON_HEX_AMP) ?>; window.ESCAPE_SHARED = <?= json_encode($shared, JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
-<script src="/assets/js/escape-engine.js?v=11"></script>
+<script src="/assets/js/escape-engine.js?v=12"></script>
 <script src="/assets/js/escape-<?= e($p['slug']) ?>.js?v=<?= $v ?>"></script>
 </body></html>
 <?php

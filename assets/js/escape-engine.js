@@ -190,11 +190,19 @@ function win() {
   if (finished) return;
   finished = true; tick();
   const t = S.elapsed + S.penalty;
-  post('finish', { time_ms: Math.round(t), hints: S.hintCount, overtime: S.over });
+  post('finish', { time_ms: Math.round(t), hints: S.hintCount, overtime: S.over })
+    .then(r => r && r.json ? r.json() : null).then(j => {
+      const el = document.getElementById('escRes'); if (!el) return;
+      if (!j || !j.ok) el.textContent = '⚠️ Your time could not be saved – check your connection and reload the page.';
+      else if (j.counted) el.innerHTML = '🏆 Your time is on the <a href="/escape/' + SLUG + '">leaderboard</a>.';
+      else if (j.reason === 'overtime') el.textContent = 'Over the 60 minutes – escaped, but not on the leaderboard.';
+      else if (j.guest) el.innerHTML = '⏱ Saved on this device. <a href="/login?next=/escape/' + SLUG + '">Sign in</a> to put it on the leaderboard.';
+    }).catch(() => {});
   const c = $('cover');
   c.innerHTML = `<div class="pausebox win"><p class="kicker">${G.win[0]}</p><h2>You escaped, ${NAME}!</h2><p>${G.win[1]}</p>
     <p class="big">${S.over ? 'Overtime' : fmt(t) + ' used'}</p><p>${S.hintCount ? S.hintCount + ' hint' + (S.hintCount > 1 ? 's' : '') + ' (time added)' : 'No hints – impressive.'}</p>
     <p><button class="btn btn-big" id="shareEsc">Challenge a friend</button> <a class="btn btn-ghost" href="/escape/${SLUG}">See the leaderboard</a></p>
+    <p class="small" id="escRes"></p>
     <p class="esc-share small" id="escCh"></p>
     ${root.dataset.guest && !S.over ? `<p class="small">⏱ Want your time on the leaderboard? <a href="/login?next=/escape/${SLUG}">Sign in – it's free</a>. Your escape is kept.</p>` : ''}
     ${(() => { try { const n = JSON.parse(root.dataset.next || 'null'); return n ? `<div class="partner-nudge"><b>🔓 Next room: <a href="/escape/${n.slug}">${n.title}</a></b> (level ${n.level}) – ${n.tagline} <a class="btn btn-small" href="/escape/${n.slug}">Play it now</a></div>` : ''; } catch (e) { return ''; } })()}
