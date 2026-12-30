@@ -36,7 +36,7 @@ SERVICES = [
             ('Do you work with my electrician?', 'Yes. We usually deliver the design and programming while a local electrician does the cabling and board installation to our drawings. We can also recommend electricians we have worked with.'),
             ('Can you take over a KNX system someone else installed?', 'Yes. We audit the installation, recover the ETS project where possible, and document everything so the system can be maintained by anyone qualified.'),
             ('Is KNX only for new builds?', 'No. KNX works well in renovations, and wireless KNX RF or line-by-line upgrades make staged projects possible.')]),
-  dict(slug='lighting-control', title='Lighting Control', h1='Lighting control systems in Marbella – KNX and DALI scenes for villas',
+  dict(slug='lighting-control', title='Lighting Control', h1='Lighting control systems in Marbella – KNX and DALI scenes for villas, gardens and pools',
        meta='Lighting control systems for villas in Marbella: KNX and DALI dimming, tunable white, garden and pool lighting, presence and astro control, with scenes designed on site after dark.',
        short='Scenes, dimming and tunable white that flatter the architecture instead of fighting it.',
        long='Circuit planning with the electrician, dimming curves matched to the actual fittings, and scene design done on site after dark — because a lighting scene that was set in a spreadsheet always looks like it. DALI gateways where the fittings call for it.',
@@ -49,10 +49,14 @@ SERVICES = [
            "We design scenes in the house at the time they will be used — evening, dinner, cinema, night — and adjust them with the household. Tunable white can follow the time of day, warm in the evening and cooler at midday."]),
          ('KNX, DALI and presence control', [
            "KNX handles switching, dimming and logic; DALI gateways are used where the fittings call for individual addressing. Presence and daylight sensors switch light where nobody remembers to, which matters in garages, utility rooms, guest wings and outdoor areas."]),
+         ('Garden and landscape lighting', [
+           "Garden, path, tree and façade lighting is planned as part of the same system: we work with your landscape designer and electrician on circuits and drivers, then programme the scenes — a soft path light at dusk, the trees and pool lit for guests, everything dimmed to a security level after midnight.",
+           "Outdoor lighting follows an astronomical clock for Marbella, so it adapts to the season without anyone resetting timers. Motion sensors on drives and paths, and a link to the alarm, can light the whole garden at once when something moves at night."]),
        ],
        faq=[('Can I keep normal light switches?', 'Yes. KNX keypads from Tense or Basalte replace ordinary switches and can look like simple push buttons — just with scenes behind them.'),
             ('What is the difference between KNX and DALI?', 'KNX is the building-wide control bus. DALI is a lighting-specific protocol for addressing individual fittings. We use DALI gateways on the KNX bus where the lighting design benefits from it.'),
             ('Can a lighting control system be added to an existing villa?', 'Yes. In a renovation we run the KNX bus to new keypads and dimmers; where walls cannot be opened, wireless KNX RF devices fit behind existing switches, so the work can be done room by room.'),
+            ('Do you install garden and landscape lighting in Marbella?', 'We design the control and programme the scenes; the fittings and cabling are installed by your electrician or landscape contractor, whom we work with from the circuit plan onwards. That way garden, pool and path lighting run on the same system as the house instead of a separate timer box.'),
             ('Does it cover garden, pool and façade lighting?', 'Yes. Outdoor circuits follow an astronomical clock and the weather station, so the garden, pool and façade light up at dusk and switch off at a set time – and one "away" button turns everything off.')]),
   dict(slug='climate-hvac-control', title='Climate & HVAC', h1='Climate and HVAC control with KNX',
        meta='Room-by-room KNX climate control for villas on the Costa del Sol: underfloor heating, fancoils, ventilation, holiday modes and shading-aware cooling.',
