@@ -173,7 +173,13 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('mo
 function post(action, extra = {}, retry = true) {
   const send = () => fetch(location.pathname, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, credentials: 'same-origin', body: JSON.stringify(Object.assign({ csrf: CSRF, do: action, state: S }, extra)) });
   // If the session expired during a long pause, the server hands back a fresh token – retry once with it.
-  return send().then(r => r.status === 403 && retry ? r.json().then(j => { if (j && j.csrf) { CSRF = j.csrf; return post(action, extra, false); } }) : r).catch(() => {});
+  // Failed saves/finishes are reported (status + device) so a lost escape can be traced in the admin log.
+  const fail = why => { try { const f = new FormData(); f.append('t', 'escape_post_failed'); f.append('r', SLUG + ':' + action + ':' + why + ':' + (navigator.userAgent.match(/iPhone|iPad|Android|Mac|Windows/) || ['?'])[0]); navigator.sendBeacon('/event', f); } catch (e) {} };
+  return send().then(r => {
+    if (r.status === 403 && retry) return r.json().then(j => { if (j && j.csrf) { CSRF = j.csrf; return post(action, extra, false); } fail('403'); }).catch(() => fail('403-nojson'));
+    if (!r.ok) fail(String(r.status));
+    return r;
+  }).catch(e => { fail('net-' + (e && e.name || 'err')); });
 }
 function save() { if (S.started) { dirty = false; post('save'); } }
 setInterval(() => { if (dirty && S.started && !finished) save(); }, 15000);
