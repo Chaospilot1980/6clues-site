@@ -2278,6 +2278,7 @@ function escape_landing(string $slug): void {
   <?php foreach ($board as $n => $b): ?><tr><td class="num"><?= $n + 1 ?></td><td><?= e($b['alias'] ?: (first_name((string)$b['name']) ?: 'A detective')) ?></td><td class="num"><?= escape_clock((int)$b['t']) ?></td></tr><?php endforeach; ?>
   </tbody></table></div>
   <?php else: ?><p>Nobody has escaped yet. Will you be the first?</p><?php endif; ?>
+  <?php if (is_admin()) { $diag = escape_admin_diag($slug); echo $diag['html']; } ?>
   <?php $recent = escape_my_runs($slug); if ($recent): ?>
     <p class="small">Your recent runs: <?= implode(' · ', array_map(fn($x) => e(substr((string)$x['finished_at'], 5, 11)) . ' UTC – ' . ($x['time_ms'] !== null ? '<b>' . escape_clock((int)$x['time_ms']) . '</b>' : 'not timed'), $recent)) ?><?= $u ? '' : ' – played without signing in' ?>.</p>
   <?php endif; ?>

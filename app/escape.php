@@ -297,6 +297,23 @@ function escape_board(string $slug, int $limit = 10): array {
     $st->execute([$slug, ESCAPE_LIMIT_MS]);
     return $st->fetchAll();
 }
+/** Admin-only diagnostics for a room: the last 12 runs (anyone) + the deployed commit; mailed once per deploy to the first admin. */
+function escape_admin_diag(string $slug): array {
+    $rows = db()->prepare('SELECT r.id, r.user_id, r.guest_id, r.started_at, r.updated_at, r.finished_at, r.time_ms, r.hints, r.active, u.email FROM escape_runs r LEFT JOIN users u ON u.id = r.user_id WHERE r.slug = ? ORDER BY r.id DESC LIMIT 12');
+    $rows->execute([$slug]); $rows = $rows->fetchAll();
+    $sha = substr(trim((string)@file_get_contents(dirname(__DIR__, 2) . '/data/deployed_sha')), 0, 7);
+    $me = current_user();
+    $txt = "Room: $slug\nDeployed: $sha\nViewer: " . ($me ? $me['id'] . ' ' . $me['email'] : 'guest') . " · guest cookie: " . (guest_id() ?: '-') . "\nNow (UTC): " . now() . "\n\nid | user | guest | started | updated | finished | time_ms | hints | active\n";
+    foreach ($rows as $r) $txt .= implode(' | ', [$r['id'], $r['user_id'] . ($r['email'] ? ' ' . $r['email'] : ''), substr((string)$r['guest_id'], 0, 8), $r['started_at'], $r['updated_at'], $r['finished_at'] ?? '-', $r['time_ms'] ?? 'NULL', $r['hints'] ?? '-', $r['active']]) . "\n";
+    $txt .= "\nBoard: " . json_encode(escape_board($slug)) . "\n";
+    $stamp = dirname(__DIR__, 2) . '/data/escdiag-' . $sha . '-' . preg_replace('/[^a-z0-9-]/', '', $slug) . '.stamp';
+    if (!is_file($stamp) && function_exists('smtp_send')) {
+        @touch($stamp);
+        $to = ((array)cfg('admin_emails', []))[0] ?? '';
+        if ($to) @smtp_send($to, 'Six Clues escape diagnostics: ' . $slug, $txt, [(string)cfg('contact_email'), 'Six Clues']);
+    }
+    return ['txt' => $txt, 'html' => '<details class="small" open><summary>Admin: last runs of this room (deploy ' . htmlspecialchars($sha) . ')</summary><pre style="white-space:pre-wrap;font-size:.75rem">' . htmlspecialchars($txt) . '</pre></details>'];
+}
 /** This player's last 3 finished runs of a room (account, or this browser as a guest). */
 function escape_my_runs(string $slug): array {
     $u = current_user();
