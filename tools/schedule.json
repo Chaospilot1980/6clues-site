@@ -1030,5 +1030,25 @@
  "death-at-the-bobsleigh-track": {
   "daily": "2027-02-13",
   "public": "2027-02-13"
+ },
+ "the-first-valentine": {
+  "daily": "2027-02-14",
+  "public": "2027-02-14"
+ },
+ "the-t-rex-that-quacked": {
+  "daily": "2027-02-15",
+  "public": "2027-02-15"
+ },
+ "the-kidnapped-dummy": {
+  "daily": "2027-02-16",
+  "public": "2027-02-16"
+ },
+ "the-sticky-sledge-race": {
+  "daily": "2027-02-17",
+  "public": "2027-02-17"
+ },
+ "the-new-year-time-capsule": {
+  "daily": "2027-02-18",
+  "public": "2027-02-18"
  }
 }

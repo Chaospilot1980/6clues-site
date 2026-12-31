@@ -829,5 +829,184 @@ Setting: It's the last training night before the national championship at the Fe
 ### `death-at-the-bobsleigh-track/sophie-klein.jpg`
 > Portrait of Sophie Klein, Timekeeper, a character in the detective mystery “Death at the Bobsleigh Track”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
 
+## The First Valentine (daily case 2027-02-14)
+
+Setting: It's the Valentine's Late at the Hexford Postal Museum.
+
+### `the-first-valentine/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The First Valentine” (theft): It's the Valentine's Late at the Hexford Postal Museum. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-first-valentine/dr-iris-penrose.jpg`
+> Portrait of Dr Iris Penrose, Curator, a character in the detective mystery “The First Valentine”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-first-valentine/gerald-moss.jpg`
+> Portrait of Gerald Moss, Antiques dealer, a character in the detective mystery “The First Valentine”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-first-valentine/lola-sharpe.jpg`
+> Portrait of Lola Sharpe, Dance teacher, a character in the detective mystery “The First Valentine”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-first-valentine/owen-pryce.jpg`
+> Portrait of Owen Pryce, Volunteer, security desk, a character in the detective mystery “The First Valentine”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-first-valentine/rupert-vane.jpg`
+> Portrait of Rupert Vane, Calligrapher, a character in the detective mystery “The First Valentine”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-first-valentine/walter-finch.jpg`
+> Portrait of Walter Finch, Volunteer 'Victorian postman', a character in the detective mystery “The First Valentine”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-first-valentine/photo-img-220.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Grainy black-and-white security-camera still with a wide-angle lens – “IMG_220” at 20:15, from “Walter's camera – Valentine's Late” in the detective mystery “The First Valentine”: Queue for the talk: Gerald Moss and Rupert Vane at the front, both in red scarves and flat caps. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-first-valentine/photo-img-226.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Grainy black-and-white security-camera still with a wide-angle lens – “IMG_226” at 21:12, from “Walter's camera – Valentine's Late” in the detective mystery “The First Valentine”: Sorting Hall, quill-pen valentine table: a queue of five, the quill on the blotter, the chair empty. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-first-valentine/photo-img-231.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Grainy black-and-white security-camera still with a wide-angle lens – “IMG_231” at 21:30, from “Walter's camera – Valentine's Late” in the detective mystery “The First Valentine”: Emptying the postbox: nine cards and a stiff envelope, 'PLEASE DO NOT BEND'. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## The T. Rex That Quacked (daily case 2027-02-15)
+
+Setting: It's the first morning of half-term at the Brackenbury Museum, and everyone has come to meet Rexy, the brand-new life-size robot T.
+
+### `the-t-rex-that-quacked/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The T. Rex That Quacked” (prank): It's the first morning of half-term at the Brackenbury Museum, and everyone has come to meet Rexy, the brand-new life-size robot T. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-t-rex-that-quacked/gordon-pike.jpg`
+> Portrait of Gordon Pike, Keeper, Pond Life gallery, a character in the detective mystery “The T. Rex That Quacked”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-t-rex-that-quacked/jess-wilde.jpg`
+> Portrait of Jess Wilde, Social media manager, a character in the detective mystery “The T. Rex That Quacked”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-t-rex-that-quacked/kit-morley.jpg`
+> Portrait of Kit Morley, Visitor, aged 10, a character in the detective mystery “The T. Rex That Quacked”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-t-rex-that-quacked/priya-nair.jpg`
+> Portrait of Priya Nair, Robot engineer, a character in the detective mystery “The T. Rex That Quacked”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-t-rex-that-quacked/prof-hector-bone.jpg`
+> Portrait of Prof Hector Bone, Dinosaur expert, a character in the detective mystery “The T. Rex That Quacked”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-t-rex-that-quacked/sid-lark.jpg`
+> Portrait of Sid Lark, Security guard, a character in the detective mystery “The T. Rex That Quacked”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-t-rex-that-quacked/photo-img-11.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_11” at 10:40, from “Photos by a visitor, Mrs Bell” in the detective mystery “The T. Rex That Quacked”: Gordon feeds the ducks at the pond by the front door. Behind him, Sid checks bags. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-t-rex-that-quacked/photo-img-14.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_14” at 10:46, from “Photos by a visitor, Mrs Bell” in the detective mystery “The T. Rex That Quacked”: Still at the pond: Gordon lets my little boy throw the duck food. Sid still at the door. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-t-rex-that-quacked/photo-img-19.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_19” at 11:00, from “Photos by a visitor, Mrs Bell” in the detective mystery “The T. Rex That Quacked”: Inside: Rexy opens his jaws – QUACK! Everyone laughs. Jess films at the front. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## The Kidnapped Dummy (daily case 2027-02-16)
+
+Setting: It's the Winter Variety Show at the end of Frostbay Pier, and a TV talent scout is watching.
+
+### `the-kidnapped-dummy/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The Kidnapped Dummy” (kidnapping): It's the Winter Variety Show at the end of Frostbay Pier, and a TV talent scout is watching. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-kidnapped-dummy/archie-bell.jpg`
+> Portrait of Archie Bell, Ventriloquist, a character in the detective mystery “The Kidnapped Dummy”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-kidnapped-dummy/dot-fairweather.jpg`
+> Portrait of Dot Fairweather, Make-up artist, a character in the detective mystery “The Kidnapped Dummy”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-kidnapped-dummy/ivy-lark.jpg`
+> Portrait of Ivy Lark, Folk singer, a character in the detective mystery “The Kidnapped Dummy”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-kidnapped-dummy/magda-vale.jpg`
+> Portrait of Magda Vale, Magician, 'The Amazing Magda', a character in the detective mystery “The Kidnapped Dummy”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-kidnapped-dummy/rosa-twinkle.jpg`
+> Portrait of Rosa Twinkle, Tap dancer, the Twinkle Twins, a character in the detective mystery “The Kidnapped Dummy”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-kidnapped-dummy/sunny-day.jpg`
+> Portrait of Sunny Day, Comedian, a character in the detective mystery “The Kidnapped Dummy”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-kidnapped-dummy/photo-img-701.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_701” at 20:07, from “Archie's phone – Friday night” in the detective mystery “The Kidnapped Dummy”: Sent by the Twinkle Twins: a selfie with Lord Chuckles in his trunk, Dressing Room 3. 'Break a leg!' The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-kidnapped-dummy/photo-img-702.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_702” at 20:25, from “Archie's phone – Friday night” in the detective mystery “The Kidnapped Dummy”: The trunk in Dressing Room 3 – empty. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-kidnapped-dummy/photo-img-703.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_703” at 20:25, from “Archie's phone – Friday night” in the detective mystery “The Kidnapped Dummy”: The note: 'DON'T GO ON TONIGHT. £500 IN THE LIFEBELT BOX AT THE PIER GATES.' The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## The Sticky Sledge Race (daily case 2027-02-17)
+
+Setting: It's the snowy Sunday sledge race on Hob Hill.
+
+### `the-sticky-sledge-race/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The Sticky Sledge Race” (sabotage): It's the snowy Sunday sledge race on Hob Hill. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-sticky-sledge-race/bill-hart.jpg`
+> Portrait of Bill Hart, Maisie's grandpa, a character in the detective mystery “The Sticky Sledge Race”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-sticky-sledge-race/fiona-snell.jpg`
+> Portrait of Fiona Snell, Oscar's mum, a character in the detective mystery “The Sticky Sledge Race”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-sticky-sledge-race/mrs-crumb.jpg`
+> Portrait of Mrs Crumb, Runs the cake stall, a character in the detective mystery “The Sticky Sledge Race”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-sticky-sledge-race/oscar-snell.jpg`
+> Portrait of Oscar Snell, Racer, aged 10, a character in the detective mystery “The Sticky Sledge Race”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-sticky-sledge-race/pete-hart.jpg`
+> Portrait of Pete Hart, Maisie's dad, a character in the detective mystery “The Sticky Sledge Race”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-sticky-sledge-race/ron-grimsby.jpg`
+> Portrait of Ron Grimsby, Race marshal, a character in the detective mystery “The Sticky Sledge Race”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-sticky-sledge-race/photo-img-01.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_01” at 10:30, from “Pete's phone – race day” in the detective mystery “The Sticky Sledge Race”: Rocket in the sledge pen at the bottom of the hill – freshly waxed and shiny. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-sticky-sledge-race/photo-img-05.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_05” at 10:45, from “Pete's phone – race day” in the detective mystery “The Sticky Sledge Race”: Selfie with Maisie at the top of the hill. Behind us, Mrs Crumb serves hot chocolate. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-sticky-sledge-race/photo-img-09.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_09” at 11:01, from “Pete's phone – race day” in the detective mystery “The Sticky Sledge Race”: Rocket stuck at the start: thick purple blackcurrant jam on both runners, and sugar crumbs. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+## The New Year Time Capsule (daily case 2027-02-18)
+
+Setting: It's New Year's Eve at Puddleby Green School.
+
+### `the-new-year-time-capsule/cover.jpg`  (case cover, 1600 × 1200 px, 4:3)
+> Cinematic scene illustration for the detective mystery “The New Year Time Capsule” (theft): It's New Year's Eve at Puddleby Green School. Show the place and the mood, no people in focus, no text, 4:3. Style: cinematic, slightly grainy editorial photo-illustration with a film-noir mood; muted palette of ink black, warm paper cream and one deep red accent; fictional, no recognisable real people, no brand logos, no readable text or numbers.
+
+### `the-new-year-time-capsule/barry-bolt.jpg`
+> Portrait of Barry Bolt, Toy collector, a character in the detective mystery “The New Year Time Capsule”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-new-year-time-capsule/carol-fish.jpg`
+> Portrait of Carol Fish, Parent, hot-dog stall, a character in the detective mystery “The New Year Time Capsule”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-new-year-time-capsule/geoff-lumb.jpg`
+> Portrait of Geoff Lumb, Old pupil, a character in the detective mystery “The New Year Time Capsule”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-new-year-time-capsule/joy-penny.jpg`
+> Portrait of Joy Penny, Head teacher, a character in the detective mystery “The New Year Time Capsule”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-new-year-time-capsule/ken-doyle.jpg`
+> Portrait of Ken Doyle, School caretaker, a character in the detective mystery “The New Year Time Capsule”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-new-year-time-capsule/ruby-sharma.jpg`
+> Portrait of Ruby Sharma, Pupil, aged 10, a character in the detective mystery “The New Year Time Capsule”. Age, look and clothing should fit the role and the setting. Style: head-and-shoulders portrait in a painterly graphic-novel noir style, muted palette of ink black, warm paper cream and one deep red accent, plain warm-grey background, soft side light, looking slightly past the camera; fictional person, no text.
+
+### `the-new-year-time-capsule/photo-img-4410.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_4410” at 18:05, from “Geoff's phone” in the detective mystery “The New Year Time Capsule”: The capsule is opened – and there's Captain Cosmo! The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-new-year-time-capsule/photo-img-4415.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_4415” at 18:30, from “Geoff's phone” in the detective mystery “The New Year Time Capsule”: Captain Cosmo in his box on the table in the hall. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-new-year-time-capsule/photo-img-3127.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_3127” at 19:10, from “Geoff's phone” in the detective mystery “The New Year Time Capsule”: Me with a sparkler in the playground, under the banner 'HAPPY NEW YEAR 2026!' The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-new-year-time-capsule/photo-img-501.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_501” at 19:05, from “Carol's phone – New Year's Eve” in the detective mystery “The New Year Time Capsule”: Queue at my hot-dog stall: Mr Doyle and Ruby. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-new-year-time-capsule/photo-img-504.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_504” at 19:10, from “Carol's phone – New Year's Eve” in the detective mystery “The New Year Time Capsule”: The parade under our new banner, 'HAPPY NEW YEAR 2027!'. Barry carries the big lantern. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
+### `the-new-year-time-capsule/photo-img-509.jpg`  (evidence photo, 1024 × 768 px, 4:3)
+> Candid snapshot as taken with that camera – “IMG_509” at 19:15, from “Carol's phone – New Year's Eve” in the detective mystery “The New Year Time Capsule”: Selfie at the fireworks: Mr Doyle lights them, Ruby and Mrs Penny cheer, Barry waves his lantern. The photo must show exactly this, because players use it as evidence. Style: realistic photograph, slightly faded and grainy like real evidence, natural light for the time of day, same muted noir palette as the rest of the site; fictional people, faces small or turned away, no readable text, numbers or logos.
+
 ---
-Status: 1906 of 2143 images delivered (one cover and six portraits per case, plus evidence photos).
+Status: 1906 of 2196 images delivered (one cover and six portraits per case, plus evidence photos).
