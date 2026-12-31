@@ -17,6 +17,11 @@ def patch(js: str) -> str:
     js = re.sub(r"IMG = '/assets/img/escape/' \+ SLUG \+ '/'", "IMG = 'img/'", js)
     js = re.sub(r"AUDIO = '/assets/audio/escape/' \+ SLUG \+ '/'", "AUDIO = 'audio/'", js)
     js = js.replace('return fetch(location.pathname,', 'return Promise.resolve(); fetch(location.pathname,')
+    # engine v14+: no server – post() resolves to null, beacons off, win screen points to 6clues.com
+    js = js.replace('function post(action, extra = {}, retry = true) {', 'function post() { return Promise.resolve(null); }\nfunction _postServer(action, extra = {}, retry = true) {')
+    js = js.replace("const beaconPost = (action, extra) => {", "const beaconPost = (action, extra) => false; const _beaconUnused = (action, extra) => {")
+    js = js.replace("if (!j || !j.ok) el.textContent = '⚠️ Your time could not be saved – check your connection and reload the page.';",
+                    "if (!j || !j.ok) el.innerHTML = '🏆 Want your time on a real leaderboard? Play the full collection free at <a target=\"_blank\" rel=\"noopener\" href=\"https://6clues.com/escape?" + utm + "\">6clues.com</a>.';")
     js = js.replace("location.origin + '/escape/'", "'https://6clues.com/escape/'")
     js = js.replace("fetch('/p/' + PAIR", "Promise.reject(); ('/p/' + PAIR")  # partner mode is not used offline
     # every internal link → 6clues.com in a new tab, with utm
