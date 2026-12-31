@@ -170,20 +170,31 @@ function setPause(p) {
 $('pause').addEventListener('click', () => setPause(true));
 document.addEventListener('visibilitychange', () => { if (document.hidden) setPause(true); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('modal').hidden) closeModal(); } if (e.key === 'p' && $('modal').hidden) setPause(!paused); });
+/* Server calls. Saves go one at a time (a new save while one is in flight just marks "send again"), as normal
+   fetches – not keepalive: Chrome caps in-flight keepalive bodies at 64 KB, and on slow mobile connections queued
+   saves hit that cap, after which every save AND the finish failed with a TypeError (seen in the failure log, 31 Dec).
+   If a fetch still fails, the request is sent with sendBeacon instead, which survives the page closing. */
+let inflight = false, again = false;
+const body = (action, extra) => JSON.stringify(Object.assign({ csrf: CSRF, do: action, state: S }, extra));
+const beaconPost = (action, extra) => { try { return navigator.sendBeacon(location.pathname, new Blob([body(action, extra)], { type: 'text/plain;charset=UTF-8' })); } catch (e) { return false; } };
 function post(action, extra = {}, retry = true) {
-  const send = () => fetch(location.pathname, { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, credentials: 'same-origin', body: JSON.stringify(Object.assign({ csrf: CSRF, do: action, state: S }, extra)) });
-  // If the session expired during a long pause, the server hands back a fresh token – retry once with it.
-  // Failed saves/finishes are reported (status + device) so a lost escape can be traced in the admin log.
+  const send = () => fetch(location.pathname, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: body(action, extra) });
   const fail = why => { try { const f = new FormData(); f.append('t', 'escape_post_failed'); f.append('r', SLUG + ':' + action + ':' + why + ':' + (navigator.userAgent.match(/iPhone|iPad|Android|Mac|Windows/) || ['?'])[0]); navigator.sendBeacon('/event', f); } catch (e) {} };
   return send().then(r => {
     if (r.status === 403 && retry) return r.json().then(j => { if (j && j.csrf) { CSRF = j.csrf; return post(action, extra, false); } fail('403'); }).catch(() => fail('403-nojson'));
-    if (!r.ok) fail(String(r.status));
+    if (!r.ok) { fail(String(r.status)); if (r.status >= 500 && action !== 'save') beaconPost(action, extra); }
     return r;
-  }).catch(e => { fail('net-' + (e && e.name || 'err')); });
+  }).catch(e => { const ok = beaconPost(action, extra); fail('net-' + (e && e.name || 'err') + (ok ? '-beacon' : '-lost')); });
 }
-function save() { if (S.started) { dirty = false; post('save'); } }
+function save() {
+  if (!S.started) return;
+  dirty = false;
+  if (inflight) { again = true; return; }
+  inflight = true;
+  post('save').finally(() => { inflight = false; if (again && !finished) { again = false; save(); } });
+}
 setInterval(() => { if (dirty && S.started && !finished) save(); }, 15000);
-window.addEventListener('pagehide', () => { if (S.started && !finished) save(); });
+window.addEventListener('pagehide', () => { if (S.started && !finished) beaconPost('save', {}); });
 
 function timesUp() {
   const c = $('cover');

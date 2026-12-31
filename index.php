@@ -2305,6 +2305,8 @@ function escape_play(string $slug): void {
         $in = json_decode((string)file_get_contents('php://input'), true) ?: [];
         // An expired session gets a fresh token back (readable only by our own page), and the room retries once.
         if (!hash_equals((string)($_SESSION['csrf'] ?? ''), (string)($in['csrf'] ?? ''))) { http_response_code(403); echo json_encode(['ok' => false, 'csrf' => csrf_token()]); return; }
+        // Release the session lock: otherwise every save waits for the one before it, and on a slow host they pile up.
+        if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
         $run = escape_run($uid, $slug, $gid);
         $do = (string)($in['do'] ?? '');
         if ($do === 'restart') {
@@ -2347,7 +2349,7 @@ function escape_play(string $slug): void {
 </head><body>
 <?php $nx = escape_next($slug); ?><div id="escape" data-slug="<?= e($slug) ?>" data-level="<?= (int)(ESCAPE_ROOMS[$slug]['level'] ?? 1) ?>"<?= $nx ? ' data-next="' . e(json_encode($nx, JSON_UNESCAPED_UNICODE)) . '"' : '' ?> data-csrf="<?= e(csrf_token()) ?>" data-name="<?= e($u ? first_name((string)$u['name']) : (($_SESSION['alias'] ?? '') ?: 'detective')) ?>"<?= $u ? '' : ' data-guest="1"' ?>></div>
 <script>window.ESCAPE_STATE = <?= json_encode($state, JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
-<script src="/assets/js/escape-engine.js?v=13"></script>
+<script src="/assets/js/escape-engine.js?v=14"></script>
 <script src="/assets/js/escape-<?= e($slug) ?>.js?v=<?= (int)@filemtime(__DIR__ . '/assets/js/escape-' . $slug . '.js') ?>"></script>
 </body></html>
 <?php
@@ -2742,7 +2744,7 @@ function partner_escape(string $code): void {
 </head><body>
 <div id="escape" data-slug="<?= e($p['slug']) ?>" data-level="<?= (int)(ESCAPE_ROOMS[$p['slug']]['level'] ?? 1) ?>" data-csrf="<?= e(csrf_token()) ?>" data-name="<?= e($me === 'A detective' ? 'Detective' : $me) ?>" data-pair="<?= e($p['code']) ?>" data-side="<?= $side ?>" data-mate="<?= e($mate === 'A detective' ? 'your partner' : $mate) ?>"></div>
 <script>window.ESCAPE_STATE = <?= json_encode($state, JSON_HEX_TAG | JSON_HEX_AMP) ?>; window.ESCAPE_SHARED = <?= json_encode($shared, JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script>
-<script src="/assets/js/escape-engine.js?v=13"></script>
+<script src="/assets/js/escape-engine.js?v=14"></script>
 <script src="/assets/js/escape-<?= e($p['slug']) ?>.js?v=<?= $v ?>"></script>
 </body></html>
 <?php
