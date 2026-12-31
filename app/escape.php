@@ -306,6 +306,9 @@ function escape_admin_diag(string $slug): array {
     $txt = "Room: $slug\nDeployed: $sha\nViewer: " . ($me ? $me['id'] . ' ' . $me['email'] : 'guest') . " · guest cookie: " . (guest_id() ?: '-') . "\nNow (UTC): " . now() . "\n\nid | user | guest | started | updated | finished | time_ms | hints | active\n";
     foreach ($rows as $r) $txt .= implode(' | ', [$r['id'], $r['user_id'] . ($r['email'] ? ' ' . $r['email'] : ''), substr((string)$r['guest_id'], 0, 8), $r['started_at'], $r['updated_at'], $r['finished_at'] ?? '-', $r['time_ms'] ?? 'NULL', $r['hints'] ?? '-', $r['active']]) . "\n";
     $txt .= "\nBoard: " . json_encode(escape_board($slug)) . "\n";
+    $ev = db()->query("SELECT created_at, who, ref FROM events WHERE type = 'escape_post_failed' ORDER BY id DESC LIMIT 25")->fetchAll();
+    $txt .= "\nFailed saves/finishes (all rooms, newest first): " . count($ev) . "\n";
+    foreach ($ev as $e) $txt .= $e['created_at'] . ' | ' . $e['who'] . ' | ' . $e['ref'] . "\n";
     $stamp = dirname(__DIR__, 2) . '/data/escdiag-' . $sha . '-' . preg_replace('/[^a-z0-9-]/', '', $slug) . '.stamp';
     if (!is_file($stamp) && function_exists('smtp_send')) {
         @touch($stamp);
